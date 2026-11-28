@@ -412,6 +412,18 @@
       "color2": -1923535,
       "type": "floating_item_reward"
     },
+    "wicked_witch": {
+      "textColor": -1213660,
+      "name": "Wicked Witch",
+      "item": {
+        "id": "the_vault:plushie",
+        "nbt": "{\"the_vault:gear_roll_type\":\"Unique\",\"the_vault:gear_unique_pool\":\"woldsvaults:wicked_witch\"}",
+        "count": 1
+      },
+      "color1": -1213660,
+      "color2": -1923535,
+      "type": "floating_item_reward"
+    },
     "shattering_jewel": {
       "textColor": -1213660,
       "name": "Shattering Jewel",
@@ -1244,45 +1256,6 @@
               "path": "rare_dagger",
               "type": "reference",
               "weight": 30.0
-            }
-          ]
-        }
-      ],
-      "type": "pool"
-    },
-    "positive_lab": {
-      "levels": [
-        {
-          "level": 0,
-          "pool": [
-            {
-              "textColor": 0,
-              "path": "pocket_penguin",
-              "type": "reference",
-              "weight": 6.0
-            },
-            {
-              "textColor": 0,
-              "path": "chroma_brew",
-              "type": "reference",
-              "weight": 8.0
-            }
-          ]
-        },
-        {
-          "level": 50,
-          "pool": [
-            {
-              "textColor": 0,
-              "path": "pocket_penguin",
-              "type": "reference",
-              "weight": 6.0
-            },
-            {
-              "textColor": 0,
-              "path": "chroma_brew",
-              "type": "reference",
-              "weight": 8.0
             }
           ]
         }

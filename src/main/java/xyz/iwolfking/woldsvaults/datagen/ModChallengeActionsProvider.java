@@ -65,6 +65,7 @@ public class ModChallengeActionsProvider extends AbstractChallengeActionsProvide
             builder.addFloatingItemReward("treasure_key_big", new ItemStack(iskallia.vault.init.ModItems.UNIDENTIFIED_TREASURE_KEY, 3), null, 0xFFff8400, 0xFFffcc00, 0xFFffb400);
             builder.addFloatingItemReward("pocket_penguin", BuiltInItemStacks.uniqueGear(ModItems.PLUSHIE, WoldsVaults.id("pocket_penguin").toString()), "Pocket Penguin", 0xFFED7B24, 0xFFe2a631, -1213660);
             builder.addFloatingItemReward("chroma_brew", BuiltInItemStacks.uniqueGear(iskallia.vault.init.ModItems.FOCUS, WoldsVaults.id("chroma_brew").toString()), "Chroma Brew", 0xFFED7B24, 0xFFe2a631, -1213660);
+            builder.addFloatingItemReward("wicked_witch", BuiltInItemStacks.uniqueGear(ModItems.PLUSHIE, WoldsVaults.id("wicked_witch").toString()), "Wicked Witch", 0xFFED7B24, 0xFFe2a631, -1213660);
             builder.addFloatingItemReward("shattering_jewel", BuiltInItemStacks.uniqueGear(iskallia.vault.init.ModItems.JEWEL, WoldsVaults.id("shattering_jewel").toString()), "Shattering Jewel", 0xFFED7B24, 0xFFe2a631, -1213660);
             builder.addFloatingItemReward("raid_rock_infinite_hard", new ItemStack(ModItems.CRYSTAL_SEAL_RAID_ROCK_INFINITE_HARD, 1), "Infinite Brutal Raid Rock", 0xFFff381d, 0xFFb51500, 0xFFffb400);
             builder.addFloatingItemReward("echo_gem_bigger", new ItemStack(iskallia.vault.init.ModItems.ECHO_GEM, 12), "Echo Gems", 0xFF6b00cf, 0xFF10021e, 0xFFffb400);
@@ -219,17 +220,6 @@ public class ModChallengeActionsProvider extends AbstractChallengeActionsProvide
                 });
             });
 
-            builder.addPool("positive_lab", 0, poolBuilder -> {
-                poolBuilder.addLevel(0, entries -> {
-                    entries.add(BuiltInChallengeActions.referenceChallengeAction("pocket_penguin"), 6);
-                    entries.add(BuiltInChallengeActions.referenceChallengeAction("chroma_brew"), 8);
-                });
-                poolBuilder.addLevel(50, entries -> {
-                    entries.add(BuiltInChallengeActions.referenceChallengeAction("pocket_penguin"), 6);
-                    entries.add(BuiltInChallengeActions.referenceChallengeAction("chroma_brew"), 8);
-                });
-            });
-
             builder.addPool("lab_uniques", 0, poolBuilder -> {
                 poolBuilder.addLevel(0, entries -> {
                     entries.add(BuiltInChallengeActions.referenceChallengeAction("pocket_penguin"), 6);
@@ -282,5 +272,11 @@ public class ModChallengeActionsProvider extends AbstractChallengeActionsProvide
                 });
             });
         });
+
+        //Granular config patches
+        removePoolReference("xmark", 0, "crystal_double_blade");
+        removePoolReference("xmark", 50, "crystal_double_blade");
+        removePoolReference("positive", 0, "double_everything");
+        removePoolReference("positive", 50, "double_everything");
     }
 }

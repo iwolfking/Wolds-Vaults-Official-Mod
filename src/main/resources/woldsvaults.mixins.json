@@ -459,6 +459,7 @@
     "vaulthunters.custom.etching.MixinPuristTalent",
     "vaulthunters.custom.recycler.MixinVaultCatalystItem",
     "vaulthunters.custom.recycler.MixinVaultGearItem",
+    "vaulthunters.custom.tool_station.MixinToolStationCraftJewelsTabJewelRow",
     "vaulthunters.custom.vault_forge.MixinForgeLevelTrack",
     "vaulthunters.custom.vault_forge.MixinForgeStationLayout",
     "vaulthunters.custom.vault_forge.MixinVaultForgeContainer",
