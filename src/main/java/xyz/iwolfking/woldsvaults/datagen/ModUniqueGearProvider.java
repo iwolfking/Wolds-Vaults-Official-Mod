@@ -175,7 +175,7 @@ public class ModUniqueGearProvider extends AbstractUniqueGearProvider {
                 .model("the_vault:gear/plushie/witch")
                 .base("the_vault:base_durability")
                 .prefix("the_vault:u_witch_effect_duration", "the_vault:u_witch_cooldown_reduction")
-                .suffix("the_vault:u_witch_effect_avoidance")
+                .suffix("the_vault:u_witch_effect_avoidance", "the_vault:mod_ap")
                 .dropLocation("Laboratory")
                 .description("This funky Plushie gives you much greater ", "$text")
                 .description("Effect Duration ", "$duration")

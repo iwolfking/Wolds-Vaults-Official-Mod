@@ -272,7 +272,8 @@
           "the_vault:u_witch_cooldown_reduction"
         ],
         "SUFFIX": [
-          "the_vault:u_witch_effect_avoidance"
+          "the_vault:u_witch_effect_avoidance",
+          "the_vault:mod_ap"
         ]
       },
       "modifierTags": [],
