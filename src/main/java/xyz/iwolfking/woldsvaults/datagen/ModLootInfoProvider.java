@@ -85,6 +85,13 @@ public class ModLootInfoProvider extends AbstractLootInfoProvider {
            completionCrate("scavenger", builder);
         });
 
+        add("vanilla_overrides", builder -> {
+            builder.lootInfo(VaultMod.id("champion"), "Champions", resourceLocationIntegerMap -> {
+               resourceLocationIntegerMap.put(VaultMod.id("champion_loot_lvl0"), 0);
+               resourceLocationIntegerMap.put(VaultMod.id("champion_loot_lvl50"), 50);
+            });
+        });
+
         add("missing", builder -> {
             builder.lootInfo(VaultMod.id("dungeon_mobs"), "Dungeon Mobs", map -> {
                 map.put(VaultMod.id("dungeon_mobs"), 0);
