@@ -121,6 +121,76 @@
       "1.0": "woldsvaults:base_crate_cursed_3_100"
     },
     {
+      "id": "woldsvaults:treasure_chest_lvl50",
+      "name": "Treasure Chest Lvl50",
+      "1.0": "woldsvaults:treasure_chest_lvl50"
+    },
+    {
+      "id": "woldsvaults:treasure_chest_map",
+      "name": "Treasure Chest Map",
+      "1.0": "woldsvaults:treasure_chest_map"
+    },
+    {
+      "id": "woldsvaults:treasure_chest_idona",
+      "name": "Treasure Chest Idona",
+      "1.0": "woldsvaults:treasure_chest_idona"
+    },
+    {
+      "id": "woldsvaults:treasure_chest_idona_map",
+      "name": "Treasure Chest Idona Map",
+      "1.0": "woldsvaults:treasure_chest_idona_map"
+    },
+    {
+      "id": "woldsvaults:treasure_chest_velara",
+      "name": "Treasure Chest Velara",
+      "1.0": "woldsvaults:treasure_chest_velara"
+    },
+    {
+      "id": "woldsvaults:treasure_chest_velara_map",
+      "name": "Treasure Chest Velara Map",
+      "1.0": "woldsvaults:treasure_chest_velara_map"
+    },
+    {
+      "id": "woldsvaults:treasure_chest_tenos",
+      "name": "Treasure Chest Tenos",
+      "1.0": "woldsvaults:treasure_chest_tenos"
+    },
+    {
+      "id": "woldsvaults:treasure_chest_tenos_map",
+      "name": "Treasure Chest Tenos Map",
+      "1.0": "woldsvaults:treasure_chest_tenos_map"
+    },
+    {
+      "id": "woldsvaults:treasure_chest_wendarr",
+      "name": "Treasure Chest Wendarr",
+      "1.0": "woldsvaults:treasure_chest_wendarr"
+    },
+    {
+      "id": "woldsvaults:treasure_chest_wendarr_map",
+      "name": "Treasure Chest Wendarr Map",
+      "1.0": "woldsvaults:treasure_chest_wendarr_map"
+    },
+    {
+      "id": "the_vault:wooden_chest_lvl0",
+      "name": "Wooden Chest Lvl0",
+      "1.0": "the_vault:wooden_chest_lvl0"
+    },
+    {
+      "id": "the_vault:wooden_chest_lvl20",
+      "name": "Wooden Chest Lvl20",
+      "1.0": "the_vault:wooden_chest_lvl20"
+    },
+    {
+      "id": "the_vault:wooden_chest_lvl30",
+      "name": "Wooden Chest Lvl30",
+      "1.0": "the_vault:wooden_chest_lvl30"
+    },
+    {
+      "id": "the_vault:wooden_chest_map",
+      "name": "Wooden Chest Map",
+      "1.0": "the_vault:wooden_chest_map"
+    },
+    {
       "id": "woldsvaults:mob_gem_drops",
       "name": "Mob Gem Drops",
       "1.0": "woldsvaults:mob_gem_drops"

@@ -1,14 +1,13 @@
 package xyz.iwolfking.woldsvaults.datagen;
 
 import iskallia.vault.VaultMod;
-import iskallia.vault.core.vault.objective.MonolithObjective;
 import iskallia.vault.core.world.roll.IntRoll;
-import iskallia.vault.gear.item.VaultGearItem;
 import iskallia.vault.init.ModBlocks;
 import iskallia.vault.init.ModItems;
 import net.minecraft.data.DataGenerator;
 import net.minecraft.resources.ResourceLocation;
 import net.minecraft.world.item.Item;
+import net.minecraft.world.item.Items;
 import net.minecraft.world.level.block.Blocks;
 import xyz.iwolfking.vhapi.api.datagen.gen.AbstractLootTableProvider;
 import xyz.iwolfking.woldsvaults.WoldsVaults;
@@ -28,6 +27,7 @@ public class ModVaultLootTablesProvider extends AbstractLootTableProvider {
     private static final int[] standardLevels = new int[]{0, 20, 50, 100};
     @Override
     public void registerLootTables() {
+        //Completion Crates
         generateCompletionCrates("base_crate", IntRoll.ofConstant(1), IntRoll.ofConstant(1), IntRoll.ofConstant(2), IntRoll.ofConstant(3), IntRoll.ofConstant(1), IntRoll.ofConstant(1), IntRoll.ofConstant(1), IntRoll.ofConstant(1), IntRoll.ofConstant(1), IntRoll.ofConstant(1), IntRoll.ofConstant(1), 0, null);
         generateCompletionCrates("base_crate_cursed", IntRoll.ofConstant(2), IntRoll.ofConstant(2), IntRoll.ofConstant(3), IntRoll.ofConstant(8), IntRoll.ofConstant(2), IntRoll.ofConstant(2), IntRoll.ofConstant(2), IntRoll.ofConstant(2), IntRoll.ofConstant(2), IntRoll.ofConstant(2), IntRoll.ofConstant(2), 50, additionalEntries -> {
             additionalEntries.pool(1, poolBuilder -> {
@@ -77,7 +77,91 @@ public class ModVaultLootTablesProvider extends AbstractLootTableProvider {
             });
         });
 
+        //Treasure Chests
+        generateTreasureChest(
+                WoldsVaults.id("treasure_chest_lvl50"),
+                VaultMod.id("treasure"),
+                VaultMod.id("treasure_chest"),
+                VaultMod.id("treasure_bonus"),
+                VaultMod.id("treasure_chest_crystals"),
+                4,
+                null,
+                null,
+                null
+        );
+        generateTreasureChest(
+                WoldsVaults.id("treasure_chest_idona"),
+                VaultMod.id("idona"),
+                VaultMod.id("treasure_bonus"),
+                VaultMod.id("idona_bonus"),
+                VaultMod.id("treasure_chest_crystals"),
+                4,
+                common -> common
+                        .item(4, ModItems.RED_VAULT_ESSENCE.getRegistryName().toString(), 4, 8)
+                        .itemSnbt(4, ModItems.BOOSTER_PACK.getRegistryName().toString(), 1, 1, "{\"id\": \"the_vault:hellish_pack\"}"),
+                null,
+                null
+        );
 
+        generateTreasureChest(
+                WoldsVaults.id("treasure_chest_velara"),
+                VaultMod.id("idona"),
+                VaultMod.id("treasure_bonus"),
+                VaultMod.id("idona_bonus"),
+                VaultMod.id("treasure_chest_crystals"),
+                4,
+                common -> common
+                        .item(4, xyz.iwolfking.woldsvaults.init.ModItems.GREEN_VAULT_ESSENCE.getRegistryName().toString(), 4, 8)
+                        .itemSnbt(4, ModItems.BOOSTER_PACK.getRegistryName().toString(), 1, 1, "{\"id\": \"the_vault:grove_pack\"}"),
+                null,
+                null
+        );
+
+        generateTreasureChest(
+                WoldsVaults.id("treasure_chest_tenos"),
+                VaultMod.id("tenos"),
+                VaultMod.id("treasure_bonus"),
+                VaultMod.id("tenos_bonus"),
+                VaultMod.id("treasure_chest_crystals"),
+                4,
+                common -> common
+                        .item(4, xyz.iwolfking.woldsvaults.init.ModItems.BLUE_VAULT_ESSENCE.getRegistryName().toString(), 4, 8)
+                        .itemSnbt(4, ModItems.BOOSTER_PACK.getRegistryName().toString(), 1, 1, "{\"id\": \"the_vault:library_pack\"}"),
+                null,
+                null
+        );
+
+        generateTreasureChest(
+                WoldsVaults.id("treasure_chest_wendarr"),
+                VaultMod.id("wendarr"),
+                VaultMod.id("treasure_bonus"),
+                VaultMod.id("wendarr_bonus"),
+                VaultMod.id("treasure_chest_crystals"),
+                4,
+                common -> common
+                        .item(4, xyz.iwolfking.woldsvaults.init.ModItems.YELLOW_VAULT_ESSENCE.getRegistryName().toString(), 4, 8)
+                        .itemSnbt(4, ModItems.BOOSTER_PACK.getRegistryName().toString(), 1, 1, "{\"id\": \"the_vault:museum_pack\"}"),
+                null,
+                null
+        );
+
+        generateLeveledChest(VaultMod.id("wooden_chest"), new int[]{0, 20, 30}, 12, 15, woodenCommon, woodenRare, woodenEpic, woodenOmega, true);
+
+        addLeveledChestTable(
+                VaultMod.id("wooden_chest_map"),
+                30,
+                12,
+                15,
+                woodenCommon,
+                woodenRare,
+                woodenEpic,
+                (AbstractLootTableProvider.PoolBuilder pool, int level) -> {
+                    woodenOmega.configure(pool, level);
+                    pool.item(1, xyz.iwolfking.woldsvaults.init.ModItems.AUGMENT_BOX, 1, 1);
+                }
+        );
+
+        //New tables
         add(WoldsVaults.id("mob_gem_drops"), lootBuilder -> {
             lootBuilder.entry(entryBuilder -> {
                 entryBuilder.pool(1, poolBuilder -> {
@@ -559,4 +643,266 @@ public class ModVaultLootTablesProvider extends AbstractLootTableProvider {
             nbt.put("pool", pool.toString());
         });
     }
+
+    private void generateTreasureChest(
+            ResourceLocation id,
+            ResourceLocation inscriptionPool,
+            ResourceLocation standardCatalystPool,
+            ResourceLocation bonusCatalystPool,
+            @Nullable ResourceLocation crystalPool,
+            int modBoxMaxCount,
+            @Nullable Consumer<AbstractLootTableProvider.PoolBuilder> commonExtra,
+            @Nullable Consumer<AbstractLootTableProvider.PoolBuilder> rareExtra,
+            @Nullable Consumer<AbstractLootTableProvider.PoolBuilder> omegaExtra
+    ) {
+        add(id, builder ->
+                treasureChestEntry(
+                        builder,
+                        9,
+                        pool -> {
+                            pool
+                                    .item(4, ModItems.MOD_BOX, 1, modBoxMaxCount)
+                                    .itemSnbt(4, ModItems.VAULT_CATALYST_INFUSED, 1, 1, "{\"pool\":\"" + standardCatalystPool + "\"}")
+                                    .item(2, ModItems.SOUR_ORANGE, 1, 1)
+                                    .item(2, ModItems.PYLON_CAPSTONE, 1, 1)
+                                    .item(2, ModItems.VENDOOR_CAPSTONE, 1, 1)
+                                    .item(2, ModItems.CRYSTAL_SEAL_CHAOS, 1, 1)
+                                    .item(4, ModItems.CRYSTAL_SEAL_CAKE, 1, 1);
+                            if (commonExtra != null) {
+                                commonExtra.accept(pool);
+                            }
+                        },
+                        pool -> {
+                            pool
+                                    .itemSnbt(4, ModItems.VAULT_CATALYST_INFUSED, 1, 1, "{\"pool\":\"" + bonusCatalystPool + "\"}")
+                                    .item(3, ModItems.RESILIENT_FOCUS, 1, 1)
+                                    .item(2, ModItems.RECHARGE_CORE, 1, 1)
+                                    .item(1, ModItems.CRYSTAL_SEAL_RAID_INFINITE, 1, 1)
+                                    .item(4, ModItems.PYRETIC_FOCUS, 1, 1)
+                                    .item(4, ModItems.EMPOWERED_CHAOTIC_FOCUS, 1, 1)
+                                    .item(4, ModItems.UNIQUE_SHARD, 1, 1)
+                                    .item(4, ModItems.DUNGEON_CAPSTONE, 1, 1)
+                                    .item(4, ModItems.TRINKET, 1, 1);
+                            if (rareExtra != null) {
+                                rareExtra.accept(pool);
+                            }
+                        },
+                        pool -> {
+                            pool
+                                    .item(4, ModItems.TEMPORAL_SHARD, 1, 1)
+                                    .item(4, ModItems.OPPORTUNISTIC_FOCUS, 1, 1)
+                                    .itemNbt(4, ModItems.SIGIL, 1, 1, nbt -> nbt.put("SigilPool", "treasure"))
+                                    .item(5, ModItems.TREASURE_CHEST_SCROLL, 1, 1)
+                                    .item(1, xyz.iwolfking.woldsvaults.init.ModItems.WOLD_STAR_CHUNK, 1, 1)
+                                    .item(4, ModItems.MYSTIC_PEAR, 1, 1)
+                                    .item(5, xyz.iwolfking.woldsvaults.init.ModItems.INSCRIPTION_BOX, 1, 1)
+                                    .item(5, xyz.iwolfking.woldsvaults.init.ModItems.OMEGA_BOX, 1, 1)
+                                    .itemNbt(2, ModItems.INSCRIPTION, 1, 1, nbt -> nbt.put("pool", inscriptionPool.toString()))
+                                    .item(4, ModItems.KNOWLEDGE_STAR, 1, 1)
+                                    .item(2, ModItems.VORPAL_FOCUS, 1, 1)
+                                    .itemNbt(4, ModItems.DECK_SOCKET, 1, 1, nbt -> nbt.put("Modifier", "@treasure_sand"));
+                            if (crystalPool != null) {
+                                pool.reference(4, crystalPool.toString());
+                            }
+                            if (omegaExtra != null) {
+                                omegaExtra.accept(pool);
+                            }
+                        }
+                )
+        );
+
+        ResourceLocation mapId = ResourceLocation.fromNamespaceAndPath(id.getNamespace(), id.getPath().replace("_lvl50", "") + "_map");
+        add(mapId, builder ->
+                mapTreasureChestEntry(
+                        builder,
+                        9,
+                        inscriptionPool,
+                        standardCatalystPool,
+                        bonusCatalystPool,
+                        modBoxMaxCount,
+                        commonExtra,
+                        rareExtra,
+                        omegaExtra
+                )
+        );
+    }
+
+    protected void treasureChestEntry(
+            AbstractLootTableProvider.LootBuilder builder,
+            int rolls,
+            Consumer<AbstractLootTableProvider.PoolBuilder> common,
+            Consumer<AbstractLootTableProvider.PoolBuilder> rare,
+            Consumer<AbstractLootTableProvider.PoolBuilder> omega
+    ) {
+        treasureChestEntry(builder, rolls, rolls, common, rare, omega);
+    }
+
+    protected void treasureChestEntry(
+            AbstractLootTableProvider.LootBuilder builder,
+            int minRolls,
+            int maxRolls,
+            Consumer<AbstractLootTableProvider.PoolBuilder> common,
+            Consumer<AbstractLootTableProvider.PoolBuilder> rare,
+            Consumer<AbstractLootTableProvider.PoolBuilder> omega
+    ) {
+        builder.entry(entry -> {
+            entry.rolls(minRolls, maxRolls);
+            entry.pool(60, common);
+            entry.pool(30, rare);
+            entry.pool(10, omega);
+        });
+    }
+
+    private void mapTreasureChestEntry(
+            AbstractLootTableProvider.LootBuilder builder,
+            int rolls,
+            ResourceLocation inscriptionPool,
+            ResourceLocation standardCatalystPool,
+            ResourceLocation bonusCatalystPool,
+            int modBoxMaxCount,
+            @Nullable Consumer<AbstractLootTableProvider.PoolBuilder> commonExtra,
+            @Nullable Consumer<AbstractLootTableProvider.PoolBuilder> rareExtra,
+            @Nullable Consumer<AbstractLootTableProvider.PoolBuilder> omegaExtra
+    ) {
+        builder.entry(entry -> {
+            entry.rolls(rolls, rolls);
+            entry.pool(60, pool -> {
+                pool
+                        .item(4, ModItems.MOD_BOX, 1, modBoxMaxCount)
+                        .itemSnbt(4, ModItems.VAULT_CATALYST_INFUSED, 1, 1, "{\"pool\":\"" + standardCatalystPool + "\"}")
+                        .item(4, ModItems.SOUR_ORANGE, 1, 1)
+                        .item(2, ModItems.PYLON_CAPSTONE, 1, 1)
+                        .item(2, ModItems.VENDOOR_CAPSTONE, 1, 1)
+                        .item(4, ModItems.CRYSTAL_SEAL_CHAOS, 1, 1);
+                if (commonExtra != null) {
+                    commonExtra.accept(pool);
+                }
+            });
+            entry.pool(30, pool -> {
+                pool
+                        .itemSnbt(4, ModItems.VAULT_CATALYST_INFUSED, 1, 1, "{\"pool\":\"" + bonusCatalystPool + "\"}")
+                        .item(4, ModItems.RESILIENT_FOCUS, 1, 1)
+                        .item(4, ModItems.RECHARGE_CORE, 1, 1)
+                        .item(4, ModItems.CRYSTAL_SEAL_RAID_INFINITE, 1, 1)
+                        .item(4, ModItems.PYRETIC_FOCUS, 1, 1)
+                        .item(4, ModItems.EMPOWERED_CHAOTIC_FOCUS, 1, 1)
+                        .item(4, ModItems.UNIQUE_SHARD, 1, 1)
+                        .item(4, ModItems.DUNGEON_CAPSTONE, 1, 1)
+                        .item(2, ModItems.TRINKET, 1, 1);
+                if (rareExtra != null) {
+                    rareExtra.accept(pool);
+                }
+            });
+            entry.pool(10, pool -> {
+                pool
+                        .item(2, ModItems.TEMPORAL_SHARD, 1, 1)
+                        .item(2, ModItems.OPPORTUNISTIC_FOCUS, 1, 1)
+                        .itemNbt(4, ModItems.SIGIL, 1, 1, nbt -> nbt.put("SigilPool", "treasure"))
+                        .item(4, ModItems.TREASURE_CHEST_SCROLL, 1, 1)
+                        .item(4, xyz.iwolfking.woldsvaults.init.ModItems.WOLD_STAR_CHUNK, 1, 1)
+                        .item(4, ModItems.MYSTIC_PEAR, 1, 1)
+                        .item(4, xyz.iwolfking.woldsvaults.init.ModItems.INSCRIPTION_BOX, 1, 1)
+                        .item(4, xyz.iwolfking.woldsvaults.init.ModItems.OMEGA_BOX, 1, 1)
+                        .itemNbt(5, ModItems.INSCRIPTION, 1, 1, nbt -> nbt.put("pool", inscriptionPool.toString()))
+                        .item(4, ModItems.KNOWLEDGE_STAR, 1, 1)
+                        .itemNbt(4, ModItems.DECK_SOCKET, 1, 1, nbt -> nbt.put("Modifier", "@treasure_sand"))
+                        .itemNbt(2, ModItems.DECK_SOCKET, 1, 1, nbt -> {
+                            nbt.put("Modifier", "@treasure_sand");
+                            nbt.put("ModifierRoll", "greater");
+                        })
+                        .itemNbt(1, xyz.iwolfking.woldsvaults.init.ModItems.MAP, 1, 1, nbt -> {
+                            nbt.put("the_vault:gear_roll_type_pool", "gear_treasure_map");
+                            nbt.put("the_vault:map_tier", -1);
+                        });
+                if (omegaExtra != null) {
+                    omegaExtra.accept(pool);
+                }
+            });
+        });
+    }
+
+    protected void addLeveledChestTable(
+            ResourceLocation id,
+            int level,
+            int minRolls,
+            int maxRolls,
+            LeveledPoolConfigurer common,
+            LeveledPoolConfigurer rare,
+            LeveledPoolConfigurer epic,
+            LeveledPoolConfigurer omega
+    ) {
+        add(id, builder -> builder.entry(entry -> {
+            entry.rolls(minRolls, maxRolls);
+            entry.pool(70, pool -> common.configure(pool, level));
+            entry.pool(20, pool -> rare.configure(pool, level));
+            entry.pool(8, pool -> epic.configure(pool, level));
+            entry.pool(2, pool -> omega.configure(pool, level));
+        }));
+    }
+
+    protected void generateLeveledChest(
+            ResourceLocation baseId,
+            int[] levels,
+            int minRolls,
+            int maxRolls,
+            LeveledPoolConfigurer common,
+            LeveledPoolConfigurer rare,
+            LeveledPoolConfigurer epic,
+            LeveledPoolConfigurer omega,
+            boolean appendLvl
+    ) {
+        for (int level : levels) {
+            if(appendLvl) {
+                ResourceLocation levelId = ResourceLocation.fromNamespaceAndPath(
+                        baseId.getNamespace(),
+                        baseId.getPath() + "_lvl" + level
+                );
+                addLeveledChestTable(levelId, level, minRolls, maxRolls, common, rare, epic, omega);
+            }
+            else {
+                addLeveledChestTable(baseId, level, minRolls, maxRolls, common, rare, epic, omega);
+            }
+
+        }
+    }
+
+    @FunctionalInterface
+    protected interface LeveledPoolConfigurer {
+        void configure(AbstractLootTableProvider.PoolBuilder pool, int level);
+    }
+
+    LeveledPoolConfigurer woodenCommon = (pool, level) -> {
+        int driftwoodWeight = level >= 30 ? 2 : 4;
+        pool
+                .item(14, ModItems.WOODEN_CHUNK, 1, 3)
+                .item(12, ModItems.SANDY_ROCKS, 1, 2)
+                .item(10, ModBlocks.VAULT_SWEETS_ITEM, 1, 1)
+                .item(driftwoodWeight, ModItems.DRIFTWOOD, 1, 1)
+                .item(2, ModItems.VAULT_PLATING, 1, 1);
+    };
+
+    LeveledPoolConfigurer woodenRare = (pool, level) -> {
+        int driftwoodWeight = level >= 30 ? 9 : 14;
+        pool
+                .item(14, ModItems.WOODEN_CHUNK, 1, 3)
+                .item(12, ModItems.SANDY_ROCKS, 1, 2)
+                .item(10, ModBlocks.VAULT_SWEETS_ITEM, 1, 1)
+                .item(driftwoodWeight, ModItems.DRIFTWOOD, 1, 1)
+                .item(2, ModItems.VAULT_PLATING, 1, 1);
+    };
+
+    LeveledPoolConfigurer woodenEpic = (pool, level) -> pool
+            .item(2, Items.SHULKER_SHELL, 1, 1)
+            .item(10, ModItems.VAULT_ESSENCE, 1, 2)
+            .item(10, ModItems.SILVER_SCRAP, 1, 1);
+
+    LeveledPoolConfigurer woodenOmega = (pool, level) -> {
+        pool
+                .item(2, ModItems.WOODEN_CHEST_SCROLL, 1, 1)
+                .item(2, xyz.iwolfking.woldsvaults.init.ModItems.VAULT_DIAMOND_NUGGET, 1, 3)
+                .item(4, ModItems.CARBON_NUGGET, 1, 4);
+        if (level >= 20) {
+            pool.item(2, ModItems.MOD_BOX, 1, 1);
+        }
+    };
 }
