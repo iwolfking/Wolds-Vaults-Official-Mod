@@ -1,6 +1,126 @@
 {
   "keys": [
     {
+      "id": "woldsvaults:base_crate_0",
+      "name": "Base Crate 0",
+      "1.0": "woldsvaults:base_crate_0"
+    },
+    {
+      "id": "woldsvaults:base_crate_20",
+      "name": "Base Crate 20",
+      "1.0": "woldsvaults:base_crate_20"
+    },
+    {
+      "id": "woldsvaults:base_crate_50",
+      "name": "Base Crate 50",
+      "1.0": "woldsvaults:base_crate_50"
+    },
+    {
+      "id": "woldsvaults:base_crate_100",
+      "name": "Base Crate 100",
+      "1.0": "woldsvaults:base_crate_100"
+    },
+    {
+      "id": "woldsvaults:base_crate_cursed_0",
+      "name": "Base Crate Cursed 0",
+      "1.0": "woldsvaults:base_crate_cursed_0"
+    },
+    {
+      "id": "woldsvaults:base_crate_cursed_20",
+      "name": "Base Crate Cursed 20",
+      "1.0": "woldsvaults:base_crate_cursed_20"
+    },
+    {
+      "id": "woldsvaults:base_crate_cursed_50",
+      "name": "Base Crate Cursed 50",
+      "1.0": "woldsvaults:base_crate_cursed_50"
+    },
+    {
+      "id": "woldsvaults:base_crate_cursed_100",
+      "name": "Base Crate Cursed 100",
+      "1.0": "woldsvaults:base_crate_cursed_100"
+    },
+    {
+      "id": "woldsvaults:base_crate_2_0",
+      "name": "Base Crate 2 0",
+      "1.0": "woldsvaults:base_crate_2_0"
+    },
+    {
+      "id": "woldsvaults:base_crate_2_20",
+      "name": "Base Crate 2 20",
+      "1.0": "woldsvaults:base_crate_2_20"
+    },
+    {
+      "id": "woldsvaults:base_crate_2_50",
+      "name": "Base Crate 2 50",
+      "1.0": "woldsvaults:base_crate_2_50"
+    },
+    {
+      "id": "woldsvaults:base_crate_2_100",
+      "name": "Base Crate 2 100",
+      "1.0": "woldsvaults:base_crate_2_100"
+    },
+    {
+      "id": "woldsvaults:base_crate_cursed_2_0",
+      "name": "Base Crate Cursed 2 0",
+      "1.0": "woldsvaults:base_crate_cursed_2_0"
+    },
+    {
+      "id": "woldsvaults:base_crate_cursed_2_20",
+      "name": "Base Crate Cursed 2 20",
+      "1.0": "woldsvaults:base_crate_cursed_2_20"
+    },
+    {
+      "id": "woldsvaults:base_crate_cursed_2_50",
+      "name": "Base Crate Cursed 2 50",
+      "1.0": "woldsvaults:base_crate_cursed_2_50"
+    },
+    {
+      "id": "woldsvaults:base_crate_cursed_2_100",
+      "name": "Base Crate Cursed 2 100",
+      "1.0": "woldsvaults:base_crate_cursed_2_100"
+    },
+    {
+      "id": "woldsvaults:base_crate_3_0",
+      "name": "Base Crate 3 0",
+      "1.0": "woldsvaults:base_crate_3_0"
+    },
+    {
+      "id": "woldsvaults:base_crate_3_20",
+      "name": "Base Crate 3 20",
+      "1.0": "woldsvaults:base_crate_3_20"
+    },
+    {
+      "id": "woldsvaults:base_crate_3_50",
+      "name": "Base Crate 3 50",
+      "1.0": "woldsvaults:base_crate_3_50"
+    },
+    {
+      "id": "woldsvaults:base_crate_3_100",
+      "name": "Base Crate 3 100",
+      "1.0": "woldsvaults:base_crate_3_100"
+    },
+    {
+      "id": "woldsvaults:base_crate_cursed_3_0",
+      "name": "Base Crate Cursed 3 0",
+      "1.0": "woldsvaults:base_crate_cursed_3_0"
+    },
+    {
+      "id": "woldsvaults:base_crate_cursed_3_20",
+      "name": "Base Crate Cursed 3 20",
+      "1.0": "woldsvaults:base_crate_cursed_3_20"
+    },
+    {
+      "id": "woldsvaults:base_crate_cursed_3_50",
+      "name": "Base Crate Cursed 3 50",
+      "1.0": "woldsvaults:base_crate_cursed_3_50"
+    },
+    {
+      "id": "woldsvaults:base_crate_cursed_3_100",
+      "name": "Base Crate Cursed 3 100",
+      "1.0": "woldsvaults:base_crate_cursed_3_100"
+    },
+    {
       "id": "woldsvaults:mob_gem_drops",
       "name": "Mob Gem Drops",
       "1.0": "woldsvaults:mob_gem_drops"

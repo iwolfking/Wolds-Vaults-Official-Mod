@@ -28,6 +28,56 @@ public class ModVaultLootTablesProvider extends AbstractLootTableProvider {
     private static final int[] standardLevels = new int[]{0, 20, 50, 100};
     @Override
     public void registerLootTables() {
+        generateCompletionCrates("base_crate", IntRoll.ofConstant(1), IntRoll.ofConstant(1), IntRoll.ofConstant(2), IntRoll.ofConstant(3), IntRoll.ofConstant(1), IntRoll.ofConstant(1), IntRoll.ofConstant(1), IntRoll.ofConstant(1), IntRoll.ofConstant(1), IntRoll.ofConstant(1), IntRoll.ofConstant(1), 0, null);
+        generateCompletionCrates("base_crate_cursed", IntRoll.ofConstant(2), IntRoll.ofConstant(2), IntRoll.ofConstant(3), IntRoll.ofConstant(8), IntRoll.ofConstant(2), IntRoll.ofConstant(2), IntRoll.ofConstant(2), IntRoll.ofConstant(2), IntRoll.ofConstant(2), IntRoll.ofConstant(2), IntRoll.ofConstant(2), 50, additionalEntries -> {
+            additionalEntries.pool(1, poolBuilder -> {
+                poolBuilder.item(1, ModItems.JEWEL_POUCH.getRegistryName().toString(), 1, 1);
+            });
+            additionalEntries.pool(1, poolBuilder -> {
+                poolBuilder.item(1, xyz.iwolfking.woldsvaults.init.ModItems.OMEGA_BOX.getRegistryName().toString(), 1, 1);
+                poolBuilder.item(10, xyz.iwolfking.woldsvaults.init.ModItems.AUGMENT_BOX.getRegistryName().toString(), 1, 1);
+                poolBuilder.item(10, xyz.iwolfking.woldsvaults.init.ModItems.INSCRIPTION_BOX.getRegistryName().toString(), 1, 1);
+                poolBuilder.item(20, xyz.iwolfking.woldsvaults.init.ModItems.CATALYST_BOX.getRegistryName().toString(), 1, 1);
+                poolBuilder.item(50, xyz.iwolfking.woldsvaults.init.ModItems.GEM_BOX.getRegistryName().toString(), 4, 8);
+                poolBuilder.item(9, ModItems.POG.getRegistryName().toString(), 1, 1);
+                poolBuilder.item(5, ModItems.SOUR_ORANGE.getRegistryName().toString(), 1, 1);
+                poolBuilder.item(15, ModItems.BLACK_CHROMATIC_STEEL_INGOT.getRegistryName().toString(), 1, 1);
+            });
+        });
+        generateCompletionCrates("base_crate_2", IntRoll.ofConstant(2), IntRoll.ofConstant(2), IntRoll.ofConstant(3), IntRoll.ofConstant(6), IntRoll.ofConstant(2), IntRoll.ofConstant(2), IntRoll.ofConstant(2), IntRoll.ofConstant(2), IntRoll.ofConstant(2), IntRoll.ofConstant(2), IntRoll.ofConstant(2), 0, null);
+        generateCompletionCrates("base_crate_cursed_2", IntRoll.ofConstant(3), IntRoll.ofConstant(3), IntRoll.ofConstant(4), IntRoll.ofConstant(10), IntRoll.ofConstant(3), IntRoll.ofConstant(3), IntRoll.ofConstant(3), IntRoll.ofConstant(3), IntRoll.ofConstant(3), IntRoll.ofConstant(3), IntRoll.ofConstant(3), 50, additionalEntries -> {
+            additionalEntries.pool(1, poolBuilder -> {
+                poolBuilder.item(1, ModItems.JEWEL_POUCH.getRegistryName().toString(), 2, 2);
+            });
+            additionalEntries.pool(1, poolBuilder -> {
+                poolBuilder.item(1, xyz.iwolfking.woldsvaults.init.ModItems.OMEGA_BOX.getRegistryName().toString(), 1, 1);
+                poolBuilder.item(10, xyz.iwolfking.woldsvaults.init.ModItems.AUGMENT_BOX.getRegistryName().toString(), 1, 1);
+                poolBuilder.item(10, xyz.iwolfking.woldsvaults.init.ModItems.INSCRIPTION_BOX.getRegistryName().toString(), 1, 1);
+                poolBuilder.item(20, xyz.iwolfking.woldsvaults.init.ModItems.CATALYST_BOX.getRegistryName().toString(), 1, 1);
+                poolBuilder.item(50, xyz.iwolfking.woldsvaults.init.ModItems.GEM_BOX.getRegistryName().toString(), 4, 8);
+                poolBuilder.item(9, ModItems.POG.getRegistryName().toString(), 1, 1);
+                poolBuilder.item(5, ModItems.SOUR_ORANGE.getRegistryName().toString(), 1, 1);
+                poolBuilder.item(15, ModItems.BLACK_CHROMATIC_STEEL_INGOT.getRegistryName().toString(), 1, 1);
+            });
+        });
+        generateCompletionCrates("base_crate_3", IntRoll.ofConstant(3), IntRoll.ofConstant(3), IntRoll.ofConstant(4), IntRoll.ofConstant(9), IntRoll.ofConstant(3), IntRoll.ofConstant(3), IntRoll.ofConstant(3), IntRoll.ofConstant(3), IntRoll.ofConstant(3), IntRoll.ofConstant(3), IntRoll.ofConstant(3), 0, null);
+        generateCompletionCrates("base_crate_cursed_3", IntRoll.ofConstant(4), IntRoll.ofConstant(4), IntRoll.ofConstant(5), IntRoll.ofConstant(15), IntRoll.ofConstant(4), IntRoll.ofConstant(4), IntRoll.ofConstant(4), IntRoll.ofConstant(4), IntRoll.ofConstant(4), IntRoll.ofConstant(4), IntRoll.ofConstant(4), 0, additionalEntries -> {
+            additionalEntries.pool(1, poolBuilder -> {
+                poolBuilder.item(1, ModItems.JEWEL_POUCH.getRegistryName().toString(), 3, 3);
+            });
+            additionalEntries.pool(1, poolBuilder -> {
+                poolBuilder.item(1, xyz.iwolfking.woldsvaults.init.ModItems.OMEGA_BOX.getRegistryName().toString(), 1, 1);
+                poolBuilder.item(10, xyz.iwolfking.woldsvaults.init.ModItems.AUGMENT_BOX.getRegistryName().toString(), 1, 1);
+                poolBuilder.item(10, xyz.iwolfking.woldsvaults.init.ModItems.INSCRIPTION_BOX.getRegistryName().toString(), 1, 1);
+                poolBuilder.item(20, xyz.iwolfking.woldsvaults.init.ModItems.CATALYST_BOX.getRegistryName().toString(), 1, 1);
+                poolBuilder.item(50, xyz.iwolfking.woldsvaults.init.ModItems.GEM_BOX.getRegistryName().toString(), 4, 8);
+                poolBuilder.item(9, ModItems.POG.getRegistryName().toString(), 1, 1);
+                poolBuilder.item(5, ModItems.SOUR_ORANGE.getRegistryName().toString(), 1, 1);
+                poolBuilder.item(15, ModItems.BLACK_CHROMATIC_STEEL_INGOT.getRegistryName().toString(), 1, 1);
+            });
+        });
+
+
         add(WoldsVaults.id("mob_gem_drops"), lootBuilder -> {
             lootBuilder.entry(entryBuilder -> {
                 entryBuilder.pool(1, poolBuilder -> {
@@ -278,23 +328,23 @@ public class ModVaultLootTablesProvider extends AbstractLootTableProvider {
         });
     }
 
-    private void generateCompletionCrates(String name, IntRoll eternalSoulRange, IntRoll jewelPouchesRoll, IntRoll gearPiecesRolls, IntRoll vaultCurrencyRolls, IntRoll sealCount, IntRoll focusRolls, IntRoll fundamentalRolls, IntRoll fruitRolls, IntRoll packRolls, IntRoll rareRolls, IntRoll arcaneEssenceRolls, int additionalEntriesLevel, @Nullable Consumer<EntryBuilder> additionalEntriesBuilder) {
+    private void generateCompletionCrates(String name, IntRoll eternalSoulRange, IntRoll gemstoneRolls, IntRoll gearPiecesRolls, IntRoll vaultCurrencyRolls, IntRoll sealCount, IntRoll focusRolls, IntRoll fundamentalRolls, IntRoll fruitRolls, IntRoll packRolls, IntRoll rareRolls, IntRoll arcaneEssenceRolls, int additionalEntriesLevel, @Nullable Consumer<EntryBuilder> additionalEntriesBuilder) {
         Arrays.stream(standardLevels).forEach(value -> {
             add(WoldsVaults.id(name + "_" + value), builder -> {
                 if(value < 20) {
-                    completionCrate(builder, value, eternalSoulRange, jewelPouchesRoll, gearPiecesRolls, ModBlocks.VAULT_BRONZE, IntRoll.ofUniform(3, 4), IntRoll.ofConstant(1), IntRoll.ofUniform(1, 4), IntRoll.ofUniform(1, 3), IntRoll.ofUniform(1, 6), IntRoll.ofUniform(1, 8), IntRoll.ofUniform(0, 3), IntRoll.ofUniform(2, 4), null);
+                    completionCrate(builder, value, eternalSoulRange, gemstoneRolls, gearPiecesRolls, ModBlocks.VAULT_BRONZE, IntRoll.ofUniform(3, 4), IntRoll.ofConstant(1), IntRoll.ofUniform(1, 4), IntRoll.ofUniform(1, 3), IntRoll.ofUniform(1, 6), IntRoll.ofUniform(1, 8), IntRoll.ofUniform(0, 3), IntRoll.ofUniform(2, 4), null);
                 }
                 else if(value < additionalEntriesLevel) {
-                    completionCrate(builder, value, eternalSoulRange, jewelPouchesRoll, gearPiecesRolls, ModBlocks.VAULT_GOLD, vaultCurrencyRolls, sealCount, focusRolls, fundamentalRolls, fruitRolls, packRolls, rareRolls, arcaneEssenceRolls, null);
+                    completionCrate(builder, value, eternalSoulRange, gemstoneRolls, gearPiecesRolls, ModBlocks.VAULT_GOLD, vaultCurrencyRolls, sealCount, focusRolls, fundamentalRolls, fruitRolls, packRolls, rareRolls, arcaneEssenceRolls, null);
                 }
                 else {
-                    completionCrate(builder, value, eternalSoulRange, jewelPouchesRoll, gearPiecesRolls, ModBlocks.VAULT_GOLD, vaultCurrencyRolls, sealCount, focusRolls, fundamentalRolls, fruitRolls, packRolls, rareRolls, arcaneEssenceRolls, additionalEntriesBuilder);
+                    completionCrate(builder, value, eternalSoulRange, gemstoneRolls, gearPiecesRolls, ModBlocks.VAULT_GOLD, vaultCurrencyRolls, sealCount, focusRolls, fundamentalRolls, fruitRolls, packRolls, rareRolls, arcaneEssenceRolls, additionalEntriesBuilder);
                 }
             });
         });
     }
 
-    private void completionCrate(AbstractLootTableProvider.LootBuilder builder, int level, IntRoll eternalSoulRange, IntRoll jewelPouchesRoll, IntRoll gearPiecesRolls, Item vaultCurrencyItem, IntRoll vaultCurrencyRolls, IntRoll sealCount, IntRoll focusRolls, IntRoll fundamentalRolls, IntRoll fruitRolls, IntRoll packRolls, IntRoll rareRolls, IntRoll arcaneEssenceRolls, @Nullable Consumer<EntryBuilder> additionalEntriesBuilder) {
+    private void completionCrate(AbstractLootTableProvider.LootBuilder builder, int level, IntRoll eternalSoulRange, IntRoll gemstoneRolls, IntRoll gearPiecesRolls, Item vaultCurrencyItem, IntRoll vaultCurrencyRolls, IntRoll sealCount, IntRoll focusRolls, IntRoll fundamentalRolls, IntRoll fruitRolls, IntRoll packRolls, IntRoll rareRolls, IntRoll arcaneEssenceRolls, @Nullable Consumer<EntryBuilder> additionalEntriesBuilder) {
         builder.entry(entryBuilder -> {
             entryBuilder.pool(1, poolBuilder -> {
                 poolBuilder.item(1, ModItems.ETERNAL_SOUL.getRegistryName().toString(), eternalSoulRange.getMin(), eternalSoulRange.getMax());
@@ -302,8 +352,8 @@ public class ModVaultLootTablesProvider extends AbstractLootTableProvider {
         });
         builder.entry(entryBuilder -> {
             entryBuilder.pool(1, poolBuilder -> {
-                poolBuilder.item(1, ModItems.JEWEL_POUCH.getRegistryName().toString(), 1, 2);
-            }).rolls(jewelPouchesRoll.getMin(), jewelPouchesRoll.getMax());
+                poolBuilder.item(1, ModItems.GEMSTONE.getRegistryName().toString(), 1, 1);
+            }).rolls(gemstoneRolls.getMin(), gemstoneRolls.getMax());
         });
         builder.entry(entryBuilder -> {
             entryBuilder.pool(1, poolBuilder -> {
@@ -314,7 +364,7 @@ public class ModVaultLootTablesProvider extends AbstractLootTableProvider {
         });
         builder.entry(entryBuilder -> {
             entryBuilder.pool(1, poolBuilder -> {
-                poolBuilder.item(1, vaultCurrencyItem.getRegistryName().toString(), 7, 10);
+                poolBuilder.item(1, vaultCurrencyItem.getRegistryName().toString(), 3, 5);
             }).rolls(vaultCurrencyRolls.getMin(), vaultCurrencyRolls.getMax());
         });
 
