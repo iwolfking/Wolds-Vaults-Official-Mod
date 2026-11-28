@@ -27,6 +27,77 @@
           "NBT": "{}"
         }
       ]
+    },
+    {
+      "jewelAttribute": "woldsvaults:breaching",
+      "size": 1,
+      "group": "Mining",
+      "id": "woldsvaults:shattering_jewel",
+      "output": {
+        "AMOUNT": 1,
+        "ITEM": "the_vault:jewel",
+        "NBT": "{}"
+      },
+      "inputs": [
+        {
+          "AMOUNT": 2560,
+          "ITEM": "the_vault:gemstone",
+          "NBT": "{}"
+        },
+        {
+          "AMOUNT": 10000,
+          "ITEM": "the_vault:silver_scrap",
+          "NBT": "{}"
+        },
+        {
+          "AMOUNT": 1,
+          "ITEM": "the_vault:unique_shard",
+          "NBT": "{}"
+        },
+        {
+          "AMOUNT": 9,
+          "ITEM": "the_vault:omega_pog",
+          "NBT": "{}"
+        },
+        {
+          "AMOUNT": 1000,
+          "ITEM": "the_vault:vault_gold",
+          "NBT": "{}"
+        }
+      ]
+    },
+    {
+      "jewelAttribute": "the_vault:treasure_affinity",
+      "size": 1,
+      "group": "Chest affinity",
+      "id": "woldsvaults:treasure_jewel",
+      "output": {
+        "AMOUNT": 1,
+        "ITEM": "the_vault:jewel",
+        "NBT": "{}"
+      },
+      "inputs": [
+        {
+          "AMOUNT": 64,
+          "ITEM": "the_vault:gemstone",
+          "NBT": "{}"
+        },
+        {
+          "AMOUNT": 1024,
+          "ITEM": "the_vault:silver_scrap",
+          "NBT": "{}"
+        },
+        {
+          "AMOUNT": 100,
+          "ITEM": "the_vault:vault_gold",
+          "NBT": "{}"
+        },
+        {
+          "AMOUNT": 1,
+          "ITEM": "the_vault:unique_shard",
+          "NBT": "{}"
+        }
+      ]
     }
   ]
 }
