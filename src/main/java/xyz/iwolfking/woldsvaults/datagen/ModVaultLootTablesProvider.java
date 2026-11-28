@@ -145,6 +145,7 @@ public class ModVaultLootTablesProvider extends AbstractLootTableProvider {
                 null
         );
 
+        //Chest Loot Tables
         generateLeveledChest(VaultMod.id("wooden_chest"), new int[]{0, 20, 30}, 12, 15, woodenCommon, woodenRare, woodenEpic, woodenOmega, true);
 
         addLeveledChestTable(
@@ -159,6 +160,31 @@ public class ModVaultLootTablesProvider extends AbstractLootTableProvider {
                     woodenOmega.configure(pool, level);
                     pool.item(1, xyz.iwolfking.woldsvaults.init.ModItems.AUGMENT_BOX, 1, 1);
                 }
+        );
+
+
+
+        generateLeveledChest(
+                VaultMod.id("gilded_chest"),
+                new int[]{0, 20, 50},
+                12,
+                15,
+                gildedCommon,
+                gildedUncommon,
+                gildedRare,
+                gildedOmega,
+                true
+        );
+
+        addLeveledChestTable(
+                VaultMod.id("gilded_chest_map"),
+                30,
+                12,
+                15,
+                gildedCommon,
+                gildedUncommon,
+                gildedRare,
+                gildedOmega
         );
 
         //New tables
@@ -903,6 +929,73 @@ public class ModVaultLootTablesProvider extends AbstractLootTableProvider {
                 .item(4, ModItems.CARBON_NUGGET, 1, 4);
         if (level >= 20) {
             pool.item(2, ModItems.MOD_BOX, 1, 1);
+        }
+    };
+
+    LeveledPoolConfigurer gildedCommon = (pool, level) -> pool
+            .item(8, ModBlocks.GILDED_SCONCE_ITEM, 1, 1)
+            .item(12, ModItems.GILDED_INGOT, 1, 2)
+            .item(8, ModItems.TOPAZ_SHARD, 1, 1)
+            .item(10, Items.EXPERIENCE_BOTTLE, 1, 1);
+
+    LeveledPoolConfigurer gildedUncommon = (pool, level) -> {
+        if (level == 0) {
+            pool
+                    .item(12, ModItems.MAGIC_SILK, 1, 1)
+                    .item(8, ModItems.VAULT_ESSENCE, 1, 1);
+        } else {
+            pool
+                    .item(16, ModItems.MAGIC_SILK, 1, 1)
+                    .item(10, ModItems.VAULT_ESSENCE, 1, 1)
+                    .item(10, ModItems.ANCIENT_COPPER_INGOT, 1, 2);
+        }
+    };
+
+    LeveledPoolConfigurer gildedRare = (pool, level) -> {
+        if (level == 0) {
+            pool
+                    .item(16, ModItems.VAULT_DIAMOND, 1, 1)
+                    .item(4, ModItems.GILDED_CHEST_SCROLL, 1, 1)
+                    .item(3, ModItems.GEMSTONE, 1, 1);
+        } else if (level == 20) {
+            pool
+                    .item(16,  ModItems.VAULT_DIAMOND, 1, 1)
+                    .item(10,  ModItems.DREAMSTONE, 1, 1)
+                    .item(6, ModItems.GILDED_CHEST_SCROLL, 1, 1)
+                    .item(5, ModItems.GEMSTONE, 1, 1);
+        } else {
+            pool
+                    .item(14, ModItems.VAULT_DIAMOND, 1, 1)
+                    .item(6, ModItems.GEMSTONE, 1, 1)
+                    .item(5, ModItems.GILDED_CHEST_SCROLL, 1, 1)
+                    .item(4, ModItems.GEMSTONE, 1, 1);
+        }
+    };
+
+    LeveledPoolConfigurer gildedOmega = (pool, level) -> {
+        if (level == 0) {
+            pool
+                    .item(564, ModItems.JEWEL_POUCH, 1, 1)
+                    .item(2631, ModItems.VAULT_DIAMOND, 1, 1)
+                    .itemNbt(3562, ModItems.MAGNET, 1, 1, nbt -> nbt.put("the_vault:gear_roll_type_pool", "gear_completion_crate_mono"))
+                    .itemNbt(1688, ModItems.MAGNET, 1, 1, nbt -> nbt.put("the_vault:gear_roll_type_pool", "gear_completion_crate_kill"))
+                    .itemNbt(823, ModItems.MAGNET, 1, 1, nbt -> nbt.put("the_vault:gear_roll_type_pool", "gear_completion_crate_elix"))
+                    .itemNbt(204, ModItems.MAGNET, 1, 1, nbt -> nbt.put("the_vault:gear_roll_type_pool", "gear_epic"))
+                    .itemNbt(163, ModItems.MAGNET, 1, 1, nbt -> nbt.put("the_vault:gear_roll_type_pool", "gear_omega"));
+        } else if (level == 20) {
+            pool
+                    .item(27, ModItems.JEWEL_POUCH, 1, 1)
+                    .item(126, ModItems.VAULT_DIAMOND, 1, 1)
+                    .itemNbt(36, ModItems.MAGNET, 1, 1, nbt -> nbt.put("the_vault:gear_roll_type_pool", "ornate0"))
+                    .item(2, ModItems.TRINKET, 1, 1);
+        } else {
+            pool
+                    .item(75, ModItems.JEWEL_POUCH, 1, 1)
+                    .item(450, ModItems.VAULT_DIAMOND, 1, 1)
+                    .item(250, ModItems.DREAMSTONE, 1, 1)
+                    .item(75, ModItems.KEY_PIECE, 1, 1)
+                    .itemNbt(125, ModItems.MAGNET, 1, 1, nbt -> nbt.put("the_vault:gear_roll_type_pool", "ornate0"))
+                    .item(5, ModItems.TRINKET, 1, 1);
         }
     };
 }
