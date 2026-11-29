@@ -449,6 +449,26 @@
       "id": "woldsvaults:chaos_crate_100",
       "name": "Chaos Crate 100",
       "1.0": "woldsvaults:chaos_crate_100"
+    },
+    {
+      "id": "woldsvaults:zealot_crate_0",
+      "name": "Zealot Crate 0",
+      "1.0": "woldsvaults:zealot_crate_0"
+    },
+    {
+      "id": "woldsvaults:zealot_crate_20",
+      "name": "Zealot Crate 20",
+      "1.0": "woldsvaults:zealot_crate_20"
+    },
+    {
+      "id": "woldsvaults:zealot_crate_50",
+      "name": "Zealot Crate 50",
+      "1.0": "woldsvaults:zealot_crate_50"
+    },
+    {
+      "id": "woldsvaults:zealot_crate_100",
+      "name": "Zealot Crate 100",
+      "1.0": "woldsvaults:zealot_crate_100"
     }
   ]
 }

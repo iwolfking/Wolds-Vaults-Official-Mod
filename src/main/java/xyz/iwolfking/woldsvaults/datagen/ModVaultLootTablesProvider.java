@@ -7,7 +7,6 @@ import iskallia.vault.init.ModItems;
 import net.minecraft.data.DataGenerator;
 import net.minecraft.resources.ResourceLocation;
 import net.minecraft.world.item.Item;
-import net.minecraft.world.item.Items;
 import net.minecraft.world.level.block.Blocks;
 import xyz.iwolfking.vhapi.api.datagen.gen.AbstractLootTableProvider;
 import xyz.iwolfking.woldsvaults.WoldsVaults;
@@ -552,6 +551,112 @@ public class ModVaultLootTablesProvider extends AbstractLootTableProvider {
                 poolBuilder.item(4, ModItems.EMPOWERED_CHAOTIC_FOCUS.getRegistryName().toString(), 1, 2);
             }).rolls(1, 1);
         });
+        generateZealotCrates(50);
+    }
+
+    private void generateZealotCrates(int minBonusLevel) {
+        Arrays.stream(standardLevels).forEach(level ->
+                add(WoldsVaults.id("zealot_crate_" + level), builder ->
+                        zealotCrate(builder, level, level >= minBonusLevel))
+        );
+    }
+
+    private void zealotCrate(AbstractLootTableProvider.LootBuilder builder, int level, boolean includeBonusEntry) {
+        builder.entry(entry -> entry
+                .rolls(1, 1)
+                .pool(1, pool -> pool.item(1, ModItems.ETERNAL_SOUL, 2, 4)));
+
+        builder.entry(entry -> entry
+                .rolls(1, 2)
+                .pool(1, pool -> pool
+                        .item(1, ModItems.RED_VAULT_ESSENCE, 2, 4)
+                        .item(1, xyz.iwolfking.woldsvaults.init.ModItems.GREEN_VAULT_ESSENCE, 2, 4)
+                        .item(1, xyz.iwolfking.woldsvaults.init.ModItems.YELLOW_VAULT_ESSENCE, 2, 4)
+                        .item(1, xyz.iwolfking.woldsvaults.init.ModItems.BLUE_VAULT_ESSENCE, 2, 4)));
+
+        builder.entry(entry -> entry
+                .rolls(0, 2)
+                .pool(1, pool -> pool.item(1, ModItems.JEWEL_POUCH, 1, 2)));
+
+        builder.entry(entry -> entry
+                .rolls(1, 1)
+                .pool(1, pool -> pool.itemNbt(2, ModItems.VAULT_GOD_CHARM, 1, 1, nbt ->
+                        nbt.put("the_vault:gear_roll_type_pool", "charms"))));
+
+        builder.entry(entry -> entry
+                .rolls(1, 1)
+                .pool(1, pool -> pool
+                        .item(1, ModItems.WANING_FOCUS, 1, 1)
+                        .item(1, ModItems.WAXING_FOCUS, 1, 1)
+                        .item(3, ModItems.CHAOTIC_FOCUS, 1, 3)));
+
+        builder.entry(entry -> entry
+                .rolls(1, 1)
+                .pool(1, pool -> pool.item(1, ModItems.FUNDAMENTAL_FOCUS, 1, 1)));
+
+        builder.entry(entry -> entry
+                .rolls(2, 2)
+                .pool(1, pool -> pool.item(1, ModBlocks.VAULT_GOLD, 7, 10)));
+
+        builder.entry(entry -> entry
+                .rolls(1, 1)
+                .pool(1, pool -> pool
+                        .item(1, ModItems.BITTER_LEMON, 1, 1)
+                        .item(6, ModItems.SWEET_KIWI, 2, 4)
+                        .item(4, ModItems.GRAPES, 1, 2)));
+
+        builder.entry(entry -> entry
+                .rolls(1, 1)
+                .pool(1, pool -> pool.item(1, ModItems.CRYSTAL_SEAL_EMPTY, 1, 1)));
+
+        builder.entry(entry -> entry
+                .rolls(1, 1)
+                .pool(1, this::addZealotBoosterPacks));
+
+        if (includeBonusEntry) {
+            builder.entry(entry -> {
+                entry.rolls(0, 1);
+                entry.pool(6, pool -> pool
+                        .item(4, ModItems.SOUL_VORTEX, 1, 1)
+                        .item(5, ModItems.TRINKET, 1, 1)
+                        .item(7, xyz.iwolfking.woldsvaults.init.ModItems.CATALYST_BOX, 2, 2)
+                        .item(4, xyz.iwolfking.woldsvaults.init.ModItems.OMEGA_BOX, 1, 1));
+                entry.pool(8, pool -> pool
+                        .item(18, ModItems.MANGO, 1, 1)
+                        .item(12, ModItems.SOUR_ORANGE, 1, 1)
+                        .item(12, xyz.iwolfking.woldsvaults.init.ModItems.WISDOM_FRUIT, 1, 2)
+                        .item(12, xyz.iwolfking.woldsvaults.init.ModItems.HASTY_POMEGRANATE, 1, 2));
+                entry.pool(8, pool -> pool
+                        .item(6, ModItems.DUNGEON_CAPSTONE, 1, 1)
+                        .item(1, ModItems.TREASURE_CAPSTONE, 1, 1)
+                        .item(12, ModItems.EYE_OF_AVARICE, 1, 1));
+                entry.pool(1, pool -> {
+                    pool.item(8, ModItems.POG, 1, 1);
+                    pool.itemNbt(8, ModItems.INSCRIPTION, 1, 1, nbt ->
+                            nbt.put("pool", "the_vault:random"));
+                });
+            });
+        }
+    }
+
+    private void addZealotBoosterPacks(AbstractLootTableProvider.PoolBuilder pool) {
+        addBoosterPack(pool, 36, "the_vault:stat_pack");
+        addBoosterPack(pool, 4, "the_vault:arcane_pack");
+        addBoosterPack(pool, 1, "the_vault:mega_arcane_pack");
+        addBoosterPack(pool, 2, "the_vault:mega_stat_pack");
+        addBoosterPack(pool, 18, "the_vault:mix_pack");
+        addBoosterPack(pool, 2, "the_vault:mega_mix_pack");
+        addBoosterPack(pool, 10, "the_vault:resource_pack");
+        addBoosterPack(pool, 16, "the_vault:evolution_pack");
+        addBoosterPack(pool, 2, "the_vault:mega_evolution_pack");
+        addBoosterPack(pool, 64, "the_vault:hellish_pack");
+        addBoosterPack(pool, 64, "the_vault:grove_pack");
+        addBoosterPack(pool, 64, "the_vault:library_pack");
+        addBoosterPack(pool, 64, "the_vault:museum_pack");
+    }
+
+    private void addBoosterPack(AbstractLootTableProvider.PoolBuilder pool, int weight, String packId) {
+        pool.itemNbt(weight, ModItems.BOOSTER_PACK, 1, 1, nbt -> nbt.put("id", packId));
     }
 
     private void generateCompletionCrates(String name, IntRoll eternalSoulRange, IntRoll gemstoneRolls, IntRoll gearPiecesRolls, IntRoll vaultCurrencyRolls, IntRoll sealCount, IntRoll focusRolls, IntRoll fundamentalRolls, IntRoll fruitRolls, IntRoll packRolls, IntRoll rareRolls, IntRoll arcaneEssenceRolls, int additionalEntriesLevel, @Nullable Consumer<EntryBuilder> additionalEntriesBuilder) {
