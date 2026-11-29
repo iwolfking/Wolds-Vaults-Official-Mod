@@ -191,6 +191,136 @@
       "1.0": "the_vault:wooden_chest_map"
     },
     {
+      "id": "the_vault:gilded_chest_lvl0",
+      "name": "Gilded Chest Lvl0",
+      "1.0": "the_vault:gilded_chest_lvl0"
+    },
+    {
+      "id": "the_vault:gilded_chest_lvl20",
+      "name": "Gilded Chest Lvl20",
+      "1.0": "the_vault:gilded_chest_lvl20"
+    },
+    {
+      "id": "the_vault:gilded_chest_lvl50",
+      "name": "Gilded Chest Lvl50",
+      "1.0": "the_vault:gilded_chest_lvl50"
+    },
+    {
+      "id": "the_vault:gilded_strongbox_lvl50",
+      "name": "Gilded Strongbox Lvl50",
+      "1.0": "the_vault:gilded_strongbox_lvl50"
+    },
+    {
+      "id": "the_vault:gilded_strongbox_100_map",
+      "name": "Gilded Strongbox 100 Map",
+      "1.0": "the_vault:gilded_strongbox_100_map"
+    },
+    {
+      "id": "the_vault:gilded_chest_map",
+      "name": "Gilded Chest Map",
+      "1.0": "the_vault:gilded_chest_map"
+    },
+    {
+      "id": "the_vault:living_chest_lvl0",
+      "name": "Living Chest Lvl0",
+      "1.0": "the_vault:living_chest_lvl0"
+    },
+    {
+      "id": "the_vault:living_chest_lvl10",
+      "name": "Living Chest Lvl10",
+      "1.0": "the_vault:living_chest_lvl10"
+    },
+    {
+      "id": "the_vault:living_chest_lvl20",
+      "name": "Living Chest Lvl20",
+      "1.0": "the_vault:living_chest_lvl20"
+    },
+    {
+      "id": "the_vault:living_chest_lvl30",
+      "name": "Living Chest Lvl30",
+      "1.0": "the_vault:living_chest_lvl30"
+    },
+    {
+      "id": "the_vault:living_chest_lvl40",
+      "name": "Living Chest Lvl40",
+      "1.0": "the_vault:living_chest_lvl40"
+    },
+    {
+      "id": "the_vault:living_chest_lvl50",
+      "name": "Living Chest Lvl50",
+      "1.0": "the_vault:living_chest_lvl50"
+    },
+    {
+      "id": "the_vault:living_chest_lvl60",
+      "name": "Living Chest Lvl60",
+      "1.0": "the_vault:living_chest_lvl60"
+    },
+    {
+      "id": "the_vault:living_chest_lvl70",
+      "name": "Living Chest Lvl70",
+      "1.0": "the_vault:living_chest_lvl70"
+    },
+    {
+      "id": "the_vault:living_strongbox_lvl50",
+      "name": "Living Strongbox Lvl50",
+      "1.0": "the_vault:living_strongbox_lvl50"
+    },
+    {
+      "id": "the_vault:living_chest_map",
+      "name": "Living Chest Map",
+      "1.0": "the_vault:living_chest_map"
+    },
+    {
+      "id": "the_vault:living_strongbox_100_map",
+      "name": "Living Strongbox 100 Map",
+      "1.0": "the_vault:living_strongbox_100_map"
+    },
+    {
+      "id": "the_vault:ornate_chest_lvl0",
+      "name": "Ornate Chest Lvl0",
+      "1.0": "the_vault:ornate_chest_lvl0"
+    },
+    {
+      "id": "the_vault:ornate_chest_lvl20",
+      "name": "Ornate Chest Lvl20",
+      "1.0": "the_vault:ornate_chest_lvl20"
+    },
+    {
+      "id": "the_vault:ornate_chest_lvl30",
+      "name": "Ornate Chest Lvl30",
+      "1.0": "the_vault:ornate_chest_lvl30"
+    },
+    {
+      "id": "the_vault:ornate_chest_lvl50",
+      "name": "Ornate Chest Lvl50",
+      "1.0": "the_vault:ornate_chest_lvl50"
+    },
+    {
+      "id": "the_vault:ornate_chest_lvl65",
+      "name": "Ornate Chest Lvl65",
+      "1.0": "the_vault:ornate_chest_lvl65"
+    },
+    {
+      "id": "the_vault:ornate_strongbox_lvl50",
+      "name": "Ornate Strongbox Lvl50",
+      "1.0": "the_vault:ornate_strongbox_lvl50"
+    },
+    {
+      "id": "the_vault:ornate_strongbox_lvl65",
+      "name": "Ornate Strongbox Lvl65",
+      "1.0": "the_vault:ornate_strongbox_lvl65"
+    },
+    {
+      "id": "the_vault:ornate_chest_map",
+      "name": "Ornate Chest Map",
+      "1.0": "the_vault:ornate_chest_map"
+    },
+    {
+      "id": "the_vault:ornate_strongbox_100_map",
+      "name": "Ornate Strongbox 100 Map",
+      "1.0": "the_vault:ornate_strongbox_100_map"
+    },
+    {
       "id": "woldsvaults:mob_gem_drops",
       "name": "Mob Gem Drops",
       "1.0": "woldsvaults:mob_gem_drops"

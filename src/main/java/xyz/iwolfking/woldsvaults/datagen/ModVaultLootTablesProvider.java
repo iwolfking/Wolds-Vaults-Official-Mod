@@ -12,6 +12,8 @@ import net.minecraft.world.level.block.Blocks;
 import xyz.iwolfking.vhapi.api.datagen.gen.AbstractLootTableProvider;
 import xyz.iwolfking.woldsvaults.WoldsVaults;
 import xyz.iwolfking.woldsvaults.api.data.WoldConstants;
+import xyz.iwolfking.woldsvaults.api.data.loot.ChestLoot;
+import xyz.iwolfking.woldsvaults.api.lib.LeveledPoolConfigurer;
 
 import javax.annotation.Nullable;
 import java.util.Arrays;
@@ -146,34 +148,55 @@ public class ModVaultLootTablesProvider extends AbstractLootTableProvider {
         );
 
         //Chest Loot Tables
-        generateLeveledChest(VaultMod.id("wooden_chest"), new int[]{0, 20, 30}, 12, 15, woodenCommon, woodenRare, woodenEpic, woodenOmega, true);
+        generateLeveledChest(VaultMod.id("wooden_chest"), new int[]{0, 20, 30}, 12, 15, ChestLoot.Wooden.common, ChestLoot.Wooden.rare, ChestLoot.Wooden.epic, ChestLoot.Wooden.omega, true);
 
         addLeveledChestTable(
                 VaultMod.id("wooden_chest_map"),
-                30,
+                100,
                 12,
                 15,
-                woodenCommon,
-                woodenRare,
-                woodenEpic,
+                ChestLoot.Wooden.common,
+                ChestLoot.Wooden.rare,
+                ChestLoot.Wooden.epic,
                 (AbstractLootTableProvider.PoolBuilder pool, int level) -> {
-                    woodenOmega.configure(pool, level);
+                    ChestLoot.Wooden.omega.configure(pool, level);
                     pool.item(1, xyz.iwolfking.woldsvaults.init.ModItems.AUGMENT_BOX, 1, 1);
                 }
         );
-
-
 
         generateLeveledChest(
                 VaultMod.id("gilded_chest"),
                 new int[]{0, 20, 50},
                 12,
                 15,
-                gildedCommon,
-                gildedUncommon,
-                gildedRare,
-                gildedOmega,
+                ChestLoot.Gilded.common,
+                ChestLoot.Gilded.rare,
+                ChestLoot.Gilded.epic,
+                ChestLoot.Gilded.omega,
                 true
+        );
+
+        generateLeveledChest(
+                VaultMod.id("gilded_strongbox"),
+                new int[]{50},
+                1,
+                3,
+                ChestLoot.Gilded.strongboxCommon,
+                ChestLoot.Gilded.strongboxRare,
+                ChestLoot.Gilded.strongboxEpic,
+                ChestLoot.Gilded.strongboxOmega,
+                true
+        );
+
+        addLeveledChestTable(
+                VaultMod.id("gilded_strongbox_100_map"),
+                100,
+                12,
+                15,
+                ChestLoot.Gilded.strongboxCommon,
+                ChestLoot.Gilded.strongboxRare,
+                ChestLoot.Gilded.strongboxEpicMap,
+                ChestLoot.Gilded.strongboxOmegaMap
         );
 
         addLeveledChestTable(
@@ -181,10 +204,103 @@ public class ModVaultLootTablesProvider extends AbstractLootTableProvider {
                 30,
                 12,
                 15,
-                gildedCommon,
-                gildedUncommon,
-                gildedRare,
-                gildedOmega
+                ChestLoot.Gilded.mapCommon,
+                ChestLoot.Gilded.mapRare,
+                ChestLoot.Gilded.mapEpic,
+                ChestLoot.Gilded.mapOmega
+        );
+
+
+        generateLeveledChest(
+                VaultMod.id("living_chest"),
+                new int[]{0, 10, 20, 30, 40, 50, 60, 70},
+                12,
+                15,
+                ChestLoot.Living.common,
+                ChestLoot.Living.rare,
+                ChestLoot.Living.epic,
+                ChestLoot.Living.omega,
+                true
+        );
+
+        generateLeveledChest(
+                VaultMod.id("living_strongbox"),
+                new int[]{50},
+                24,
+                36,
+                ChestLoot.Living.strongboxCommon,
+                ChestLoot.Living.strongboxRare,
+                ChestLoot.Living.strongboxEpic,
+                ChestLoot.Living.strongboxOmega,
+                true
+        );
+
+        addLeveledChestTable(
+                VaultMod.id("living_chest_map"),
+                100,
+                12,
+                15,
+                ChestLoot.Living.common,
+                ChestLoot.Living.mapRare,
+                ChestLoot.Living.epic,
+                ChestLoot.Living.mapOmega
+        );
+
+        addLeveledChestTable(
+                VaultMod.id("living_strongbox_100_map"),
+                100,
+                24,
+                36,
+                ChestLoot.Living.strongboxCommon,
+                ChestLoot.Living.strongboxRare,
+                ChestLoot.Living.strongboxEpic,
+                ChestLoot.Living.strongboxOmega
+        );
+
+        generateLeveledChest(
+                VaultMod.id("ornate_chest"),
+                new int[]{0, 20, 30, 50, 65},
+                12,
+                15,
+                ChestLoot.Ornate.common,
+                ChestLoot.Ornate.rare,
+                ChestLoot.Ornate.epic,
+                ChestLoot.Ornate.omega,
+                true
+        );
+
+        generateLeveledChest(
+                VaultMod.id("ornate_strongbox"),
+                new int[]{50, 65},
+                1,
+                3,
+                ChestLoot.Ornate.strongboxCommon,
+                ChestLoot.Ornate.strongboxRare,
+                ChestLoot.Ornate.strongboxEpic,
+                ChestLoot.Ornate.strongboxOmega,
+                true
+        );
+
+        addLeveledChestTable(
+                VaultMod.id("ornate_chest_map"),
+                100,
+                12,
+                15,
+                ChestLoot.Ornate.mapCommon,
+                ChestLoot.Ornate.mapRare,
+                ChestLoot.Ornate.mapEpic,
+                ChestLoot.Ornate.mapOmega
+        );
+
+        addLeveledChestTable(
+                VaultMod.id("ornate_strongbox_100_map"),
+                100,
+                12,
+                15,
+                ChestLoot.Ornate.strongboxCommon,
+                ChestLoot.Ornate.strongboxRare,
+                ChestLoot.Ornate.strongboxMapEpic,
+                ChestLoot.Ornate.strongboxMapOmega
         );
 
         //New tables
@@ -892,110 +1008,7 @@ public class ModVaultLootTablesProvider extends AbstractLootTableProvider {
         }
     }
 
-    @FunctionalInterface
-    protected interface LeveledPoolConfigurer {
-        void configure(AbstractLootTableProvider.PoolBuilder pool, int level);
-    }
 
-    LeveledPoolConfigurer woodenCommon = (pool, level) -> {
-        int driftwoodWeight = level >= 30 ? 2 : 4;
-        pool
-                .item(14, ModItems.WOODEN_CHUNK, 1, 3)
-                .item(12, ModItems.SANDY_ROCKS, 1, 2)
-                .item(10, ModBlocks.VAULT_SWEETS_ITEM, 1, 1)
-                .item(driftwoodWeight, ModItems.DRIFTWOOD, 1, 1)
-                .item(2, ModItems.VAULT_PLATING, 1, 1);
-    };
 
-    LeveledPoolConfigurer woodenRare = (pool, level) -> {
-        int driftwoodWeight = level >= 30 ? 9 : 14;
-        pool
-                .item(14, ModItems.WOODEN_CHUNK, 1, 3)
-                .item(12, ModItems.SANDY_ROCKS, 1, 2)
-                .item(10, ModBlocks.VAULT_SWEETS_ITEM, 1, 1)
-                .item(driftwoodWeight, ModItems.DRIFTWOOD, 1, 1)
-                .item(2, ModItems.VAULT_PLATING, 1, 1);
-    };
 
-    LeveledPoolConfigurer woodenEpic = (pool, level) -> pool
-            .item(2, Items.SHULKER_SHELL, 1, 1)
-            .item(10, ModItems.VAULT_ESSENCE, 1, 2)
-            .item(10, ModItems.SILVER_SCRAP, 1, 1);
-
-    LeveledPoolConfigurer woodenOmega = (pool, level) -> {
-        pool
-                .item(2, ModItems.WOODEN_CHEST_SCROLL, 1, 1)
-                .item(2, xyz.iwolfking.woldsvaults.init.ModItems.VAULT_DIAMOND_NUGGET, 1, 3)
-                .item(4, ModItems.CARBON_NUGGET, 1, 4);
-        if (level >= 20) {
-            pool.item(2, ModItems.MOD_BOX, 1, 1);
-        }
-    };
-
-    LeveledPoolConfigurer gildedCommon = (pool, level) -> pool
-            .item(8, ModBlocks.GILDED_SCONCE_ITEM, 1, 1)
-            .item(12, ModItems.GILDED_INGOT, 1, 2)
-            .item(8, ModItems.TOPAZ_SHARD, 1, 1)
-            .item(10, Items.EXPERIENCE_BOTTLE, 1, 1);
-
-    LeveledPoolConfigurer gildedUncommon = (pool, level) -> {
-        if (level == 0) {
-            pool
-                    .item(12, ModItems.MAGIC_SILK, 1, 1)
-                    .item(8, ModItems.VAULT_ESSENCE, 1, 1);
-        } else {
-            pool
-                    .item(16, ModItems.MAGIC_SILK, 1, 1)
-                    .item(10, ModItems.VAULT_ESSENCE, 1, 1)
-                    .item(10, ModItems.ANCIENT_COPPER_INGOT, 1, 2);
-        }
-    };
-
-    LeveledPoolConfigurer gildedRare = (pool, level) -> {
-        if (level == 0) {
-            pool
-                    .item(16, ModItems.VAULT_DIAMOND, 1, 1)
-                    .item(4, ModItems.GILDED_CHEST_SCROLL, 1, 1)
-                    .item(3, ModItems.GEMSTONE, 1, 1);
-        } else if (level == 20) {
-            pool
-                    .item(16,  ModItems.VAULT_DIAMOND, 1, 1)
-                    .item(10,  ModItems.DREAMSTONE, 1, 1)
-                    .item(6, ModItems.GILDED_CHEST_SCROLL, 1, 1)
-                    .item(5, ModItems.GEMSTONE, 1, 1);
-        } else {
-            pool
-                    .item(14, ModItems.VAULT_DIAMOND, 1, 1)
-                    .item(6, ModItems.GEMSTONE, 1, 1)
-                    .item(5, ModItems.GILDED_CHEST_SCROLL, 1, 1)
-                    .item(4, ModItems.GEMSTONE, 1, 1);
-        }
-    };
-
-    LeveledPoolConfigurer gildedOmega = (pool, level) -> {
-        if (level == 0) {
-            pool
-                    .item(564, ModItems.JEWEL_POUCH, 1, 1)
-                    .item(2631, ModItems.VAULT_DIAMOND, 1, 1)
-                    .itemNbt(3562, ModItems.MAGNET, 1, 1, nbt -> nbt.put("the_vault:gear_roll_type_pool", "gear_completion_crate_mono"))
-                    .itemNbt(1688, ModItems.MAGNET, 1, 1, nbt -> nbt.put("the_vault:gear_roll_type_pool", "gear_completion_crate_kill"))
-                    .itemNbt(823, ModItems.MAGNET, 1, 1, nbt -> nbt.put("the_vault:gear_roll_type_pool", "gear_completion_crate_elix"))
-                    .itemNbt(204, ModItems.MAGNET, 1, 1, nbt -> nbt.put("the_vault:gear_roll_type_pool", "gear_epic"))
-                    .itemNbt(163, ModItems.MAGNET, 1, 1, nbt -> nbt.put("the_vault:gear_roll_type_pool", "gear_omega"));
-        } else if (level == 20) {
-            pool
-                    .item(27, ModItems.JEWEL_POUCH, 1, 1)
-                    .item(126, ModItems.VAULT_DIAMOND, 1, 1)
-                    .itemNbt(36, ModItems.MAGNET, 1, 1, nbt -> nbt.put("the_vault:gear_roll_type_pool", "ornate0"))
-                    .item(2, ModItems.TRINKET, 1, 1);
-        } else {
-            pool
-                    .item(75, ModItems.JEWEL_POUCH, 1, 1)
-                    .item(450, ModItems.VAULT_DIAMOND, 1, 1)
-                    .item(250, ModItems.DREAMSTONE, 1, 1)
-                    .item(75, ModItems.KEY_PIECE, 1, 1)
-                    .itemNbt(125, ModItems.MAGNET, 1, 1, nbt -> nbt.put("the_vault:gear_roll_type_pool", "ornate0"))
-                    .item(5, ModItems.TRINKET, 1, 1);
-        }
-    };
 }

@@ -27,6 +27,7 @@ import xyz.iwolfking.woldsvaults.init.ModCustomVaultGearEntries;
 import xyz.iwolfking.woldsvaults.init.ModItems;
 import xyz.iwolfking.woldsvaults.items.gear.VaultDaggerSubItem;
 import xyz.iwolfking.woldsvaults.items.gear.VaultMapItem;
+import xyz.iwolfking.woldsvaults.models.Maps;
 import xyz.iwolfking.woldsvaults.modifiers.gear.lib.ComboAttribute;
 
 import java.util.*;
@@ -61,6 +62,7 @@ public class WoldConstants {
                 }
             });
         });
+        gearStacks.add(VaultGearUtils.gearWithTransmog(new ItemStack(ModItems.MAP), Maps.REGISTRY.getIds().toArray(new ResourceLocation[]{})[0]));
         return gearStacks;
     }
 }
