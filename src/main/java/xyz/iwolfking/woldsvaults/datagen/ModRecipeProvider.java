@@ -771,7 +771,7 @@ public class ModRecipeProvider extends RecipeProvider implements IConditionBuild
                 .save(pFinishedRecipeConsumer);
 
         ShapedRecipeBuilder.shaped(ModItems.UBER_CHAOS_CATALYST)
-                .define('C', iskallia.vault.init.ModItems.VAULT_CATALYST_CHAOS)
+                .define('C', iskallia.vault.init.ModItems.CRYSTAL_SEAL_CHAOS)
                 .define('O', ModItems.HEART_OF_CHAOS)
                 .pattern("CCC")
                 .pattern("COC")

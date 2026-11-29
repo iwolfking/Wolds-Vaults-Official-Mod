@@ -104,6 +104,7 @@ public class DataGenerators {
             gen.addProvider(new ModVaultChestProvider(gen));
             gen.addProvider(new ModChallengeActionsProvider(gen));
             gen.addProvider(new ModJewelRecipesProvider(gen));
+            gen.addProvider(new ModAntiquesProvider(gen));
         }
     }
 
