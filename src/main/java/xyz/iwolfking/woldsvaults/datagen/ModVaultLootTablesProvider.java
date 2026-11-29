@@ -552,6 +552,114 @@ public class ModVaultLootTablesProvider extends AbstractLootTableProvider {
             }).rolls(1, 1);
         });
         generateZealotCrates(50);
+
+
+        //Merging into vanilla loot tables
+        //Royale
+        add(VaultMod.id("royale_loot_cards_merge"), builder -> {
+            builder.entry(entry -> entry
+                    .rolls(1, 1)
+                    .pool(1, pool -> pool
+                            .itemNbt(4, ModItems.BOOSTER_PACK, 1, 1, nbt -> nbt.put("id", "the_vault:deluxe_stat_pack"))));
+
+            builder.entry(entry -> entry
+                    .rolls(1, 1)
+                    .pool(1, pool -> pool
+                            .itemNbt(4,  ModItems.BOOSTER_PACK, 1, 1, nbt -> nbt.put("id", "the_vault:knack_pack"))
+                            .itemNbt(2,  ModItems.BOOSTER_PACK, 1, 1, nbt -> nbt.put("id", "the_vault:mega_knack_pack"))));
+
+            builder.entry(entry -> entry
+                    .rolls(1, 1)
+                    .pool(1, pool -> pool
+                            .itemNbt(4,  ModItems.BOOSTER_PACK, 1, 1, nbt -> nbt.put("id", "the_vault:temporal_pack"))
+                            .itemNbt(2,  ModItems.BOOSTER_PACK, 1, 1, nbt -> nbt.put("id", "the_vault:deluxe_temporal_pack"))
+                            .itemNbt(2,  ModItems.BOOSTER_PACK, 1, 1, nbt -> nbt.put("id", "the_vault:mega_temporal_pack"))));
+
+            builder.entry(entry -> entry
+                    .rolls(1, 1)
+                    .pool(1, pool -> pool
+                            .itemNbt(4,  ModItems.BOOSTER_PACK, 1, 1, nbt -> nbt.put("id", "the_vault:deluxe_resource_pack"))));
+        });
+
+        add(VaultMod.id("royale_loot_fruit_merge"), builder -> {
+            builder.entry(entry -> entry
+                    .rolls(2, 5)
+                    .pool(1, pool -> pool
+                            .item(8, xyz.iwolfking.woldsvaults.init.ModItems.WISDOM_FRUIT, 1, 1)
+                            .item(8, xyz.iwolfking.woldsvaults.init.ModItems.HASTY_POMEGRANATE, 1, 1)));
+        });
+
+        add(VaultMod.id("royale_loot_gear_merge"), builder -> {
+            builder.entry(entry -> entry
+                    .rolls(3, 5)
+                    .pool(1, pool -> pool
+                            .item(16, xyz.iwolfking.woldsvaults.init.ModItems.RANG, 1, 1)
+                            .item(16, xyz.iwolfking.woldsvaults.init.ModItems.BATTLESTAFF, 1, 1)
+                            .item(16, xyz.iwolfking.woldsvaults.init.ModItems.DAGGER_MAIN, 1, 1)
+                            .item(16, xyz.iwolfking.woldsvaults.init.ModItems.SCEPTER, 1, 1)
+                            .item(16, xyz.iwolfking.woldsvaults.init.ModItems.PLUSHIE, 1, 1)
+                            .item(16, xyz.iwolfking.woldsvaults.init.ModItems.LOOT_SACK, 1, 1)
+                            .item(16, xyz.iwolfking.woldsvaults.init.ModItems.TRIDENT, 1, 1)));
+        });
+
+        add(VaultMod.id("royale_loot_legendary_merge"), builder -> {
+            builder.entry(entry -> entry
+                    .rolls(1, 1)
+                    .pool(1, pool -> pool
+                            .itemNbt(100, xyz.iwolfking.woldsvaults.init.ModItems.RANG, 1, 1, nbt -> {
+                                nbt.put(VaultMod.id("is_legendary").toString(), true);
+                                nbt.put(VaultMod.id("gear_roll_type_pool").toString(), "gear_treasure");
+                            })
+                            .itemNbt(100, xyz.iwolfking.woldsvaults.init.ModItems.BATTLESTAFF, 1, 1, nbt -> {
+                                nbt.put(VaultMod.id("is_legendary").toString(), true);
+                                nbt.put(VaultMod.id("gear_roll_type_pool").toString(), "gear_treasure");
+                            })
+                            .itemNbt(100, xyz.iwolfking.woldsvaults.init.ModItems.DAGGER_MAIN, 1, 1, nbt -> {
+                                nbt.put(VaultMod.id("is_legendary").toString(), true);
+                                nbt.put(VaultMod.id("gear_roll_type_pool").toString(), "gear_treasure");
+                            })
+                            .itemNbt(100, xyz.iwolfking.woldsvaults.init.ModItems.SCEPTER, 1, 1, nbt -> {
+                                nbt.put(VaultMod.id("is_legendary").toString(), true);
+                                nbt.put(VaultMod.id("gear_roll_type_pool").toString(), "gear_treasure");
+                            })
+                            .itemNbt(100, xyz.iwolfking.woldsvaults.init.ModItems.PLUSHIE, 1, 1, nbt -> {
+                                nbt.put(VaultMod.id("is_legendary").toString(), true);
+                                nbt.put(VaultMod.id("gear_roll_type_pool").toString(), "gear_treasure");
+                            })
+                            .itemNbt(100, xyz.iwolfking.woldsvaults.init.ModItems.LOOT_SACK, 1, 1, nbt -> {
+                                nbt.put(VaultMod.id("is_legendary").toString(), true);
+                                nbt.put(VaultMod.id("gear_roll_type_pool").toString(), "gear_treasure");
+                            })
+                            .itemNbt(100, xyz.iwolfking.woldsvaults.init.ModItems.TRIDENT, 1, 1, nbt -> {
+                                nbt.put(VaultMod.id("is_legendary").toString(), true);
+                                nbt.put(VaultMod.id("gear_roll_type_pool").toString(), "gear_treasure");
+                            })));
+        });
+
+        String scrappySnbt = "{\"the_vault:gear_roll_type\": \"Scrappy\", \"the_vault:fullfill_all_affix\": true}";
+
+        add(VaultMod.id("royale_start_crate_merge"), builder -> {
+            builder.entry(entry -> entry
+                    .rolls(1, 1)
+                    .pool(1, pool -> pool
+                            .itemSnbt(100, "the_vault:dagger", 1, 1, scrappySnbt)
+                            .itemSnbt(100, "the_vault:battlestaff", 1, 1, scrappySnbt)
+                            .itemSnbt(100, "the_vault:scepter", 1, 1, scrappySnbt)
+                            .itemSnbt(100, "the_vault:trident", 1, 1, scrappySnbt)));
+        });
+
+        //Replace vanilla loot tables
+        add(VaultMod.id("fruitful"), builder -> {
+            builder.entry(entry -> entry
+                    .rolls(1, 1)
+                    .pool(1, pool -> pool
+                            .item(60, ModItems.SWEET_KIWI, 1, 1)
+                            .item(20, ModItems.GRAPES, 1, 1)
+                            .item(10, ModItems.BITTER_LEMON, 1, 1)
+                            .item(5, ModItems.SOUR_ORANGE, 1, 1)
+                            .item(5, xyz.iwolfking.woldsvaults.init.ModItems.WISDOM_FRUIT, 1, 1)));
+        });
+
     }
 
     private void generateZealotCrates(int minBonusLevel) {

@@ -469,6 +469,36 @@
       "id": "woldsvaults:zealot_crate_100",
       "name": "Zealot Crate 100",
       "1.0": "woldsvaults:zealot_crate_100"
+    },
+    {
+      "id": "the_vault:royale_loot_cards_merge",
+      "name": "Royale Loot Cards Merge",
+      "1.0": "the_vault:royale_loot_cards_merge"
+    },
+    {
+      "id": "the_vault:royale_loot_fruit_merge",
+      "name": "Royale Loot Fruit Merge",
+      "1.0": "the_vault:royale_loot_fruit_merge"
+    },
+    {
+      "id": "the_vault:royale_loot_gear_merge",
+      "name": "Royale Loot Gear Merge",
+      "1.0": "the_vault:royale_loot_gear_merge"
+    },
+    {
+      "id": "the_vault:royale_loot_legendary_merge",
+      "name": "Royale Loot Legendary Merge",
+      "1.0": "the_vault:royale_loot_legendary_merge"
+    },
+    {
+      "id": "the_vault:royale_start_crate_merge",
+      "name": "Royale Start Crate Merge",
+      "1.0": "the_vault:royale_start_crate_merge"
+    },
+    {
+      "id": "the_vault:fruitful",
+      "name": "Fruitful",
+      "1.0": "the_vault:fruitful"
     }
   ]
 }
