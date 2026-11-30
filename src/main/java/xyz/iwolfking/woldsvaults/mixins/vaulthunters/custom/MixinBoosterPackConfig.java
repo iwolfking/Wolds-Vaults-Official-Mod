@@ -4,6 +4,7 @@ import com.llamalad7.mixinextras.injector.wrapoperation.Operation;
 import com.llamalad7.mixinextras.injector.wrapoperation.WrapOperation;
 import iskallia.vault.config.card.BoosterPackConfig;
 import iskallia.vault.core.card.Card;
+import iskallia.vault.core.random.JavaRandom;
 import iskallia.vault.core.random.RandomSource;
 import iskallia.vault.core.util.WeightedList;
 import iskallia.vault.skill.base.Skill;
@@ -36,7 +37,7 @@ public abstract class MixinBoosterPackConfig implements IPlayerOutcomeHandler {
     @Unique
     private static RandomSource woldsVaults$randomRef = null;
 
-    @Unique
+    @Override
     public List<Card> woldsVaults$getOutcomes(Player player, String id, RandomSource random) {
         String prevId = woldsVaults$packIdRef;
         RandomSource prevRandom = woldsVaults$randomRef;
@@ -56,7 +57,7 @@ public abstract class MixinBoosterPackConfig implements IPlayerOutcomeHandler {
         woldsVaults$playerRef = player;
         try {
             String id = woldsVaults$packIdRef != null ? woldsVaults$packIdRef : "the_vault:default";
-            RandomSource random = woldsVaults$randomRef;
+            RandomSource random = woldsVaults$randomRef != null ? woldsVaults$randomRef : JavaRandom.ofNanoTime();
             return this.getOutcomes(id, random);
         } finally {
             woldsVaults$playerRef = prevPlayer;
@@ -71,7 +72,8 @@ public abstract class MixinBoosterPackConfig implements IPlayerOutcomeHandler {
             )
     )
     private <T> Optional<T> addGamblerExpertise(WeightedList<T> instance, RandomSource random, Operation<Optional<T>> original) {
-        Optional<T> result = original.call(instance, random);
+        RandomSource effectiveRandom = random != null ? random : JavaRandom.ofNanoTime();
+        Optional<T> result = original.call(instance, effectiveRandom);
         Player player = woldsVaults$playerRef;
         if (player == null || player.getServer() == null || result.isEmpty() || !(result.get() instanceof Integer baseRolls)) {
             return result;

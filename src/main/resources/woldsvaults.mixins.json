@@ -451,6 +451,7 @@
     "vaulthunters.custom.crystal_workbench.MixinCrystalCraftTab",
     "vaulthunters.custom.crystal_workbench.MixinCrystalModifyTab",
     "vaulthunters.custom.crystal_workbench.MixinCrystalWorkbenchContainer",
+    "vaulthunters.custom.crystal_workbench.MixinCrystalWorkbenchPreview",
     "vaulthunters.custom.crystal_workbench.MixinCrystalWorkbenchWorkspace$Socket",
     "vaulthunters.custom.data.MixinClientDiscoveredEntriesData",
     "vaulthunters.custom.difficulty_lock.MixinCakeObjective",
