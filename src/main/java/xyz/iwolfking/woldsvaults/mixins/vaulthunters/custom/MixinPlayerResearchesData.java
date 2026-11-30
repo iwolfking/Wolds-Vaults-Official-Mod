@@ -30,9 +30,6 @@ public abstract class MixinPlayerResearchesData {
     @Shadow
     public abstract PlayerResearchesData research(ServerPlayer player, Research research, boolean sendMessage);
 
-//    @Shadow
-//    public abstract List<PlayerReference> getTeamMembers(UUID playerId);
-
     @Shadow
     public abstract ResearchTree getResearches(UUID uuid);
 
