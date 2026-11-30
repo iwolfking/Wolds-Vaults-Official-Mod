@@ -34,7 +34,6 @@ import xyz.iwolfking.woldsvaults.init.ModConfigs;
 import java.util.List;
 import java.util.Set;
 
-//TODO: Not sure if uniques will properly be craftable atm? Need to test
 @Mixin(value = JewelCraftingRecipe.class, remap = false)
 public abstract class MixinJewelCraftingRecipe extends VaultForgeRecipe {
 

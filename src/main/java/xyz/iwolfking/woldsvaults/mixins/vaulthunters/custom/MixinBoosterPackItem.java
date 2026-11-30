@@ -12,11 +12,10 @@ import xyz.iwolfking.woldsvaults.api.lib.IPlayerOutcomeHandler;
 
 import java.util.List;
 
-//TODO: Fix/Remove Gambler expertise
 @Mixin(value = BoosterPackItem.class, remap = false)
 public class MixinBoosterPackItem {
-//    @Redirect(method = "use", at = @At(value = "INVOKE", target = "Liskallia/vault/item/BoosterPackItem;getOutcomes(Lnet/minecraft/world/item/ItemStack;)Ljava/util/List;", remap = false), remap = true)
-//    private List<Card> passPlayerToOutcomes(ItemStack stack, @Local(argsOnly = true) Player player) {
-//        return ((IPlayerOutcomeHandler)stack.getItem()).woldsVaults$getOutcomes(player);
-//    }
+    @Redirect(method = "use", at = @At(value = "INVOKE", target = "Liskallia/vault/item/BoosterPackItem;getOutcomes(Lnet/minecraft/world/item/ItemStack;)Ljava/util/List;", remap = false), remap = true)
+    private List<Card> passPlayerToOutcomes(ItemStack stack, @Local(argsOnly = true) Player player) {
+        return ((IPlayerOutcomeHandler)stack.getItem()).woldsVaults$getOutcomes(player);
+    }
 }

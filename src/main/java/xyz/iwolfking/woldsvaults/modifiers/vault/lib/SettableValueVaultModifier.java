@@ -36,7 +36,6 @@ public abstract class SettableValueVaultModifier<P extends SettableValueVaultMod
 
         }
 
-        //TODO: Fix issues with getting value from context.
         public float getValue(ModifierContext context) {
             if(this.value != null) {
                 return this.getValue();

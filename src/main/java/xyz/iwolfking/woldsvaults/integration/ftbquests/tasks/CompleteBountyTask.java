@@ -15,7 +15,7 @@ import net.minecraftforge.api.distmarker.OnlyIn;
 import xyz.iwolfking.woldsvaults.init.ModFTBQuestsTaskTypes;
 
 public class CompleteBountyTask extends BooleanTask {
-    private ResourceLocation taskType;
+    private String taskType;
 
     public CompleteBountyTask(Quest q) {
         super(q);
@@ -35,19 +35,19 @@ public class CompleteBountyTask extends BooleanTask {
     @Override
     public void readData(CompoundTag nbt) {
         super.readData(nbt);
-        taskType = ResourceLocation.tryParse(nbt.getString("value"));
+        taskType = nbt.getString("value");
     }
 
     @Override
     public void writeNetData(FriendlyByteBuf buffer) {
         super.writeNetData(buffer);
-        buffer.writeResourceLocation(taskType);
+        buffer.writeUtf(taskType);
     }
 
     @Override
     public void readNetData(FriendlyByteBuf buffer) {
         super.readNetData(buffer);
-        taskType = buffer.readResourceLocation();
+        taskType = buffer.readUtf();
     }
 
 
@@ -55,7 +55,7 @@ public class CompleteBountyTask extends BooleanTask {
     @OnlyIn(Dist.CLIENT)
     public void getConfig(ConfigGroup config) {
         super.getConfig(config);
-        config.addString("value", String.valueOf(taskType), v -> taskType = ResourceLocation.tryParse(v), "the_vault:any");
+        config.addString("value", String.valueOf(taskType), String::valueOf, "the_vault:any");
     }
 
 
@@ -64,7 +64,7 @@ public class CompleteBountyTask extends BooleanTask {
         return ModFTBQuestsTaskTypes.COMPLETE_BOUNTY;
     }
 
-    public ResourceLocation getTaskType() {
+    public String getTaskType() {
         return taskType;
     }
 

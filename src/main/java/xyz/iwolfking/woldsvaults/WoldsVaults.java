@@ -151,7 +151,6 @@ public class WoldsVaults {
         }
         ModNetwork.init();
         LivingEntityEvents.init();
-        event.enqueueWork(RampageListenerFix::init);
         new AdditionalModels();
         ModVaultFilterAttributes.initAttributes();
         ModGameRules.initialize();

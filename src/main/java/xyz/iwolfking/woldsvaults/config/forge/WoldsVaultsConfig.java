@@ -17,7 +17,6 @@ public class WoldsVaultsConfig
         public final ForgeConfigSpec.ConfigValue<OutputFormat> tooltipOutputFormat;
         public final ForgeConfigSpec.BooleanValue hideVaultLootInfoTooltip;
         public final ForgeConfigSpec.BooleanValue serverTransferReloadSkip;
-        public final ForgeConfigSpec.BooleanValue coloredStatisticsScreen;
         public final ForgeConfigSpec.BooleanValue showWorkstationTabs;
 
         public Client(ForgeConfigSpec.Builder builder)
@@ -28,7 +27,6 @@ public class WoldsVaultsConfig
             this.playVaultMusic = builder.comment("Whether to play special tracks while inside the Vault").define("playVaultMusic", false);
             this.weaponsShouldntBeBetter = builder.comment("Whether to enable Better Combat or not (default: false)").define("weaponsShouldntBeBetter", false);
             this.serverTransferReloadSkip = builder.comment("Skip reloading of certain parts of the game when transferring to different server").define("serverTransferReloadSkip", true);
-            this.coloredStatisticsScreen = builder.comment("Display gear attributes in color on the Statistics screen").define("coloredStatisticsScreen", false);
             this.showWorkstationTabs = builder.comment("Show tabs that let you easily swap between Vault Workstations").define("showWorkstationTabs", true);
             builder.push("Mining Speedometer");
             this.tooltipOutputFormat = builder.comment("The Output Format for the speedometer jade tooltip")
@@ -39,14 +37,10 @@ public class WoldsVaultsConfig
     }
     public static class Common
     {
-        //Objectives
-        //public final ForgeConfigSpec.ConfigValue<Boolean> disableVanillaUnsupportedElixirEvents;
-
         public final ForgeConfigSpec.ConfigValue<Boolean> enableMoteRecipes;
         public final ForgeConfigSpec.ConfigValue<Boolean> enableDebugMode;
         public final ForgeConfigSpec.ConfigValue<Integer> crystalReinforcementMaxCapacityAdded;
         public final ForgeConfigSpec.ConfigValue<Boolean> disableWanderingWispSpawning;
-        //public final ForgeConfigSpec.ConfigValue<Boolean> weaponsShouldntBeBetter;
         public final ForgeConfigSpec.ConfigValue<Integer> soulFlameLevelAllowance;
 
         public Common(ForgeConfigSpec.Builder builder)
@@ -56,7 +50,6 @@ public class WoldsVaultsConfig
                     .define("enableMoteRecipes", false);
             this.crystalReinforcementMaxCapacityAdded = builder.comment("The max capacity that can be added to a tool with Resonating Reinforcements. (default: 20)").define("resonatingReinforcementMaxCapacityAdded", 20);
             this.disableWanderingWispSpawning = builder.comment("Controls whether or not wandering wisps should spawn (default: true)").define("disableWanderingWispSpawning", true);
-            //this.weaponsShouldntBeBetter = builder.comment("Whether Better Combat should be disabled for weapons or not (note: this is a client-side setting, don't change on servers) (default: false)").define("weaponsShouldntBeBetter", false);
             this.soulFlameLevelAllowance = builder.comment("How much a difference in levels should be allowed for Soul Flames before not raising stacks (default: 3)").define("soulFlameLevelAllowance", 3);
             builder.pop();
             builder.push("Developer Settings");
