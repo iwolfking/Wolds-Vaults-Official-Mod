@@ -344,7 +344,6 @@ public class ModItems {
         registry.register(GEM_REAGENT_XENIUM);
         registry.register(GEM_REAGENT_SPARKLETINE);
         registry.register(GEM_REAGENT_UPALINE);
-        registry.register(AUGMENT_PIECE);
         registry.register(IDONA_DAGGER);
         registry.register(WENDARR_GEM);
         registry.register(VELARA_APPLE);
@@ -543,7 +542,7 @@ public class ModItems {
         ARCANE_ESSENCE = new BasicItem(WoldsVaults.id("arcane_essence"), new Item.Properties().tab(ModCreativeTabs.WOLDS_VAULTS));
         ARCANE_SHARD = new BasicItem(WoldsVaults.id("arcane_shard"), new Item.Properties().tab(ModCreativeTabs.WOLDS_VAULTS));
         HEART_OF_CHAOS = new BasicItem(WoldsVaults.id("heart_of_chaos"), new Item.Properties().tab(ModCreativeTabs.WOLDS_VAULTS));
-        AUGMENT_PIECE = new BasicItem(WoldsVaults.id("augment_piece"), new Item.Properties().tab(ModCreativeTabs.WOLDS_VAULTS));
+        //AUGMENT_PIECE = new BasicItem(WoldsVaults.id("augment_piece"), new Item.Properties().tab(ModCreativeTabs.WOLDS_VAULTS));
         VAULT_DIAMOND_NUGGET = new BasicItem(WoldsVaults.id("vault_diamond_nugget"), new Item.Properties().tab(ModCreativeTabs.WOLDS_VAULTS));
         CHROMA_CORE = new BasicItem(WoldsVaults.id("chroma_core"), new Item.Properties().tab(ModCreativeTabs.WOLDS_VAULTS));
         YELLOW_VAULT_ESSENCE = new BasicItem(WoldsVaults.id("yellow_vault_essence"), new Item.Properties().tab(ModCreativeTabs.WOLDS_VAULTS));
