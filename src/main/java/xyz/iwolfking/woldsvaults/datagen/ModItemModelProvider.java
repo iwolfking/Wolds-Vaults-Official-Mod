@@ -43,7 +43,6 @@ public class ModItemModelProvider extends ItemModelProvider {
         simpleItem(ModItems.WEAPON_TYPE_FOCUS);
         simpleItem(ModItems.ARCANE_ESSENCE);
         simpleItem(ModItems.ARCANE_SHARD);
-        simpleItem(ModItems.AUGMENT_PIECE);
         simpleItem(ModItems.ARCANE_ESSENCE);
         simpleItem(ModItems.BLACK_CHROMATIC_STEEL_ANGEL_RING);
         simpleItem(ModItems.BLAZING_FOCUS);

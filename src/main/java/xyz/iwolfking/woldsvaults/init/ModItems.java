@@ -181,7 +181,7 @@ public class ModItems {
     public static BasicItem GEM_REAGENT_XENIUM;
     public static BasicItem GEM_REAGENT_SPARKLETINE;
     public static BasicItem GEM_REAGENT_TUBIUM;
-    public static BasicItem AUGMENT_PIECE;
+    //public static BasicItem AUGMENT_PIECE;
     public static BasicItem BLUE_VAULT_ESSENCE;
     public static BasicItem YELLOW_VAULT_ESSENCE;
     public static BasicItem GREEN_VAULT_ESSENCE;

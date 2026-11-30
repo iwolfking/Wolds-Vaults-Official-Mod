@@ -30,7 +30,6 @@ public class ModTooltipsProvider extends AbstractTooltipProvider {
             builder
                     .addTooltipEntry(ModBlocks.MOD_BOX_WORKSTATION.getRegistryName(), "Used to create Targeted Mod Boxes that will only give items from a particular mod.")
                     .addTooltipEntry(ModItems.SOUL_ICHOR.getRegistryName(), "Used in the Black Market to reroll the offers.")
-                    .addTooltipEntry(ModItems.AUGMENT_PIECE.getRegistryName(), "Used in the Augment Assembly Pedestal to craft Augments, can be obtained by recycling Augments.")
                     .addTooltipEntry(ModItems.MERCY_ORB.getRegistryName(), "Combine in anvil with a weapon to enchant it with Curse of Mercy, preventing it from killing mobs.")
                     .addTooltipEntry(ModItems.TOME_OF_TENOS.getRegistryName(), "Place on Vault Altar to create a Tenos Zealot Vault.")
                     .addTooltipEntry(ModItems.WENDARR_GEM.getRegistryName(), "Place on Vault Altar to create a Wendarr Zealot Vault.")

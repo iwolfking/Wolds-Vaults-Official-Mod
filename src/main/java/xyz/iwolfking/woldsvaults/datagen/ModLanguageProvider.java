@@ -500,7 +500,6 @@ public class ModLanguageProvider extends LanguageProvider {
         add(ArsSpawnEggItems.DRYGMY_SPAWN_EGG, "Drygmy Spawn Egg");
         add("itemGroup.woldsvaults", "Wold's Vaults");
         add("item.woldsvaults.zephyr_charm", "Zephyr Charm");
-        add("item.woldsvaults.augment_piece", "Augment Piece");
         add("item.the_vault.scavenger_benitoite_gemstone", "Benitoite Gemstone");
         add("item.the_vault.scavenger_wutodic_gemstone", "Wutodic Gemstone");
         add("item.the_vault.scavenger_echoing_gemstone", "Echoing Gemstone");
