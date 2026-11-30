@@ -672,19 +672,31 @@
         "color": "$text"
       },
       {
-        "text": "Augment Assembly Pedestal",
+        "text": "Augment Crafting",
         "color": "$yellow"
       },
       {
-        "text": " workstation!\n\n",
+        "text": " in the Crystal Workbench!\n\n",
         "color": "$text"
       },
       {
-        "text": "The Augment Assembly Pedestal will allow you to craft Augments using Augment Pieces and other materials, depending on the theme. \n\n",
+        "text": "Let's you craft the augment of any theme group you have completed a theme of using ",
         "color": "$text"
       },
       {
-        "text": "You first have to unlock a theme before you can craft it in the Assembly Pedestal. You will automatically do that the first time you enter a theme, you may have seen the messages pop up in chat! Certain themes that are not normally obtainable will be unlocked when doing certain tasks in the vault...",
+        "text": "Augment Pieces",
+        "color": "yellow"
+      },
+      {
+        "text": ", which will start dropping from ",
+        "color": "$text"
+      },
+      {
+        "text": "Completion Crates ",
+        "color": "yellow"
+      },
+      {
+        "text": "once you have this research. You may also recycle Augments in the Vault Recycler to obtain them!",
         "color": "$text"
       }
     ],

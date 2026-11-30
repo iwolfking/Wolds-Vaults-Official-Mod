@@ -460,9 +460,12 @@ public class ModSkillDescriptionsProvider extends AbstractSkillDescriptionsProvi
                     innerDesc.add(JsonDescription.simple("Documentation is provided entirely in-game by Patchouli. To get started with this mod, craft the Worn Notebook using a book and 1 Lapis Lazuli.\n\n", "$text"));
                 }).forEach(jsonElements::add))
 
-                .addDescription("Augment Crafting", jsonElements -> modDesc("Augment Assembly Pedestal", "workstation", innerDesc -> {
-                    innerDesc.add(JsonDescription.simple("The Augment Assembly Pedestal will allow you to craft Augments using Augment Pieces and other materials, depending on the theme. \n\n", "$text"));
-                    innerDesc.add(JsonDescription.simple("You first have to unlock a theme before you can craft it in the Assembly Pedestal. You will automatically do that the first time you enter a theme, you may have seen the messages pop up in chat! Certain themes that are not normally obtainable will be unlocked when doing certain tasks in the vault...", "$text"));
+                .addDescription("Augment Crafting", jsonElements -> modDesc("Augment Crafting", "in the Crystal Workbench", innerDesc -> {
+                    innerDesc.add(JsonDescription.simple("Let's you craft the augment of any theme group you have completed a theme of using ", "$text"));
+                    innerDesc.add(JsonDescription.simple("Augment Pieces", "yellow"));
+                    innerDesc.add(JsonDescription.simple(", which will start dropping from ", "$text"));
+                    innerDesc.add(JsonDescription.simple("Completion Crates ", "yellow"));
+                    innerDesc.add(JsonDescription.simple("once you have this research. You may also recycle Augments in the Vault Recycler to obtain them!", "$text"));
                 }).forEach(jsonElements::add))
 
                 .addDescription("Companion Workstation", jsonElements -> modDesc("Companion Workstation", "mod", innerDesc -> {
