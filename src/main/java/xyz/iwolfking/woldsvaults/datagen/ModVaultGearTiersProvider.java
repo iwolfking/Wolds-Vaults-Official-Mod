@@ -798,10 +798,6 @@ public class ModVaultGearTiersProvider extends AbstractWoldsVaultGearConfigProvi
 
         addToAllStandardGearConfigs(VaultGearTierConfig.ModifierAffixTagGroup.CORRUPTED_IMPLICIT, vaultGearAttributeGroupBuilder -> {
             //"update 4" additions
-            vaultGearAttributeGroupBuilder.addModifier(iskallia.vault.init.ModGearAttributes.CRITICAL_HIT_TAKEN_REDUCTION, "uCritHitImplicit", "u_critical_hit_mitigation", List.of(), tiers -> {
-               tiers.add(0, 39, 250, 0.05, 0.2, 0.01);
-               tiers.add(40, -1, 250, 0.21, 0.5, 0.01);
-            });
             vaultGearAttributeGroupBuilder.addModifier(iskallia.vault.init.ModGearAttributes.CLOUD_MANA, "ModCloudMana", "u_cloud_mana", List.of(), tiers -> {
                 tiers.add(0, -1, 250, 1, 4, 1);
             });

@@ -50,6 +50,30 @@
         "color": "$text"
       }
     ],
+    "ShieldOfLastingGuard": [
+      {
+        "text": "Increases the "
+      },
+      {
+        "text": "Block Chance ",
+        "color": "#00F5B2"
+      },
+      {
+        "text": "Cap."
+      },
+      {
+        "text": "\n\n",
+        "color": "$text"
+      },
+      {
+        "text": "1 ",
+        "color": "$text"
+      },
+      {
+        "text": "+5.0%\n",
+        "color": "#FFD700"
+      }
+    ],
     "Toolsmith": [
       {
         "text": "When crafting "
@@ -73,30 +97,6 @@
         "color": "$text"
       }
     ],
-    "ShieldOfLastingGuard": [
-      {
-        "text": "Increases the "
-      },
-      {
-        "text": "Block Chance ",
-        "color": "#00F5B2"
-      },
-      {
-        "text": "Cap."
-      },
-      {
-        "text": "\n\n",
-        "color": "$text"
-      },
-      {
-        "text": "1 ",
-        "color": "$text"
-      },
-      {
-        "text": "+10.0%\n",
-        "color": "#FFD700"
-      }
-    ],
     "SoulFetcher": [
       {
         "text": "Increases your "
@@ -118,70 +118,6 @@
       },
       {
         "text": "+100.0%\n",
-        "color": "#FFD700"
-      }
-    ],
-    "MythicBounty": [
-      {
-        "text": "Bounties now always roll as "
-      },
-      {
-        "text": "Legendary bounties",
-        "color": "gold"
-      },
-      {
-        "text": ".\n\n"
-      },
-      {
-        "text": "Lost Bounties ",
-        "color": "aqua"
-      },
-      {
-        "text": "will now roll a "
-      },
-      {
-        "text": "Mythic bounty",
-        "color": "light_purple"
-      },
-      {
-        "text": " with a"
-      },
-      {
-        "text": " unique ",
-        "color": "yellow"
-      },
-      {
-        "text": "reward pool"
-      },
-      {
-        "text": "."
-      },
-      {
-        "text": "\n\n",
-        "color": "$text"
-      }
-    ],
-    "SpiritsHand": [
-      {
-        "text": "Increases the "
-      },
-      {
-        "text": "Reach ",
-        "color": "#82D4FC"
-      },
-      {
-        "text": "Cap inside vaults."
-      },
-      {
-        "text": "\n\n",
-        "color": "$text"
-      },
-      {
-        "text": "1 ",
-        "color": "$text"
-      },
-      {
-        "text": "+50.0%\n",
         "color": "#FFD700"
       }
     ],
