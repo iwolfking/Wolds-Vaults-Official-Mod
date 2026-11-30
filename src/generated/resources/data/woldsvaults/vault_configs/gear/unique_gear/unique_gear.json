@@ -725,7 +725,8 @@
           "the_vault:u_chaining"
         ],
         "PREFIX": [
-          "the_vault:u_chaining_damage"
+          "the_vault:u_chaining_damage",
+          "the_vault:u_shackles"
         ],
         "SUFFIX": [
           "the_vault:unique_area_of_effect"

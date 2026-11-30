@@ -407,7 +407,7 @@ public class ModUniqueGearProvider extends AbstractUniqueGearProvider {
                 .model("the_vault:gear/wand/chaining_wand")
                 .base("the_vault:offhand_base_durability")
                 .implicit("the_vault:u_chaining")
-                .prefix("the_vault:u_chaining_damage")
+                .prefix("the_vault:u_chaining_damage", "the_vault:u_shackles")
                 .suffix("the_vault:unique_area_of_effect")
                 .dropLocation("The Laboratory")
                 .description("This weird wand empowers your on-hit attacks by ", "$text")
