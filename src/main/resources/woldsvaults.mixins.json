@@ -589,7 +589,6 @@
     "vaulthunters.custom.MixinAbilityDialog",
     "vaulthunters.custom.MixinAugmentItem",
     "vaulthunters.custom.MixinClientVaultXpTracker",
-    "vaulthunters.custom.MixinCrystalWorkbenchScreen",
     "vaulthunters.custom.MixinGearDataCache",
     "vaulthunters.custom.MixinItemVaultFruitClient",
     "vaulthunters.custom.MixinLooksCatalog",
