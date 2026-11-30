@@ -122,7 +122,7 @@ public class MixinGearRollHelper {
         int itemLevel = data.getItemLevel();
 
         //Randomly add a corrupted implicit
-        if(itemLevel >= 65 && rand.nextFloat() <= 0.02F + increasedSpecialRollsChance) {
+        if(!(stack.getItem() instanceof JewelItem) && itemLevel >= 65 && rand.nextFloat() <= 0.02F + increasedSpecialRollsChance) {
             GearModification.Result result;
 
             if (rand.nextBoolean()) {
@@ -136,10 +136,7 @@ public class MixinGearRollHelper {
             }
         }
         //Randomly frozen (if not a jewel)
-        else if(itemLevel >= 25 && rand.nextFloat() <= 0.02F + increasedSpecialRollsChance) {
-            if(stack.getItem() instanceof JewelItem) {
-                return;
-            }
+        else if(!(stack.getItem() instanceof JewelItem) && itemLevel >= 25 && rand.nextFloat() <= 0.02F + increasedSpecialRollsChance) {
             VaultGearModifierHelper.lockRandomAffix(stack, rand);
         }
         //Randomly add unusual
@@ -154,27 +151,27 @@ public class MixinGearRollHelper {
 
     }
 
-    @Inject(method = "initializeGear(Lnet/minecraft/world/item/ItemStack;Lnet/minecraft/world/entity/player/Player;)V", at = @At("TAIL"))
-    private static void handleCorruptedJewelSize(ItemStack stack, Player player, CallbackInfo ci, @Local VaultGearData data) {
-        if(stack.getItem() instanceof JewelItem) {
-            if(data.getItemLevel() < 65 || rand.nextFloat() > 0.02F) {
-                return;
-            }
-
-            GearModification.Result result = VaultGearLegendaryHelper.improveExistingModifier(stack, 1, rand, List.of(VaultGearModifier.AffixCategory.CORRUPTED));
-            VaultGearData jData = VaultGearData.read(stack);
-            if (result.success()) {
-                List<VaultGearModifier<?>> sizeMods = jData.getModifiers(VaultGearModifier.AffixType.IMPLICIT).stream().filter(vaultGearModifier -> vaultGearModifier.getAttribute() == ModGearAttributes.JEWEL_SIZE).toList();
-                if(!sizeMods.isEmpty()) {
-                    jData.removeModifier(sizeMods.get(0));
-                }
-
-                jData.addModifier(VaultGearModifier.AffixType.IMPLICIT, new VaultGearModifier<>(ModGearAttributes.JEWEL_SIZE, rand.nextInt(1, 26)));
-                jData.write(stack);
-                VaultGearModifierHelper.setGearCorrupted(stack);
-            }
-        }
-    }
+//    @Inject(method = "initializeGear(Lnet/minecraft/world/item/ItemStack;Lnet/minecraft/world/entity/player/Player;)V", at = @At("TAIL"))
+//    private static void handleCorruptedJewelSize(ItemStack stack, Player player, CallbackInfo ci, @Local VaultGearData data) {
+//        if(stack.getItem() instanceof JewelItem) {
+//            if(data.getItemLevel() < 65 || rand.nextFloat() > 0.02F) {
+//                return;
+//            }
+//
+//            GearModification.Result result = VaultGearLegendaryHelper.improveExistingModifier(stack, 1, rand, List.of(VaultGearModifier.AffixCategory.CORRUPTED));
+//            VaultGearData jData = VaultGearData.read(stack);
+//            if (result.success()) {
+//                List<VaultGearModifier<?>> sizeMods = jData.getModifiers(VaultGearModifier.AffixType.IMPLICIT).stream().filter(vaultGearModifier -> vaultGearModifier.getAttribute() == ModGearAttributes.JEWEL_SIZE).toList();
+//                if(!sizeMods.isEmpty()) {
+//                    jData.removeModifier(sizeMods.get(0));
+//                }
+//
+//                jData.addModifier(VaultGearModifier.AffixType.IMPLICIT, new VaultGearModifier<>(ModGearAttributes.JEWEL_SIZE, rand.nextInt(1, 26)));
+//                jData.write(stack);
+//                VaultGearModifierHelper.setGearCorrupted(stack);
+//            }
+//        }
+//    }
 
     @Unique
     private static boolean woldsVaults$canGenerateEtching(@Nullable Player player, VaultGearData data, ItemStack stack) {
