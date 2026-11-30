@@ -271,7 +271,6 @@
     "vaulthunters.custom.CardDeckItemMixin",
     "vaulthunters.custom.MixinAbilitySuppressorTileEntity",
     "vaulthunters.custom.MixinActiveFlagsCheck",
-    "vaulthunters.custom.MixinAngelExpertise",
     "vaulthunters.custom.MixinAngelFlight",
     "vaulthunters.custom.MixinAnvilExecutor",
     "vaulthunters.custom.MixinAttributeSnapshot",
