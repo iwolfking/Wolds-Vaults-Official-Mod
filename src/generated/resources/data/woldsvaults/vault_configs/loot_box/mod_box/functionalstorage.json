@@ -109,5 +109,11 @@
         }
       ]
     }
-  }
+  },
+  "vhapi:conditions": [
+    {
+      "type": "mod_loaded",
+      "modid": "functionalstorage"
+    }
+  ]
 }

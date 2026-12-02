@@ -1,6 +1,7 @@
 package xyz.iwolfking.woldsvaults.datagen;
 
 import com.supermartijn642.rechiseled.registration.data.*;
+import iskallia.vault.init.ModConfigs;
 import net.minecraft.data.DataGenerator;
 import net.minecraftforge.common.data.ExistingFileHelper;
 import net.minecraftforge.eventbus.api.SubscribeEvent;
@@ -27,6 +28,8 @@ public class DataGenerators {
         }
 
         if (event.includeServer()) {
+            ModConfigs.register();
+            ModConfigs.registerGen();
             ModBlockTagProvider blockTags = new ModBlockTagProvider(gen, efh);
             gen.addProvider(new ModRecipeProvider(gen));
             gen.addProvider(new ModBlockLootTableProvider(gen));

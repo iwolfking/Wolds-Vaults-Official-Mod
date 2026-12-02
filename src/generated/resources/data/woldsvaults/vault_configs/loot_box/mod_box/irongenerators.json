@@ -1,41 +1,47 @@
 {
   "POOL": {
-    "Hostile Neural Networks": {
+    "Oops, All Iron Mods": {
       "weight": 1,
       "entries": [
         {
           "value": {
-            "id": "hostilenetworks:empty_prediction",
-            "amountMin": 32,
-            "amountMax": 64
-          },
-          "weight": 120
-        },
-        {
-          "value": {
-            "id": "hostilenetworks:blank_data_model",
+            "id": "irongenerators:gold_generator",
             "amountMin": 1,
             "amountMax": 1
           },
-          "weight": 60
+          "weight": 25
         },
         {
           "value": {
-            "id": "hostilenetworks:sim_chamber",
+            "id": "irongenerators:diamond_generator",
             "amountMin": 1,
             "amountMax": 1
           },
-          "weight": 5
+          "weight": 10
         },
         {
           "value": {
-            "id": "hostilenetworks:loot_fabricator",
+            "id": "irongenerators:obsidian_generator",
             "amountMin": 1,
             "amountMax": 1
           },
           "weight": 5
+        },
+        {
+          "value": {
+            "id": "irongenerators:iron_generator",
+            "amountMin": 1,
+            "amountMax": 1
+          },
+          "weight": 35
         }
       ]
     }
-  }
+  },
+  "vhapi:conditions": [
+    {
+      "type": "mod_loaded",
+      "modid": "irongenerators"
+    }
+  ]
 }

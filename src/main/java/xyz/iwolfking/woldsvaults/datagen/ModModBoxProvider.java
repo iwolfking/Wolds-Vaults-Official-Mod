@@ -31,6 +31,8 @@ import tech.thatgravyboat.ironchests.common.registry.custom.ChestTypeRegistry;
 import xyz.iwolfking.vhapi.api.datagen.boxes.AbstractModBoxProvider;
 import xyz.iwolfking.woldsvaults.WoldsVaults;
 
+import java.util.function.Consumer;
+
 public class ModModBoxProvider extends AbstractModBoxProvider {
     protected ModModBoxProvider(DataGenerator generator) {
         super(generator, WoldsVaults.MOD_ID);
@@ -38,7 +40,7 @@ public class ModModBoxProvider extends AbstractModBoxProvider {
 
     @Override
     public void registerConfigs() {
-        add("immersive_engineering", builder -> {
+        addBoxForMod("immersiveengineering", builder -> {
             builder.addModBox("Immersive Engineering", productEntryListBuilder -> {
                productEntryListBuilder.add(IEBlocks.MetalDecoration.ENGINEERING_LIGHT.asItem(), 1, 4, null, 25);
                productEntryListBuilder.add(IEBlocks.MetalDecoration.ENGINEERING_RS.asItem(), 1, 4, null, 20);
@@ -56,7 +58,7 @@ public class ModModBoxProvider extends AbstractModBoxProvider {
             });
         });
 
-        add("industrial_foregoing", builder -> {
+        addBoxForMod("industrialforegoing", builder -> {
             builder.addModBox("Industrial Foregoing", productEntryListBuilder -> {
                 productEntryListBuilder.add(ModuleCore.PINK_SLIME_ITEM.get(), 2, 8, null, 50);
                 productEntryListBuilder.add(ModuleCore.PITY.get().asItem(), 1, 2, null, 40);
@@ -84,7 +86,7 @@ public class ModModBoxProvider extends AbstractModBoxProvider {
             });
         });
 
-        add("integrated_dynamics", builder -> {
+        addBoxForMod("integrateddynamics", builder -> {
             builder.addModBox("Integrated Dynamics", productEntryListBuilder -> {
                 productEntryListBuilder.add(RegistryEntries.ITEM_VARIABLE, 32, 64, null, 50);
                 productEntryListBuilder.add(RegistryEntries.ITEM_CABLE, 6, 12, null, 50);
@@ -125,7 +127,7 @@ public class ModModBoxProvider extends AbstractModBoxProvider {
             });
         });
 
-        add("iron_mods", builder -> {
+        addBoxForMod("ironchests", builder -> {
             builder.addModBox("Oops, All Iron Mods", productEntryListBuilder -> {
                 productEntryListBuilder.add(ForgeRegistries.BLOCKS.getValue(ResourceLocation.fromNamespaceAndPath(IronChests.MODID, "copper_chest")).asItem(), 1, 1, null, 75);
                 productEntryListBuilder.add(ForgeRegistries.BLOCKS.getValue(ResourceLocation.fromNamespaceAndPath(IronChests.MODID, "iron_chest")).asItem(), 1, 1, null, 50);
@@ -144,7 +146,29 @@ public class ModModBoxProvider extends AbstractModBoxProvider {
             });
         });
 
-        add("pneumaticcraft", builder -> {
+        addBoxForMod("ironfurnaces", builder -> {
+            builder.addModBox("Oops, All Iron Mods", productEntryListBuilder -> {
+                productEntryListBuilder.add(Registration.IRON_FURNACE.get().asItem(), 1, 1, null, 25);
+                productEntryListBuilder.add(Registration.GOLD_FURNACE.get().asItem(), 1, 1, null, 15);
+                productEntryListBuilder.add(Registration.DIAMOND_FURNACE.get().asItem(), 1, 1, null, 5);
+                productEntryListBuilder.add(Registration.OBSIDIAN_FURNACE.get().asItem(), 1, 1, null, 1);
+                productEntryListBuilder.add(IrongeneratorsModBlocks.GOLD_GENERATOR.get().asItem(), 1, 1, null, 25);
+                productEntryListBuilder.add(IrongeneratorsModBlocks.DIAMOND_GENERATOR.get().asItem(), 1, 1, null, 10);
+                productEntryListBuilder.add(IrongeneratorsModBlocks.OBSIDIAN_GENERATOR.get().asItem(), 1, 1, null, 5);
+                productEntryListBuilder.add(IrongeneratorsModBlocks.IRON_GENERATOR.get().asItem(), 1, 1, null, 35);
+            });
+        });
+
+        addBoxForMod("irongenerators", builder -> {
+            builder.addModBox("Oops, All Iron Mods", productEntryListBuilder -> {
+                productEntryListBuilder.add(IrongeneratorsModBlocks.GOLD_GENERATOR.get().asItem(), 1, 1, null, 25);
+                productEntryListBuilder.add(IrongeneratorsModBlocks.DIAMOND_GENERATOR.get().asItem(), 1, 1, null, 10);
+                productEntryListBuilder.add(IrongeneratorsModBlocks.OBSIDIAN_GENERATOR.get().asItem(), 1, 1, null, 5);
+                productEntryListBuilder.add(IrongeneratorsModBlocks.IRON_GENERATOR.get().asItem(), 1, 1, null, 35);
+            });
+        });
+
+        addBoxForMod("pneumaticcraft", builder -> {
             builder.addModBox("PneumaticCraft", productEntryListBuilder -> {
                 productEntryListBuilder.add(ModItems.AMADRON_TABLET.get(), 1, 1, null, 1);
                 productEntryListBuilder.add(ModItems.TRANSISTOR.get(), 2, 2, null, 15);
@@ -165,7 +189,7 @@ public class ModModBoxProvider extends AbstractModBoxProvider {
             });
         });
 
-        add("sophisticated_storage", builder -> {
+        addBoxForMod("sophisticatedstorage", builder -> {
             builder.addModBox("Sophisticated Storage", productEntryListBuilder -> {
                 productEntryListBuilder.add(net.p3pp3rf1y.sophisticatedstorage.init.ModItems.BASIC_TO_IRON_TIER_UPGRADE.get(), 1, 1, null, 30);
                 productEntryListBuilder.add(net.p3pp3rf1y.sophisticatedstorage.init.ModItems.BASIC_TO_GOLD_TIER_UPGRADE.get(), 1, 1, null, 20);
@@ -189,7 +213,7 @@ public class ModModBoxProvider extends AbstractModBoxProvider {
             });
         });
 
-        add("toms_simple_storage", builder -> {
+        addBoxForMod("toms_storage", builder -> {
             builder.addModBox("Toms Simple Storage", productEntryListBuilder -> {
                 productEntryListBuilder.add(StorageMod.connector.asItem(), 1, 1, null, 40);
                 productEntryListBuilder.add(StorageMod.openCrate.asItem(), 1, 1, null, 20);
@@ -205,7 +229,7 @@ public class ModModBoxProvider extends AbstractModBoxProvider {
             });
         });
 
-        add("rftools_storage", builder -> {
+        addBoxForMod("rftoolsstorage", builder -> {
             builder.addModBox("RFTools Storage", productEntryListBuilder -> {
                 productEntryListBuilder.add(StorageScannerModule.STORAGE_SCANNER_ITEM.get(), 1, 1, null, 10);
                 productEntryListBuilder.add(ModularStorageModule.MODULAR_STORAGE_ITEM.get(), 1, 1, null, 50);
@@ -215,7 +239,7 @@ public class ModModBoxProvider extends AbstractModBoxProvider {
             });
         });
 
-        add("functional_storage", builder -> {
+        addBoxForMod("functionalstorage", builder -> {
             builder.addModBox("Functional Storage", productEntryListBuilder -> {
                 productEntryListBuilder.add(FunctionalStorage.COMPACTING_DRAWER.getKey().get().asItem(), 1, 1, null, 10);
                 productEntryListBuilder.add(FunctionalStorage.FLUID_DRAWER_1.getKey().get().asItem(), 1, 1, null, 10);
@@ -233,7 +257,7 @@ public class ModModBoxProvider extends AbstractModBoxProvider {
             });
         });
 
-        add("hostile_neural_networks", builder -> {
+        addBoxForMod("hostilenetworks", builder -> {
             builder.addModBox("Hostile Neural Networks", productEntryListBuilder -> {
                 productEntryListBuilder.add(Hostile.Items.EMPTY_PREDICTION, 32, 64, null, 120);
                 productEntryListBuilder.add(Hostile.Items.BLANK_DATA_MODEL, 1, 1, null, 60);
@@ -242,7 +266,7 @@ public class ModModBoxProvider extends AbstractModBoxProvider {
             });
         });
 
-        add("create", builder -> {
+        addBoxForMod("create", builder -> {
             builder.addModBox("Create", productEntryListBuilder -> {
                 productEntryListBuilder.add(AllBlocks.ROTATION_SPEED_CONTROLLER.get().asItem(), 1, 1, null, 5);
                 productEntryListBuilder.add(AllItems.POTATO_CANNON.get().asItem(), 1, 1, null, 3);
@@ -250,7 +274,7 @@ public class ModModBoxProvider extends AbstractModBoxProvider {
             });
         });
 
-        add("mekanism", builder -> {
+        addBoxForMod("mekanism", builder -> {
             builder.addModBox("Mekanism", productEntryListBuilder -> {
                 productEntryListBuilder.add(MekanismBlocks.ULTIMATE_ENERGY_CUBE.asItem(), 1, 1, null, 3);
                 productEntryListBuilder.add(MekanismBlocks.STEEL_BLOCK.asItem(), 4, 8, null, 15);
@@ -263,7 +287,7 @@ public class ModModBoxProvider extends AbstractModBoxProvider {
             });
         });
 
-        add("fluxnetworks", builder -> {
+        addBoxForMod("fluxnetworks", builder -> {
             builder.addModBox("Flux Networks", productEntryListBuilder -> {
                 productEntryListBuilder.add(RegistryItems.FLUX_DUST, 16, 64, null, 70);
                 productEntryListBuilder.add(RegistryItems.FLUX_CORE, 4, 4, null, 60);
@@ -276,6 +300,11 @@ public class ModModBoxProvider extends AbstractModBoxProvider {
             });
         });
 
+    }
+
+    public void addBoxForMod(String modId, Consumer<Builder> builderConsumer) {
+        add(modId, builderConsumer);
+        addModLoadedCondition(modId, modId);
     }
 
 }

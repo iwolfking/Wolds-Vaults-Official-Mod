@@ -5,54 +5,6 @@
       "entries": [
         {
           "value": {
-            "id": "ironchests:copper_chest",
-            "amountMin": 1,
-            "amountMax": 1
-          },
-          "weight": 75
-        },
-        {
-          "value": {
-            "id": "ironchests:iron_chest",
-            "amountMin": 1,
-            "amountMax": 1
-          },
-          "weight": 50
-        },
-        {
-          "value": {
-            "id": "ironchests:gold_chest",
-            "amountMin": 1,
-            "amountMax": 1
-          },
-          "weight": 25
-        },
-        {
-          "value": {
-            "id": "ironchests:diamond_chest",
-            "amountMin": 1,
-            "amountMax": 1
-          },
-          "weight": 10
-        },
-        {
-          "value": {
-            "id": "ironchests:crystal_chest",
-            "amountMin": 1,
-            "amountMax": 1
-          },
-          "weight": 10
-        },
-        {
-          "value": {
-            "id": "ironchests:obsidian_chest",
-            "amountMin": 1,
-            "amountMax": 1
-          },
-          "weight": 5
-        },
-        {
-          "value": {
             "id": "ironfurnaces:iron_furnace",
             "amountMin": 1,
             "amountMax": 1
@@ -117,5 +69,11 @@
         }
       ]
     }
-  }
+  },
+  "vhapi:conditions": [
+    {
+      "type": "mod_loaded",
+      "modid": "ironfurnaces"
+    }
+  ]
 }
