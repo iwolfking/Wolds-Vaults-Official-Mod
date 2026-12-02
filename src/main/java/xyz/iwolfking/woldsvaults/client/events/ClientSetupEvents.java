@@ -38,6 +38,7 @@ public class ClientSetupEvents {
         ModVaultStashTabs.init();
         ModPlayerStatEntries.init();
         ModVaultOptionsMenuTab.init();
+        ModWorldRulesTab.init();
         registerItemProperties(event);
         registerClientTooltips();
     }
