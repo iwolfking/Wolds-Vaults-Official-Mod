@@ -365,6 +365,7 @@
     "vaulthunters.custom.MixinNullCrystalTheme",
     "vaulthunters.custom.MixinObjectiveHudSettings",
     "vaulthunters.custom.MixinObjectiveTemplates",
+    "vaulthunters.custom.MixinOptionsCatalogue",
     "vaulthunters.custom.MixinPatronAuraData",
     "vaulthunters.custom.MixinPetModelType",
     "vaulthunters.custom.MixinPlayerDamageHelper",

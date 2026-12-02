@@ -9,6 +9,7 @@ import net.minecraftforge.event.TickEvent;
 import net.minecraftforge.eventbus.api.SubscribeEvent;
 import net.minecraftforge.fml.common.Mod;
 import xyz.iwolfking.woldsvaults.WoldsVaults;
+import xyz.iwolfking.woldsvaults.client.init.ModOptions;
 import xyz.iwolfking.woldsvaults.config.forge.WoldsVaultsConfig;
 import xyz.iwolfking.woldsvaults.client.events.music.VaultMusic;
 
@@ -43,6 +44,6 @@ public class MusicEvents {
     }
 
     private static boolean shouldPlayVaultMusic() {
-        return WoldsVaultsConfig.CLIENT.playVaultMusic.get() && ClientVaults.getActive().isPresent();
+        return ModOptions.PLAY_VAULT_MUSIC.getValue() && ClientVaults.getActive().isPresent();
     }
 }

@@ -29,5 +29,11 @@
         }
       ]
     }
-  }
+  },
+  "vhapi:conditions": [
+    {
+      "type": "mod_loaded",
+      "modid": "create"
+    }
+  ]
 }

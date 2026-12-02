@@ -7,6 +7,7 @@ import net.minecraftforge.eventbus.api.SubscribeEvent;
 import net.minecraftforge.fml.common.Mod;
 import xyz.iwolfking.woldsvaults.WoldsVaults;
 import xyz.iwolfking.woldsvaults.api.core.WoldLogger;
+import xyz.iwolfking.woldsvaults.client.init.ModOptions;
 import xyz.iwolfking.woldsvaults.config.forge.WoldsVaultsConfig;
 
 import java.util.regex.Pattern;
@@ -22,7 +23,7 @@ public class ServerTransferState {
 
     @SubscribeEvent
     public static void onClientChatReceived(ClientChatReceivedEvent event) {
-        if (WoldsVaultsConfig.CLIENT.serverTransferReloadSkip.get()) {
+        if (ModOptions.SERVER_TRANSFER_RELOAD_SKIP.getValue()) {
             // Saving... => cross proxy (EU <=> US)
             // Connecting to <servername>...  => in proxy (EU <=> EU or US <=> US)
             if (event.getMessage() instanceof TextComponent tc && ("Saving your data before transfer...".equals(tc.getText()) || TRANSFER_PATTERN.matcher(tc.getText()).matches())) {

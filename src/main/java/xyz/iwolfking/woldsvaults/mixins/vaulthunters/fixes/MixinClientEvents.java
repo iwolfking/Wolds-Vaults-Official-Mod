@@ -9,6 +9,7 @@ import org.spongepowered.asm.mixin.Overwrite;
 import org.spongepowered.asm.mixin.injection.At;
 import org.spongepowered.asm.mixin.injection.Inject;
 import org.spongepowered.asm.mixin.injection.callback.CallbackInfo;
+import xyz.iwolfking.woldsvaults.client.init.ModOptions;
 import xyz.iwolfking.woldsvaults.config.forge.WoldsVaultsConfig;
 
 import java.util.List;
@@ -26,7 +27,7 @@ public class MixinClientEvents {
 
     @Inject(method = "addLootTableInfoToTooltip", at = @At("HEAD"), cancellable = true)
     private static void hideLootInfo(ItemStack itemStack, List<Component> toolTip, CallbackInfo ci){
-        if (WoldsVaultsConfig.CLIENT.hideVaultLootInfoTooltip.get()) {
+        if (ModOptions.HIDE_VAULT_LOOT_INFO.getValue()) {
             ci.cancel();
         }
     }

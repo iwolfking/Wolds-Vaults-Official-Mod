@@ -23,20 +23,20 @@ public abstract class MixinAbstractContainerScreenTabs {
 
     @Inject(method = "init", at = @At("TAIL"))
     private void woldsvaults$addWorkstationTabs(CallbackInfo ci) {
-        if (!((Object) this instanceof AnvilScreen)) {
-            return;
-        }
-        if (!WoldsVaultsConfig.CLIENT.showWorkstationTabs.get()) {
-            return;
-        }
-        ((Screen) (Object) this).renderables.removeAll(woldsvaults$tabButtons);
-        woldsvaults$tabButtons.clear();
-        List<Button> created = WorkstationScreenTabs.createTabs((AbstractContainerScreen<?>) (Object) this);
-        woldsvaults$tabButtons.addAll(created);
-        WorkstationScreenTabs.registerButtons((AbstractContainerScreen<?>) (Object) this, created);
-        for (Button btn : woldsvaults$tabButtons) {
-            ((Screen) (Object) this).renderables.add(btn);
-        }
+//        if (!((Object) this instanceof AnvilScreen)) {
+//            return;
+//        }
+//        if (!WoldsVaultsConfig.CLIENT.showWorkstationTabs.get()) {
+//            return;
+//        }
+//        ((Screen) (Object) this).renderables.removeAll(woldsvaults$tabButtons);
+//        woldsvaults$tabButtons.clear();
+//        List<Button> created = WorkstationScreenTabs.createTabs((AbstractContainerScreen<?>) (Object) this);
+//        woldsvaults$tabButtons.addAll(created);
+//        WorkstationScreenTabs.registerButtons((AbstractContainerScreen<?>) (Object) this, created);
+//        for (Button btn : woldsvaults$tabButtons) {
+//            ((Screen) (Object) this).renderables.add(btn);
+//        }
     }
 
     @Inject(method = "mouseClicked", at = @At("HEAD"), cancellable = true)

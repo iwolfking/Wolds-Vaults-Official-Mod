@@ -20,6 +20,7 @@ import net.minecraft.world.item.ItemStack;
 import net.minecraft.world.item.enchantment.EnchantmentHelper;
 import net.minecraft.world.level.block.Block;
 import net.minecraft.world.level.block.state.BlockState;
+import xyz.iwolfking.woldsvaults.client.init.ModOptions;
 import xyz.iwolfking.woldsvaults.config.forge.WoldsVaultsConfig;
 import xyz.iwolfking.woldsvaults.integration.jade.WoldsJadePlugin;
 
@@ -56,7 +57,7 @@ public class SpeedometerComponent implements IComponentProvider {
         float currentSpeed = stack.getDestroySpeed(state);
 
         WoldsVaultsConfig.OutputFormat format =
-                WoldsVaultsConfig.CLIENT.tooltipOutputFormat.get();
+                ModOptions.MINING_SPEEDOMETER_TOOLTIP_FORMAT.getValue();
 
         float formattedSpeed = format(format, requiredSpeed, currentSpeed);
 

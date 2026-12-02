@@ -28,7 +28,7 @@ public class MixinIntegrationMinimap { // fix not being able to disable minimap 
         )
     )
     private static Object dontDisableMinimapInVault(ModSettings instance, ModOptions par1EnumOptions) {
-        if(WoldsVaultsConfig.CLIENT.showVanillaVaultMap.get() || WoldsVaultsConfig.CLIENT.hideXaerosMinimapInVaults.get()) {
+        if(xyz.iwolfking.woldsvaults.client.init.ModOptions.ENABLE_VANILLA_VAULT_MAP.getValue() || xyz.iwolfking.woldsvaults.client.init.ModOptions.HIDE_MINIMAP_IN_VAULTS.getValue()) {
             return true;
         }
         else {

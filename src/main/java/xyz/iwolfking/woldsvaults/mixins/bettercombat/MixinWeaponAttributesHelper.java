@@ -18,6 +18,7 @@ import org.spongepowered.asm.mixin.Shadow;
 import org.spongepowered.asm.mixin.injection.At;
 import org.spongepowered.asm.mixin.injection.Inject;
 import org.spongepowered.asm.mixin.injection.callback.CallbackInfoReturnable;
+import xyz.iwolfking.woldsvaults.client.init.ModOptions;
 import xyz.iwolfking.woldsvaults.config.WeaponTypesConfig;
 import xyz.iwolfking.woldsvaults.config.forge.WoldsVaultsConfig;
 import xyz.iwolfking.woldsvaults.init.ModConfigs;
@@ -46,7 +47,7 @@ public abstract class MixinWeaponAttributesHelper {
                 return;
             }
 
-            if (WoldsVaultsConfig.CLIENT.weaponsShouldntBeBetter.get()) {
+            if (!ModOptions.ENABLE_BETTER_COMBAT_ANIMATIONS.getValue()) {
                 return;
             }
 
