@@ -22,6 +22,9 @@
           "level": 20
         },
         "the_vault:base_crate_cursed_3_50": {
+          "level": 50
+        },
+        "the_vault:base_crate_cursed_3_100": {
           "level": 100
         }
       }
@@ -124,6 +127,9 @@
           "level": 20
         },
         "the_vault:base_crate_cursed_50": {
+          "level": 50
+        },
+        "the_vault:base_crate_cursed_100": {
           "level": 100
         }
       }
@@ -154,6 +160,9 @@
           "level": 20
         },
         "the_vault:base_crate_cursed_2_50": {
+          "level": 50
+        },
+        "the_vault:base_crate_cursed_2_100": {
           "level": 100
         }
       }
@@ -212,6 +221,9 @@
           "level": 20
         },
         "the_vault:zealot_crate_50": {
+          "level": 50
+        },
+        "the_vault:zealot_crate_100": {
           "level": 100
         }
       }
@@ -220,6 +232,9 @@
       "display": "Completion Crate Corrupted",
       "lootTableKeys": {
         "the_vault:corrupted_crate_0": {
+          "level": 50
+        },
+        "the_vault:corrupted_crate_100": {
           "level": 100
         }
       }
@@ -258,6 +273,9 @@
           "level": 20
         },
         "the_vault:haunted_braziers_crate_50": {
+          "level": 50
+        },
+        "the_vault:base_crate_cursed_100": {
           "level": 100
         }
       }
@@ -288,6 +306,9 @@
           "level": 20
         },
         "the_vault:base_crate_cursed_3_50": {
+          "level": 50
+        },
+        "the_vault:base_crate_cursed_3_100": {
           "level": 100
         }
       }
