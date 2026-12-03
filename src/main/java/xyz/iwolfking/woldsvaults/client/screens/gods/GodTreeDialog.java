@@ -301,7 +301,7 @@ public class GodTreeDialog extends AbstractDialog<GodTreeScreen> {
                 .setStyle(Style.EMPTY.withColor(TextColor.fromRgb(VALUE_COLOR)));
         formula.append(colored("Altars completed across all gods: ", body))
                 .append(colored(String.format("%,d", altars), VALUE_COLOR))
-                .append(colored("\nEvery god altar pays its base experience times this.", body));
+                .append(colored("\nEvery god altar gives its base experience times this multiplier.", body));
         HoverEvent hover = new HoverEvent(HoverEvent.Action.SHOW_TEXT, formula);
         return colored("\n\nCurrent cumulative altar xp boost: ", body)
                 .append(new TextComponent(String.format("x%.2f", multiplier))
