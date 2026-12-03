@@ -25,7 +25,7 @@ public class VaultFabricatorContainer extends AbstractContainerMenu {
     public static final int BUTTON_NEXT = 1;
     public static final int IMAGE_WIDTH = 216;
     public static final int IMAGE_HEIGHT = 212;
-    public static final int GRID_X = IMAGE_WIDTH / 2 - 44;
+    public static final int GRID_X = IMAGE_WIDTH / 2 - 33;
     public static final int GRID_Y = 22;
     public static final int PATTERN_X = 26;
     public static final int OUTPUT_X = 187;
