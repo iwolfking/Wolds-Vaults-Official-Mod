@@ -228,6 +228,7 @@ public class ModExtractionObjectiveProvider extends AbstractWoldsTableProvider {
 
         waves.rotation = new ExtractionObjectiveConfig.RotationEntry();
         waves.rotation.rerollTicks = 900;
+        waves.rotation.pauseTicks = 100;
         waves.rotation.baseLanes = 3;
         waves.rotation.extraLaneAtPower = new ArrayList<>(List.of(200, 400));
         waves.rotation.lanesPerExtraPlayer = 1;

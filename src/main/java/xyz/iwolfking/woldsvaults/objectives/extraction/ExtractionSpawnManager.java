@@ -97,6 +97,7 @@ public class ExtractionSpawnManager extends ObjectiveManager<ExtractionObjective
     private static final UUID RAM_SPEED_MODIFIER = UUID.fromString("0e4f3d1a-6b8c-4f2e-9a7d-2c5b8e1f4a63");
     private static final UUID WAVE_SPEED_MODIFIER = UUID.fromString("9c3e7a21-4d5b-4f8e-b1a6-7e2d9c0f5b34");
     private static final int TARGET_REROLL_TRIES = 4;
+    private static final float LANE_HORN_VOLUME = 4.0F;
 
     private static final int TRICKLE = 0;
     private static final int HORDE = 1;
@@ -250,11 +251,21 @@ public class ExtractionSpawnManager extends ObjectiveManager<ExtractionObjective
 
     private void tickRoom(RoomWaveState state, ExtractionObjectiveConfig.WavesEntry waves) {
         ExtractionObjectiveConfig.TierEntry tier = state.tier;
-        if (!state.rolled) {
+        if (state.pauseLeft > 0) {
+            if (--state.pauseLeft > 0) {
+                return;
+            }
+            this.rollLanes(state, "reroll");
+        } else if (!state.rolled) {
             this.rollLanes(state, "open");
         } else if (this.lostLaneTarget(state)) {
             this.rollLanes(state, "rig lost");
         } else if (++state.laneClock >= waves.rotation.rerollTicks) {
+            if (waves.rotation.pauseTicks > 0) {
+                state.laneClock = 0;
+                state.pauseLeft = waves.rotation.pauseTicks;
+                return;
+            }
             this.rollLanes(state, "reroll");
         }
         if (state.due(TRICKLE, tier.trickle.intervalTicks)) {
@@ -356,7 +367,8 @@ public class ExtractionSpawnManager extends ObjectiveManager<ExtractionObjective
 
     /**
      * Picks up to the room's target count of live rigs, preferring a set that differs from the last one, then deals
-     * the room's lane count round-robin to them, each lane a distinct usable cave whose home is its rig.
+     * the room's lane count round-robin to them, each lane a distinct usable cave whose home is its rig, and sounds a
+     * raid horn from each new lane's cave.
      */
     private void rollLanes(RoomWaveState state, String reason) {
         List<Integer> previous = new ArrayList<>(state.laneTargets);
@@ -411,10 +423,12 @@ public class ExtractionSpawnManager extends ObjectiveManager<ExtractionObjective
                 added = true;
             }
         }
+        List<BlockPos> anchors = objective.caveAnchors(state.site);
         for (Lane lane : state.lanes) {
             if (!state.laneTargets.contains(lane.pad())) {
                 state.laneTargets.add(lane.pad());
             }
+            world.playSound(null, anchors.get(lane.cave()), SoundEvents.RAID_HORN, SoundSource.HOSTILE, LANE_HORN_VOLUME, 1.0F);
         }
         for (int pad : targets) {
             if (!state.laneTargets.contains(pad)) {
@@ -580,7 +594,8 @@ public class ExtractionSpawnManager extends ObjectiveManager<ExtractionObjective
         List<PendingPacket> due = new ArrayList<>();
         while (iterator.hasNext()) {
             PendingPacket packet = iterator.next();
-            if (packet.dueTick <= now) {
+            RoomWaveState owner = this.states.get(packet.siteIndex);
+            if (packet.dueTick <= now && (owner == null || owner.pauseLeft <= 0)) {
                 due.add(packet);
                 iterator.remove();
             }
@@ -1236,6 +1251,7 @@ public class ExtractionSpawnManager extends ObjectiveManager<ExtractionObjective
         final long[] walkTicksPerPad;
         boolean rolled;
         int laneClock;
+        int pauseLeft;
         int laneCursor;
         int focusIndex;
         int ramClock;
