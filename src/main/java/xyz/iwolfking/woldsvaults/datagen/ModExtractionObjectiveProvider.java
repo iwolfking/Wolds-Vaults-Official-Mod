@@ -56,6 +56,8 @@ public class ModExtractionObjectiveProvider extends AbstractWoldsTableProvider {
         table.FLUID_PAYOUT = new ExtractionObjectiveConfig.FluidPayoutEntry();
         table.FLUID_PAYOUT.pickupLockSeconds = 45;
         table.ANCIENT_CRYSTAL = ancientCrystal();
+        table.PAD_MARKERS = padMarkers();
+        table.POWER_ALARM = powerAlarm();
         this.table("extraction_objective", table);
     }
 
@@ -572,5 +574,28 @@ public class ModExtractionObjectiveProvider extends AbstractWoldsTableProvider {
             crystal.sigils.add(new WeightedId("ancient_" + step, 1.0F));
         }
         return crystal;
+    }
+
+    private static ExtractionObjectiveConfig.PadMarkerEntry padMarkers() {
+        ExtractionObjectiveConfig.PadMarkerEntry markers = new ExtractionObjectiveConfig.PadMarkerEntry();
+        markers.particleRangeBlocks = 48.0F;
+        markers.beamRangeBlocks = 160.0F;
+        markers.beamHeightBlocks = 40;
+        markers.beamRadius = 0.2F;
+        markers.thumperBeamColour = 0xA64DFF;
+        markers.labelRangeBlocks = 24.0F;
+        markers.labelHeightBlocks = 2.2F;
+        markers.labelScale = 0.03F;
+        return markers;
+    }
+
+    private static ExtractionObjectiveConfig.PowerAlarmEntry powerAlarm() {
+        ExtractionObjectiveConfig.PowerAlarmEntry alarm = new ExtractionObjectiveConfig.PowerAlarmEntry();
+        alarm.durationTicks = 80;
+        alarm.intervalTicks = 5;
+        alarm.volume = 1.0F;
+        alarm.highPitch = 1.8F;
+        alarm.lowPitch = 1.2F;
+        return alarm;
     }
 }

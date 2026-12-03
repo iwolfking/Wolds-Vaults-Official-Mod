@@ -151,6 +151,7 @@ public class ModLanguageProvider extends LanguageProvider {
         add(ModBlocks.EXTRACTION_FORGE_PART_BLOCK, "Extraction Forge Frame");
         add(ModBlocks.MOBILE_FLUID_TANK, "Mobile Extractor Fluid Tank");
         add(ModBlocks.EXTRACTION_CACHE, "Cache");
+        add("hud.woldsvaults.extraction.pad_hint", "Right click with extractor");
         add("container.woldsvaults.extractor_assembler", "Extractor Assembler");
         add("container.woldsvaults.extractor_forge", "Extraction Forge");
         add(ModItems.PRISMATIC_GLUE_BUCKET, "Bucket of Prismatic Glue");
