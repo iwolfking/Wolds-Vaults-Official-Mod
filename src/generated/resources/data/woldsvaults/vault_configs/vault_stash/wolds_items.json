@@ -80,7 +80,8 @@
         "woldsvaults:community_token",
         "woldsvaults:infused_driftwood",
         "woldsvaults:prismatic_fiber",
-        "woldsvaults:dust_of_power"
+        "woldsvaults:dust_of_power",
+        "woldsvaults:chroma_core"
       ],
       "itemTags": [
         "the_vault:burgers",
@@ -190,6 +191,54 @@
         },
         {
           "item": "woldsvaults:chunk_of_power",
+          "factor": 9
+        }
+      ]
+    },
+    {
+      "forms": [
+        {
+          "item": "woldsvaults:prismatic_fiber",
+          "factor": 1
+        },
+        {
+          "item": "woldsvaults:prismatic_fiber_block",
+          "factor": 9
+        }
+      ]
+    },
+    {
+      "forms": [
+        {
+          "item": "the_vault:gem_pog",
+          "factor": 1
+        },
+        {
+          "item": "woldsvaults:pog_block",
+          "factor": 9
+        }
+      ]
+    },
+    {
+      "forms": [
+        {
+          "item": "the_vault:echo_pog",
+          "factor": 1
+        },
+        {
+          "item": "woldsvaults:echo_pog_block",
+          "factor": 9
+        }
+      ]
+    },
+    {
+      "forms": [
+        {
+          "item": "the_vault:omega_pog",
+          "factor": 1
+        },
+        {
+          "item": "woldsvaults:omega_pog_block",
           "factor": 9
         }
       ]

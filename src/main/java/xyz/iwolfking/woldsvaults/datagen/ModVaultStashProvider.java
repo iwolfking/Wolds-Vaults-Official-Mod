@@ -81,6 +81,8 @@ public class ModVaultStashProvider extends AbstractVaultStashProvider {
                 itemBasicListBuilder.add(xyz.iwolfking.woldsvaults.init.ModItems.COMMUNITY_TOKEN);
                 itemBasicListBuilder.add(xyz.iwolfking.woldsvaults.init.ModItems.INFUSED_DRIFTWOOD);
                 itemBasicListBuilder.add(xyz.iwolfking.woldsvaults.init.ModItems.PRISMATIC_FIBER);
+                itemBasicListBuilder.add(xyz.iwolfking.woldsvaults.init.ModItems.DUST_OF_POWER);
+                itemBasicListBuilder.add(xyz.iwolfking.woldsvaults.init.ModItems.CHROMA_CORE);
             }, resourceLocationBasicListBuilder -> {
                 resourceLocationBasicListBuilder.add(VaultMod.id("burgers"));
                 resourceLocationBasicListBuilder.add(VaultMod.id("burger_parts"));
@@ -127,6 +129,32 @@ public class ModVaultStashProvider extends AbstractVaultStashProvider {
                 forms.add(builder.ladderForm(xyz.iwolfking.woldsvaults.init.ModItems.ARCANE_ESSENCE, 1));
                 forms.add(builder.ladderForm(xyz.iwolfking.woldsvaults.init.ModItems.ARCANE_SHARD, 9));
             });
+
+            builder.addLadder(forms -> {
+                forms.add(builder.ladderForm(xyz.iwolfking.woldsvaults.init.ModItems.DUST_OF_POWER, 1));
+                forms.add(builder.ladderForm(xyz.iwolfking.woldsvaults.init.ModItems.CHUNK_OF_POWER, 9));
+            });
+
+            builder.addLadder(forms -> {
+                forms.add(builder.ladderForm(xyz.iwolfking.woldsvaults.init.ModItems.PRISMATIC_FIBER, 1));
+                forms.add(builder.ladderForm(ModBlocks.PRISMATIC_FIBER_BLOCK.asItem(), 9));
+            });
+
+            builder.addLadder(forms -> {
+                forms.add(builder.ladderForm(ModItems.POG, 1));
+                forms.add(builder.ladderForm(ModBlocks.POG_BLOCK.asItem(), 9));
+            });
+
+            builder.addLadder(forms -> {
+                forms.add(builder.ladderForm(ModItems.ECHO_POG, 1));
+                forms.add(builder.ladderForm(ModBlocks.ECHO_POG_BLOCK.asItem(), 9));
+            });
+
+            builder.addLadder(forms -> {
+                forms.add(builder.ladderForm(ModItems.OMEGA_POG, 1));
+                forms.add(builder.ladderForm(ModBlocks.OMEGA_POG_BLOCK.asItem(), 9));
+            });
+
 
         });
     }
