@@ -579,7 +579,12 @@ public class LivingEntityEvents {
                 event.getEntityLiving().addEffect(new MobEffectInstance(ModEffects.REAVING, Integer.MAX_VALUE, 0));
                 event.getEntityLiving().addEffect(new MobEffectInstance(iskallia.vault.init.ModEffects.NO_AI, 20, 0));
 
-                event.setAmount(MaxHealthDamageHelper.applyScaledMaxHealthDamageBonus(event.getEntityLiving(), event.getAmount(), reavingDamage));
+                LivingEntity target = event.getEntityLiving();
+                if (HealthDamageBudget.covers(target)) {
+                    HealthDamageBudget.deal(player, target, target.getMaxHealth() * reavingDamage);
+                } else {
+                    event.setAmount(MaxHealthDamageHelper.applyScaledMaxHealthDamageBonus(target, event.getAmount(), reavingDamage));
+                }
 
                 EtchingHelper.getEtchings(player, ModEtchingGearAttributes.REAVING_HEMMORAGE).stream().findFirst().ifPresent(reavingHemmorageAttribute -> {
                     event.getEntityLiving().addEffect(new MobEffectInstance(iskallia.vault.init.ModEffects.BLEED, 160, reavingHemmorageAttribute.getValue()));

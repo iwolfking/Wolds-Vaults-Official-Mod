@@ -105,16 +105,6 @@ public final class HyperVaultEvents {
     }
 
     @SubscribeEvent
-    public static void denyBleedOnHyperboss(PotionEvent.PotionApplicableEvent event) {
-        if (event.getPotionEffect().getEffect() != ModEffects.BLEED) {
-            return;
-        }
-        if (isHyperBoss(event.getEntityLiving())) {
-            event.setResult(Event.Result.DENY);
-        }
-    }
-
-    @SubscribeEvent
     public static void denyMobImmortalityInHyperVaults(PotionEvent.PotionApplicableEvent event) {
         if (event.getPotionEffect().getEffect() != ModEffects.IMMORTALITY) {
             return;

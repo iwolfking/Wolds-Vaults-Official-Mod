@@ -161,6 +161,11 @@ public class ModVaultGearTiersProvider extends AbstractWoldsVaultGearConfigProvi
                   addGravityCombo(vaultGearModifierTiersBuilder, 50, -1, 40, xyz.iwolfking.woldsvaults.init.ModEffects.GRAVITY_COMBO.getRegistryName(), 80, 4, 6, 1, 5.0F, 5.0F, 0.5F);
                   addGravityCombo(vaultGearModifierTiersBuilder, 80, -1, 40, xyz.iwolfking.woldsvaults.init.ModEffects.GRAVITY_COMBO.getRegistryName(), 80, 4, 6, 1, 5.0F, 5.0F, 0.5F);
               });
+              vaultGearAttributeGroupBuilder.addModifier(ModGearAttributes.HEALTH_SCALING_COMBO, "BaseCombo", "base_current_health_burst_combo", List.of(), vaultGearModifierTiersBuilder -> {
+                   addHealthScalingCombo(vaultGearModifierTiersBuilder, 0, -1, 40, xyz.iwolfking.woldsvaults.init.ModEffects.HEALTH_BURST_COMBO.getRegistryName(), 80, HealthScalingComboAttribute.DamageType.CURRENT_HEALTH, 4, 6, 1, 0.05F, 0.07F, 0.01F);
+                   addHealthScalingCombo(vaultGearModifierTiersBuilder, 50, -1, 40, xyz.iwolfking.woldsvaults.init.ModEffects.HEALTH_BURST_COMBO.getRegistryName(), 80, HealthScalingComboAttribute.DamageType.CURRENT_HEALTH, 4, 6, 1, 0.08F, 0.1F, 0.01F);
+                   addHealthScalingCombo(vaultGearModifierTiersBuilder, 80, -1, 40, xyz.iwolfking.woldsvaults.init.ModEffects.HEALTH_BURST_COMBO.getRegistryName(), 80, HealthScalingComboAttribute.DamageType.CURRENT_HEALTH, 4, 6, 1, 0.11F, 0.15F, 0.01F);
+              });
                vaultGearAttributeGroupBuilder.addModifier(ModGearAttributes.HEALTH_SCALING_COMBO, "BaseCombo", "base_max_health_burst_combo", List.of(), vaultGearModifierTiersBuilder -> {
                    addHealthScalingCombo(vaultGearModifierTiersBuilder, 0, -1, 40, xyz.iwolfking.woldsvaults.init.ModEffects.HEALTH_BURST_COMBO.getRegistryName(), 80, HealthScalingComboAttribute.DamageType.MAX_HEALTH, 4, 6, 1, 0.03F, 0.05F, 0.01F);
                    addHealthScalingCombo(vaultGearModifierTiersBuilder, 50, -1, 40, xyz.iwolfking.woldsvaults.init.ModEffects.HEALTH_BURST_COMBO.getRegistryName(), 80, HealthScalingComboAttribute.DamageType.MAX_HEALTH, 4, 6, 1, 0.06F, 0.07F, 0.01F);
@@ -214,6 +219,9 @@ public class ModVaultGearTiersProvider extends AbstractWoldsVaultGearConfigProvi
                 });
                 vaultGearAttributeGroupBuilder.addModifier(ModGearAttributes.GRAVITY_COMBO, "BaseCombo", "base_gravity_combo", List.of(), vaultGearModifierTiersBuilder -> {
                     addGravityCombo(vaultGearModifierTiersBuilder, 80, -1, 40, xyz.iwolfking.woldsvaults.init.ModEffects.GRAVITY_COMBO.getRegistryName(), 80, 4, 6, 1, 6.0F, 6.0F, 0.5F);
+                });
+                vaultGearAttributeGroupBuilder.addModifier(ModGearAttributes.HEALTH_SCALING_COMBO, "BaseCombo", "base_current_health_burst_combo", List.of(), vaultGearModifierTiersBuilder -> {
+                    addHealthScalingCombo(vaultGearModifierTiersBuilder, 80, -1, 40, xyz.iwolfking.woldsvaults.init.ModEffects.HEALTH_BURST_COMBO.getRegistryName(), 80, HealthScalingComboAttribute.DamageType.CURRENT_HEALTH, 4, 6, 1, 0.13F, 0.18F, 0.01F);
                 });
                 vaultGearAttributeGroupBuilder.addModifier(ModGearAttributes.HEALTH_SCALING_COMBO, "BaseCombo", "base_max_health_burst_combo", List.of(), vaultGearModifierTiersBuilder -> {
                     addHealthScalingCombo(vaultGearModifierTiersBuilder, 80, -1, 40, xyz.iwolfking.woldsvaults.init.ModEffects.HEALTH_BURST_COMBO.getRegistryName(), 80, HealthScalingComboAttribute.DamageType.MAX_HEALTH, 4, 6, 1, 0.09F, 0.1F, 0.01F);

@@ -27,7 +27,6 @@ import net.minecraft.world.damagesource.DamageSource;
 import net.minecraft.world.entity.LivingEntity;
 import net.minecraft.world.entity.player.Player;
 import xyz.iwolfking.woldsvaults.api.util.CurrentHealthDamageHelper;
-import xyz.iwolfking.woldsvaults.api.util.DerivedHit;
 import xyz.iwolfking.woldsvaults.api.util.MaxHealthDamageHelper;
 import xyz.iwolfking.woldsvaults.api.util.VaultTrueDamage;
 import xyz.iwolfking.woldsvaults.modifiers.gear.lib.ComboAttribute;
@@ -63,9 +62,6 @@ public class HealthScalingComboAttribute extends ComboAttribute {
     @Override
     public void triggerComboEffect(Player player, LivingEntity target, ComboAttribute attribute) {
         if (!(attribute instanceof HealthScalingComboAttribute healthCombo) || target.level.isClientSide()) {
-            return;
-        }
-        if (DerivedHit.isBoss(target)) {
             return;
         }
         float damage = switch (healthCombo.getScalingType()) {

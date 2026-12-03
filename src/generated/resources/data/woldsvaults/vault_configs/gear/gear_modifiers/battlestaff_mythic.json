@@ -143,6 +143,34 @@
       {
         "attribute": "woldsvaults:health_scaling_combo",
         "group": "BaseCombo",
+        "identifier": "the_vault:base_current_health_burst_combo",
+        "tags": [],
+        "tiers": [
+          {
+            "minLevel": 80,
+            "maxLevel": -1,
+            "weight": 40,
+            "value": {
+              "scalingType": "CURRENT_HEALTH",
+              "healthMultiplier": {
+                "step": 0.01,
+                "min": 0.13,
+                "max": 0.18
+              },
+              "requiredHits": {
+                "step": 1,
+                "min": 4,
+                "max": 6
+              },
+              "associatedEffect": "woldsvaults:health_burst_combo",
+              "effectDuration": 80
+            }
+          }
+        ]
+      },
+      {
+        "attribute": "woldsvaults:health_scaling_combo",
+        "group": "BaseCombo",
         "identifier": "the_vault:base_max_health_burst_combo",
         "tags": [],
         "tiers": [
