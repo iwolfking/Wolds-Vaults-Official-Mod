@@ -40,6 +40,7 @@ public class WoldConstants {
     public static final UUID SECOND_CHANCE_HEALTH_REDUCTION_UUID = UUID.fromString("377c9fce-a8bd-4a3a-8123-180b5d633a23");
     public static final UUID EXTRACTOR_RECYCLE_UUID = UUID.fromString("5b0e7c1a-3f2d-4c8e-9a61-2d7f4b9e8c03");
     public static final String SOPHISTICATED_STORAGE_MOD = "sophisticatedstorage";
+    public static final String SHADERED_MOD = "shadered";
 
     //Caps
     public static final float DODGE_PERCENT_CAP = 0.75F;

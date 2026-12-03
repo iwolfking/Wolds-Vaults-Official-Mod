@@ -1255,6 +1255,7 @@ public class ModLanguageProvider extends LanguageProvider {
         addMilestoneNames();
         addMilestoneDescriptions();
         addGreedScreenText();
+        addOptionText();
 
         REGISTERED_LANGUAGE_KEYS.forEach(this::add);
 
@@ -1268,6 +1269,12 @@ public class ModLanguageProvider extends LanguageProvider {
             }
         });
 
+    }
+
+    /** Labels and tooltips of the options added to the Vault Hunters accessibility screen. */
+    private void addOptionText() {
+        add("options.woldsvaults.shadered_effects", "Shadered Block Effects");
+        add("options.woldsvaults.shadered_effects.tooltip", "When disabled, sky blocks, god blocks, mirrors and other Shadered blocks show a plain texture instead of their animated effects. Can raise FPS a lot near these blocks.");
     }
 
     /** Milestone display names and the chat lines sent on a tier completion. */
