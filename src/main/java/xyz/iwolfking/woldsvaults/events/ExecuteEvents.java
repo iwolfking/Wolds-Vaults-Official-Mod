@@ -33,7 +33,7 @@ import java.util.WeakHashMap;
  */
 @Mod.EventBusSubscriber(modid = WoldsVaults.MOD_ID)
 public final class ExecuteEvents {
-    public static final float BOSS_THRESHOLD_FACTOR = 0.5F;
+    public static final float BOSS_THRESHOLD_FACTOR = 0.25F;
     private static final Map<LivingEntity, Float> LUCKY_HIT_BONUS = new WeakHashMap<>();
 
     private ExecuteEvents() {
@@ -44,7 +44,7 @@ public final class ExecuteEvents {
         LUCKY_HIT_BONUS.merge(target, bonus, Float::sum);
     }
 
-    /** Whether the target counts as a boss for the halved execute threshold. */
+    /** Whether the target counts as a boss for the reduced execute threshold. */
     public static boolean isTrueBoss(LivingEntity target) {
         return target instanceof VaultBoss || target instanceof VaultBossBaseEntity || target instanceof TheVesselEntity;
     }

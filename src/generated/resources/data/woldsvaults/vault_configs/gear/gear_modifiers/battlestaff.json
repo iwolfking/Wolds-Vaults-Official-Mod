@@ -261,6 +261,74 @@
       {
         "attribute": "woldsvaults:health_scaling_combo",
         "group": "BaseCombo",
+        "identifier": "the_vault:base_current_health_burst_combo",
+        "tags": [],
+        "tiers": [
+          {
+            "minLevel": 0,
+            "maxLevel": -1,
+            "weight": 40,
+            "value": {
+              "scalingType": "CURRENT_HEALTH",
+              "healthMultiplier": {
+                "step": 0.01,
+                "min": 0.05,
+                "max": 0.07
+              },
+              "requiredHits": {
+                "step": 1,
+                "min": 4,
+                "max": 6
+              },
+              "associatedEffect": "woldsvaults:health_burst_combo",
+              "effectDuration": 80
+            }
+          },
+          {
+            "minLevel": 50,
+            "maxLevel": -1,
+            "weight": 40,
+            "value": {
+              "scalingType": "CURRENT_HEALTH",
+              "healthMultiplier": {
+                "step": 0.01,
+                "min": 0.08,
+                "max": 0.1
+              },
+              "requiredHits": {
+                "step": 1,
+                "min": 4,
+                "max": 6
+              },
+              "associatedEffect": "woldsvaults:health_burst_combo",
+              "effectDuration": 80
+            }
+          },
+          {
+            "minLevel": 80,
+            "maxLevel": -1,
+            "weight": 40,
+            "value": {
+              "scalingType": "CURRENT_HEALTH",
+              "healthMultiplier": {
+                "step": 0.01,
+                "min": 0.11,
+                "max": 0.15
+              },
+              "requiredHits": {
+                "step": 1,
+                "min": 4,
+                "max": 6
+              },
+              "associatedEffect": "woldsvaults:health_burst_combo",
+              "effectDuration": 80
+            }
+          }
+        ]
+      },
+      {
+        "attribute": "woldsvaults:health_scaling_combo",
+        "group": "BaseCombo",
         "identifier": "the_vault:base_max_health_burst_combo",
         "tags": [],
         "tiers": [

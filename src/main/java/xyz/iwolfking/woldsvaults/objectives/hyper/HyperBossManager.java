@@ -58,7 +58,6 @@ import xyz.iwolfking.woldsvaults.api.util.VaultModifierUtils;
 import xyz.iwolfking.woldsvaults.api.util.ducks.DuckRuneBossFightFreeze;
 import xyz.iwolfking.woldsvaults.config.forge.WoldsVaultsConfig;
 import xyz.iwolfking.woldsvaults.entities.projectiles.MagicMissileEntity;
-import xyz.iwolfking.woldsvaults.init.ModEffects;
 import xyz.iwolfking.woldsvaults.init.ModGearAttributes;
 import xyz.iwolfking.woldsvaults.init.ModNetwork;
 import xyz.iwolfking.woldsvaults.milestones.trials.GreedTrialHyper;
@@ -758,7 +757,6 @@ public class HyperBossManager extends ObjectiveManager<HyperVaultObjective> {
             WoldLogger.debug("Hyperboss movement speed capped at +{}%.",
                     Math.round((capFactor - 1.0) * 100.0));
         }
-        boss.addEffect(new MobEffectInstance(ModEffects.REAVING, Integer.MAX_VALUE, 0, true, false));
         boss.setHealth(boss.getMaxHealth());
         WoldLogger.debug(
                 "Hyperboss stats: {} HP (vault health factor folded at arm), {} damage — {} non-health vault mob modifiers applied.",

@@ -124,6 +124,7 @@ public class DataGenerators {
             gen.addProvider(new ModMagatsuhiProvider(gen));
             gen.addProvider(new ModSpellcraftProvider(gen));
             gen.addProvider(new ModSpellHasteProvider(gen));
+            gen.addProvider(new ModHealthDamageBudgetProvider(gen));
             gen.addProvider(new ModArmoryProvider(gen));
             gen.addProvider(new ModObjectiveDifficultyProvider(gen));
             gen.addProvider(new ModHyperObjectiveProvider(gen));

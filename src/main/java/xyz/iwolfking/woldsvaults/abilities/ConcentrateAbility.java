@@ -30,6 +30,7 @@ import net.minecraft.world.phys.Vec3;
 import org.apache.commons.lang3.tuple.Pair;
 import xyz.iwolfking.woldsvaults.api.util.AbilityHelper;
 import xyz.iwolfking.woldsvaults.api.util.DelayedExecutionHelper;
+import xyz.iwolfking.woldsvaults.api.util.HealthDamageBudget;
 import xyz.iwolfking.woldsvaults.spellcraft.buff.BuffGlyphs;
 import xyz.iwolfking.woldsvaults.effect.mobeffects.lib.ComboEffect;
 import xyz.iwolfking.woldsvaults.events.HyperVaultEvents;
@@ -116,7 +117,11 @@ public class ConcentrateAbility extends InstantManaAbility {
                 for(MobEffect effect : effectsToRemove) {
                     entity.removeEffect(effect);
                     if(drainEtchingAttribute != null) {
-                        entity.hurt(DamageSource.MAGIC, Math.min(entity.getHealth() * drainEtchingAttribute.getValue(), 3 * AbilityHelper.getAbilityLevel(serverPlayer, "Concentrate_Base")));
+                        if (HealthDamageBudget.covers(entity)) {
+                            HealthDamageBudget.deal(serverPlayer, entity, entity.getHealth() * drainEtchingAttribute.getValue());
+                        } else {
+                            entity.hurt(DamageSource.MAGIC, Math.min(entity.getHealth() * drainEtchingAttribute.getValue(), 3 * AbilityHelper.getAbilityLevel(serverPlayer, "Concentrate_Base")));
+                        }
                         serverPlayer.heal(1);
                     }
                 }

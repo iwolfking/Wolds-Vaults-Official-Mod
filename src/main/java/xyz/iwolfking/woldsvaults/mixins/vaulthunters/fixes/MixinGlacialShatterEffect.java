@@ -1,8 +1,8 @@
 package xyz.iwolfking.woldsvaults.mixins.vaulthunters.fixes;
 
-import atomicstryker.infernalmobs.common.InfernalMobsCore;
+import com.llamalad7.mixinextras.injector.wrapoperation.Operation;
+import com.llamalad7.mixinextras.injector.wrapoperation.WrapOperation;
 import iskallia.vault.effect.GlacialShatterEffect;
-import iskallia.vault.entity.champion.ChampionLogic;
 import iskallia.vault.event.ActiveFlags;
 import iskallia.vault.event.ActiveFlagsCheck;
 import iskallia.vault.init.ModEffects;
@@ -18,11 +18,14 @@ import net.minecraft.sounds.SoundSource;
 import net.minecraft.world.damagesource.DamageSource;
 import net.minecraft.world.effect.MobEffectInstance;
 import net.minecraft.world.entity.Entity;
+import net.minecraft.world.entity.LivingEntity;
 import net.minecraft.world.entity.Mob;
 import net.minecraft.world.level.block.Blocks;
 import net.minecraftforge.event.entity.living.LivingHurtEvent;
 import org.spongepowered.asm.mixin.Mixin;
 import org.spongepowered.asm.mixin.Overwrite;
+import org.spongepowered.asm.mixin.injection.At;
+import xyz.iwolfking.woldsvaults.api.util.HealthDamageBudget;
 import xyz.iwolfking.woldsvaults.events.WoldActiveFlags;
 import xyz.iwolfking.woldsvaults.spellcraft.scope.ChainScope;
 
@@ -63,9 +66,9 @@ public class MixinGlacialShatterEffect {
                             BlockParticleOption particle = new BlockParticleOption(ParticleTypes.BLOCK, Blocks.PACKED_ICE.defaultBlockState());
                             ((ServerLevel) event.getEntity().getLevel()).sendParticles(particle, entity.position().x, entity.position().y + mob.getBbHeight() / 2.0F, entity.position().z, 200, mob.getBbWidth() / 2.0F, mob.getBbHeight() / 2.0F, mob.getBbWidth() / 2.0F, 1.5);
                             event.getEntity().getLevel().playSound(null, event.getEntity(), SoundEvents.GLASS_BREAK, SoundSource.BLOCKS, 1.0F, 0.75F);
-                            if (ChampionLogic.isChampion(event.getEntity()) || InfernalMobsCore.getMobModifiers(event.getEntityLiving()) != null && InfernalMobsCore.getMobModifiers(event.getEntityLiving()).getModSize() != 0) {
+                            if (HealthDamageBudget.covers(mob)) {
                                 ActiveFlags.IS_GLACIAL_SHATTER_ATTACKING.runIfNotSet(() -> {
-                                    event.getEntity().hurt(DamageSource.playerAttack(player), ((Mob) event.getEntity()).getMaxHealth() * 0.25F);
+                                    woldsvaults$budgetedShatter(player, mob);
                                 });
                                 if (event.getEntity().isAlive()) {
                                     event.getEntityLiving().removeEffect(ModEffects.GLACIAL_SHATTER);
@@ -82,5 +85,19 @@ public class MixinGlacialShatterEffect {
             }
 
         }
+    }
+
+    @WrapOperation(method = {"lambda$trigger$0", "lambda$trigger$1"}, at = @At(value = "INVOKE", target = "Lnet/minecraft/world/entity/Mob;hurt(Lnet/minecraft/world/damagesource/DamageSource;F)Z", remap = true))
+    private static boolean woldsvaults$budgetTriggeredShatter(Mob mob, DamageSource source, float amount, Operation<Boolean> original) {
+        if (HealthDamageBudget.covers(mob) && source.getEntity() instanceof LivingEntity attacker) {
+            woldsvaults$budgetedShatter(attacker, mob);
+            return true;
+        }
+        return original.call(mob, source, amount);
+    }
+
+    /** Deals a shatter to a boss or elite: a quarter of its maximum health, drawn from its health damage budget. */
+    private static void woldsvaults$budgetedShatter(LivingEntity attacker, Mob mob) {
+        HealthDamageBudget.deal(attacker, mob, mob.getMaxHealth() * 0.25F);
     }
 }

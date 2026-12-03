@@ -14,6 +14,7 @@ import xyz.iwolfking.woldsvaults.config.ExtractorPartsConfig;
 import xyz.iwolfking.woldsvaults.config.SpellcraftConfig;
 import xyz.iwolfking.woldsvaults.config.ArmoryConfig;
 import xyz.iwolfking.woldsvaults.config.SpellHasteConfig;
+import xyz.iwolfking.woldsvaults.config.HealthDamageBudgetConfig;
 import xyz.iwolfking.woldsvaults.config.GearSetConfig;
 import xyz.iwolfking.woldsvaults.config.LightningFiendConfig;
 import xyz.iwolfking.woldsvaults.config.SimonConfig;
@@ -82,6 +83,7 @@ public final class WoldsTables {
     public static final WoldsTableLoader<GreedChampionConfig> GREED_CHAMPION = new WoldsTableLoader<>(new GreedChampionConfig(), "greed/champion");
     public static final WoldsTableLoader<SpellcraftConfig> SPELLCRAFT = new WoldsTableLoader<>(new SpellcraftConfig(), "spellcraft");
     public static final WoldsTableLoader<SpellHasteConfig> SPELL_HASTE = new WoldsTableLoader<>(new SpellHasteConfig(), "spell_haste");
+    public static final WoldsTableLoader<HealthDamageBudgetConfig> HEALTH_DAMAGE_BUDGET = new WoldsTableLoader<>(new HealthDamageBudgetConfig(), "health_damage_budget");
     public static final WoldsTableLoader<ArmoryConfig> ARMORY = new WoldsTableLoader<>(new ArmoryConfig(), "armory");
     public static final WoldsTableLoader<ThemeDropsConfig> THEME_DROPS = new WoldsTableLoader<>(new ThemeDropsConfig(), "loot/theme_drops");
     public static final WoldsTableLoader<StatScreenConfig> STAT_SCREEN = new WoldsTableLoader<>(new StatScreenConfig(), "gui/stat_screen");
@@ -116,6 +118,7 @@ public final class WoldsTables {
         LoaderRegistry.addConfigProcessor(THEME_DROPS);
         LoaderRegistry.addConfigProcessor(SPELLCRAFT);
         LoaderRegistry.addConfigProcessor(SPELL_HASTE);
+        LoaderRegistry.addConfigProcessor(HEALTH_DAMAGE_BUDGET);
         LoaderRegistry.addConfigProcessor(STAT_SCREEN);
         LoaderRegistry.addConfigProcessor(ARMORY);
     }
@@ -150,6 +153,7 @@ public final class WoldsTables {
         }
         installExtraction();
         ModConfigs.SPELL_HASTE = require(SPELL_HASTE, "spell_haste");
+        ModConfigs.HEALTH_DAMAGE_BUDGET = require(HEALTH_DAMAGE_BUDGET, "health_damage_budget");
         ModConfigs.SPELLCRAFT = require(SPELLCRAFT, "spellcraft");
         ModConfigs.STAT_SCREEN = require(STAT_SCREEN, "player_stats");
         ModConfigs.ARMORY = require(ARMORY, "armory");

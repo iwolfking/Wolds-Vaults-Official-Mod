@@ -14,7 +14,7 @@
         "MOD_GEAR_ATTRIBUTE_DESCRIPTIONS",
         "the_vault:execution_damage"
       ],
-      "value": "Hitting a target at or below this §bpercentage§7 of its max health kills it; bosses use half"
+      "value": "Hitting a target at or below this §bpercentage§7 of its max health kills it; bosses use 25% of it"
     },
     {
       "op": "add",
