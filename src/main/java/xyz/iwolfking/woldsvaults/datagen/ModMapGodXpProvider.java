@@ -42,6 +42,7 @@ public class ModMapGodXpProvider extends AbstractWoldsTableProvider {
         table.baseXp.put("scavenger", 2000.0D);
         table.baseXp.put("unhinged_scavenger", 2000.0D);
         table.baseXp.put("brutal_bosses", 2500.0D);
+        table.baseXp.put("boss", 2500.0D);
         table.baseXp.put("rune_boss", 3000.0D);
         table.baseXp.put("enchanted_elixir", 3000.0D);
         table.baseXp.put("hyper", 3000.0D);
@@ -50,7 +51,7 @@ public class ModMapGodXpProvider extends AbstractWoldsTableProvider {
         table.baseXp.put("scavenger_bingo", 3000.0D);
         table.baseXp.put("unhinged_scavenger_bingo", 3000.0D);
         table.baseXp.put("chaos", 4000.0D);
-        table.baseXp.put("corrupted", 4000.0D);
+        table.baseXp.put("corrupted", 6000.0D);
         table.baseXp.put("ballistic_bingo", 4000.0D);
         table.baseXp.put("zealot", 5000.0D);
 
