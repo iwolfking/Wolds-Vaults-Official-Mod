@@ -29,11 +29,17 @@ import xyz.iwolfking.woldsvaults.config.GreedRanksConfig;
 import xyz.iwolfking.woldsvaults.medallions.GreedMedallionDisplay;
 import xyz.iwolfking.woldsvaults.medallions.GreedMedallionTier;
 import xyz.iwolfking.woldsvaults.milestones.MilestoneRankLadder;
+import xyz.iwolfking.woldsvaults.milestones.MilestoneRegistry;
 import xyz.iwolfking.woldsvaults.objectives.data.EnchantedEventsRegistry;
 
+import java.util.ArrayList;
+import java.util.Arrays;
 import java.util.HashMap;
 import java.util.LinkedHashMap;
+import java.util.List;
+import java.util.Locale;
 import java.util.Map;
+import java.util.stream.Collectors;
 import xyz.iwolfking.woldsvaults.init.ModItems;
 import xyz.iwolfking.woldsvaults.init.ModBlocks;
 
@@ -1240,6 +1246,7 @@ public class ModLanguageProvider extends LanguageProvider {
 
         addMilestoneNames();
         addMilestoneDescriptions();
+        addMilestoneHints();
         addGreedScreenText();
 
         REGISTERED_LANGUAGE_KEYS.forEach(this::add);
@@ -1362,7 +1369,7 @@ public class ModLanguageProvider extends LanguageProvider {
         add("milestone.woldsvaults.alchemist.desc", "Alchemy progress, in percent");
         add("milestone.woldsvaults.vaults_hunted.desc", "Vaults completed");
         add("milestone.woldsvaults.light_the_flame.desc", "Haunted braziers lit");
-        add("milestone.woldsvaults.i_will_survive.desc", "Time survived in survival vaults, in ticks");
+        add("milestone.woldsvaults.i_will_survive.desc", "Time survived in survival vaults");
         add("milestone.woldsvaults.runic_ritual.desc", "Rune boss fights completed");
         add("milestone.woldsvaults.eternal_darkness.desc", "Obelisks activated in corrupted vaults");
         add("milestone.woldsvaults.seen_it_all.desc", "Distinct vault objectives completed");
@@ -1389,7 +1396,7 @@ public class ModLanguageProvider extends LanguageProvider {
         add("milestone.woldsvaults.tenos_right_hand.desc", "Highest Tenos alignment level reached");
         add("milestone.woldsvaults.wendarrs_timekeeper.desc", "Highest Wendarr alignment level reached");
         add("milestone.woldsvaults.explorer.desc", "Tiered vault maps completed");
-        add("milestone.woldsvaults.i_live_here_now.desc", "Time spent inside vaults, in ticks");
+        add("milestone.woldsvaults.i_live_here_now.desc", "Time spent inside vaults");
         add("milestone.woldsvaults.legendary.desc", "Omega rooms discovered");
         add("milestone.woldsvaults.challenged.desc", "Challenge rooms completed");
         add("milestone.woldsvaults.vault_of_vaults.desc", vaultOfVaultsDescription());
@@ -1422,6 +1429,53 @@ public class ModLanguageProvider extends LanguageProvider {
         add("milestone.woldsvaults.celebrations.desc", "Complete the Celebrations challenge");
     }
 
+    /** The "what counts" line a milestone's hover adds where its description leaves doubt. */
+    private void addMilestoneHints() {
+        hint("boom", "Chaos Cube, Sticky Cube, Landmine, Fireball Volley and TNT you light all count. Nova does not.");
+        hint("electric_conduit", "Lightning Strike, Ball Lightning, Charged Bolts, Smite, Blast Wave, Storm Arrow, "
+                + "called-down lightning and lightning element hits all count.");
+        hint("master_of_chains", "Kills by chained hits, such as the Chaining gear stat and Channeling tridents.");
+        hint("archmage", "Damage from abilities that use ability power, such as Nova, Smite, Fireball, Chaos Cube and Earthquake.");
+        hint("hack_n_slash", "All other damage you deal: melee, bows, thorns and abilities such as Ice Bolt.");
+        hint("flawless_victory", "Finish a vault without losing health. Blocked, dodged or absorbed hits are fine.");
+        hint("assassin_assassinator", "Greed assassins appear only in vaults run with a greed medallion.");
+        hint("diggy_diggy_jewel", "Only vault ores count, not vanilla ores.");
+        hint("dedicated_looter", dedicatedLooterHint());
+        hint("vault_of_vaults", "Chest types: wooden, gilded, ornate, living. Door types: treasure, vendoor, dungeon.");
+        hint("seen_it_all", seenItAllHint());
+        hint("bingo", "Lines in Bingo and Ballistic Bingo vaults. Everyone in the vault gets credit.");
+        hint("scavingo", "Lines in Scavenger Bingo vaults. Everyone in the vault gets credit.");
+        hint("chaos_objectives", "Tasks in Chaos vaults. Everyone in the vault gets credit.");
+        hint("hyperion", "Each hyperboss kill gives everyone in the vault the crate tiers it earns.");
+        hint("alchemist", "Each brew adds its progress in percent, for everyone in the vault.");
+        hint("challenged", "Raid, elite and other challenge rooms inside vaults, not Mr. Greedy's challenges. "
+                + "Everyone in the room gets credit.");
+        hint("fail_vaults", "Leaving early through the portal does not count.");
+        hint("vault_veteran", "Tier N needs every other milestone at tier N, or at its last tier.");
+    }
+
+    private void hint(String milestone, String text) {
+        add("milestone.woldsvaults." + milestone + ".hint", text);
+    }
+
+    /** Dedicated Looter's quota and chest order, quoted from the milestone table. */
+    private static String dedicatedLooterHint() {
+        GreedMilestonesConfig.DedicatedLooterEntry entry = ModGreedMilestonesProvider.milestones().dedicatedLooter;
+        String order = String.join(", ", entry.chestOrder.stream().map(name -> name.toLowerCase(Locale.ROOT)).toList());
+        return "In one vault, loot " + compact(entry.perChestType) + " chests of each type in this order: " + order
+                + ". Chests out of turn do not count.";
+    }
+
+    /** The objectives Seen It All asks for, named from the set the milestone checks. */
+    private static String seenItAllHint() {
+        List<String> names = new ArrayList<>();
+        for (String key : MilestoneRegistry.SEEN_IT_ALL_TYPES) {
+            names.add(Arrays.stream(key.split("_")).map(word -> Character.toUpperCase(word.charAt(0)) + word.substring(1))
+                    .collect(Collectors.joining(" ")));
+        }
+        return "Complete one vault of each: " + String.join(", ", names) + ".";
+    }
+
     /** Every label, tooltip, rank name and rank-up unlock line on the greed screens. */
     private void addGreedScreenText() {
         add("screen.woldsvaults.greed.title", "Greed");
@@ -1432,7 +1486,36 @@ public class ModLanguageProvider extends LanguageProvider {
         add("screen.woldsvaults.greed.tab.vault", "Vault");
         add("screen.woldsvaults.greed.tab.misc", "Misc");
         add("screen.woldsvaults.greed.tab.challenge", "Challenge");
-        add("screen.woldsvaults.greed.gain_on_rank_up", "Gain on rank up");
+        add("screen.woldsvaults.greed.tab.ranks", "Ranks");
+        add("screen.woldsvaults.greed.tab.main.tooltip", "Your rank and your next rank-up.");
+        add("screen.woldsvaults.greed.tab.ranks.tooltip", "Every greed rank and what it unlocks.");
+        add("screen.woldsvaults.greed.tab.offense.tooltip", "Milestones for kills and damage in vaults.");
+        add("screen.woldsvaults.greed.tab.loot.tooltip", "Milestones for chests, rooms and ores in vaults.");
+        add("screen.woldsvaults.greed.tab.vault.tooltip", "Milestones for vault objectives.");
+        add("screen.woldsvaults.greed.tab.misc.tooltip", "Milestones for gods, maps, crafting and more.");
+        add("screen.woldsvaults.greed.tab.challenge.tooltip", "Milestones for Mr. Greedy's challenges.");
+        add("screen.woldsvaults.greed.milestone_pay.tooltip", "Each milestone tier pays reputation once. Collect it from Mr. Greedy.");
+        add("screen.woldsvaults.greed.next_rank", "Next rank: %1$s");
+        add("screen.woldsvaults.greed.next_rank.tooltip", "The Ranks tab lists every rank.");
+        add("screen.woldsvaults.greed.rank.tooltip", "Your greed rank. Fill the bar with reputation, then pass a trial to rank up.");
+        add("screen.woldsvaults.greed.rep_bar.tooltip", "Reputation toward %1$s.");
+        add("screen.woldsvaults.greed.trial.god_gate", "Needs level %1$s with any god.");
+        add("screen.woldsvaults.greed.active_god.tooltip", "Set by the god charm you wear.");
+        add("screen.woldsvaults.greed.ranks.your_rank", "Your rank");
+        add("screen.woldsvaults.greed.ranks.next", "Next");
+        add("screen.woldsvaults.greed.ranks.next_rank", "Next rank");
+        add("screen.woldsvaults.greed.ranks.unlocked", "Unlocked");
+        add("screen.woldsvaults.greed.ranks.cost", "Costs %1$s reputation");
+        add("screen.woldsvaults.greed.ranks.trial", "Trial: %1$s");
+        add("screen.woldsvaults.greed.ranks.trial.vessel", "a fight with the Vessel");
+        add("screen.woldsvaults.greed.ranks.trial.hyper", "a toned-down Hyper Vault");
+        add("screen.woldsvaults.greed.ranks.medallion", "Lets you apply %1$s greed medallions");
+        for (String band : MilestoneRankLadder.BAND_NAMES) {
+            add("screen.woldsvaults.greed.band." + band, Character.toUpperCase(band.charAt(0)) + band.substring(1));
+        }
+        add("screen.woldsvaults.greed.trader.tab.shop", "Shop");
+        add("screen.woldsvaults.greed.trader.tab.challenges", "Challenges");
+        add("screen.woldsvaults.greed.trader.tab.milestones", "Ranks and Milestones");
         add("screen.woldsvaults.greed.pinned_task", "Pinned milestones");
         add("screen.woldsvaults.greed.pinned_task.empty", "Nothing pinned. Pin milestones from any tab to track them here.");
         add("screen.woldsvaults.greed.take_trial", "Take Trial");
@@ -1482,6 +1565,13 @@ public class ModLanguageProvider extends LanguageProvider {
         add("screen.woldsvaults.greed.row.tier", "Tier %1$s");
         add("screen.woldsvaults.greed.row.tier_of", "Tier %1$s of %2$s");
         add("screen.woldsvaults.greed.row.claim_amount", "Claim +%1$s");
+        add("screen.woldsvaults.greed.row.tiers", "Tiers: ");
+        add("screen.woldsvaults.greed.row.reputation", "Reputation: ");
+        add("screen.woldsvaults.greed.row.reward", "Reward: %1$s reputation");
+        add("screen.woldsvaults.greed.row.challenge_hint", "Take it from Mr. Greedy's Challenges tab, %1$s and up. "
+                + "Only a completed run counts, for the vault owner.");
+        add("screen.woldsvaults.greed.row.challenge_hint.any", "Take it from Mr. Greedy's Challenges tab. "
+                + "Only a completed run counts, for the vault owner.");
         add("screen.woldsvaults.greed.ledger.milestone", "Milestone");
         add("screen.woldsvaults.greed.ledger.tier", "Tier");
         add("screen.woldsvaults.greed.ledger.progress", "Progress");

@@ -3,6 +3,7 @@ package xyz.iwolfking.woldsvaults.mixins.vaulthunters.custom;
 import iskallia.vault.client.gui.framework.ScreenTextures;
 import iskallia.vault.client.gui.framework.element.TabElement;
 import iskallia.vault.client.gui.framework.element.TextureAtlasElement;
+import iskallia.vault.client.gui.framework.render.Tooltips;
 import iskallia.vault.client.gui.framework.render.spi.IElementRenderer;
 import iskallia.vault.client.gui.framework.render.spi.ITooltipRendererFactory;
 import iskallia.vault.client.gui.framework.screen.AbstractElementContainerScreen;
@@ -17,6 +18,7 @@ import org.spongepowered.asm.mixin.Shadow;
 import org.spongepowered.asm.mixin.injection.At;
 import org.spongepowered.asm.mixin.injection.Inject;
 import org.spongepowered.asm.mixin.injection.callback.CallbackInfo;
+import xyz.iwolfking.woldsvaults.client.screens.greed.GreedTheme;
 import xyz.iwolfking.woldsvaults.client.screens.greed.GreedTraderAchievementsScreen;
 
 @Mixin(value = GreedTraderScreen.class, remap = false)
@@ -44,6 +46,7 @@ public abstract class MixinGreedTraderScreenAchievements extends AbstractElement
                         this.openAchievements();
                     }
                 });
+        tab.tooltip(Tooltips.single(() -> GreedTheme.lang("trader.tab.milestones")));
         this.addElement(tab.layout(this.translateWorldSpatial()));
     }
 

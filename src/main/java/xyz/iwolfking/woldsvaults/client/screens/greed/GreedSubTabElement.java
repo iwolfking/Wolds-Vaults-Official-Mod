@@ -5,6 +5,7 @@ import iskallia.vault.client.gui.framework.element.ContainerElement;
 import iskallia.vault.client.gui.framework.element.LabelElement;
 import iskallia.vault.client.gui.framework.element.spi.AbstractSpatialElement;
 import iskallia.vault.client.gui.framework.element.spi.IRenderedElement;
+import iskallia.vault.client.gui.framework.render.Tooltips;
 import iskallia.vault.client.gui.framework.render.spi.IElementRenderer;
 import iskallia.vault.client.gui.framework.spatial.Spatials;
 import iskallia.vault.client.gui.framework.spatial.spi.ISize;
@@ -47,6 +48,7 @@ public class GreedSubTabElement extends ContainerElement<GreedSubTabElement> {
                 (ISize) Spatials.size(spatial.width(), 9),
                 tab.getTitle().copy().setStyle(Style.EMPTY.withColor(selected ? GreedTheme.GOLD : TEXT)),
                 LabelTextStyle.defaultStyle().center()));
+        this.tooltip(Tooltips.multi(tab::getTooltip));
     }
 
     @Override

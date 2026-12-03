@@ -63,7 +63,7 @@ public final class GreedMetrics {
     }
 
     public static GreedMetrics compact() {
-        return new GreedMetrics(7, 18, 14, 4, 34, 13, 24, 44, 331,
+        return new GreedMetrics(7, 18, 14, 4, 34, 13, 24, 46, 331,
                 40, 3, 66, 2, 30, 10, 15, 26, 11, 4, 15, 28, 8, 14);
     }
 
