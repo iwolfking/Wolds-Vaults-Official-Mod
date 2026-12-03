@@ -24,8 +24,9 @@ import net.minecraft.util.Mth;
 import net.minecraft.world.entity.player.Inventory;
 import net.minecraft.world.inventory.Slot;
 import net.minecraft.world.item.ItemStack;
+import xyz.iwolfking.woldsvaults.api.client.ui.WoldForgeRecipeGrid;
 
-public class WeavingStationScreen extends AbstractContainerScreen<WeavingStationContainer> implements WeavingRecipeGrid.Host {
+public class WeavingStationScreen extends AbstractContainerScreen<WeavingStationContainer> implements WoldForgeRecipeGrid.Host {
     private static final int GUI_WIDTH = 176;
     private static final int GUI_HEIGHT = 173;
     private static final int LABEL_INK = 4210752;
@@ -34,7 +35,7 @@ public class WeavingStationScreen extends AbstractContainerScreen<WeavingStation
     private final OptionsCanvas canvas = new OptionsCanvas();
     private final OptionsInput input = new OptionsInput();
     private final OptionsWidgets widgets = new OptionsWidgets(this.canvas, this.input);
-    private final WeavingRecipeGrid recipeGrid = new WeavingRecipeGrid(this.canvas, this.input, this.widgets);
+    private final WoldForgeRecipeGrid recipeGrid = new WoldForgeRecipeGrid(this.canvas, this.input, this.widgets);
 
     @Nullable
     private VaultForgeRecipe selectedRecipe;
@@ -103,7 +104,7 @@ public class WeavingStationScreen extends AbstractContainerScreen<WeavingStation
             );
         }
 
-        List<VaultForgeRecipe> recipes = WeavingRecipeGrid.loadRecipes(this.menu);
+        List<VaultForgeRecipe> recipes = WoldForgeRecipeGrid.loadRecipes(this.menu);
         this.recipeGrid.draw(this, this.leftPos + 8.0F, this.topPos + 66.0F, 160.0F, 78.0F, recipes, this.selectedRecipe);
 
         boolean canCraftSelected = this.selectedRecipe != null && this.canCraft(this.selectedRecipe);

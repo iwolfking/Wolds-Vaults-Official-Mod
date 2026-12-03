@@ -6,6 +6,7 @@ import xyz.iwolfking.woldsvaults.config.*;
 import xyz.iwolfking.woldsvaults.config.lib.GenericLootableConfig;
 import xyz.iwolfking.woldsvaults.config.lib.GenericShopPedestalConfig;
 import xyz.iwolfking.woldsvaults.config.recipes.augment.AugmentRecipesConfig;
+import xyz.iwolfking.woldsvaults.config.recipes.forge.MythicRecipesConfig;
 import xyz.iwolfking.woldsvaults.config.recipes.mod_box.ModBoxRecipesConfig;
 import xyz.iwolfking.woldsvaults.config.recipes.weaving.WeavingRecipesConfig;
 import xyz.iwolfking.woldsvaults.objectives.SurvivalObjective;
@@ -34,6 +35,7 @@ public class ModConfigs {
     public static AugmentRecipesConfig AUGMENT_RECIPES;
     public static ModBoxRecipesConfig MOD_BOX_RECIPES_CONFIG;
     public static WeavingRecipesConfig WEAVING_RECIPES_CONFIG;
+    public static MythicRecipesConfig MYTHIC_RECIPES_CONFIG;
 
     public static CustomVaultRecyclerConfig CUSTOM_RECYCLER_CONFIG;
 
@@ -101,5 +103,6 @@ public class ModConfigs {
         IMPLICIT_DECK_MODIFIERS = new ImplicitDeckModifiersConfig().readConfig();
         THEME_MODIFIERS = new ThemeModifiersConfig().readConfig();
         THEME_PALETTE_REGISTRY = new ThemePaletteRegistryConfig().readConfig();
+        MYTHIC_RECIPES_CONFIG = new MythicRecipesConfig().readConfig();
     }
 }

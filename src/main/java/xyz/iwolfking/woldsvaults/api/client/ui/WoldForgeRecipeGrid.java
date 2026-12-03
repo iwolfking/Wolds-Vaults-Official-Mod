@@ -1,4 +1,4 @@
-package xyz.iwolfking.woldsvaults.blocks.containers.weaving;
+package xyz.iwolfking.woldsvaults.api.client.ui;
 
 import iskallia.vault.client.data.ClientForgeRecipesData;
 import iskallia.vault.client.gui.framework.ScreenTextures;
@@ -13,8 +13,9 @@ import java.util.List;
 import java.util.Map;
 import javax.annotation.Nullable;
 import net.minecraft.world.item.ItemStack;
+import xyz.iwolfking.woldsvaults.blocks.containers.weaving.WeavingStationContainer;
 
-public final class WeavingRecipeGrid {
+public final class WoldForgeRecipeGrid {
     private static final String AREA_ID = "weaving:recipes";
     private static final String SCROLLBAR_ID = "weaving:recipes:scrollbar";
     private static final String ITEM_PREFIX = "weaving:recipe:";
@@ -27,7 +28,7 @@ public final class WeavingRecipeGrid {
     private final OptionsScroll scroll = new OptionsScroll();
     private final Map<VaultForgeRecipe, ItemStack> icons = new HashMap<>();
 
-    public WeavingRecipeGrid(OptionsCanvas canvas, OptionsInput input, OptionsWidgets widgets) {
+    public WoldForgeRecipeGrid(OptionsCanvas canvas, OptionsInput input, OptionsWidgets widgets) {
         this.canvas = canvas;
         this.input = input;
         this.widgets = widgets;
@@ -102,7 +103,7 @@ public final class WeavingRecipeGrid {
         host.tooltip(hit, recipe, canCraft);
     }
 
-    static List<VaultForgeRecipe> loadRecipes(WeavingStationContainer menu) {
+    public static List<VaultForgeRecipe> loadRecipes(WeavingStationContainer menu) {
         if (menu.getTile() == null) {
             return List.of();
         }
