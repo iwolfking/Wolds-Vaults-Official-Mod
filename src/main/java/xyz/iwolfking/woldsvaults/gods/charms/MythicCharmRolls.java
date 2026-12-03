@@ -201,7 +201,7 @@ public final class MythicCharmRolls {
             case WENDARR -> List.of(
                     talentLevel("Quickening", 1.0F / 25.0F, "wendarr_talent"),
                     talentLevel("Ethereal", 1.0F / 25.0F, "wendarr_talent"),
-                    pct(xyz.iwolfking.woldsvaults.init.ModGearAttributes.TEMPORAL_SHARD_DURATION, 0.00025F, 0.0005F, 0.00005F),
+                    pct(xyz.iwolfking.woldsvaults.init.ModGearAttributes.TEMPORAL_SHARD_DURATION, 0.001F, 0.002F, 0.0002F),
                     level(xyz.iwolfking.woldsvaults.init.ModGearAttributes.ADDITIONAL_STACKING_STACKS, 1.0F / 15.0F),
                     pct(ModGearAttributes.FRUIT_EFFECTIVENESS, 0.0025F, 0.005F, 0.0025F));
             case TENOS -> List.of(
