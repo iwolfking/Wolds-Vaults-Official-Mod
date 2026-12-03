@@ -58,6 +58,8 @@ public class WoldConstants {
     public static final int ANCIENT_COLOR = 16746803;
     public static final ResourceLocation OMEGA_ROOMS_POOL = VaultMod.id("vault/rooms/omega_rooms");
 
+    /** Blocks from its owner at which an idle necromancy minion stops walking to them. */
+    public static final double MINION_FOLLOW_STOP_DISTANCE = 2.0;
     public static final double HEALTH_REDUCTION_DEFAULT_MULT = 1.0849795594911;
     public static final double HEALTH_REDUCTION_DEFAULT_MULT_SCALING = 0.827;
     public static final double EXTENDED_MODIFIER_TICKS = 2400.0D;

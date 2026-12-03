@@ -32,6 +32,7 @@ import xyz.iwolfking.woldsvaults.config.MultiCellRoomsConfig;
 import xyz.iwolfking.woldsvaults.config.ObjectiveDifficultyConfig;
 import xyz.iwolfking.woldsvaults.config.StatScreenConfig;
 import xyz.iwolfking.woldsvaults.config.ThemeDropsConfig;
+import xyz.iwolfking.woldsvaults.config.VoidLiquidConfig;
 import xyz.iwolfking.woldsvaults.config.WoldsTable;
 import xyz.iwolfking.woldsvaults.config.gods.GodLevelsConfig;
 import xyz.iwolfking.woldsvaults.config.gods.GodNodeEffectsConfig;
@@ -89,6 +90,7 @@ public final class WoldsTables {
     public static final WoldsTableLoader<ArmoryConfig> ARMORY = new WoldsTableLoader<>(new ArmoryConfig(), "armory");
     public static final WoldsTableLoader<ThemeDropsConfig> THEME_DROPS = new WoldsTableLoader<>(new ThemeDropsConfig(), "loot/theme_drops");
     public static final WoldsTableLoader<StatScreenConfig> STAT_SCREEN = new WoldsTableLoader<>(new StatScreenConfig(), "gui/stat_screen");
+    public static final WoldsTableLoader<VoidLiquidConfig> VOID_LIQUID = new WoldsTableLoader<>(new VoidLiquidConfig(), "hazards");
 
     private WoldsTables() {
     }
@@ -124,6 +126,7 @@ public final class WoldsTables {
         LoaderRegistry.addConfigProcessor(REGENERATION);
         LoaderRegistry.addConfigProcessor(STAT_SCREEN);
         LoaderRegistry.addConfigProcessor(ARMORY);
+        LoaderRegistry.addConfigProcessor(VOID_LIQUID);
     }
 
     /** Installs the tables after the loaders have run; lowest priority so every loader has gathered first. */
@@ -161,6 +164,7 @@ public final class WoldsTables {
         ModConfigs.SPELLCRAFT = require(SPELLCRAFT, "spellcraft");
         ModConfigs.STAT_SCREEN = require(STAT_SCREEN, "player_stats");
         ModConfigs.ARMORY = require(ARMORY, "armory");
+        ModConfigs.VOID_LIQUID = require(VOID_LIQUID, "void_liquid");
         WoldLogger.info("Installed the generated Wold's Vaults tables");
     }
 

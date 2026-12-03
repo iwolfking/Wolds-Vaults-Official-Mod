@@ -1089,6 +1089,7 @@ public class ModLanguageProvider extends LanguageProvider {
         add("key.the_vault.quickselect.stirrings_of_power", "Select and use ability: Stirrings of Power");
         add("key.the_vault.quickselect.life_block", "Select and use ability: Life Block");
         add("key.the_vault.quickselect.ultimate_shield", "Select and use ability: Ultimate Shield");
+        add("message.the_vault.cant_open_card_deck", "You can't edit the card deck in a Vault!");
         add("woldsvaults.subtitle.saferspaces_proc", "Safer Spaces activated!");
         add("the_vault.gear_modification.tab.mythical", "Mythical");
         add("item.woldsvaults.pogominium_ingot", "POG-ominium Ingot");

@@ -105,6 +105,7 @@ public class ModConfigs {
     public static GreedVaultStagesConfig GREED_VAULT_STAGES;
     public static StatScreenConfig STAT_SCREEN;
     public static ArmoryConfig ARMORY;
+    public static VoidLiquidConfig VOID_LIQUID;
 
     public static final Map<VaultGod, GodTreeConfig> GOD_TREES = new EnumMap<>(VaultGod.class);
     public static final Map<VaultGod, GodTreeGuiStylesConfig> GOD_TREE_GUI_STYLES = new EnumMap<>(VaultGod.class);
