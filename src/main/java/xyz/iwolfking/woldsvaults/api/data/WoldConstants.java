@@ -45,6 +45,8 @@ public class WoldConstants {
     public static final float DODGE_PERCENT_CAP = 0.75F;
     public static final float RESISTANCE_HARD_CAP = 0.95F;
     public static final int REGENERATION_EVERY_TICK_AMPLIFIER = 5;
+    /** The highest Fortune level that counts without Drillmaster, for block drops and entity lookups alike. */
+    public static final int BASE_FORTUNE_CAP = 5;
 
     //Constant Strings
     public static final String TRASH_SLOT_RESEARCH = "Trash Slot";
