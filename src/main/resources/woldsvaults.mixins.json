@@ -605,6 +605,7 @@
     "vaulthunters.fixes.MixinMonolithRenderer",
     "vaulthunters.fixes.MixinMultiJumpTrinket",
     "vaulthunters.fixes.MixinNecromancySkeletonEntity",
+    "vaulthunters.fixes.MixinNecromancyMinionTargeting",
     "vaulthunters.fixes.MixinObeliskObjectiveWaveSync",
     "vaulthunters.fixes.MixinOversizedSlotContainer",
     "vaulthunters.fixes.MixinPrestigePowerLevelMessage",
