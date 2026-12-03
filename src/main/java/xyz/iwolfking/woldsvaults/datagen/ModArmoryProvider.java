@@ -25,6 +25,7 @@ public class ModArmoryProvider extends AbstractWoldsTableProvider {
     /** The armory table. */
     public static ArmoryConfig armory() {
         ArmoryConfig table = new ArmoryConfig();
+        table.loadNeedsUpgrades = false;
         table.contentsLimitKb = 128;
         table.linkedItems = List.of(
                 new LinkedItem("sophisticatedbackpacks", "contentsUuid", Store.BACKPACK),

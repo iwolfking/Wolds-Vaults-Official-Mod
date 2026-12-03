@@ -8,12 +8,14 @@ import net.minecraft.world.item.ItemStack;
 import net.minecraft.world.level.block.entity.BlockEntity;
 import net.minecraft.world.level.block.state.BlockState;
 import net.minecraftforge.items.ItemStackHandler;
+import xyz.iwolfking.woldsvaults.api.core.WoldLogger;
 import xyz.iwolfking.woldsvaults.armory.ArmoryPage;
 
 import java.util.ArrayList;
 import java.util.List;
 import xyz.iwolfking.woldsvaults.init.ModItems;
 import xyz.iwolfking.woldsvaults.init.ModBlocks;
+import xyz.iwolfking.woldsvaults.init.ModConfigs;
 
 /**
  * The armory's storage: 8 build pages, the shared 128-slot excess and the two upgrade slots. Nothing is sent in
@@ -72,12 +74,23 @@ public class ArmoryBlockEntity extends BlockEntity {
         return this.upgrades;
     }
 
-    public boolean hasSkillsUpgrade() {
-        return this.isCreative() || !this.upgrades.getStackInSlot(SKILLS_UPGRADE_SLOT).isEmpty();
+    /** Whether Load sets abilities, talents and expertises: always, unless the armory table requires the Skills upgrade. */
+    public boolean loadsSkills() {
+        return this.isCreative() || !upgradesRequired() || !this.upgrades.getStackInSlot(SKILLS_UPGRADE_SLOT).isEmpty();
     }
 
-    public boolean hasGodsUpgrade() {
-        return this.isCreative() || !this.upgrades.getStackInSlot(GODS_UPGRADE_SLOT).isEmpty();
+    /** Whether Load sets god stars: always, unless the armory table requires the Gods upgrade. */
+    public boolean loadsGods() {
+        return this.isCreative() || !upgradesRequired() || !this.upgrades.getStackInSlot(GODS_UPGRADE_SLOT).isEmpty();
+    }
+
+    /** Whether a normal armory needs its upgrades to load trees, from the installed armory table. */
+    public static boolean upgradesRequired() {
+        if (ModConfigs.ARMORY == null) {
+            WoldLogger.errorOnce("armory-table-upgrades", "Armory: the armory table is not installed; Load sets trees without upgrades");
+            return false;
+        }
+        return ModConfigs.ARMORY.loadNeedsUpgrades;
     }
 
     /** Everything a broken armory spills: stored page items (normal armory only), excess and upgrades. */

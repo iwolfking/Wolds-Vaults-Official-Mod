@@ -273,7 +273,7 @@ public final class ArmoryService {
         if (plan.trees != null) {
             TreePlanner.Plan trees = plan.trees;
             if (plan.raise != null) {
-                trees = TreePlanner.plan(player, page.build(), armory.hasSkillsUpgrade(), armory.hasGodsUpgrade(),
+                trees = TreePlanner.plan(player, page.build(), armory.loadsSkills(), armory.loadsGods(),
                         TreePlanner.Budget.of(player));
                 if (!trees.ok()) {
                     WoldLogger.error("Armory: after the creative raises {}'s trees still do not fit: {}",
@@ -360,8 +360,8 @@ public final class ArmoryService {
         }
         SavedBuild build = page.build();
         if (build != null) {
-            boolean skills = armory.hasSkillsUpgrade();
-            boolean gods = armory.hasGodsUpgrade();
+            boolean skills = armory.loadsSkills();
+            boolean gods = armory.loadsGods();
             if (!skills) {
                 plan.notes.add("Skills: off (no skills upgrade)");
             }
