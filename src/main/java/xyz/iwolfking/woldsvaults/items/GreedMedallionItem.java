@@ -92,6 +92,7 @@ public class GreedMedallionItem extends Item {
         tooltip.add(new TextComponent(GreedMedallionDisplay.getParadigmLine(tier)).withStyle(ChatFormatting.DARK_PURPLE));
         tooltip.add(new TextComponent("Requires greed rank " + GreedMedallionDisplay.getDisplayName(tier) + " to apply")
                 .withStyle(ChatFormatting.DARK_GRAY));
+        tooltip.add(new TextComponent("Not used up: it stays in the crystal workbench").withStyle(ChatFormatting.DARK_GRAY));
     }
 
     private static void addLine(List<Component> tooltip, String text, ChatFormatting color) {
