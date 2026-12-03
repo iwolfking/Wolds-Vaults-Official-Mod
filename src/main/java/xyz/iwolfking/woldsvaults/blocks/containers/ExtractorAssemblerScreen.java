@@ -34,6 +34,9 @@ import xyz.iwolfking.woldsvaults.extraction.parts.PartData;
 import xyz.iwolfking.woldsvaults.items.ExtractorBlueprintItem;
 import xyz.iwolfking.woldsvaults.items.ExtractorItem;
 import xyz.iwolfking.woldsvaults.items.ExtractorPartItem;
+import xyz.iwolfking.woldsvaults.api.core.WoldLogger;
+import xyz.iwolfking.woldsvaults.medallions.GreedMedallionDisplay;
+import xyz.iwolfking.woldsvaults.medallions.GreedMedallionTier;
 
 import javax.annotation.Nullable;
 import java.util.ArrayList;
@@ -600,7 +603,7 @@ public class ExtractorAssemblerScreen extends AbstractContainerScreen<ExtractorA
         ExtractorJobPreview.Result job = this.jobPreview;
         int labelColor = ExtractorTooltips.SLOT_COLOR | 0xFF000000;
         this.drawFit(pose, "Job", labelX, y + 2, 28, scale, labelColor, false);
-        String rank = job.job.minRank > 0 ? " · Rank " + job.job.minRank + " Req." : "";
+        String rank = job.job.minRank > 0 ? " · " + rankName(job.job.minRank) + " Rank Req." : "";
         this.drawFit(pose, ExtractorTooltips.titleCase(job.jobId) + " · " + ExtractorTooltips.drillClassName(job.drillClass) + " Drill · " + job.job.minPower + " Power Req." + rank,
                 valueX, y + 2, room, scale, 0xFFFFFFFF, false);
         this.drawFit(pose, "Time", labelX, y + 11, 28, scale, labelColor, false);
@@ -881,6 +884,14 @@ public class ExtractorAssemblerScreen extends AbstractContainerScreen<ExtractorA
     @Override
     protected boolean hasClickedOutside(double mouseX, double mouseY, int guiLeft, int guiTop, int mouseButton) {
         return false;
+    }
+
+    /** The greed rank name players see for a rank index, such as {@code Looter 1} for 4. */
+    private static String rankName(int rankIndex) {
+        return GreedMedallionTier.byRankIndex(rankIndex).map(GreedMedallionDisplay::getDisplayName).orElseGet(() -> {
+            WoldLogger.errorOnce("extractor_job_rank_" + rankIndex, "Extractor job rank requirement {} names no greed rank; showing the number.", rankIndex);
+            return "Rank " + rankIndex;
+        });
     }
 
     /** Draws consecutive coloured runs as one line, shrinking them together so the whole line fits {@code maxWidth}. */
