@@ -1354,6 +1354,8 @@
   "objective.woldsvaults.unhinged_scavenger": "Unhinged Scavenger Hunt",
   "objective.woldsvaults.unhinged_scavenger_bingo": "Unhinged Collector",
   "objective.woldsvaults.zealot": "Zealot",
+  "options.woldsvaults.shadered_effects": "Shadered Block Effects",
+  "options.woldsvaults.shadered_effects.tooltip": "When disabled, sky blocks, god blocks, mirrors and other Shadered blocks show a plain texture instead of their animated effects. Can raise FPS a lot near these blocks.",
   "pentacle.occultism.god_alignment": "Quaddeus Alignment",
   "pentacle.occultism.idona": "Idona's Battlefield",
   "pentacle.occultism.tenos": "Tenos' Library",
