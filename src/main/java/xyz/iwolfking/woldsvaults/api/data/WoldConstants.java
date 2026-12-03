@@ -43,6 +43,7 @@ public class WoldConstants {
     //Caps
     public static final float DODGE_PERCENT_CAP = 0.75F;
     public static final float RESISTANCE_HARD_CAP = 0.95F;
+    public static final int REGENERATION_EVERY_TICK_AMPLIFIER = 5;
 
     //Constant Strings
     public static final String TRASH_SLOT_RESEARCH = "Trash Slot";

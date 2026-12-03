@@ -31,6 +31,7 @@ import xyz.iwolfking.woldsvaults.config.ObjectiveDifficultyConfig;
 import xyz.iwolfking.woldsvaults.config.ArmoryConfig;
 import xyz.iwolfking.woldsvaults.config.SpellHasteConfig;
 import xyz.iwolfking.woldsvaults.config.HealthDamageBudgetConfig;
+import xyz.iwolfking.woldsvaults.config.RegenerationConfig;
 
 public class ModConfigs {
     public static GenericLootableConfig GEM_BOX;
@@ -66,6 +67,7 @@ public class ModConfigs {
     public static SpellcraftConfig SPELLCRAFT;
     public static SpellHasteConfig SPELL_HASTE;
     public static HealthDamageBudgetConfig HEALTH_DAMAGE_BUDGET;
+    public static RegenerationConfig REGENERATION;
 
     public static AugmentRecipesConfig AUGMENT_RECIPES;
     public static ModBoxRecipesConfig MOD_BOX_RECIPES_CONFIG;
