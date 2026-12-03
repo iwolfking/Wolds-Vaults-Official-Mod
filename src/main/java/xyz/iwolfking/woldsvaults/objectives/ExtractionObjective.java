@@ -321,7 +321,7 @@ public class ExtractionObjective extends Objective {
 
     /**
      * Seeds the site layout from the vault seed: multi-cell site rooms whose footprint fits the layout, centred on the
-     * 4-9 room ring around the start, with pairwise room separation of at least the configured minimum and never
+     * configured room ring around the start, with pairwise room separation of at least the configured minimum and never
      * overlapping, each with a distinct god colour. Falls back (with an error log) to relaxed rings if the rolled layout
      * cannot satisfy the ring.
      */

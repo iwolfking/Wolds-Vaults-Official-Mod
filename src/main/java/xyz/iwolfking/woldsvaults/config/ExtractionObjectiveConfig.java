@@ -208,8 +208,8 @@ public class ExtractionObjectiveConfig extends Config implements WoldsTable {
         }
         RotationEntry rotation = waves.rotation;
         if (rotation == null || rotation.extraLaneAtPower == null || rotation.rerollTicks <= 0 || rotation.baseLanes <= 0 || rotation.targetsSolo <= 0
-                || rotation.lanesPerExtraPlayer < 0 || rotation.targetsPerExtraPlayer < 0) {
-            return "WAVES rotation is missing, or has a non-positive reroll time, lane count or solo target count, or a negative per-player step";
+                || rotation.lanesPerExtraPlayer < 0 || rotation.targetsPerExtraPlayer < 0 || rotation.pauseTicks < 0) {
+            return "WAVES rotation is missing, or has a non-positive reroll time, lane count or solo target count, or a negative per-player step or pause";
         }
         if (waves.waveSpeedMultiplier <= 0.0F) {
             return "WAVES waveSpeedMultiplier is not positive";
@@ -593,10 +593,12 @@ public class ExtractionObjectiveConfig extends Config implements WoldsTable {
      * {@code targetsPerExtraPlayer} per extra player, and deals {@code baseLanes} caves to them round-robin, one more for
      * each {@code extraLaneAtPower} entry the main rig's power reaches and {@code lanesPerExtraPlayer} per extra player.
      * A lane uses only a cave whose home is its rig. Players count when inside the site room as
-     * the job starts.
+     * the job starts. After each {@code rerollTicks} of spawning the room spawns nothing for {@code pauseTicks}, its
+     * wave clocks held, before the lanes reroll.
      */
     public static class RotationEntry {
         @Expose public int rerollTicks;
+        @Expose public int pauseTicks;
         @Expose public int baseLanes;
         @Expose public List<Integer> extraLaneAtPower = new ArrayList<>();
         @Expose public int lanesPerExtraPlayer;
@@ -673,8 +675,8 @@ public class ExtractionObjectiveConfig extends Config implements WoldsTable {
 
     /**
      * Thumpers, the two secondary rigs of a site room. Their pools are fractions of the keyed extractor's stats, taken
-     * when placed. Every mob and ram hit on a thumper is multiplied by {@code damageTakenMultiplier} after every other
-     * reduction. Each wrecked thumper cuts the main rig's progress rate by {@code progressLossPerThumper} and charges
+     * when placed. The share of a mob or ram hit that reaches a thumper's hull is multiplied by
+     * {@code damageTakenMultiplier} before armor; its shield takes the hit in full. Each wrecked thumper cuts the main rig's progress rate by {@code progressLossPerThumper} and charges
      * {@code destructionPenaltyFraction} of the main rig's own destruction durability loss.
      */
     public static class ThumperEntry {

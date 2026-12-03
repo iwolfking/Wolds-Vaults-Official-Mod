@@ -49,8 +49,8 @@ public class ModExtractionObjectiveProvider extends AbstractWoldsTableProvider {
         table.CELLS = cells();
         table.SITES = new ExtractionObjectiveConfig.SitesEntry();
         table.SITES.count = 3;
-        table.SITES.ringMinRooms = 4;
-        table.SITES.ringMaxRooms = 9;
+        table.SITES.ringMinRooms = 2;
+        table.SITES.ringMaxRooms = 6;
         table.SITES.minSeparationRooms = 3;
         table.GREED_INFUSER = greedInfuser();
         table.FLUID_PAYOUT = new ExtractionObjectiveConfig.FluidPayoutEntry();
@@ -228,6 +228,7 @@ public class ModExtractionObjectiveProvider extends AbstractWoldsTableProvider {
 
         waves.rotation = new ExtractionObjectiveConfig.RotationEntry();
         waves.rotation.rerollTicks = 900;
+        waves.rotation.pauseTicks = 100;
         waves.rotation.baseLanes = 3;
         waves.rotation.extraLaneAtPower = new ArrayList<>(List.of(200, 400));
         waves.rotation.lanesPerExtraPlayer = 1;
