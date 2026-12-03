@@ -56,8 +56,20 @@ public final class GodAltarXpHandler {
 
     /** As above, with {@code baseMultiplier} scaling the configured base before the repeat multiplier. */
     public static long altarXpFor(int lifetimeCompletions, double baseMultiplier) {
-        return Math.round(GodLevels.baseAltarXp() * baseMultiplier
-                * Math.cbrt((10.0D + lifetimeCompletions) / 10.0D));
+        return Math.round(GodLevels.baseAltarXp() * baseMultiplier * altarRepeatMultiplier(lifetimeCompletions));
+    }
+
+    /**
+     * The repeat multiplier every altar pays after {@code lifetimeCompletions} altars across all four gods:
+     * {@code cbrt((s + n) / s)} with s the god levels table's altar repeat scale; 1 when the table is not installed.
+     */
+    public static double altarRepeatMultiplier(int lifetimeCompletions) {
+        double scale = GodLevels.altarRepeatScale();
+        if (scale <= 0.0D) {
+            WoldLogger.errorOnce("altar_repeat_scale", "God levels table has no altar repeat scale; altars pay no repeat bonus.");
+            return 1.0D;
+        }
+        return Math.cbrt((scale + Math.max(lifetimeCompletions, 0)) / scale);
     }
 
     /** The product of every God's Disciple altar multiplier the player owns; 1 when they own none. */
