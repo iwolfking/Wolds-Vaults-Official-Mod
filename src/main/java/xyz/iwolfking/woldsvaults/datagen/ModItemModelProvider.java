@@ -22,9 +22,11 @@ import xyz.iwolfking.woldsvaults.init.ModCompressibleBlocks;
 import xyz.iwolfking.woldsvaults.init.ModItems;
 import xyz.iwolfking.woldsvaults.integration.arsnouveau.init.ArsSpawnEggItems;
 import xyz.iwolfking.woldsvaults.integration.occultism.init.ModRitualDummyItems;
+import xyz.iwolfking.woldsvaults.items.ToolModifierNullifyingItem;
 
 import javax.annotation.Nullable;
 import java.lang.reflect.Field;
+import java.util.List;
 
 
 public class ModItemModelProvider extends ItemModelProvider {
@@ -80,7 +82,6 @@ public class ModItemModelProvider extends ItemModelProvider {
         simpleItem(ModItems.IDONA_DAGGER);
         simpleItem(ModItems.INFUSED_DRIFTWOOD);
         simpleItem(ModItems.INSCRIPTION_BOX);
-        simpleItem(ModItems.LAYOUT_MANIPULATOR);
         simpleItem(ModItems.MERCY_ORB);
         simpleItem(ModItems.NULLITE_CRYSTAL);
         simpleItem(ModItems.NULLITE_FRAGMENT);
@@ -188,19 +189,6 @@ public class ModItemModelProvider extends ItemModelProvider {
         charm("tenos_token");
         charm("velara_token");
         charm("wendarr_token");
-
-        simpleResource("basic_pouch_classic");
-        simpleResource("basic_pouch_g");
-        simpleResource("basic_pouch_r");
-        simpleResource("explorer_trinket_pouch");
-        simpleResource("heavy_trinket_pouch");
-        simpleResource("hyper_trinket_pouch");
-        simpleResource("light_trinket_pouch");
-        simpleResource("looters_trinket_pouch");
-        simpleResource("prismatic_trinket_pouch");
-        simpleResource("slayer_trinket_pouch");
-        simpleResource("warrior_trinket_pouch");
-        simpleResource("wizard_trinket_pouch");
 
         simpleResource("alchemy_bottle");
         simpleLayeredResource("bubbling_contents00", "alchemy_bottle", "bubbling_contents00"); // 1 ingredient
@@ -330,6 +318,11 @@ public class ModItemModelProvider extends ItemModelProvider {
         etching(VaultMod.id("imploding_barrier"), "implode_mana_regen");
         etching(VaultMod.id("ravenous_fangs"), "bloodfang");
         etching(VaultMod.id("conservation_of_momentum"));
+
+        generateTrinketPouchItem();
+        generateLayoutManipulatorItem();
+        generateGodOfferingItem();
+        generateChiselingFocusItem();
 
         ModCompressibleBlocks.getRegisteredBlocks().forEach((k, v) -> {
             for (int i = 0; i < v.size(); i ++) {
@@ -527,5 +520,107 @@ public class ModItemModelProvider extends ItemModelProvider {
                 .predicate(WoldsVaults.id("potion_variant"), 0.4f)
                 .model(new ModelFile.UncheckedModelFile(modLoc("item/bubbling_contents03")))
                 .end();
+    }
+
+    private void generateTrinketPouchItem() {
+        ItemModelBuilder builder = getBuilder(ModItems.TRINKET_POUCH.getRegistryName().getPath())
+                .parent(new ModelFile.UncheckedModelFile("item/generated"))
+                .texture("layer0", modLoc("item/standard_trinket_pouch"));
+
+        addPouchOverride(builder, 0.01F, "basic_pouch_classic");
+        addPouchOverride(builder, 0.02F, "basic_pouch_r");
+        addPouchOverride(builder, 0.03F, "basic_pouch_g");
+        addPouchOverride(builder, 0.04F, "standard_trinket_pouch");
+        addPouchOverride(builder, 0.05F, "explorer_trinket_pouch");
+        addPouchOverride(builder, 0.06F, "light_trinket_pouch");
+        addPouchOverride(builder, 0.07F, "wizard_trinket_pouch");
+        addPouchOverride(builder, 0.08F, "heavy_trinket_pouch");
+        addPouchOverride(builder, 0.09F, "slayer_trinket_pouch");
+        addPouchOverride(builder, 0.10F, "looters_trinket_pouch");
+        addPouchOverride(builder, 0.11F, "warrior_trinket_pouch");
+        addPouchOverride(builder, 0.12F, "hyper_trinket_pouch");
+        addPouchOverride(builder, 0.13F, "prismatic_trinket_pouch");
+    }
+
+    private void addPouchOverride(ItemModelBuilder builder, float value, String modelName) {
+        simpleResource(modelName);
+        builder.override()
+                .predicate(WoldsVaults.id("pouch_id"), value)
+                .model(new ModelFile.UncheckedModelFile(modLoc("item/" + modelName)))
+                .end();
+    }
+
+    private static final List<String> LAYOUT_TYPES = List.of(
+            "circle",
+            "infinite",
+            "polygon",
+            "rings",
+            "spiral",
+            "tunnels",
+            "wave"
+    );
+
+    private void generateGodOfferingItem() {
+        String baseName = ModItems.GOD_OFFERING.getRegistryName().getPath();
+        ItemModelBuilder builder = getBuilder(baseName)
+                .parent(new ModelFile.UncheckedModelFile("item/generated"))
+                .texture("layer0", VaultMod.id("item/god_blessing_idona"));
+
+        addGodOfferingOverride(builder, 0.01F, "god_blessing_idona");
+        addGodOfferingOverride(builder, 0.02F, "god_blessing_tenos");
+        addGodOfferingOverride(builder, 0.03F, "god_blessing_velara");
+        addGodOfferingOverride(builder, 0.04F, "god_blessing_wendarr");
+    }
+
+    private void addGodOfferingOverride(ItemModelBuilder builder, float value, String vaultModelPath) {
+        builder.override()
+                .predicate(WoldsVaults.id("god_offering"), value)
+                .model(new ModelFile.UncheckedModelFile(VaultMod.id("item/" + vaultModelPath)))
+                .end();
+    }
+
+    private void generateLayoutManipulatorItem() {
+        String baseName = ModItems.LAYOUT_MANIPULATOR.getRegistryName().getPath();
+        ItemModelBuilder builder = getBuilder(baseName)
+                .parent(new ModelFile.UncheckedModelFile("item/generated"))
+                .texture("layer0", modLoc("item/" + baseName));
+
+        for (int i = 0; i < LAYOUT_TYPES.size(); i++) {
+            String type = LAYOUT_TYPES.get(i);
+            float value = (float) Math.round((i + 1) * 1.0) / 100.0F;
+            String relativePath = baseName + "/" + type;
+            String itemModelPath = "item/" + relativePath;
+
+            withExistingParent(itemModelPath, ResourceLocation.parse("item/generated"))
+                    .texture("layer0", WoldsVaults.id("item/" + relativePath));
+
+            builder.override()
+                    .predicate(WoldsVaults.id("layout_type"), value)
+                    .model(new ModelFile.UncheckedModelFile(modLoc(itemModelPath)))
+                    .end();
+        }
+    }
+
+    private void generateChiselingFocusItem() {
+        String baseName = ModItems.CHISELING_FOCUS.getRegistryName().getPath();
+        ItemModelBuilder builder = getBuilder(baseName)
+                .parent(new ModelFile.UncheckedModelFile("item/generated"))
+                .texture("layer0", modLoc("item/" + baseName));
+
+        List<String> types = ToolModifierNullifyingItem.CHISELING_MODIFIER_TYPES;
+        for (int i = 0; i < types.size(); i++) {
+            String modifierType = types.get(i);
+            float value = (float) Math.round((i + 1) * 1.0) / 100.0F;
+            String relativePath = baseName + "/" + baseName + "_" + modifierType;
+            String itemModelPath = "item/" + relativePath;
+
+            withExistingParent(itemModelPath, ResourceLocation.parse("item/generated"))
+                    .texture("layer0", WoldsVaults.id("item/" + relativePath));
+
+            builder.override()
+                    .predicate(WoldsVaults.id("chiseling_modifier"), value)
+                    .model(new ModelFile.UncheckedModelFile(modLoc(itemModelPath)))
+                    .end();
+        }
     }
 }

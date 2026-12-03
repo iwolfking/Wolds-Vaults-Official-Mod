@@ -2,5 +2,49 @@
   "parent": "minecraft:item/generated",
   "textures": {
     "layer0": "woldsvaults:item/layout_manipulator"
-  }
+  },
+  "overrides": [
+    {
+      "predicate": {
+        "woldsvaults:layout_type": 0.01
+      },
+      "model": "woldsvaults:item/layout_manipulator/circle"
+    },
+    {
+      "predicate": {
+        "woldsvaults:layout_type": 0.02
+      },
+      "model": "woldsvaults:item/layout_manipulator/infinite"
+    },
+    {
+      "predicate": {
+        "woldsvaults:layout_type": 0.03
+      },
+      "model": "woldsvaults:item/layout_manipulator/polygon"
+    },
+    {
+      "predicate": {
+        "woldsvaults:layout_type": 0.04
+      },
+      "model": "woldsvaults:item/layout_manipulator/rings"
+    },
+    {
+      "predicate": {
+        "woldsvaults:layout_type": 0.05
+      },
+      "model": "woldsvaults:item/layout_manipulator/spiral"
+    },
+    {
+      "predicate": {
+        "woldsvaults:layout_type": 0.06
+      },
+      "model": "woldsvaults:item/layout_manipulator/tunnels"
+    },
+    {
+      "predicate": {
+        "woldsvaults:layout_type": 0.07
+      },
+      "model": "woldsvaults:item/layout_manipulator/wave"
+    }
+  ]
 }

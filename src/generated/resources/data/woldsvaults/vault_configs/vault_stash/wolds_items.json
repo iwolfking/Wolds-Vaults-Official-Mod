@@ -79,7 +79,8 @@
         "woldsvaults:wendarr_gem",
         "woldsvaults:community_token",
         "woldsvaults:infused_driftwood",
-        "woldsvaults:prismatic_fiber"
+        "woldsvaults:prismatic_fiber",
+        "woldsvaults:dust_of_power"
       ],
       "itemTags": [
         "the_vault:burgers",
@@ -177,6 +178,18 @@
         },
         {
           "item": "woldsvaults:arcane_shard",
+          "factor": 9
+        }
+      ]
+    },
+    {
+      "forms": [
+        {
+          "item": "woldsvaults:dust_of_power",
+          "factor": 1
+        },
+        {
+          "item": "woldsvaults:chunk_of_power",
           "factor": 9
         }
       ]

@@ -3,7 +3,6 @@ package xyz.iwolfking.woldsvaults.client.events;
 import com.mojang.datafixers.util.Pair;
 import net.minecraft.client.renderer.item.ItemProperties;
 import net.minecraft.world.item.ItemStack;
-import net.minecraft.world.item.Items;
 import net.minecraftforge.api.distmarker.Dist;
 import net.minecraftforge.api.distmarker.OnlyIn;
 import net.minecraftforge.client.MinecraftForgeClient;
@@ -39,7 +38,7 @@ public class ClientSetupEvents {
         ModPlayerStatEntries.init();
         ModVaultOptionsMenuTab.init();
         ModWorldRulesTab.init();
-        registerItemProperties(event);
+        ModVaultForgeTabs.init();
         registerClientTooltips();
     }
 
@@ -51,24 +50,6 @@ public class ClientSetupEvents {
         );
 
         InterModComms.sendTo("vhatcaniroll", "register_items", payload);
-    }
-
-    @OnlyIn(Dist.CLIENT)
-    private static void registerItemProperties(final FMLClientSetupEvent event) {
-        event.enqueueWork(() -> {
-            ItemProperties.register(ModItems.DECO_POTION, WoldsVaults.id("potion_variant"),
-                    (pStack, pLevel, pEntity, pSeed) ->  {
-                        if (!(pStack.getItem() instanceof DecoPotionItem item)) return 0.0f;
-                        return switch (item.getType()) {
-                            case ONE_INGREDIENT -> 0.1F;
-                            case TWO_INGREDIENT -> 0.2F;
-                            case THREE_INGREDIENT -> 0.3F;
-                            case BREWING -> 0.4F;
-                            case UNKNOWN -> 0.0F;
-                        };
-                    }
-            );
-        });
     }
 
     private static void registerClientTooltips() {

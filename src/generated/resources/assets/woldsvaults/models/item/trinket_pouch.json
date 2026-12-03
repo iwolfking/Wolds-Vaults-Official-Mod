@@ -2,5 +2,85 @@
   "parent": "minecraft:item/generated",
   "textures": {
     "layer0": "woldsvaults:item/standard_trinket_pouch"
-  }
+  },
+  "overrides": [
+    {
+      "predicate": {
+        "woldsvaults:pouch_id": 0.01
+      },
+      "model": "woldsvaults:item/basic_pouch_classic"
+    },
+    {
+      "predicate": {
+        "woldsvaults:pouch_id": 0.02
+      },
+      "model": "woldsvaults:item/basic_pouch_r"
+    },
+    {
+      "predicate": {
+        "woldsvaults:pouch_id": 0.03
+      },
+      "model": "woldsvaults:item/basic_pouch_g"
+    },
+    {
+      "predicate": {
+        "woldsvaults:pouch_id": 0.04
+      },
+      "model": "woldsvaults:item/standard_trinket_pouch"
+    },
+    {
+      "predicate": {
+        "woldsvaults:pouch_id": 0.05
+      },
+      "model": "woldsvaults:item/explorer_trinket_pouch"
+    },
+    {
+      "predicate": {
+        "woldsvaults:pouch_id": 0.06
+      },
+      "model": "woldsvaults:item/light_trinket_pouch"
+    },
+    {
+      "predicate": {
+        "woldsvaults:pouch_id": 0.07
+      },
+      "model": "woldsvaults:item/wizard_trinket_pouch"
+    },
+    {
+      "predicate": {
+        "woldsvaults:pouch_id": 0.08
+      },
+      "model": "woldsvaults:item/heavy_trinket_pouch"
+    },
+    {
+      "predicate": {
+        "woldsvaults:pouch_id": 0.09
+      },
+      "model": "woldsvaults:item/slayer_trinket_pouch"
+    },
+    {
+      "predicate": {
+        "woldsvaults:pouch_id": 0.1
+      },
+      "model": "woldsvaults:item/looters_trinket_pouch"
+    },
+    {
+      "predicate": {
+        "woldsvaults:pouch_id": 0.11
+      },
+      "model": "woldsvaults:item/warrior_trinket_pouch"
+    },
+    {
+      "predicate": {
+        "woldsvaults:pouch_id": 0.12
+      },
+      "model": "woldsvaults:item/hyper_trinket_pouch"
+    },
+    {
+      "predicate": {
+        "woldsvaults:pouch_id": 0.13
+      },
+      "model": "woldsvaults:item/prismatic_trinket_pouch"
+    }
+  ]
 }

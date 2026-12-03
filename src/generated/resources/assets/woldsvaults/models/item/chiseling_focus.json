@@ -2,5 +2,127 @@
   "parent": "minecraft:item/generated",
   "textures": {
     "layer0": "woldsvaults:item/chiseling_focus"
-  }
+  },
+  "overrides": [
+    {
+      "predicate": {
+        "woldsvaults:chiseling_modifier": 0.01
+      },
+      "model": "woldsvaults:item/chiseling_focus/chiseling_focus_copiously"
+    },
+    {
+      "predicate": {
+        "woldsvaults:chiseling_modifier": 0.02
+      },
+      "model": "woldsvaults:item/chiseling_focus/chiseling_focus_reaping"
+    },
+    {
+      "predicate": {
+        "woldsvaults:chiseling_modifier": 0.03
+      },
+      "model": "woldsvaults:item/chiseling_focus/chiseling_focus_picking"
+    },
+    {
+      "predicate": {
+        "woldsvaults:chiseling_modifier": 0.04
+      },
+      "model": "woldsvaults:item/chiseling_focus/chiseling_focus_axing"
+    },
+    {
+      "predicate": {
+        "woldsvaults:chiseling_modifier": 0.05
+      },
+      "model": "woldsvaults:item/chiseling_focus/chiseling_focus_shovelling"
+    },
+    {
+      "predicate": {
+        "woldsvaults:chiseling_modifier": 0.06
+      },
+      "model": "woldsvaults:item/chiseling_focus/chiseling_focus_looter_affinity"
+    },
+    {
+      "predicate": {
+        "woldsvaults:chiseling_modifier": 0.07
+      },
+      "model": "woldsvaults:item/chiseling_focus/chiseling_focus_wooden_affinity"
+    },
+    {
+      "predicate": {
+        "woldsvaults:chiseling_modifier": 0.08
+      },
+      "model": "woldsvaults:item/chiseling_focus/chiseling_focus_hammering"
+    },
+    {
+      "predicate": {
+        "woldsvaults:chiseling_modifier": 0.09
+      },
+      "model": "woldsvaults:item/chiseling_focus/chiseling_focus_hydrovoid"
+    },
+    {
+      "predicate": {
+        "woldsvaults:chiseling_modifier": 0.1
+      },
+      "model": "woldsvaults:item/chiseling_focus/chiseling_focus_rotating"
+    },
+    {
+      "predicate": {
+        "woldsvaults:chiseling_modifier": 0.11
+      },
+      "model": "woldsvaults:item/chiseling_focus/chiseling_focus_durability"
+    },
+    {
+      "predicate": {
+        "woldsvaults:chiseling_modifier": 0.12
+      },
+      "model": "woldsvaults:item/chiseling_focus/chiseling_focus_immortality"
+    },
+    {
+      "predicate": {
+        "woldsvaults:chiseling_modifier": 0.13
+      },
+      "model": "woldsvaults:item/chiseling_focus/chiseling_focus_mining_speed"
+    },
+    {
+      "predicate": {
+        "woldsvaults:chiseling_modifier": 0.14
+      },
+      "model": "woldsvaults:item/chiseling_focus/chiseling_focus_item_quantity"
+    },
+    {
+      "predicate": {
+        "woldsvaults:chiseling_modifier": 0.15
+      },
+      "model": "woldsvaults:item/chiseling_focus/chiseling_focus_item_rarity"
+    },
+    {
+      "predicate": {
+        "woldsvaults:chiseling_modifier": 0.16
+      },
+      "model": "woldsvaults:item/chiseling_focus/chiseling_focus_trap_disarming"
+    },
+    {
+      "predicate": {
+        "woldsvaults:chiseling_modifier": 0.17
+      },
+      "model": "woldsvaults:item/chiseling_focus/chiseling_focus_soulbound"
+    },
+    {
+      "predicate": {
+        "woldsvaults:chiseling_modifier": 0.18
+      },
+      "model": "woldsvaults:item/chiseling_focus/chiseling_focus_smelting"
+    },
+    {
+      "predicate": {
+        "woldsvaults:chiseling_modifier": 0.19
+      },
+      "model": "woldsvaults:item/chiseling_focus/chiseling_focus_pulverizing"
+    },
+    {
+      "predicate": {
+        "woldsvaults:chiseling_modifier": 0.2
+      },
+      "model": "woldsvaults:item/chiseling_focus/chiseling_focus_dismantle_chance"
+    }
+  ]
 }
