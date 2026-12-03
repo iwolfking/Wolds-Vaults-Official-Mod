@@ -27,6 +27,7 @@ import net.minecraft.world.entity.ai.attributes.Attribute;
 import net.minecraft.world.entity.ai.attributes.AttributeInstance;
 import net.minecraft.world.entity.ai.attributes.AttributeModifier;
 import net.minecraft.world.entity.ai.attributes.Attributes;
+import net.minecraft.world.entity.ai.goal.target.NearestAttackableTargetGoal;
 import net.minecraft.world.entity.ai.navigation.GroundPathNavigation;
 import net.minecraft.world.entity.monster.Enemy;
 import net.minecraft.world.entity.player.Player;
@@ -42,6 +43,7 @@ import xyz.iwolfking.woldsvaults.entities.extraction.LaneFollowGoal;
 import xyz.iwolfking.woldsvaults.init.ModConfigs;
 import xyz.iwolfking.woldsvaults.medallions.GreedMedallionEffects;
 import xyz.iwolfking.woldsvaults.medallions.GreedMedallionTier;
+import xyz.iwolfking.woldsvaults.medallions.assassins.GreedAssassins;
 import xyz.iwolfking.woldsvaults.medallions.champion.VaultChampion;
 import xyz.iwolfking.woldsvaults.objectives.ExtractionObjective;
 import xyz.iwolfking.woldsvaults.objectives.data.BrutalBossesRegistry;
@@ -1027,12 +1029,20 @@ public class ExtractionSpawnManager extends ObjectiveManager<ExtractionObjective
         instance.setBaseValue(instance.getBaseValue() * multiplier);
     }
 
-    /** Re-attaches goals to wave mobs that lost them (goals are not saved, so after a restart every mob needs them again). */
+    /**
+     * Re-attaches goals to wave mobs that lost them (goals are not saved, so after a restart every mob needs them again),
+     * and locks greed assassins in the room onto players instead of rigs.
+     */
     private void sweepRoom(ExtractionSite site) {
         int siteIndex = objective.siteIndex(site);
         AABB bounds = objective.siteRoomBounds(site);
         for (Mob mob : world.getEntitiesOfClass(Mob.class, bounds)) {
             if (!mob.isAlive() || this.goalled.contains(mob.getUUID()) || VaultChampion.isChampion(mob)) {
+                continue;
+            }
+            if (GreedAssassins.isAssassin(mob)) {
+                mob.targetSelector.addGoal(0, new NearestAttackableTargetGoal<>(mob, Player.class, false));
+                this.goalled.add(mob.getUUID());
                 continue;
             }
             boolean wave = mob.getTags().contains(TAG_WAVE);
