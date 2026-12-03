@@ -28,13 +28,13 @@ import java.util.List;
 import java.util.function.Function;
 
 /**
- * The spell bar window of the skill menu and the spell editor. Its top row holds the mode button and the visible slot
- * range; scrolling over the window pages through the slots, {@link #VISIBLE} at a time. In classic mode the slot row
- * shows the resolved bar read-only with each slot's quick-fire key. In slot mode it has a picker between the default
- * and the effective bar: a left click on a slot assigns the host's selected ability to the default bar or opens the
- * chooser, and a right click clears the slot or unassigns its spell. The Set Binds button toggles bind mode, where a
- * left click arms a slot so the next key or extra mouse button pressed becomes its bind, and a right click clears the
- * slot's bind.
+ * The spell bar window of the skill menu and the spell editor. Its top row holds the mode button, the visible slot
+ * range and a page scroll bar; scrolling over the window or clicking the bar pages through the slots, {@link #VISIBLE}
+ * at a time. In classic mode the slot row shows the resolved bar read-only with each slot's quick-fire key. In slot
+ * mode it has a picker between the default and the effective bar: a left click on a slot assigns the host's selected
+ * ability to the default bar or opens the chooser, and a right click clears the slot or unassigns its spell. The Set
+ * Binds button toggles bind mode, where a left click arms a slot so the next key or extra mouse button pressed becomes
+ * its bind, and a right click clears the slot's bind.
  */
 public final class SpellBarStrip {
     public static final int HEIGHT = 35;
@@ -50,6 +50,8 @@ public final class SpellBarStrip {
     private static final int KEYS_PAD = 8;
     private static final int KEYS_GAP = 4;
     private static final int TEXT_GAP = 6;
+    private static final int TRACK_H = 6;
+    private static final int TRACK_MIN = 48;
     public static final float KEY_SCALE = 0.75F;
     private static final int HOVER = 0x80FFFFFF;
     private static final int ARMED = 0xFFFFE040;
@@ -254,11 +256,30 @@ public final class SpellBarStrip {
         String label = SpellcraftNames.tr(classic() ? "bar.mode_classic" : "bar.mode_slot");
         SpellcraftDraw.button(pose, font, modeX(), modeY(), modeW(), MODE_H, label,
                 SpellcraftDraw.inside(mouseX, mouseY, modeX(), modeY(), modeW(), MODE_H), KEY_SCALE, false);
+        SpellcraftDraw.smallText(pose, font, rangeText(font), rangeX(), modeY() + 2, SpellcraftPalette.MUTED, KEY_SCALE);
+        StripArt.scrollBar(pose, trackX(), modeY() + (MODE_H - TRACK_H) / 2, trackW(), TRACK_H, this.page, pages(),
+                VISIBLE / (float) SpellcraftItemData.SLOTS, SpellcraftDraw.inside(mouseX, mouseY, trackX(), modeY(), trackW(), MODE_H));
+    }
+
+    private int rangeX() {
+        return modeX() + modeW() + TEXT_GAP;
+    }
+
+    /** The visible slot range, cut so the page scroll bar keeps at least {@link #TRACK_MIN} pixels. */
+    private String rangeText(Font font) {
         int last = Math.min(SpellcraftItemData.SLOTS, first() + VISIBLE);
         String range = SpellcraftNames.tr("bar.scroll", first() + 1, last, SpellcraftItemData.SLOTS);
-        int x = modeX() + modeW() + TEXT_GAP;
-        int room = (int) ((this.x1 - 4 - x) / KEY_SCALE);
-        SpellcraftDraw.smallText(pose, font, font.plainSubstrByWidth(range, room), x, modeY() + 2, SpellcraftPalette.MUTED, KEY_SCALE);
+        return font.plainSubstrByWidth(range, (int) ((this.x1 - 4 - TRACK_MIN - TEXT_GAP - rangeX()) / KEY_SCALE));
+    }
+
+    /** The left edge of the page scroll bar, right of the range text. */
+    int trackX() {
+        Font font = Minecraft.getInstance().font;
+        return rangeX() + (int) Math.ceil(font.width(rangeText(font)) * KEY_SCALE) + TEXT_GAP;
+    }
+
+    int trackW() {
+        return this.x1 - 4 - trackX();
     }
 
     public void renderOverlay(PoseStack pose, Screen screen, int mouseX, int mouseY) {
@@ -300,6 +321,11 @@ public final class SpellBarStrip {
             ModNetwork.sendToServer(new SpellBarModeMessage((classic() ? BarMode.SLOT : BarMode.CLASSIC).ordinal()));
             this.bindMode = false;
             this.armedSlot = -1;
+            SpellcraftDraw.click();
+            return true;
+        }
+        if (SpellcraftDraw.inside(mouseX, mouseY, trackX(), modeY(), trackW(), MODE_H)) {
+            this.page = Math.max(0, Math.min(pages() - 1, (int) ((mouseX - trackX()) * pages() / trackW())));
             SpellcraftDraw.click();
             return true;
         }
