@@ -10,7 +10,7 @@ import java.util.function.Consumer;
 
 /**
  * The loot tables of the greed stages, registered into {@link ModVaultLootTablesProvider}. Stage 1 holds the
- * four-pool enigma chest. Stage 2 holds the chest, strongbox, enigma, dungeon barrel, dungeon boss and dungeon
+ * four-pool enigma chest and the wooden and ornate dungeon barrels. Stage 2 holds the chest, strongbox, enigma, dungeon barrel, dungeon boss and dungeon
  * pedestal tables. Stage 3 holds the treasure chest, god treasure chest and treasure pillar tables. The stage-2
  * chests share a five-pool shape whose last pool is the mythic pool.
  */
@@ -24,6 +24,8 @@ public final class GreedStageLootTables {
 
     private static final String ROLL_TYPE_POOL = "the_vault:gear_roll_type_pool";
     private static final double MYTHIC_POOL_WEIGHT = 0.00445D;
+    private static final String[] WOODEN_BLUEPRINTS = {"chassis", "legs", "attachment", "drill"};
+    private static final String[] ORNATE_BLUEPRINTS = {"power_core", "radiator", "shield_array", "scanner", "drill"};
 
     private GreedStageLootTables() {
     }
@@ -39,6 +41,7 @@ public final class GreedStageLootTables {
         lootLivingStrongbox(add);
         lootDungeonBoss(add);
         lootDungeonPedestal(add);
+        lootStageOneDungeonBarrels(add);
         lootWoodenDungeonBarrel(add);
         lootGildedDungeonBarrel(add);
         lootLivingDungeonBarrel(add);
@@ -72,7 +75,7 @@ public final class GreedStageLootTables {
                         .item(16, "the_vault:nullifying_focus", 1, 1)
                         .item(8, "the_vault:chaotic_focus", 1, 1)
                         .item(1, "woldsvaults:supply_box", 1, 1))
-                .pool(2, pool -> blueprints(pool, 2.0D, "power_core", "radiator", "shield_array", "scanner", "drill")
+                .pool(2, pool -> blueprints(pool, 2.0D, ORNATE_BLUEPRINTS)
                         .item(36, "the_vault:waning_focus", 1, 1)
                         .item(36, "the_vault:waxing_focus", 1, 1)
                         .item(18, "the_vault:fundamental_focus", 1, 1)
@@ -92,7 +95,7 @@ public final class GreedStageLootTables {
                         .itemNbt(36, "the_vault:wand", 1, 1, nbt -> nbt.put(ROLL_TYPE_POOL, STAGE_LOOT_ROLLS))
                         .itemNbt(36, "the_vault:focus", 1, 1, nbt -> nbt.put(ROLL_TYPE_POOL, STAGE_LOOT_ROLLS))
                         .item(8, "the_vault:vault_necklace", 1, 1))
-                .pool(MYTHIC_POOL_WEIGHT, pool -> blueprints(pool, 0.56D, "power_core", "radiator", "shield_array", "scanner", "drill")
+                .pool(MYTHIC_POOL_WEIGHT, pool -> blueprints(pool, 0.56D, ORNATE_BLUEPRINTS)
                         .item(30, "the_vault:carbon", 10, 20)
                         .item(15, "the_vault:fundamental_focus", 1, 3)
                         .item(10, "the_vault:vault_necklace", 1, 1)
@@ -206,12 +209,12 @@ public final class GreedStageLootTables {
                         .item(2, "minecraft:shulker_shell", 1, 1)
                         .item(10, "the_vault:vault_essence", 1, 2)
                         .item(10, "the_vault:silver_scrap", 1, 1))
-                .pool(2, pool -> blueprints(pool, 0.36D, "chassis", "legs", "attachment", "drill")
+                .pool(2, pool -> blueprints(pool, 0.36D, WOODEN_BLUEPRINTS)
                         .item(6, "the_vault:wooden_chest_scroll", 1, 1)
                         .item(5, "the_vault:mod_box", 1, 1)
                         .item(2, "woldsvaults:augment_box", 1, 1)
                         .item(85, "the_vault:bounty_pearl", 1, 1))
-                .pool(MYTHIC_POOL_WEIGHT, pool -> blueprints(pool, 0.31D, "chassis", "legs", "attachment", "drill")
+                .pool(MYTHIC_POOL_WEIGHT, pool -> blueprints(pool, 0.31D, WOODEN_BLUEPRINTS)
                         .item(40, "the_vault:vault_plating", 16, 24)
                         .item(30, "the_vault:bounty_pearl", 3, 5)
                         .item(10, "the_vault:mod_box", 3, 6)
@@ -496,10 +499,54 @@ public final class GreedStageLootTables {
                         .itemNbt(2, "woldsvaults:recipe_blueprint", 1, 1, nbt -> { nbt.put("recipe", "woldsvaults:heavy_trinket_pouch"); }))));
     }
 
+    /**
+     * The stage-1 wooden and ornate dungeon barrels: the normal barrel loot plus the blueprints of the matching stage-1
+     * chest, each at 75 times that chest's chance per roll.
+     */
+    private static void lootStageOneDungeonBarrels(BiConsumer<ResourceLocation, Consumer<LootBuilder>> add) {
+        add.accept(GreedStageIds.id(1, "wooden_dungeon_barrel"), loot -> loot.entry(entry -> entry
+                .rolls(1, 1)
+                .pool(1, pool -> blueprints(pool, 1.029D, WOODEN_BLUEPRINTS)
+                        .item(45, "the_vault:vault_plating", 6, 10)
+                        .item(15, "the_vault:mod_box", 1, 1)
+                        .item(25, "woldsvaults:vault_diamond_nugget", 2, 4)
+                        .item(30, "the_vault:bounty_pearl", 1, 3)
+                        .item(70, "the_vault:carbon_nugget", 6, 12))));
+        add.accept(GreedStageIds.id(1, "ornate_dungeon_barrel"), loot -> loot.entry(entry -> entry
+                .rolls(1, 1)
+                .pool(1, pool -> ornateDungeonGear(blueprints(pool, 0.542D, ORNATE_BLUEPRINTS), false)
+                        .item(20, "the_vault:waning_focus", 1, 1)
+                        .item(20, "the_vault:waxing_focus", 1, 1)
+                        .item(4, "the_vault:fundamental_focus", 1, 1)
+                        .item(1, "the_vault:opportunistic_focus", 1, 1)
+                        .item(1, "the_vault:vault_necklace", 1, 1))));
+        add.accept(GreedStageIds.id(1, "ornate_dungeon_barrel_lvl50"), loot -> loot.entry(entry -> entry
+                .rolls(1, 1)
+                .pool(1, pool -> ornateDungeonGear(blueprints(pool, 0.578D, ORNATE_BLUEPRINTS), true)
+                        .item(20, "the_vault:waning_focus", 1, 1)
+                        .item(20, "the_vault:waxing_focus", 1, 1)
+                        .item(4, "the_vault:fundamental_focus", 1, 1)
+                        .item(1, "the_vault:opportunistic_focus", 1, 1)
+                        .item(1, "the_vault:vault_necklace", 1, 1)
+                        .itemNbt(2, "the_vault:deck_socket", 1, 1, nbt -> { nbt.put("Modifier", "@colour_cores"); }))));
+    }
+
+    /** The normal ornate dungeon barrel gear: each gear piece at weight 7 from the dungeon roll-type pool, the rang only at level 50. */
+    private static PoolBuilder ornateDungeonGear(PoolBuilder pool, boolean withRang) {
+        for (String gear : new String[]{"helmet", "chestplate", "leggings", "boots", "sword", "axe", "shield", "focus", "wand",
+                "trident", "battlestaff", "scepter", "dagger"}) {
+            pool.itemNbt(7, "the_vault:" + gear, 1, 1, nbt -> nbt.put(ROLL_TYPE_POOL, "dungeon"));
+        }
+        if (withRang) {
+            pool.itemNbt(7, "the_vault:rang", 1, 1, nbt -> nbt.put(ROLL_TYPE_POOL, "dungeon"));
+        }
+        return pool;
+    }
+
     private static void lootWoodenDungeonBarrel(BiConsumer<ResourceLocation, Consumer<LootBuilder>> add) {
         add.accept(GreedStageIds.id(2, "wooden_dungeon_barrel"), loot -> loot.entry(entry -> entry
                 .rolls(1, 1)
-                .pool(1, pool -> pool
+                .pool(1, pool -> blueprints(pool, 1.063D, WOODEN_BLUEPRINTS)
                         .item(45, "the_vault:vault_plating", 10, 18)
                         .item(15, "the_vault:mod_box", 1, 2)
                         .item(3, "woldsvaults:augment_box", 1, 1)
@@ -543,7 +590,7 @@ public final class GreedStageLootTables {
     private static void lootOrnateDungeonBarrel(BiConsumer<ResourceLocation, Consumer<LootBuilder>> add) {
         add.accept(GreedStageIds.id(2, "ornate_dungeon_barrel"), loot -> loot.entry(entry -> entry
                 .rolls(1, 1)
-                .pool(1, pool -> pool
+                .pool(1, pool -> blueprints(pool, 0.582D, ORNATE_BLUEPRINTS)
                         .itemNbt(7, "the_vault:helmet", 1, 1, nbt -> nbt.put(ROLL_TYPE_POOL, STAGE_DUNGEON_ROLLS))
                         .itemNbt(7, "the_vault:chestplate", 1, 1, nbt -> nbt.put(ROLL_TYPE_POOL, STAGE_DUNGEON_ROLLS))
                         .itemNbt(7, "the_vault:leggings", 1, 1, nbt -> nbt.put(ROLL_TYPE_POOL, STAGE_DUNGEON_ROLLS))
@@ -552,7 +599,7 @@ public final class GreedStageLootTables {
                         .itemNbt(7, "the_vault:axe", 1, 1, nbt -> nbt.put(ROLL_TYPE_POOL, STAGE_DUNGEON_ROLLS))
                         .itemNbt(7, "the_vault:shield", 1, 1, nbt -> nbt.put(ROLL_TYPE_POOL, STAGE_DUNGEON_ROLLS))
                         .itemNbt(7, "the_vault:focus", 1, 1, nbt -> nbt.put(ROLL_TYPE_POOL, STAGE_DUNGEON_ROLLS))
-                        .itemNbt(7, "the_vault:wand", 1, 1, nbt -> { nbt.put("the_vault:gear_roll_t ype_pool", STAGE_DUNGEON_ROLLS); })
+                        .itemNbt(7, "the_vault:wand", 1, 1, nbt -> nbt.put(ROLL_TYPE_POOL, STAGE_DUNGEON_ROLLS))
                         .itemNbt(7, "the_vault:trident", 1, 1, nbt -> nbt.put(ROLL_TYPE_POOL, STAGE_DUNGEON_ROLLS))
                         .itemNbt(7, "the_vault:battlestaff", 1, 1, nbt -> nbt.put(ROLL_TYPE_POOL, STAGE_DUNGEON_ROLLS))
                         .itemNbt(7, "the_vault:scepter", 1, 1, nbt -> nbt.put(ROLL_TYPE_POOL, STAGE_DUNGEON_ROLLS))
