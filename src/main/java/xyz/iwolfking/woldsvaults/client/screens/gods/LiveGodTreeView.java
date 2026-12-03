@@ -7,6 +7,7 @@ import xyz.iwolfking.woldsvaults.gods.ClientGodAlignmentData;
 
 import java.util.Map;
 import java.util.Optional;
+import java.util.OptionalInt;
 import java.util.Set;
 
 /** The viewer's own standing: {@link ClientGodAlignmentData} and the charm the client player wears. */
@@ -89,6 +90,15 @@ public final class LiveGodTreeView implements GodTreeView {
     @Override
     public boolean isMinorTransferLive(VaultGod god, int slot) {
         return ClientGodAlignmentData.isMinorTransferLive(god, slot);
+    }
+
+    @Override
+    public OptionalInt totalAltarCompletions() {
+        int total = 0;
+        for (VaultGod god : VaultGod.values()) {
+            total += ClientGodAlignmentData.getAltarCompletions(god);
+        }
+        return OptionalInt.of(total);
     }
 
     @Override

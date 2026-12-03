@@ -29,6 +29,7 @@ import xyz.iwolfking.woldsvaults.config.RiptideConfig;
 import xyz.iwolfking.woldsvaults.config.MultiCellRoomsConfig;
 import xyz.iwolfking.woldsvaults.config.ObjectiveDifficultyConfig;
 import xyz.iwolfking.woldsvaults.config.ArmoryConfig;
+import xyz.iwolfking.woldsvaults.config.MapGodXpConfig;
 import xyz.iwolfking.woldsvaults.config.SpellHasteConfig;
 import xyz.iwolfking.woldsvaults.config.HealthDamageBudgetConfig;
 import xyz.iwolfking.woldsvaults.config.RegenerationConfig;
@@ -106,6 +107,7 @@ public class ModConfigs {
     public static StatScreenConfig STAT_SCREEN;
     public static ArmoryConfig ARMORY;
     public static VoidLiquidConfig VOID_LIQUID;
+    public static MapGodXpConfig MAP_GOD_XP;
 
     public static final Map<VaultGod, GodTreeConfig> GOD_TREES = new EnumMap<>(VaultGod.class);
     public static final Map<VaultGod, GodTreeGuiStylesConfig> GOD_TREE_GUI_STYLES = new EnumMap<>(VaultGod.class);

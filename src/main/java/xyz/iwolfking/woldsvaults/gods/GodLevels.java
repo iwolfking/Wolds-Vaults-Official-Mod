@@ -150,6 +150,12 @@ public final class GodLevels {
         return config == null ? 0.0D : config.baseAltarXp;
     }
 
+    /** The altar count scale s of the repeat multiplier cbrt((s + n) / s); 0 until the table is installed. */
+    public static double altarRepeatScale() {
+        GodLevelsConfig config = config();
+        return config == null ? 0.0D : config.altarRepeatScale;
+    }
+
     private static int[] minorTransferSlotLevels() {
         GodLevelsConfig config = config();
         return config == null ? new int[0] : config.minorTransferSlotLevels;
