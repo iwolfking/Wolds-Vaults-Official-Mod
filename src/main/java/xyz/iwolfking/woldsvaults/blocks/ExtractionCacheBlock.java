@@ -6,6 +6,7 @@ import iskallia.vault.core.world.storage.VirtualWorld;
 import iskallia.vault.core.world.storage.WorldZone;
 import net.minecraft.core.BlockPos;
 import net.minecraft.core.Direction;
+import net.minecraft.core.particles.ParticleTypes;
 import net.minecraft.world.entity.player.Player;
 import net.minecraft.world.item.context.BlockPlaceContext;
 import net.minecraft.world.level.BlockGetter;
@@ -24,6 +25,8 @@ import net.minecraft.world.level.block.state.StateDefinition;
 import net.minecraft.world.level.block.state.properties.DirectionProperty;
 import net.minecraft.world.level.material.FluidState;
 import net.minecraft.world.level.material.Material;
+import net.minecraftforge.api.distmarker.Dist;
+import net.minecraftforge.api.distmarker.OnlyIn;
 import net.minecraft.world.phys.shapes.CollisionContext;
 import net.minecraft.world.phys.shapes.VoxelShape;
 import xyz.iwolfking.woldsvaults.objectives.ExtractionObjective;
@@ -31,6 +34,7 @@ import xyz.iwolfking.woldsvaults.blocks.tiles.ExtractionCacheTileEntity;
 
 import javax.annotation.Nonnull;
 import javax.annotation.Nullable;
+import java.util.Random;
 import xyz.iwolfking.woldsvaults.api.core.WoldLogger;
 
 public class ExtractionCacheBlock extends Block implements EntityBlock, IAllowZone {
@@ -38,7 +42,7 @@ public class ExtractionCacheBlock extends Block implements EntityBlock, IAllowZo
     private static final VoxelShape SHAPE = Block.box(1.0, 0.0, 1.0, 15.0, 14.0, 15.0);
 
     public ExtractionCacheBlock() {
-        super(BlockBehaviour.Properties.of(Material.WOOD).strength(0.6F, 5.0F).sound(SoundType.HONEY_BLOCK).noOcclusion());
+        super(BlockBehaviour.Properties.of(Material.STONE).strength(0.6F, 5.0F).sound(SoundType.STONE).noOcclusion());
         this.registerDefaultState(this.stateDefinition.any().setValue(FACING, Direction.NORTH));
     }
 
@@ -76,6 +80,19 @@ public class ExtractionCacheBlock extends Block implements EntityBlock, IAllowZo
     @Override
     public BlockEntity newBlockEntity(@Nonnull BlockPos pos, @Nonnull BlockState state) {
         return new ExtractionCacheTileEntity(pos, state);
+    }
+
+    /** Gives off a light spark now and then so a cache stands out from the room. */
+    @OnlyIn(Dist.CLIENT)
+    @Override
+    public void animateTick(BlockState state, Level level, BlockPos pos, Random random) {
+        if (random.nextInt(3) != 0) {
+            return;
+        }
+        double x = pos.getX() + 0.15D + random.nextDouble() * 0.7D;
+        double y = pos.getY() + 0.3D + random.nextDouble() * 0.7D;
+        double z = pos.getZ() + 0.15D + random.nextDouble() * 0.7D;
+        level.addParticle(ParticleTypes.ELECTRIC_SPARK, x, y, z, 0.0D, 0.02D, 0.0D);
     }
 
     @Override

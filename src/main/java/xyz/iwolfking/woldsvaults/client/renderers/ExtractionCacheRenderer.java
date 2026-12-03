@@ -19,12 +19,12 @@ import xyz.iwolfking.woldsvaults.blocks.tiles.ExtractionCacheTileEntity;
 import javax.annotation.Nonnull;
 
 public class ExtractionCacheRenderer implements BlockEntityRenderer<ExtractionCacheTileEntity> {
-    private static final Material FLESH_CHEST_MATERIAL = new Material(Sheets.CHEST_SHEET, VaultMod.id("entity/chest/vault_flesh_chest"));
+    private static final Material HARDENED_CHEST_MATERIAL = new Material(Sheets.CHEST_SHEET, VaultMod.id("entity/chest/vault_hardened_chest"));
 
     private final VaultChestModel model;
 
     public ExtractionCacheRenderer(BlockEntityRendererProvider.Context context) {
-        this.model = new VaultChestModel(context.bakeLayer(VaultChestModel.FLESH_LOCATION));
+        this.model = new VaultChestModel(context.bakeLayer(VaultChestModel.HARDENED_LOCATION));
     }
 
     @Override
@@ -33,7 +33,7 @@ public class ExtractionCacheRenderer implements BlockEntityRenderer<ExtractionCa
         Direction facing = state.hasProperty(ExtractionCacheBlock.FACING) ? state.getValue(ExtractionCacheBlock.FACING) : Direction.SOUTH;
         this.model.setLidAngle(0.0F);
         this.model.setOpened(false);
-        VertexConsumer consumer = FLESH_CHEST_MATERIAL.buffer(buffer, RenderType::entityCutout);
+        VertexConsumer consumer = HARDENED_CHEST_MATERIAL.buffer(buffer, RenderType::entityCutout);
         poseStack.pushPose();
         poseStack.translate(0.5, 0.5, 0.5);
         poseStack.mulPose(Vector3f.YP.rotationDegrees(-facing.toYRot()));
