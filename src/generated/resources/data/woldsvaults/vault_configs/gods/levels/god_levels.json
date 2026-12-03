@@ -24,5 +24,6 @@
   ],
   "chartingReputation": 10,
   "reputationPerGodPoint": 10,
-  "baseAltarXp": 300.0
+  "baseAltarXp": 300.0,
+  "altarRepeatScale": 10.0
 }

@@ -6,7 +6,8 @@
         "the_vault:generic/ornate_chest_placeholder": "woldsvaults:greed/stage_1/ornate_chest_placeholder",
         "the_vault:generic/gilded_chest_placeholder": "woldsvaults:greed/stage_1/gilded_chest_placeholder",
         "the_vault:generic/living_chest_placeholder": "woldsvaults:greed/stage_1/living_chest_placeholder",
-        "the_vault:generic/wooden_chest_placeholder": "woldsvaults:greed/stage_1/wooden_chest_placeholder"
+        "the_vault:generic/wooden_chest_placeholder": "woldsvaults:greed/stage_1/wooden_chest_placeholder",
+        "the_vault:dungeon_rooms/gilded_chest_placeholder": "woldsvaults:greed/stage_1/dungeon_rooms/gilded_chest_placeholder"
       },
       "pools": {}
     },

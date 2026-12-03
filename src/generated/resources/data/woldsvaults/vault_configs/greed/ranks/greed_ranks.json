@@ -24,5 +24,6 @@
     "16": 8
   },
   "legendPlusStep": 250,
-  "trialCoinsPerRank": 50
+  "trialCoinsPerRank": 50,
+  "expertisePerRankUp": 1
 }

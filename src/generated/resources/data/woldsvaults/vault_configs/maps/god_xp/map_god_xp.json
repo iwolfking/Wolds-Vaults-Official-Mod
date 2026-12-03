@@ -1,0 +1,85 @@
+{
+  "unrolledBonusBands": [
+    {
+      "min": 80,
+      "max": 125
+    },
+    {
+      "min": 115,
+      "max": 150
+    },
+    {
+      "min": 140,
+      "max": 165
+    },
+    {
+      "min": 150,
+      "max": 175
+    },
+    {
+      "min": 160,
+      "max": 190
+    },
+    {
+      "min": 175,
+      "max": 200
+    }
+  ],
+  "rolledBonusBands": [
+    {
+      "min": 0,
+      "max": 25
+    },
+    {
+      "min": 0,
+      "max": 35
+    },
+    {
+      "min": 0,
+      "max": 45
+    },
+    {
+      "min": 0,
+      "max": 55
+    },
+    {
+      "min": 0,
+      "max": 65
+    },
+    {
+      "min": 0,
+      "max": 75
+    }
+  ],
+  "baseXp": {
+    "monolith": 1000.0,
+    "haunted_braziers": 1500.0,
+    "elixir": 2000.0,
+    "scavenger": 2000.0,
+    "unhinged_scavenger": 2000.0,
+    "brutal_bosses": 2500.0,
+    "boss": 2500.0,
+    "rune_boss": 3000.0,
+    "enchanted_elixir": 3000.0,
+    "hyper": 3000.0,
+    "alchemy": 3000.0,
+    "bingo": 3000.0,
+    "scavenger_bingo": 3000.0,
+    "unhinged_scavenger_bingo": 3000.0,
+    "chaos": 4000.0,
+    "corrupted": 6000.0,
+    "ballistic_bingo": 4000.0,
+    "zealot": 5000.0
+  },
+  "flatDifficulty": [
+    "monolith",
+    "haunted_braziers"
+  ],
+  "hyperGrowthPerCycle": 1.1,
+  "bingoGrowthPerLine": {
+    "bingo": 1.02,
+    "scavenger_bingo": 1.02,
+    "unhinged_scavenger_bingo": 1.02,
+    "ballistic_bingo": 1.025
+  }
+}

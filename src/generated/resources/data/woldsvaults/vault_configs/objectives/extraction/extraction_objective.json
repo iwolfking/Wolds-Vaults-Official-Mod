@@ -412,6 +412,7 @@
     },
     "rotation": {
       "rerollTicks": 900,
+      "pauseTicks": 100,
       "baseLanes": 3,
       "extraLaneAtPower": [
         200,
@@ -1776,8 +1777,8 @@
   },
   "SITES": {
     "count": 3,
-    "ringMinRooms": 4,
-    "ringMaxRooms": 9,
+    "ringMinRooms": 2,
+    "ringMaxRooms": 6,
     "minSeparationRooms": 3
   },
   "GREED_INFUSER": {
@@ -1906,5 +1907,22 @@
         "weight": 1.0
       }
     ]
+  },
+  "PAD_MARKERS": {
+    "particleRangeBlocks": 48.0,
+    "beamRangeBlocks": 160.0,
+    "beamHeightBlocks": 40,
+    "beamRadius": 0.2,
+    "thumperBeamColour": 10898943,
+    "labelRangeBlocks": 24.0,
+    "labelHeightBlocks": 2.2,
+    "labelScale": 0.03
+  },
+  "POWER_ALARM": {
+    "durationTicks": 80,
+    "intervalTicks": 5,
+    "volume": 1.0,
+    "highPitch": 1.8,
+    "lowPitch": 1.2
   }
 }

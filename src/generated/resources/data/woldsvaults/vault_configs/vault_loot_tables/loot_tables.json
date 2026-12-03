@@ -91,6 +91,21 @@
       "1.0": "woldsvaults:greed/stage_2/dungeon_pedestal"
     },
     {
+      "id": "woldsvaults:greed/stage_1/wooden_dungeon_barrel",
+      "name": "Greed Stage 1 Wooden Dungeon Barrel",
+      "1.0": "woldsvaults:greed/stage_1/wooden_dungeon_barrel"
+    },
+    {
+      "id": "woldsvaults:greed/stage_1/ornate_dungeon_barrel",
+      "name": "Greed Stage 1 Ornate Dungeon Barrel",
+      "1.0": "woldsvaults:greed/stage_1/ornate_dungeon_barrel"
+    },
+    {
+      "id": "woldsvaults:greed/stage_1/ornate_dungeon_barrel_lvl50",
+      "name": "Greed Stage 1 Ornate Dungeon Barrel Lvl50",
+      "1.0": "woldsvaults:greed/stage_1/ornate_dungeon_barrel_lvl50"
+    },
+    {
       "id": "woldsvaults:greed/stage_2/wooden_dungeon_barrel",
       "name": "Greed Stage 2 Wooden Dungeon Barrel",
       "1.0": "woldsvaults:greed/stage_2/wooden_dungeon_barrel"

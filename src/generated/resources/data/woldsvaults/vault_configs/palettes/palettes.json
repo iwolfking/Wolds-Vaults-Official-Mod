@@ -31,6 +31,11 @@
       "1.0": "woldsvaults:greed/stage_2/living_chest_placeholder"
     },
     {
+      "id": "woldsvaults:greed/stage_1/dungeon_rooms/gilded_chest_placeholder",
+      "name": "Greed Stage 1 Dungeon Rooms Gilded Chest Placeholder",
+      "1.0": "woldsvaults:greed/stage_1/dungeon_rooms/gilded_chest_placeholder"
+    },
+    {
       "id": "woldsvaults:greed/stage_2/room_base",
       "name": "Greed Stage 2 Room Base",
       "1.0": "woldsvaults:greed/stage_2/room_base"
