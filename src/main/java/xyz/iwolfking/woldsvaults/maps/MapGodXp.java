@@ -10,54 +10,25 @@ import iskallia.vault.gear.data.VaultGearData;
 import iskallia.vault.gear.modification.GearModification;
 import iskallia.vault.init.ModGearModifications;
 import net.minecraft.world.item.ItemStack;
+import xyz.iwolfking.woldsvaults.config.MapGodXpConfig;
+import xyz.iwolfking.woldsvaults.init.ModConfigs;
 import xyz.iwolfking.woldsvaults.init.ModGearAttributes;
 import xyz.iwolfking.woldsvaults.objectives.BallisticBingoObjective;
 import xyz.iwolfking.woldsvaults.objectives.HyperVaultObjective;
 
+import javax.annotation.Nullable;
 import java.util.Map;
 import java.util.Optional;
 import java.util.Random;
-import java.util.Set;
 import java.util.UUID;
 import xyz.iwolfking.woldsvaults.api.core.WoldLogger;
 
 /**
- * The numbers behind god-experience vault maps: the god a map is bound to, how big its bonus-XP
- * implicit rolls, and what the mapped vault pays out on completion.
+ * God-experience vault maps: the god a map is bound to, how big its bonus-XP implicit rolls, and what
+ * the mapped vault pays out on completion, read from the map god xp table.
  */
 public final class MapGodXp {
-    /** Lowest and highest bonus-XP percent per map tier, index 0 = tier 1 ... index 5 = tier 6. */
-    private static final int[][] UNROLLED_BAND = {
-            {80, 125}, {115, 150}, {140, 165}, {150, 175}, {160, 190}, {175, 200}
-    };
-
-    private static final int[][] ROLLED_BAND = {
-            {0, 25}, {0, 35}, {0, 45}, {0, 55}, {0, 65}, {0, 75}
-    };
-
-    /** Base god experience per {@code Objectives.KEY}; an objective outside this table pays nothing. */
-    private static final Map<String, Double> BASE_XP = Map.ofEntries(
-            Map.entry("monolith", 1000.0D),
-            Map.entry("haunted_braziers", 1500.0D),
-            Map.entry("elixir", 2000.0D),
-            Map.entry("scavenger", 2000.0D),
-            Map.entry("unhinged_scavenger", 2000.0D),
-            Map.entry("brutal_bosses", 2500.0D),
-            Map.entry("rune_boss", 3000.0D),
-            Map.entry("enchanted_elixir", 3000.0D),
-            Map.entry("hyper", 3000.0D),
-            Map.entry("alchemy", 3000.0D),
-            Map.entry("bingo", 3000.0D),
-            Map.entry("scavenger_bingo", 3000.0D),
-            Map.entry("unhinged_scavenger_bingo", 3000.0D),
-            Map.entry("chaos", 4000.0D),
-            Map.entry("corrupted", 4000.0D),
-            Map.entry("ballistic_bingo", 4000.0D),
-            Map.entry("zealot", 5000.0D)
-    );
-
-    /** Objectives whose award ignores the vault's sigil and medallion difficulty multiplier. */
-    private static final Set<String> FLAT_DIFFICULTY = Set.of("monolith", "haunted_braziers");
+    private static final String HYPER = "hyper";
 
     private static final Random SHARED_RANDOM = new Random();
 
@@ -75,12 +46,19 @@ public final class MapGodXp {
     }
 
     private static int clampTier(int displayTier) {
-        return Math.min(Math.max(displayTier, 1), UNROLLED_BAND.length);
+        MapGodXpConfig config = ModConfigs.MAP_GOD_XP;
+        int tiers = config == null ? 1 : config.unrolledBonusBands.size();
+        return Math.min(Math.max(displayTier, 1), tiers);
     }
 
+    /** A Bonus XP roll in the tier's band; 0 with an error when the map god xp table is not installed. */
     public static int rollBonusPercent(int displayTier, boolean modified, Random random) {
-        int[] band = (modified ? ROLLED_BAND : UNROLLED_BAND)[clampTier(displayTier) - 1];
-        return band[0] + random.nextInt(band[1] - band[0] + 1);
+        MapGodXpConfig config = table();
+        if (config == null) {
+            return 0;
+        }
+        MapGodXpConfig.Band band = (modified ? config.rolledBonusBands : config.unrolledBonusBands).get(clampTier(displayTier) - 1);
+        return band.min + random.nextInt(band.max - band.min + 1);
     }
 
     /** Same roll for callers with no random of their own, such as the artisan-station hook. */
@@ -141,17 +119,29 @@ public final class MapGodXp {
         if (objectiveKey == null) {
             return 0.0D;
         }
+        MapGodXpConfig config = table();
+        if (config == null) {
+            return 0.0D;
+        }
         String canonical = canonical(objectiveKey);
-        Double base = BASE_XP.get(canonical);
+        Double base = config.baseXp.get(canonical);
         if (base == null) {
             return 0.0D;
         }
-        return switch (canonical) {
-            case "hyper" -> base * Math.pow(1.1D, HyperVaultObjective.getCycleCount(vault));
-            case "bingo", "scavenger_bingo", "unhinged_scavenger_bingo" -> base * Math.pow(1.02D, bingoLines(vault));
-            case "ballistic_bingo" -> base * Math.pow(1.025D, bingoLines(vault));
-            default -> base;
-        };
+        if (HYPER.equals(canonical)) {
+            return base * Math.pow(config.hyperGrowthPerCycle, HyperVaultObjective.getCycleCount(vault));
+        }
+        Double lineGrowth = config.bingoGrowthPerLine.get(canonical);
+        return lineGrowth == null ? base : base * Math.pow(lineGrowth, bingoLines(vault));
+    }
+
+    @Nullable
+    private static MapGodXpConfig table() {
+        MapGodXpConfig config = ModConfigs.MAP_GOD_XP;
+        if (config == null) {
+            WoldLogger.errorOnce("map_god_xp_missing", "The maps/god_xp/map_god_xp table is not installed; vault maps roll no Bonus XP and pay no god xp.");
+        }
+        return config;
     }
 
     private static String canonical(String objectiveKey) {
@@ -178,14 +168,15 @@ public final class MapGodXp {
 
     /**
      * One player's award: {@code base(objective) * cbrt(difficulty) * (1 + bonus%)}, rounded. An
-     * objective listed in {@link #FLAT_DIFFICULTY} drops the difficulty term.
+     * objective listed in the table's flat difficulty list drops the difficulty term.
      */
     public static long award(Vault vault, String objectiveKey, double difficultyMultiplier, int bonusPercent) {
+        MapGodXpConfig config = table();
         double base = baseXp(vault, objectiveKey);
-        if (base <= 0.0D) {
+        if (config == null || base <= 0.0D) {
             return 0L;
         }
-        double difficulty = FLAT_DIFFICULTY.contains(canonical(objectiveKey))
+        double difficulty = config.flatDifficulty.contains(canonical(objectiveKey))
                 ? 1.0D : Math.cbrt(Math.max(difficultyMultiplier, 1.0D));
         return Math.round(base * difficulty * (1.0D + bonusPercent / 100.0D));
     }

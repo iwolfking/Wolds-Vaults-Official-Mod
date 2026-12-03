@@ -26,6 +26,7 @@ import xyz.iwolfking.woldsvaults.config.GreedMilestonesConfig;
 import xyz.iwolfking.woldsvaults.config.GreedRanksConfig;
 import xyz.iwolfking.woldsvaults.config.GreedVaultStagesConfig;
 import xyz.iwolfking.woldsvaults.config.HyperObjectiveConfig;
+import xyz.iwolfking.woldsvaults.config.MapGodXpConfig;
 import xyz.iwolfking.woldsvaults.config.MultiCellRoomsConfig;
 import xyz.iwolfking.woldsvaults.config.ObjectiveDifficultyConfig;
 import xyz.iwolfking.woldsvaults.config.StatScreenConfig;
@@ -85,6 +86,7 @@ public final class WoldsTables {
     public static final WoldsTableLoader<ArmoryConfig> ARMORY = new WoldsTableLoader<>(new ArmoryConfig(), "armory");
     public static final WoldsTableLoader<ThemeDropsConfig> THEME_DROPS = new WoldsTableLoader<>(new ThemeDropsConfig(), "loot/theme_drops");
     public static final WoldsTableLoader<StatScreenConfig> STAT_SCREEN = new WoldsTableLoader<>(new StatScreenConfig(), "gui/stat_screen");
+    public static final WoldsTableLoader<MapGodXpConfig> MAP_GOD_XP = new WoldsTableLoader<>(new MapGodXpConfig(), "maps/god_xp");
 
     private WoldsTables() {
     }
@@ -118,6 +120,7 @@ public final class WoldsTables {
         LoaderRegistry.addConfigProcessor(SPELL_HASTE);
         LoaderRegistry.addConfigProcessor(STAT_SCREEN);
         LoaderRegistry.addConfigProcessor(ARMORY);
+        LoaderRegistry.addConfigProcessor(MAP_GOD_XP);
     }
 
     /** Installs the tables after the loaders have run; lowest priority so every loader has gathered first. */
@@ -153,6 +156,7 @@ public final class WoldsTables {
         ModConfigs.SPELLCRAFT = require(SPELLCRAFT, "spellcraft");
         ModConfigs.STAT_SCREEN = require(STAT_SCREEN, "player_stats");
         ModConfigs.ARMORY = require(ARMORY, "armory");
+        ModConfigs.MAP_GOD_XP = require(MAP_GOD_XP, "map_god_xp");
         WoldLogger.info("Installed the generated Wold's Vaults tables");
     }
 

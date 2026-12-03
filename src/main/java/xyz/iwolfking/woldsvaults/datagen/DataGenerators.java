@@ -131,6 +131,7 @@ public class DataGenerators {
             gen.addProvider(new ModMultiCellRoomsProvider(gen));
             gen.addProvider(new ModExtractionObjectiveProvider(gen));
             gen.addProvider(new ModExtractorPartsProvider(gen));
+            gen.addProvider(new ModMapGodXpProvider(gen));
             gen.addProvider(new ModRecipeTagProvider(gen, efh));
             gen.addProvider(new ModEntityTagProvider(gen, efh));
         }
