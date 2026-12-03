@@ -51,6 +51,11 @@ public final class GodSacrifices {
         }
     }
 
+    /** Every gate of one god in order, Initiation first; empty when the god has none. */
+    public static List<Gate> gates(VaultGod god) {
+        return GATES.getOrDefault(god, List.of());
+    }
+
     @Nullable
     public static Gate gate(VaultGod god, int sacrificesCompleted) {
         List<Gate> gates = GATES.get(god);
