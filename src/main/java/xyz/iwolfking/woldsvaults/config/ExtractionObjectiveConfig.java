@@ -673,8 +673,8 @@ public class ExtractionObjectiveConfig extends Config implements WoldsTable {
 
     /**
      * Thumpers, the two secondary rigs of a site room. Their pools are fractions of the keyed extractor's stats, taken
-     * when placed. Every mob and ram hit on a thumper is multiplied by {@code damageTakenMultiplier} after every other
-     * reduction. Each wrecked thumper cuts the main rig's progress rate by {@code progressLossPerThumper} and charges
+     * when placed. The share of a mob or ram hit that reaches a thumper's hull is multiplied by
+     * {@code damageTakenMultiplier} before armor; its shield takes the hit in full. Each wrecked thumper cuts the main rig's progress rate by {@code progressLossPerThumper} and charges
      * {@code destructionPenaltyFraction} of the main rig's own destruction durability loss.
      */
     public static class ThumperEntry {
