@@ -22,7 +22,8 @@ import java.util.regex.Pattern;
 
 /**
  * The palettes of the greed stages, registered into {@link ModVaultPalettesProvider}. Stage 1 holds the chest
- * placeholders with the stage chest and strongbox loot tables and a few enigma chests. Stage 2 holds the same chest
+ * placeholders with the stage chest and strongbox loot tables and a few enigma chests, and the dungeon barrel
+ * placeholder with the stage wooden and ornate barrel tables. Stage 2 holds the same chest
  * placeholders with more enigma chests, and the room base chain, its coin, ore, pylon, vendor and dungeon
  * placeholders (god altars and presents keep the normal palettes), the treasure door and the challenge and omega
  * room palettes. Stage 3 holds the treasure room and trove palettes. Palettes that equal a normal palette apart from the ids they point at are derived from
@@ -51,6 +52,10 @@ public final class GreedStagePalettes {
             chestPlaceholder(sink, 1, chest, STAGE_1_CHEST_WEIGHT, STAGE_1_STRONGBOX_WEIGHT, STAGE_1_ENIGMA_WEIGHT);
             chestPlaceholder(sink, 2, chest, STAGE_2_CHEST_WEIGHT, STAGE_2_STRONGBOX_WEIGHT, STAGE_2_ENIGMA_WEIGHT);
         }
+        derived(sink, GreedStageIds.id(1, "dungeon_rooms/gilded_chest_placeholder"), "dungeon_rooms/gilded_chest_placeholder",
+                Map.of("the_vault:wooden_dungeon_barrel", GreedStageIds.ref(1, "wooden_dungeon_barrel"),
+                        "the_vault:ornate_dungeon_barrel", GreedStageIds.ref(1, "ornate_dungeon_barrel"),
+                        "the_vault:ornate_dungeon_barrel_lvl50", GreedStageIds.ref(1, "ornate_dungeon_barrel_lvl50")));
         derived(sink, GreedStageIds.id(2, "room_base"), "generic/room_base",
                 Map.of("the_vault:generic/treasure", GreedStageIds.ref(2, "treasure")));
         derived(sink, GreedStageIds.id(2, "dungeon_door_placeholder"), "generic/dungeon_door_placeholder",
