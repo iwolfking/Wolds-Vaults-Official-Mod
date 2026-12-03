@@ -6,6 +6,7 @@ import iskallia.vault.core.vault.objective.BingoObjective;
 import iskallia.vault.core.vault.objective.Objectives;
 import iskallia.vault.core.vault.objective.ScavengerBingoObjective;
 import iskallia.vault.gear.data.AttributeGearData;
+import iskallia.vault.gear.VaultGearState;
 import iskallia.vault.gear.data.VaultGearData;
 import iskallia.vault.gear.modification.GearModification;
 import iskallia.vault.init.ModGearModifications;
@@ -90,16 +91,26 @@ public final class MapGodXp {
         return VaultGod.values()[random.nextInt(VaultGod.values().length)];
     }
 
-    /** The god a map is bound to, falling back to one derived from its gear uuid. */
+    /**
+     * The god a map is bound to. An unidentified map has none: its god rolls when it is identified. An identified
+     * map with no stored god (made before the binding existed) falls back to one derived from its gear uuid.
+     */
     public static Optional<VaultGod> godOf(ItemStack stack) {
         VaultGearData data = VaultGearData.read(stack);
+        if (data.getState() != VaultGearState.IDENTIFIED) {
+            return Optional.empty();
+        }
         Optional<String> stored = data.getFirstValue(ModGearAttributes.MAP_GOD);
         if (stored.isPresent()) {
             VaultGod god = VaultGod.fromName(stored.get());
             if (god != null) {
                 return Optional.of(god);
             }
-            WoldLogger.error("Vault map carries unknown god '{}'; falling back to its uuid-derived god.", stored.get());
+            WoldLogger.errorOnce("map_god_unknown_" + stored.get(),
+                    "Vault map carries unknown god '{}'; falling back to its uuid-derived god.", stored.get());
+        } else {
+            WoldLogger.errorOnce("map_god_missing",
+                    "An identified vault map has no stored god; falling back to its uuid-derived god.");
         }
         return AttributeGearData.readUUID(stack).map(MapGodXp::godFromUuid);
     }
