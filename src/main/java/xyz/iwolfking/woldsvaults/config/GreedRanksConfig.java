@@ -12,7 +12,7 @@ import java.util.Map;
 /**
  * The tunable numbers of the greed rank ladder, generated as {@code vault_configs/greed/ranks/greed_ranks.json}:
  * every rank's reputation threshold, the god alignment level each gated rank-up needs, the reputation step past
- * Legend and the greed coins a rank-up trial pays per rank. The ladder's shape (rank count, bands, band names) is
+ * Legend, the greed coins a rank-up trial pays per rank and the expertise points each rank-up grants. The ladder's shape (rank count, bands, band names) is
  * structure and lives in {@link MilestoneRankLadder}.
  */
 public class GreedRanksConfig extends Config implements WoldsTable {
@@ -20,6 +20,7 @@ public class GreedRanksConfig extends Config implements WoldsTable {
     @Expose public Map<String, Integer> godLevelGates;
     @Expose public int legendPlusStep;
     @Expose public int trialCoinsPerRank;
+    @Expose public int expertisePerRankUp;
 
     @Override
     public String getName() {
@@ -61,6 +62,9 @@ public class GreedRanksConfig extends Config implements WoldsTable {
         }
         if (this.trialCoinsPerRank < 0) {
             return "trialCoinsPerRank is negative";
+        }
+        if (this.expertisePerRankUp < 0) {
+            return "expertisePerRankUp is negative";
         }
         return null;
     }

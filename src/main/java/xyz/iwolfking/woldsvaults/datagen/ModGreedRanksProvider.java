@@ -36,6 +36,7 @@ public class ModGreedRanksProvider extends AbstractWoldsTableProvider {
         ranks.godLevelGates.put(String.valueOf(MilestoneRankLadder.LEGEND), 8);
         ranks.legendPlusStep = 250;
         ranks.trialCoinsPerRank = 50;
+        ranks.expertisePerRankUp = 1;
         return ranks;
     }
 
