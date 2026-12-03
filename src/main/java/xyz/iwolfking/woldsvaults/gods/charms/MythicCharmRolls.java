@@ -201,7 +201,7 @@ public final class MythicCharmRolls {
             case WENDARR -> List.of(
                     talentLevel("Quickening", 1.0F / 25.0F, "wendarr_talent"),
                     talentLevel("Ethereal", 1.0F / 25.0F, "wendarr_talent"),
-                    pct(xyz.iwolfking.woldsvaults.init.ModGearAttributes.TEMPORAL_SHARD_DURATION, 0.00025F, 0.0005F, 0.00005F),
+                    pct(xyz.iwolfking.woldsvaults.init.ModGearAttributes.TEMPORAL_SHARD_DURATION, 0.001F, 0.002F, 0.0002F),
                     level(xyz.iwolfking.woldsvaults.init.ModGearAttributes.ADDITIONAL_STACKING_STACKS, 1.0F / 15.0F),
                     pct(ModGearAttributes.FRUIT_EFFECTIVENESS, 0.0025F, 0.005F, 0.0025F));
             case TENOS -> List.of(
@@ -328,7 +328,7 @@ public final class MythicCharmRolls {
         float legendaryMultiplier = stored.legendary() ? LEGENDARY_MULTIPLIER : 1.0F;
         return switch (roll.kind()) {
             case FLOAT, DOUBLE, AVOIDANCE, INT -> " (+" + amount(roll, qualityValue(roll, stored.quality()) * legendaryMultiplier)
-                    + " per " + GodPiety.PIETY_PER_UNIT + " Piety)";
+                    + " per " + GodPiety.PIETY_PER_UNIT + " Piety, rolls " + rollRange(roll) + ")";
             case LEVEL, EFFECT, ABILITY_GROUP, TALENT -> " (" + levelRate(roll, legendaryMultiplier) + ")";
             default -> "";
         };
@@ -342,12 +342,19 @@ public final class MythicCharmRolls {
         return flat ? format.format(perUnit) : format.format(perUnit * 100.0F) + "%";
     }
 
+    /** The per-piety range a roll can draw, as the tooltip prints it. */
+    private static String rollRange(Roll roll) {
+        String low = amount(roll, roll.min());
+        String high = amount(roll, roll.max());
+        return "+" + (low.equals(high) ? low : low + " to " + high);
+    }
+
     private static String levelRate(Roll roll, float legendaryMultiplier) {
         return "+1 per " + Math.round(GodPiety.PIETY_PER_UNIT / (roll.min() * legendaryMultiplier)) + " Piety";
     }
 
-    /** One roll a mythic charm can draw: its name and its per-piety value range. */
-    public record RollPreview(String name, String range) {
+    /** One roll a mythic charm can draw: its name, its per-piety value range and its gear text color. */
+    public record RollPreview(String name, String range, int color) {
     }
 
     /** Every roll a mythic charm of {@code god} can draw into {@code slot}, in table order. */
@@ -355,15 +362,14 @@ public final class MythicCharmRolls {
         List<RollPreview> previews = new ArrayList<>();
         for (Roll roll : table(god, slot)) {
             String range = switch (roll.kind()) {
-                case FLOAT, DOUBLE, AVOIDANCE, INT -> {
-                    String low = amount(roll, roll.min());
-                    String high = amount(roll, roll.max());
-                    yield "+" + (low.equals(high) ? low : low + " to " + high) + " per " + GodPiety.PIETY_PER_UNIT + " Piety";
-                }
+                case FLOAT, DOUBLE, AVOIDANCE, INT -> rollRange(roll) + " per " + GodPiety.PIETY_PER_UNIT + " Piety";
                 case LEVEL, EFFECT, ABILITY_GROUP, TALENT -> levelRate(roll, 1.0F);
                 case TEMPORAL -> "+" + (TEMPORAL_TICKS_PER_UNIT / 20) + "s per " + GodPiety.PIETY_PER_UNIT + " Piety";
             };
-            previews.add(new RollPreview(roll.kind() == Kind.TEMPORAL ? "Temporal blessing" : displayName(roll), range));
+            VaultGearAttribute<?> attribute = roll.kind() == Kind.TEMPORAL ? ModGearAttributes.RANDOM_VAULT_GOD_MODIFIER
+                    : roll.attribute();
+            previews.add(new RollPreview(roll.kind() == Kind.TEMPORAL ? "Temporal blessing" : displayName(roll), range,
+                    attribute.getReader().getRgbColor()));
         }
         return previews;
     }

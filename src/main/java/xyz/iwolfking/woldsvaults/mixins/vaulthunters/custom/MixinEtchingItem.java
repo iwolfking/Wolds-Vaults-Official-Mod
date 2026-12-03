@@ -18,6 +18,9 @@ public class MixinEtchingItem {
             instance.add("Battlestaff");
             instance.add("Trident");
             instance.add("Vaultarang");
+            instance.add("Scepter");
+            instance.add("Dagger");
+            instance.add("Fishing Rod");
         }
         else if(type.equals("Utility")) {
             instance.add("Plushie");

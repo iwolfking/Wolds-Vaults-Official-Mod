@@ -21,20 +21,20 @@ import java.util.List;
 
 /**
  * Vault Fabricator screen in the industrial style: centred title plate, pattern slot with full-height previous/next
- * buttons, a readout of the selected recipe's energy, fluid and time, the 5×5 grid with each cell's required item
- * as a ghost, red FE and blue fluid gauges the length of the grid (a white line marks what the recipe needs), and
- * the result slot with its progress bar.
+ * buttons, a readout of the selected recipe's energy, fluid and time, the blue fluid gauge, the 5×5 grid with each
+ * cell's required item as a ghost, the red FE gauge (both gauges run the length of the grid and a white line marks
+ * what the recipe needs), and the result slot with its progress bar.
  */
 public class VaultFabricatorScreen extends AbstractContainerScreen<VaultFabricatorContainer> {
     private static final int GRID_X = VaultFabricatorContainer.GRID_X;
     private static final int GRID_Y = VaultFabricatorContainer.GRID_Y;
     private static final int GRID_SPAN = 89;
     private static final int LEFT_X0 = 8;
-    private static final int LEFT_X1 = GRID_X - 5;
+    private static final int FLUID_X = GRID_X - 14;
+    private static final int LEFT_X1 = FLUID_X - 2;
     private static final int GAUGE_Y0 = GRID_Y - 1;
     private static final int GAUGE_Y1 = GRID_Y + GRID_SPAN;
     private static final int FE_X = GRID_X + GRID_SPAN + 4;
-    private static final int FLUID_X = FE_X + 11;
     private static final int GAUGE_W = 9;
     private static final int READOUT_Y = GRID_Y + 40;
     private static final int OUT_X = VaultFabricatorContainer.OUTPUT_X;

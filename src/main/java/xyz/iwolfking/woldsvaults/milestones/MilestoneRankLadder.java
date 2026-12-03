@@ -43,6 +43,7 @@ public class MilestoneRankLadder {
     private static volatile int[] godLevelGates = new int[LEGEND_RANK + 1];
     private static volatile int legendPlusStep;
     private static volatile int trialCoinsPerRank;
+    private static volatile int expertisePerRankUp;
 
     private MilestoneRankLadder() {
     }
@@ -59,6 +60,7 @@ public class MilestoneRankLadder {
         }
         legendPlusStep = config.legendPlusStep;
         trialCoinsPerRank = config.trialCoinsPerRank;
+        expertisePerRankUp = config.expertisePerRankUp;
         godLevelGates = gates;
         thresholds = loaded;
     }
@@ -124,6 +126,11 @@ public class MilestoneRankLadder {
     /** Greed coins paid by a successful rank-up trial: the configured amount per rank climbed past the first. */
     public static int getTrialCoinReward(int rank) {
         return trialCoinsPerRank * Math.max(0, rank - 1);
+    }
+
+    /** Expertise points granted for each single-rank climb. */
+    public static int getRankUpExpertise() {
+        return expertisePerRankUp;
     }
 
     @Nullable

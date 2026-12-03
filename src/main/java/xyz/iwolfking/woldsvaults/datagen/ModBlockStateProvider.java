@@ -291,7 +291,7 @@ public class ModBlockStateProvider extends BlockStateProvider {
     }
 
     private void generateExtractionCache() {
-        simpleBlock(ModBlocks.EXTRACTION_CACHE, models().getBuilder("extraction_cache").texture("particle", VaultMod.id("block/vault_meat_block")));
+        simpleBlock(ModBlocks.EXTRACTION_CACHE, models().getBuilder("extraction_cache").texture("particle", mcLoc("block/deepslate")));
     }
 
     private void generateOmegaVaultInfuser() {

@@ -208,6 +208,14 @@
         }
       }
     },
+    "the_vault:ornate_dungeon_barrel_lvl50_stage_1": {
+      "display": "Ornate Dungeon Barrel Level 50 (Looter 1+)",
+      "lootTableKeys": {
+        "woldsvaults:greed/stage_1/ornate_dungeon_barrel_lvl50": {
+          "level": 0
+        }
+      }
+    },
     "the_vault:treasure_chest_tenos_stage_3": {
       "display": "Treasure Chest Tenos (Hunter 2+)",
       "lootTableKeys": {
@@ -267,6 +275,14 @@
       "display": "Wooden Dungeon Barrel",
       "lootTableKeys": {
         "the_vault:wooden_dungeon_barrel": {
+          "level": 0
+        }
+      }
+    },
+    "the_vault:wooden_dungeon_barrel_stage_1": {
+      "display": "Wooden Dungeon Barrel (Looter 1-2)",
+      "lootTableKeys": {
+        "woldsvaults:greed/stage_1/wooden_dungeon_barrel": {
           "level": 0
         }
       }
@@ -381,6 +397,14 @@
       "display": "Ornate Dungeon Barrel (Looter 3+)",
       "lootTableKeys": {
         "woldsvaults:greed/stage_2/ornate_dungeon_barrel": {
+          "level": 0
+        }
+      }
+    },
+    "the_vault:ornate_dungeon_barrel_stage_1": {
+      "display": "Ornate Dungeon Barrel (Looter 1-2)",
+      "lootTableKeys": {
+        "woldsvaults:greed/stage_1/ornate_dungeon_barrel": {
           "level": 0
         }
       }

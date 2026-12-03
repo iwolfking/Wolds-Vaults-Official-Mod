@@ -1,0 +1,6 @@
+{
+  "timeAccelerationAmplifier": 3,
+  "timeAccelerationTicks": 2,
+  "blindnessTicks": 100,
+  "blindnessRefreshTicks": 40
+}

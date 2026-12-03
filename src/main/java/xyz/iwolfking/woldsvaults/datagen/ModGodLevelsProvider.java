@@ -33,6 +33,7 @@ public class ModGodLevelsProvider extends AbstractWoldsTableProvider {
         levels.chartingReputation = 10;
         levels.reputationPerGodPoint = 10;
         levels.baseAltarXp = 300.0D;
+        levels.altarRepeatScale = 10.0D;
         return levels;
     }
 }

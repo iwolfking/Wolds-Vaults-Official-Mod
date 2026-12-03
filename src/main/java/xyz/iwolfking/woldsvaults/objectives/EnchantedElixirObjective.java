@@ -28,6 +28,7 @@ import xyz.iwolfking.woldsvaults.WoldsVaults;
 import xyz.iwolfking.woldsvaults.api.core.WoldLogger;
 import xyz.iwolfking.woldsvaults.api.core.vault_events.VaultEvent;
 import xyz.iwolfking.woldsvaults.api.core.vault_events.lib.EventTag;
+import xyz.iwolfking.woldsvaults.api.util.ObjectiveDifficulty;
 import xyz.iwolfking.woldsvaults.api.util.ObjectiveHelper;
 import xyz.iwolfking.woldsvaults.api.util.VaultModifierUtils;
 import xyz.iwolfking.woldsvaults.init.ModConfigs;
@@ -126,8 +127,9 @@ public class EnchantedElixirObjective extends ElixirObjective {
         ElixirGoal goal = new ElixirGoal();
         this.get(GOALS).put(listener.get(Listener.ID), goal);
         JavaRandom random = JavaRandom.ofInternal(vault.get(Vault.SEED) ^ listener.get(Listener.ID).getMostSignificantBits());
-        goal.set(ElixirGoal.TARGET, ModConfigs.ENCHANTED_ELIXIR.generateTarget(vault.get(Vault.LEVEL).get(), random));
-        goal.set(ElixirGoal.BASE_TARGET, goal.get(ElixirGoal.TARGET));
+        int target = ObjectiveDifficulty.scale(ModConfigs.ENCHANTED_ELIXIR.generateTarget(vault.get(Vault.LEVEL).get(), random), this.targetMultiplier());
+        goal.set(ElixirGoal.TARGET, target);
+        goal.set(ElixirGoal.BASE_TARGET, target);
 
         for (ElixirTask task: ModConfigs.ENCHANTED_ELIXIR.generateGoals(vault.get(Vault.LEVEL).get(), random)) {
             goal.get(ElixirGoal.TASKS).add(task);
@@ -145,6 +147,7 @@ public class EnchantedElixirObjective extends ElixirObjective {
         if(amountModifier != null) {
             numberOfBreakpoints = amountModifier.properties().getCount();
         }
+        numberOfBreakpoints = ObjectiveDifficulty.scale(numberOfBreakpoints, this.targetMultiplier());
 
         if(listener.getPlayer().isPresent()) {
             ElixirGoal goal = this.get(GOALS).get(listener.get(Listener.ID));
@@ -180,6 +183,11 @@ public class EnchantedElixirObjective extends ElixirObjective {
                 });
             }
         }
+    }
+
+    /** The elixir target multiplier from the vault's difficulty; it also scales the number of random events. */
+    private float targetMultiplier() {
+        return Math.max(0.0F, this.getOr(TARGET_MULTIPLIER, 1.0F));
     }
 
     private List<EventTag>  getAllowedTags(Vault vault) {

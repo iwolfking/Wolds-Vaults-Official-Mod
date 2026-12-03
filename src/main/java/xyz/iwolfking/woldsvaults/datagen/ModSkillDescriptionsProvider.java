@@ -2003,7 +2003,7 @@ public class ModSkillDescriptionsProvider extends AbstractSkillDescriptionsProvi
             description.add(JsonDescription.text(" for every chest type and coin piles. This can stack with multiple players."));
         });
         godNode(builder, "tenos_global_veins", t.signedFlat(t.param("tenos_global_veins", "levels")) + " effective Vein Miner levels", sky, ", 32 up to 40.");
-        godNode(builder, "tenos_drillmaster", "Raises the Fortune enchant cap", sky, " from 5 to " + t.num(t.param("tenos_drillmaster", "raised_fortune_cap")) + ".");
+        godNode(builder, "tenos_drillmaster", "Raises the Fortune enchant cap", sky, " from " + WoldConstants.BASE_FORTUNE_CAP + " to " + t.num(t.param("tenos_drillmaster", "raised_fortune_cap")) + ".");
         builder.addDescription("tenos_sacked", description -> {
             description.add(JsonDescription.text("Doubles the stats", sky));
             description.add(JsonDescription.text(" from equipped Vault Sacks."));

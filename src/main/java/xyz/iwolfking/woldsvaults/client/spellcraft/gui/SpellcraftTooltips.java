@@ -188,6 +188,7 @@ public class SpellcraftTooltips {
                         SpellcraftPalette.GREY, 0, 0, width)));
             }
         }
+        block.add(Either.left(SpellcraftNames.colored(SpellcraftNames.tr("tooltip.open_hint"), SpellcraftPalette.GREY)));
         Font font = Minecraft.getInstance().font;
         for (Either<FormattedText, TooltipComponent> element : block) {
             int w = element.map(text -> 0, component -> component instanceof SpellcraftTooltipRow row ? row.naturalWidth(font) : 0);

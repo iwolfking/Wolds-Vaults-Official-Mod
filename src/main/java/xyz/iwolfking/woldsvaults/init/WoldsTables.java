@@ -15,6 +15,7 @@ import xyz.iwolfking.woldsvaults.config.SpellcraftConfig;
 import xyz.iwolfking.woldsvaults.config.ArmoryConfig;
 import xyz.iwolfking.woldsvaults.config.SpellHasteConfig;
 import xyz.iwolfking.woldsvaults.config.HealthDamageBudgetConfig;
+import xyz.iwolfking.woldsvaults.config.RegenerationConfig;
 import xyz.iwolfking.woldsvaults.config.GearSetConfig;
 import xyz.iwolfking.woldsvaults.config.LightningFiendConfig;
 import xyz.iwolfking.woldsvaults.config.SimonConfig;
@@ -27,10 +28,12 @@ import xyz.iwolfking.woldsvaults.config.GreedMilestonesConfig;
 import xyz.iwolfking.woldsvaults.config.GreedRanksConfig;
 import xyz.iwolfking.woldsvaults.config.GreedVaultStagesConfig;
 import xyz.iwolfking.woldsvaults.config.HyperObjectiveConfig;
+import xyz.iwolfking.woldsvaults.config.MapGodXpConfig;
 import xyz.iwolfking.woldsvaults.config.MultiCellRoomsConfig;
 import xyz.iwolfking.woldsvaults.config.ObjectiveDifficultyConfig;
 import xyz.iwolfking.woldsvaults.config.StatScreenConfig;
 import xyz.iwolfking.woldsvaults.config.ThemeDropsConfig;
+import xyz.iwolfking.woldsvaults.config.VoidLiquidConfig;
 import xyz.iwolfking.woldsvaults.config.WoldsTable;
 import xyz.iwolfking.woldsvaults.config.gods.GodLevelsConfig;
 import xyz.iwolfking.woldsvaults.config.gods.GodNodeEffectsConfig;
@@ -84,9 +87,12 @@ public final class WoldsTables {
     public static final WoldsTableLoader<SpellcraftConfig> SPELLCRAFT = new WoldsTableLoader<>(new SpellcraftConfig(), "spellcraft");
     public static final WoldsTableLoader<SpellHasteConfig> SPELL_HASTE = new WoldsTableLoader<>(new SpellHasteConfig(), "spell_haste");
     public static final WoldsTableLoader<HealthDamageBudgetConfig> HEALTH_DAMAGE_BUDGET = new WoldsTableLoader<>(new HealthDamageBudgetConfig(), "health_damage_budget");
+    public static final WoldsTableLoader<RegenerationConfig> REGENERATION = new WoldsTableLoader<>(new RegenerationConfig(), "regeneration");
     public static final WoldsTableLoader<ArmoryConfig> ARMORY = new WoldsTableLoader<>(new ArmoryConfig(), "armory");
     public static final WoldsTableLoader<ThemeDropsConfig> THEME_DROPS = new WoldsTableLoader<>(new ThemeDropsConfig(), "loot/theme_drops");
     public static final WoldsTableLoader<StatScreenConfig> STAT_SCREEN = new WoldsTableLoader<>(new StatScreenConfig(), "gui/stat_screen");
+    public static final WoldsTableLoader<VoidLiquidConfig> VOID_LIQUID = new WoldsTableLoader<>(new VoidLiquidConfig(), "hazards");
+    public static final WoldsTableLoader<MapGodXpConfig> MAP_GOD_XP = new WoldsTableLoader<>(new MapGodXpConfig(), "maps/god_xp");
 
     private WoldsTables() {
     }
@@ -119,8 +125,11 @@ public final class WoldsTables {
         LoaderRegistry.addConfigProcessor(SPELLCRAFT);
         LoaderRegistry.addConfigProcessor(SPELL_HASTE);
         LoaderRegistry.addConfigProcessor(HEALTH_DAMAGE_BUDGET);
+        LoaderRegistry.addConfigProcessor(REGENERATION);
         LoaderRegistry.addConfigProcessor(STAT_SCREEN);
         LoaderRegistry.addConfigProcessor(ARMORY);
+        LoaderRegistry.addConfigProcessor(VOID_LIQUID);
+        LoaderRegistry.addConfigProcessor(MAP_GOD_XP);
     }
 
     /** Installs the tables after the loaders have run; lowest priority so every loader has gathered first. */
@@ -154,9 +163,12 @@ public final class WoldsTables {
         installExtraction();
         ModConfigs.SPELL_HASTE = require(SPELL_HASTE, "spell_haste");
         ModConfigs.HEALTH_DAMAGE_BUDGET = require(HEALTH_DAMAGE_BUDGET, "health_damage_budget");
+        ModConfigs.REGENERATION = require(REGENERATION, "regeneration");
         ModConfigs.SPELLCRAFT = require(SPELLCRAFT, "spellcraft");
         ModConfigs.STAT_SCREEN = require(STAT_SCREEN, "player_stats");
         ModConfigs.ARMORY = require(ARMORY, "armory");
+        ModConfigs.VOID_LIQUID = require(VOID_LIQUID, "void_liquid");
+        ModConfigs.MAP_GOD_XP = require(MAP_GOD_XP, "map_god_xp");
         WoldLogger.info("Installed the generated Wold's Vaults tables");
     }
 

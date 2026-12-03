@@ -6,10 +6,12 @@ import xyz.iwolfking.woldsvaults.extraction.costs.ExtractorCosts;
 import iskallia.vault.gear.GearRollHelper;
 import iskallia.vault.gear.VaultGearRarity;
 import iskallia.vault.gear.VaultGearState;
+import iskallia.vault.config.VaultRecyclerConfig;
 import iskallia.vault.gear.item.IdentifiableItem;
 import iskallia.vault.init.ModItems;
 import iskallia.vault.init.ModSounds;
 import iskallia.vault.item.BasicItem;
+import iskallia.vault.item.gear.RecyclableItem;
 import net.minecraft.ChatFormatting;
 import net.minecraft.nbt.CompoundTag;
 import net.minecraft.network.chat.Component;
@@ -30,19 +32,23 @@ import xyz.iwolfking.woldsvaults.config.ExtractorPartsConfig;
 import xyz.iwolfking.woldsvaults.extraction.parts.ExtractorPartRoller;
 import xyz.iwolfking.woldsvaults.extraction.parts.ExtractorPartType;
 import xyz.iwolfking.woldsvaults.extraction.parts.ExtractorQuality;
+import xyz.iwolfking.woldsvaults.extraction.parts.ExtractorRecycling;
 import xyz.iwolfking.woldsvaults.extraction.parts.ExtractorTooltips;
 import xyz.iwolfking.woldsvaults.extraction.parts.PartData;
 
 import java.util.List;
+import java.util.Optional;
 import java.util.Random;
+import java.util.UUID;
 import xyz.iwolfking.woldsvaults.api.core.WoldLogger;
+import xyz.iwolfking.woldsvaults.api.data.WoldConstants;
 
 /**
  * A blueprint for one extractor part type. Drops unidentified with a rarity and a quality stamped from the
  * chest opener's item rarity, identifies through the regular gear identification flow into a rolled part
  * description, and is turned into the part itself at the Extractor Forge.
  */
-public class ExtractorBlueprintItem extends BasicItem implements IdentifiableItem {
+public class ExtractorBlueprintItem extends BasicItem implements IdentifiableItem, RecyclableItem {
     public static final String TAG = "Blueprint";
     private static final Random RANDOM = new Random();
 
@@ -172,6 +178,26 @@ public class ExtractorBlueprintItem extends BasicItem implements IdentifiableIte
             data.putBoolean("Identified", true);
         }
         setData(stack, data);
+    }
+
+    @Override
+    public Optional<UUID> getUuid(ItemStack stack) {
+        return Optional.of(WoldConstants.EXTRACTOR_RECYCLE_UUID);
+    }
+
+    @Override
+    public boolean isValidInput(ItemStack input) {
+        return !input.isEmpty();
+    }
+
+    @Override
+    public float getResultPercentage(ItemStack input) {
+        return input.isEmpty() ? 0.0F : 1.0F;
+    }
+
+    @Override
+    public VaultRecyclerConfig.RecyclerOutput getOutput(ItemStack input) {
+        return ExtractorRecycling.gearOutput(getBlueprintRarity(input));
     }
 
     @Override

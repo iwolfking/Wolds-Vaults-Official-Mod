@@ -30,6 +30,7 @@ import xyz.iwolfking.woldsvaults.gods.ClientGodNodePreviews;
 import xyz.iwolfking.woldsvaults.gods.GodAlignmentData;
 import xyz.iwolfking.woldsvaults.gods.GodCarryover;
 import xyz.iwolfking.woldsvaults.gods.GodLevels;
+import xyz.iwolfking.woldsvaults.gods.event.GodAltarXpHandler;
 import xyz.iwolfking.woldsvaults.gods.node.GodNodePreviews;
 import xyz.iwolfking.woldsvaults.network.NetworkHandler;
 import xyz.iwolfking.woldsvaults.gods.network.ServerboundUnlockGodNodeMessage;
@@ -43,6 +44,7 @@ import xyz.iwolfking.woldsvaults.gods.node.GodTreeModel;
 import java.awt.Rectangle;
 import java.util.HashSet;
 import java.util.List;
+import java.util.OptionalInt;
 import java.util.Set;
 
 import javax.annotation.Nullable;
@@ -58,6 +60,7 @@ public class GodTreeDialog extends AbstractDialog<GodTreeScreen> {
     private static final int TEXT_PADDING = 10;
     private static final int LINE_HEIGHT = 10;
     private static final int TEXT_COLOR = 0xFF192022;
+    private static final int VALUE_COLOR = 0xFFAA00;
     private static final Set<String> WARNED_FORMULAS = new HashSet<>();
 
     protected final GodTreeView view;
@@ -283,7 +286,30 @@ public class GodTreeDialog extends AbstractDialog<GodTreeScreen> {
                         + "equipped instead. You also gain "
                         + Math.round((GodAlignmentData.GOD_CHARM_XP_MULTIPLIER - 1.0D) * 100.0D) + "% more experience "
                         + "for a given god while wearing their charm, from all sources.", body));
+        OptionalInt altars = this.view.totalAltarCompletions();
+        if (altars.isPresent()) {
+            desc.append(altarBoostLine(altars.getAsInt(), body));
+        }
         return desc;
+    }
+
+    /** "Current cumulative altar xp boost: xN", the multiplier hovering its formula with the player's altar count. */
+    private static MutableComponent altarBoostLine(int altars, int body) {
+        double multiplier = GodAltarXpHandler.altarRepeatMultiplier(altars);
+        String scale = formatNumber(GodLevels.altarRepeatScale());
+        MutableComponent formula = new TextComponent("cbrt((" + scale + " + altars) / " + scale + ")\n")
+                .setStyle(Style.EMPTY.withColor(TextColor.fromRgb(VALUE_COLOR)));
+        formula.append(colored("Altars completed across all gods: ", body))
+                .append(colored(String.format("%,d", altars), VALUE_COLOR))
+                .append(colored("\nEvery god altar gives its base experience times this multiplier.", body));
+        HoverEvent hover = new HoverEvent(HoverEvent.Action.SHOW_TEXT, formula);
+        return colored("\n\nCurrent cumulative altar xp boost: ", body)
+                .append(new TextComponent(String.format("x%.2f", multiplier))
+                        .setStyle(Style.EMPTY.withColor(TextColor.fromRgb(VALUE_COLOR)).withHoverEvent(hover)));
+    }
+
+    private static String formatNumber(double value) {
+        return value == Math.rint(value) ? String.valueOf((long) value) : String.valueOf(value);
     }
 
     private static String domain(VaultGod god) {

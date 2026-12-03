@@ -33,6 +33,8 @@ public class ModConfigPatchesProvider extends AbstractConfigPatchProvider {
     private static final String FLAT_MANA = "the_vault:mana_additive";
     private static final String SPIRITS_SEAL = "woldsvaults:crystal_seal_spirits";
     private static final String HAUNTED_BRAZIERS_MAP = "the_vault:haunted_braziers";
+    private static final String WOODEN_CHEST = "the_vault:wooden_chest";
+    private static final String WOODEN_TILE_GROUP = "@the_vault:wooden";
     private static final int UPSTREAM_PRESTIGE_HEADERS = 12;
     private static final int PRESTIGE_HEADER_COLUMNS = 3;
     private static final int PRESTIGE_HEADER_LEFT = -150;
@@ -80,6 +82,7 @@ public class ModConfigPatchesProvider extends AbstractConfigPatchProvider {
         misc();
         seasonalThemes();
         hauntedBrazierMaps();
+        scavengerWoodenBarrels();
         GreedTraderPatches.register(patch("greed/greed_trader.json"));
         SpellHastePatches.register(this::patch);
     }
@@ -528,6 +531,13 @@ public class ModConfigPatchesProvider extends AbstractConfigPatchProvider {
             entry.at("pool", i, "value")
                     .set("target", seal.get("target").deepCopy())
                     .set("objective_probability", seal.get("objective_probability").deepCopy());
+        }
+    }
+
+    /** Scavenger chest tasks that name the wooden chest also count wooden barrels, as the other chest tasks count theirs. */
+    private void scavengerWoodenBarrels() {
+        for (String file : new String[]{"scavenger.json", "unhinged_scavenger.json"}) {
+            patch(file).at("tasks", where("target", WOODEN_CHEST)).set("target", WOODEN_TILE_GROUP);
         }
     }
 

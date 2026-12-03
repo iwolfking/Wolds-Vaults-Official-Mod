@@ -65,6 +65,10 @@ public class ExtractionSite extends DataObject<ExtractionSite> {
             .with(Version.v1_0, Adapters.INT, CLIENT.all()).register(FIELDS);
     public static final FieldKey<Integer> LANE_CAVES_STALE = FieldKey.of("lane_caves_stale", Integer.class)
             .with(Version.v1_0, Adapters.INT, CLIENT.all()).register(FIELDS);
+    public static final FieldKey<long[]> PAD_MARKERS = FieldKey.of("pad_markers", long[].class)
+            .with(Version.v1_0, Adapters.LONG_ARRAY, CLIENT.all()).register(FIELDS);
+    public static final FieldKey<Integer> PAD_MARKERS_THUMPER = FieldKey.of("pad_markers_thumper", Integer.class)
+            .with(Version.v1_0, Adapters.INT, CLIENT.all()).register(FIELDS);
 
     public static final int THUMPER_NONE = 0;
     public static final int THUMPER_STANDING = 1;

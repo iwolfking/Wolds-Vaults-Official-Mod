@@ -125,13 +125,16 @@ public class DataGenerators {
             gen.addProvider(new ModSpellcraftProvider(gen));
             gen.addProvider(new ModSpellHasteProvider(gen));
             gen.addProvider(new ModHealthDamageBudgetProvider(gen));
+            gen.addProvider(new ModRegenerationProvider(gen));
             gen.addProvider(new ModArmoryProvider(gen));
+            gen.addProvider(new ModVoidLiquidProvider(gen));
             gen.addProvider(new ModObjectiveDifficultyProvider(gen));
             gen.addProvider(new ModHyperObjectiveProvider(gen));
             gen.addProvider(new ModExtractorCostsProvider(gen));
             gen.addProvider(new ModMultiCellRoomsProvider(gen));
             gen.addProvider(new ModExtractionObjectiveProvider(gen));
             gen.addProvider(new ModExtractorPartsProvider(gen));
+            gen.addProvider(new ModMapGodXpProvider(gen));
             gen.addProvider(new ModRecipeTagProvider(gen, efh));
             gen.addProvider(new ModEntityTagProvider(gen, efh));
         }

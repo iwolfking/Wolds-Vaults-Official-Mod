@@ -38,11 +38,16 @@ public class WoldConstants {
             ComboAttribute.Config.class
     ));
     public static final UUID SECOND_CHANCE_HEALTH_REDUCTION_UUID = UUID.fromString("377c9fce-a8bd-4a3a-8123-180b5d633a23");
+    public static final UUID EXTRACTOR_RECYCLE_UUID = UUID.fromString("5b0e7c1a-3f2d-4c8e-9a61-2d7f4b9e8c03");
     public static final String SOPHISTICATED_STORAGE_MOD = "sophisticatedstorage";
+    public static final String SHADERED_MOD = "shadered";
 
     //Caps
     public static final float DODGE_PERCENT_CAP = 0.75F;
     public static final float RESISTANCE_HARD_CAP = 0.95F;
+    public static final int REGENERATION_EVERY_TICK_AMPLIFIER = 5;
+    /** The highest Fortune level that counts without Drillmaster, for block drops and entity lookups alike. */
+    public static final int BASE_FORTUNE_CAP = 5;
 
     //Constant Strings
     public static final String TRASH_SLOT_RESEARCH = "Trash Slot";
@@ -56,6 +61,8 @@ public class WoldConstants {
     public static final int ANCIENT_COLOR = 16746803;
     public static final ResourceLocation OMEGA_ROOMS_POOL = VaultMod.id("vault/rooms/omega_rooms");
 
+    /** Blocks from its owner at which an idle necromancy minion stops walking to them. */
+    public static final double MINION_FOLLOW_STOP_DISTANCE = 2.0;
     public static final double HEALTH_REDUCTION_DEFAULT_MULT = 1.0849795594911;
     public static final double HEALTH_REDUCTION_DEFAULT_MULT_SCALING = 0.827;
     public static final double EXTENDED_MODIFIER_TICKS = 2400.0D;

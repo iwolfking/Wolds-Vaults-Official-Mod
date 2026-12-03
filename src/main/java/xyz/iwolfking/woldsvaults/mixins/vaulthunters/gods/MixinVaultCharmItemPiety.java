@@ -1,9 +1,18 @@
 package xyz.iwolfking.woldsvaults.mixins.vaulthunters.gods;
 
+import com.llamalad7.mixinextras.injector.wrapoperation.Operation;
+import com.llamalad7.mixinextras.injector.wrapoperation.WrapOperation;
+import com.llamalad7.mixinextras.sugar.Local;
+import iskallia.vault.config.gear.VaultGearTierConfig;
 import iskallia.vault.core.vault.influence.VaultGod;
+import iskallia.vault.gear.attribute.VaultGearAttribute;
+import iskallia.vault.gear.attribute.VaultGearModifier;
+import iskallia.vault.gear.attribute.custom.RandomGodVaultModifierAttribute;
+import iskallia.vault.gear.data.VaultGearData;
 import iskallia.vault.item.gear.VaultCharmItem;
 import net.minecraft.ChatFormatting;
 import net.minecraft.network.chat.Component;
+import net.minecraft.network.chat.MutableComponent;
 import net.minecraft.network.chat.TextComponent;
 import net.minecraft.world.entity.player.Player;
 import net.minecraft.world.item.ItemStack;
@@ -17,6 +26,7 @@ import org.spongepowered.asm.mixin.injection.ModifyConstant;
 import org.spongepowered.asm.mixin.injection.ModifyVariable;
 import org.spongepowered.asm.mixin.injection.Redirect;
 import org.spongepowered.asm.mixin.injection.callback.CallbackInfo;
+import xyz.iwolfking.woldsvaults.api.core.WoldLogger;
 import xyz.iwolfking.woldsvaults.gods.GodPiety;
 
 import java.util.List;
@@ -84,5 +94,43 @@ public abstract class MixinVaultCharmItemPiety {
             constant = @Constant(stringValue = " (+%s seconds per reputation)"))
     private String woldsVaults$pietyTemporalSuffix(String suffix) {
         return " (+%s seconds per 10 piety)";
+    }
+
+    /**
+     * @author PoorMansPhysicist
+     * @reason the shift line of a charm roll also shows the range its tier rolls per 10 piety, as gear shows its
+     * tier range
+     */
+    @WrapOperation(method = "addTooltipAffixGroupWithBaseValue",
+            at = @At(value = "INVOKE", target = "Ljava/lang/String;format(Ljava/lang/String;[Ljava/lang/Object;)Ljava/lang/String;"))
+    private String woldsVaults$appendRollRange(String format, Object[] args, Operation<String> original,
+                                               @Local(argsOnly = true) ItemStack stack,
+                                               @Local(argsOnly = true) VaultGearData data,
+                                               @Local VaultGearModifier<?> modifier) {
+        String text = original.call(format, args);
+        String range = woldsVaults$rollRange(stack, data, modifier);
+        if (range == null || !text.endsWith(")")) {
+            return text;
+        }
+        return text.substring(0, text.length() - 1) + ", rolls " + range + ")";
+    }
+
+    @SuppressWarnings({"unchecked", "rawtypes"})
+    private static String woldsVaults$rollRange(ItemStack stack, VaultGearData data, VaultGearModifier<?> modifier) {
+        if (modifier.getValue() instanceof RandomGodVaultModifierAttribute) {
+            return null;
+        }
+        Object tier = VaultGearTierConfig.getConfig(stack)
+                .map(config -> config.getTierConfigRange(modifier, data.getItemLevel()).tierConfig())
+                .orElse(null);
+        if (tier == null) {
+            WoldLogger.errorOnce("charm-range-" + modifier.getModifierIdentifier(),
+                    "No tier config for charm modifier {} on {}; its shift text shows no roll range",
+                    modifier.getModifierIdentifier(), stack.getItem().getRegistryName());
+            return null;
+        }
+        VaultGearAttribute attribute = modifier.getAttribute();
+        MutableComponent range = attribute.getGenerator().getConfigRangeDisplay(attribute.getReader(), tier);
+        return range == null ? null : range.getString();
     }
 }

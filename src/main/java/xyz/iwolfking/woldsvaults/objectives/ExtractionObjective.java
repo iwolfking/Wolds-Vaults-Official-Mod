@@ -165,6 +165,7 @@ public class ExtractionObjective extends Objective {
     private final SiteCaches caches = new SiteCaches(() -> this.markDirty(SITES));
     private final SiteRoomLoader roomLoader = new SiteRoomLoader();
     private final Map<Long, Integer> missingThumperTicks = new HashMap<>();
+    private final Map<Integer, Integer> powerAlarms = new HashMap<>();
 
     protected ExtractionObjective() {
         this.set(SITES, new ExtractionSite[0]);
@@ -321,7 +322,7 @@ public class ExtractionObjective extends Objective {
 
     /**
      * Seeds the site layout from the vault seed: multi-cell site rooms whose footprint fits the layout, centred on the
-     * 4-9 room ring around the start, with pairwise room separation of at least the configured minimum and never
+     * configured room ring around the start, with pairwise room separation of at least the configured minimum and never
      * overlapping, each with a distinct god colour. Falls back (with an error log) to relaxed rings if the rolled layout
      * cannot satisfy the ring.
      */
@@ -1070,8 +1071,9 @@ public class ExtractionObjective extends Objective {
     }
 
     /**
-     * Marks every pad that still wants a rig with sparkles visible from anywhere in its room: the main pad gets a
-     * dense, vibrant column in its god's colour, thumper pads a light purple shimmer.
+     * Marks every pad that still wants a rig with sparkles visible from the table's range around its room: the main
+     * pad gets a dense, vibrant column in its god's colour, thumper pads a light purple shimmer. The same pads are
+     * synced to clients in {@code PAD_MARKERS}, which draw a beam and a label over each.
      */
     private void sparklePads(VirtualWorld world, Vault vault) {
         ExtractionSite[] sites = this.get(SITES);
@@ -1079,25 +1081,22 @@ public class ExtractionObjective extends Objective {
         for (Runner runner : vault.get(Vault.LISTENERS).getAll(Runner.class)) {
             runner.getPlayer().ifPresent(players::add);
         }
-        if (players.isEmpty()) {
-            return;
-        }
         boolean twinkle = world.getGameTime() % 9L == 0L;
+        float particleRange = ModConfigs.EXTRACTION_OBJECTIVE.PAD_MARKERS.particleRangeBlocks;
         DustParticleOptions thumperDust = new DustParticleOptions(rgb(THUMPER_DUST), 0.8F);
+        boolean markersChanged = false;
         for (int i = 0; i < sites.length; i++) {
             ExtractionSite site = sites[i];
             if (site.isComplete()) {
+                markersChanged |= this.setPadMarkers(site, new long[0], 0);
                 continue;
             }
-            AABB visibleFrom = this.siteRoomBounds(site).inflate(8.0D);
+            AABB visibleFrom = this.siteRoomBounds(site).inflate(particleRange);
             List<ServerPlayer> watching = new ArrayList<>();
             for (ServerPlayer player : players) {
                 if (player.level == world && visibleFrom.contains(player.position())) {
                     watching.add(player);
                 }
-            }
-            if (watching.isEmpty()) {
-                continue;
             }
             List<Vec3> pads = this.sitePads(site);
             boolean mainLive = this.getLiveExtractor(world, site) != null;
@@ -1108,6 +1107,9 @@ public class ExtractionObjective extends Objective {
             Vector3f godColour = rgb(god == null ? 0xFFFFFF : god.getColor());
             DustColorTransitionOptions mainDust = new DustColorTransitionOptions(godColour, rgb(0xFFFFFF), 1.6F);
             DustParticleOptions burst = new DustParticleOptions(godColour, 2.0F);
+            List<Long> markers = new ArrayList<>();
+            int thumperMask = 0;
+            boolean allLoaded = true;
             for (int point = 0; point < pads.size(); point++) {
                 boolean thumperPad = point != MAIN_PAD;
                 boolean wants;
@@ -1123,9 +1125,14 @@ public class ExtractionObjective extends Objective {
                 Vec3 center = pads.get(point);
                 BlockPos probe = new BlockPos(center);
                 if (!world.isLoaded(probe)) {
+                    allLoaded = false;
                     continue;
                 }
                 double top = this.padTop(world, probe, center.y, i * 8 + point);
+                if (thumperPad && markers.size() < Integer.SIZE) {
+                    thumperMask |= 1 << markers.size();
+                }
+                markers.add(new BlockPos(center.x, top, center.z).asLong());
                 for (ServerPlayer player : watching) {
                     if (thumperPad) {
                         world.sendParticles(player, thumperDust, true, center.x, top + 0.4D, center.z, 1, 0.3D, 0.3D, 0.3D, 0.0D);
@@ -1141,7 +1148,25 @@ public class ExtractionObjective extends Objective {
                     }
                 }
             }
+            if (allLoaded) {
+                markersChanged |= this.setPadMarkers(site, markers.stream().mapToLong(Long::longValue).toArray(), thumperMask);
+            }
         }
+        if (markersChanged) {
+            this.markDirty(SITES);
+        }
+    }
+
+    /** Writes a site's synced pad markers; true when they changed. */
+    private boolean setPadMarkers(ExtractionSite site, long[] markers, int thumperMask) {
+        long[] shown = site.has(ExtractionSite.PAD_MARKERS) ? site.get(ExtractionSite.PAD_MARKERS) : new long[0];
+        int shownMask = site.has(ExtractionSite.PAD_MARKERS_THUMPER) ? site.get(ExtractionSite.PAD_MARKERS_THUMPER) : 0;
+        if (Arrays.equals(shown, markers) && shownMask == thumperMask) {
+            return false;
+        }
+        site.set(ExtractionSite.PAD_MARKERS, markers);
+        site.set(ExtractionSite.PAD_MARKERS_THUMPER, thumperMask);
+        return true;
     }
 
     private static Vector3f rgb(int colour) {
@@ -1175,15 +1200,19 @@ public class ExtractionObjective extends Objective {
                     site.get(ExtractionSite.REGION_X), site.get(ExtractionSite.REGION_Z), extractor.getJobId());
             return;
         }
+        int index = this.indexOf(site);
         if (extractor.getEnergy() <= 0.0F) {
             if (extractor.isDrillingAnim()) {
                 for (ServerPlayer player : world.getEntitiesOfClass(ServerPlayer.class, this.siteRoomBounds(site))) {
                     player.displayClientMessage(new TextComponent("Extractor out of power!").withStyle(ChatFormatting.RED), true);
                 }
+                this.powerAlarms.put(index, ModConfigs.EXTRACTION_OBJECTIVE.POWER_ALARM.durationTicks);
             }
             extractor.setDrillingAnim(false);
+            this.soundPowerAlarm(world, index, extractor);
             return;
         }
+        this.powerAlarms.remove(index);
         extractor.setDrillingAnim(true);
         float rate = extractor.getPlacerDrillRate() * site.progressRate(ModConfigs.EXTRACTION_OBJECTIVE.THUMPER.progressLossPerThumper);
         site.modify(ExtractionSite.PROGRESS, progress -> progress + rate);
@@ -1201,6 +1230,25 @@ public class ExtractionObjective extends Objective {
         if (site.get(ExtractionSite.PROGRESS) >= site.get(ExtractionSite.REQUIRED)) {
             this.completeSite(world, vault, site, extractor, job);
         }
+    }
+
+    /** Beeps a rig's low-power alarm while it has ticks left, alternating high and low notes. */
+    private void soundPowerAlarm(VirtualWorld world, int index, ExtractorEntity extractor) {
+        Integer left = this.powerAlarms.get(index);
+        if (left == null) {
+            return;
+        }
+        if (left <= 0) {
+            this.powerAlarms.remove(index);
+            return;
+        }
+        ExtractionObjectiveConfig.PowerAlarmEntry alarm = ModConfigs.EXTRACTION_OBJECTIVE.POWER_ALARM;
+        int elapsed = alarm.durationTicks - left;
+        if (elapsed % alarm.intervalTicks == 0) {
+            float pitch = (elapsed / alarm.intervalTicks) % 2 == 0 ? alarm.highPitch : alarm.lowPitch;
+            world.playSound(null, extractor.getX(), extractor.getY() + 1.0D, extractor.getZ(), SoundEvents.NOTE_BLOCK_BIT, SoundSource.BLOCKS, alarm.volume, pitch);
+        }
+        this.powerAlarms.put(index, left - 1);
     }
 
     private void mirror(ExtractionSite site, ExtractorEntity extractor) {

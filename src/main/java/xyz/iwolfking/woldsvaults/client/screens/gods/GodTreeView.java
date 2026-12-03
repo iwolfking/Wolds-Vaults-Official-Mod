@@ -6,6 +6,7 @@ import xyz.iwolfking.woldsvaults.gods.MinorTransferSlots;
 
 import java.util.Map;
 import java.util.Optional;
+import java.util.OptionalInt;
 import java.util.Set;
 
 /**
@@ -43,6 +44,11 @@ public interface GodTreeView {
 
     /** The slot index holding {@code effectId} in {@code god}'s transfer slots, or -1. */
     int findMinorTransferSlot(VaultGod god, String effectId);
+
+    /** Altars completed across all four gods, when this view knows them; a saved standing does not. */
+    default OptionalInt totalAltarCompletions() {
+        return OptionalInt.empty();
+    }
 
     /** The god whose charm is equipped, if any. */
     Optional<VaultGod> charmGod();

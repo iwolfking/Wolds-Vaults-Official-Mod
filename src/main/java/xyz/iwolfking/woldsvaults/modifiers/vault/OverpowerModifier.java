@@ -15,6 +15,7 @@ import java.util.UUID;
 import net.minecraft.resources.ResourceLocation;
 import net.minecraft.world.entity.LivingEntity;
 import net.minecraft.world.entity.player.Player;
+import xyz.iwolfking.woldsvaults.objectives.extraction.ExtractionSpawnManager;
 
 public class OverpowerModifier extends VaultModifier<OverpowerModifier.Properties> {
 
@@ -25,7 +26,7 @@ public class OverpowerModifier extends VaultModifier<OverpowerModifier.Propertie
     public void initServer(VirtualWorld world, Vault vault, ModifierContext context) {
         CommonEvents.ENTITY_TICK.register(context.getUUID(), (event) -> {
             LivingEntity entity = event.getEntityLiving();
-            if (entity.level == world && !(entity instanceof Player)) {
+            if (entity.level == world && !(entity instanceof Player) && !entity.getTags().contains(ExtractionSpawnManager.TAG_WAVE)) {
                 if (!IModifierImmunity.of(entity).test(this)) {
                     boolean isBoss = vault.map(Vault.OBJECTIVES, (objectives) -> objectives.forEach(KillBossObjective.class, (objective) -> {
                             UUID bossId = objective.get(KillBossObjective.BOSS_ID);

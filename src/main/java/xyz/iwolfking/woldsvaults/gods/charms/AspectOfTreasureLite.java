@@ -11,6 +11,7 @@ import net.minecraftforge.eventbus.api.SubscribeEvent;
 import net.minecraftforge.fml.common.Mod;
 import net.minecraftforge.fml.event.lifecycle.FMLCommonSetupEvent;
 import xyz.iwolfking.woldsvaults.WoldsVaults;
+import xyz.iwolfking.woldsvaults.gods.trees.idona.IdonaStackTuning;
 import xyz.iwolfking.woldsvaults.init.ModGearAttributes;
 import xyz.iwolfking.woldsvaults.items.gear.MythicVaultCharmItem;
 
@@ -24,8 +25,9 @@ import net.minecraftforge.event.server.ServerStoppingEvent;
 
 /**
  * Aspect of Treasure Lite: opening a chest adds a stack worth the charm's rolled percentage of item
- * quantity and item rarity, taking or dealing damage clears them, and the cap is one stack per
- * {@link #UNITS_PER_STACK} scale units on the charm.
+ * quantity and item rarity, taking or dealing damage clears them. The cap is one stack per
+ * {@link #UNITS_PER_STACK} scale units on the charm, raised by additional stacking stacks and Super Stacker
+ * like every stacking talent.
  */
 @Mod.EventBusSubscriber(modid = WoldsVaults.MOD_ID, bus = Mod.EventBusSubscriber.Bus.MOD)
 public final class AspectOfTreasureLite {
@@ -86,7 +88,10 @@ public final class AspectOfTreasureLite {
         if (!MythicVaultCharmItem.isMythic(charm)) {
             return 0;
         }
-        return MythicCharmRolls.storedUnits(charm) / UNITS_PER_STACK;
+        int baseCap = MythicCharmRolls.storedUnits(charm) / UNITS_PER_STACK;
+        int bonus = AttributeSnapshotHelper.getInstance().getSnapshot(player)
+                .getAttributeValue(ModGearAttributes.ADDITIONAL_STACKING_STACKS, VaultGearAttributeTypeMerger.intSum());
+        return IdonaStackTuning.maxStacks(player, Math.max(0, baseCap + bonus));
     }
 
     public static void onDamageTaken(LivingDamageEvent event) {

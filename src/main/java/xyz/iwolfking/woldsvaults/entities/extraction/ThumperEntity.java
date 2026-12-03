@@ -183,9 +183,9 @@ public class ThumperEntity extends LivingEntity implements IAnimatable, RigTarge
     @Override
     public void applyRamHit(LivingEntity ram, float damage) {
         this.pool.noteHit(this);
-        float overflow = this.pool.ramHit(this, damage * ModConfigs.EXTRACTION_OBJECTIVE.THUMPER.damageTakenMultiplier);
+        float overflow = this.pool.ramHit(this, damage);
         if (overflow > 0.0F) {
-            this.damageHull(DamageSource.mobAttack(ram), overflow);
+            this.damageHull(DamageSource.mobAttack(ram), overflow * ModConfigs.EXTRACTION_OBJECTIVE.THUMPER.damageTakenMultiplier);
         }
     }
 
@@ -209,16 +209,17 @@ public class ThumperEntity extends LivingEntity implements IAnimatable, RigTarge
             return true;
         }
         this.pool.noteHit(this);
-        amount = RigPool.resistMobHit(attacker, amount) * ModConfigs.EXTRACTION_OBJECTIVE.THUMPER.damageTakenMultiplier;
+        amount = RigPool.resistMobHit(attacker, amount);
+        float hullShare = ModConfigs.EXTRACTION_OBJECTIVE.THUMPER.damageTakenMultiplier;
         if (this.pool.isShieldUp()) {
             float overflow = this.pool.shieldHit(this, amount);
             this.invulnerableTime = 0;
             if (overflow > 0.0F) {
-                this.damageHull(source, this.pool.armorMitigate(overflow));
+                this.damageHull(source, this.pool.armorMitigate(overflow * hullShare));
             }
             return true;
         }
-        return this.damageHull(source, this.pool.armorMitigate(amount));
+        return this.damageHull(source, this.pool.armorMitigate(amount * hullShare));
     }
 
     private boolean damageHull(DamageSource source, float amount) {

@@ -736,6 +736,8 @@ public class GreedPanelElement extends ContainerElement<GreedPanelElement> {
                             ? "take_trial.hyper" : "take_trial.vessel", GreedTheme.TEXT),
                     GreedTheme.langColored("take_trial.reward", GreedTheme.TEXT_DIM,
                             MilestoneRankLadder.getTrialCoinReward(targetRank)),
+                    GreedTheme.langColored("take_trial.reward_expertise", GreedTheme.TEXT_DIM,
+                            MilestoneRankLadder.getRankUpExpertise()),
                     GreedTheme.rankName(targetRank))));
             content.addElement(take);
             return;

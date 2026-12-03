@@ -157,6 +157,7 @@ public class ModLanguageProvider extends LanguageProvider {
         add(ModBlocks.EXTRACTION_FORGE_PART_BLOCK, "Extraction Forge Frame");
         add(ModBlocks.MOBILE_FLUID_TANK, "Mobile Extractor Fluid Tank");
         add(ModBlocks.EXTRACTION_CACHE, "Cache");
+        add("hud.woldsvaults.extraction.pad_hint", "Right click with extractor");
         add("container.woldsvaults.extractor_assembler", "Extractor Assembler");
         add("container.woldsvaults.extractor_forge", "Extraction Forge");
         add(ModItems.PRISMATIC_GLUE_BUCKET, "Bucket of Prismatic Glue");
@@ -577,6 +578,7 @@ public class ModLanguageProvider extends LanguageProvider {
         add("woldsvaults.spellcraft.tooltip.spells", "Spells: ");
         add("woldsvaults.spellcraft.tooltip.no_spells", "none yet");
         add("woldsvaults.spellcraft.tooltip.hold_alt", "Hold Alt for glyphs and spells");
+        add("woldsvaults.spellcraft.tooltip.open_hint", "Right click to open Spellcraft");
         add("woldsvaults.spellcraft.tooltip.legend", "Depth %s     most per spell, arcana cost");
         add("woldsvaults.spellcraft.tooltip.glyphs", "Glyphs");
         add("woldsvaults.spellcraft.tooltip.spells_header", "Spells");
@@ -809,6 +811,17 @@ public class ModLanguageProvider extends LanguageProvider {
         add("jei.woldsvaults.medallion_crate.page", "%s Medallion Vault Crate");
         add("jei.woldsvaults.medallion_crate.coins", "Before the objective multiplier");
         add("jei.woldsvaults.medallion_crate.rolls", "Pool rolls: %s");
+        add("jei.woldsvaults.god_sacrifice", "Greed Cauldron Sacrifices");
+        add("jei.woldsvaults.god_sacrifice.page", "%s - %s");
+        add("jei.woldsvaults.god_sacrifice.needed", "Needed: %s");
+        add("jei.woldsvaults.god_sacrifice.xp", "Also needs full god experience for the level");
+        add("jei.woldsvaults.crate_tier", "Crate Tier Rewards");
+        add("jei.woldsvaults.crate_tier.rare", "Rare Crate Tier");
+        add("jei.woldsvaults.crate_tier.epic", "Epic Crate Tier");
+        add("jei.woldsvaults.crate_tier.omega", "Omega Crate Tier");
+        add("jei.woldsvaults.crate_tier.rolls", "Rolls per stack: %s");
+        add("jei.woldsvaults.crate_tier.greed_coins", "Times your greed tier");
+        add("jei.woldsvaults.crate_tier.etching", "Random etching at your greed tier");
         add("jei.woldsvaults.vault_fabricator", "Vault Fabricator");
         add("jei.woldsvaults.vault_fabricator.cost", "%s FE over %s s");
         add("jei.woldsvaults.extraction_forge", "Extraction Forge");
@@ -1093,6 +1106,7 @@ public class ModLanguageProvider extends LanguageProvider {
         add("key.the_vault.quickselect.stirrings_of_power", "Select and use ability: Stirrings of Power");
         add("key.the_vault.quickselect.life_block", "Select and use ability: Life Block");
         add("key.the_vault.quickselect.ultimate_shield", "Select and use ability: Ultimate Shield");
+        add("message.the_vault.cant_open_card_deck", "You can't edit the card deck in a Vault!");
         add("woldsvaults.subtitle.saferspaces_proc", "Safer Spaces activated!");
         add("the_vault.gear_modification.tab.mythical", "Mythical");
         add("item.woldsvaults.pogominium_ingot", "POG-ominium Ingot");
@@ -1248,6 +1262,7 @@ public class ModLanguageProvider extends LanguageProvider {
         addMilestoneDescriptions();
         addMilestoneHints();
         addGreedScreenText();
+        addOptionText();
 
         REGISTERED_LANGUAGE_KEYS.forEach(this::add);
 
@@ -1261,6 +1276,12 @@ public class ModLanguageProvider extends LanguageProvider {
             }
         });
 
+    }
+
+    /** Labels and tooltips of the options added to the Vault Hunters accessibility screen. */
+    private void addOptionText() {
+        add("options.woldsvaults.shadered_effects", "Shadered Block Effects");
+        add("options.woldsvaults.shadered_effects.tooltip", "When disabled, sky blocks, god blocks, mirrors and other Shadered blocks show a plain texture instead of their animated effects. Can raise FPS a lot near these blocks.");
     }
 
     /** Milestone display names and the chat lines sent on a tier completion. */
@@ -1522,6 +1543,7 @@ public class ModLanguageProvider extends LanguageProvider {
         add("screen.woldsvaults.greed.take_trial.hyper", "A toned-down Hyper Vault. Clear the required boss cycles to pass.");
         add("screen.woldsvaults.greed.take_trial.vessel", "A fight with the Vessel. Deal the required damage before the timer runs out.");
         add("screen.woldsvaults.greed.take_trial.reward", "Reward: rank up and %1$s greed coins");
+        add("screen.woldsvaults.greed.take_trial.reward_expertise", "Expertise points per rank up: %1$s");
         add("screen.woldsvaults.greed.take_trial.none", "No trial remains - further ranks are earned with reputation alone.");
         add("screen.woldsvaults.greed.take_trial.herald", "Defeat the Herald to join the greed ladder.");
         add("screen.woldsvaults.greed.take_trial.locked.reputation", "%1$s more reputation to unlock the trial");

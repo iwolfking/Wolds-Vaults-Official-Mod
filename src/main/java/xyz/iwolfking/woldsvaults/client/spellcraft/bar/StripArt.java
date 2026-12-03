@@ -88,6 +88,18 @@ final class StripArt {
         }
     }
 
+    /**
+     * A horizontal scroll bar: a black inset track with a thumb {@code shown} of its width wide, placed for {@code page}
+     * of {@code pages}, lit while hovered.
+     */
+    static void scrollBar(PoseStack pose, int x, int y, int w, int h, int page, int pages, float shown, boolean hovered) {
+        int inner = w - 2;
+        int thumb = Math.max(4, Math.round(inner * shown));
+        int thumbX = x + 1 + (inner - thumb) * page / Math.max(1, pages - 1);
+        SpellcraftDraw.insetBlack(pose, x, y, x + w, y + h);
+        GuiComponent.fill(pose, thumbX, y + 1, thumbX + thumb, y + h - 1, hovered ? SpellcraftPalette.ARCANE_GLOW : SpellcraftPalette.ARCANE_LINE);
+    }
+
     /** The source item of an item spell, at half size in the slot's bottom right corner. */
     static void badge(SpellBarView.Slot slot, int x, int y) {
         if (slot.state() != SpellBarView.State.SPELL || slot.itemKey().isEmpty()) {

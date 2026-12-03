@@ -66,7 +66,7 @@ public class ArmoryGodTreeDialog extends GodTreeDialog {
         if (!pageSaved) {
             return colored("Load: nothing saved", LOAD_NONE);
         }
-        if (this.info == null || !this.info.godsUpgrade()) {
+        if (this.info == null || !this.info.loadsGods()) {
             return colored("Load: no upgrade", LOAD_BLOCKED);
         }
         boolean saved = this.view.isTreeNodePurchased(this.god, this.selectedNodeId);

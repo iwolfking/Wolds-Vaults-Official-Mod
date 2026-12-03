@@ -3,6 +3,7 @@ package xyz.iwolfking.woldsvaults.medallions.champion;
 import iskallia.vault.init.ModEffects;
 import net.minecraft.server.level.ServerPlayer;
 import net.minecraft.world.effect.MobEffect;
+import net.minecraft.world.effect.MobEffects;
 import net.minecraftforge.event.entity.living.PotionEvent;
 import net.minecraftforge.eventbus.api.Event;
 
@@ -45,7 +46,7 @@ public final class VaultChampionAura {
             return;
         }
         MobEffect effect = event.getPotionEffect().getEffect();
-        if (effect.isBeneficial() || effect == ModEffects.TIMER_ACCELERATION) {
+        if (effect.isBeneficial() || effect == ModEffects.TIMER_ACCELERATION || effect == MobEffects.DIG_SLOWDOWN) {
             return;
         }
         if (contains(player)) {

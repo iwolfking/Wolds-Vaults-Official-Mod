@@ -14,7 +14,7 @@ public class MixinFortuneOreDropFormula {
     @Overwrite
     public int calculateNewCount(Random rand, int baseCount, int eLevel) {
         if (eLevel > 0) {
-            int bonus = rand.nextInt(Math.min(eLevel, 7) + 2) - 1;
+            int bonus = rand.nextInt(eLevel + 2) - 1;
             if (bonus < 0) {
                 bonus = 0;
             }

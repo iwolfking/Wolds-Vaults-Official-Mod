@@ -4,6 +4,8 @@ import iskallia.vault.core.vault.influence.VaultGod;
 import iskallia.vault.gear.attribute.VaultGearModifier;
 import net.minecraft.ChatFormatting;
 import net.minecraft.network.chat.Component;
+import net.minecraft.network.chat.Style;
+import net.minecraft.network.chat.TextColor;
 import net.minecraft.network.chat.TextComponent;
 import xyz.iwolfking.woldsvaults.gods.charms.MythicCharmRolls;
 
@@ -18,7 +20,7 @@ public final class VHCIRMythicCharms {
     private VHCIRMythicCharms() {
     }
 
-    /** One bold header per affix slot, then one line per roll, in the form the gear page lists modifiers. */
+    /** One bold header per affix slot, then one line per roll in its gear text color, as the gear page lists modifiers. */
     public static List<Component> lines(VaultGod god) {
         List<Component> lines = new ArrayList<>();
         for (VaultGearModifier.AffixType slot : SLOTS) {
@@ -28,9 +30,10 @@ public final class VHCIRMythicCharms {
             }
             lines.add(new TextComponent(slot.name()).withStyle(ChatFormatting.BOLD));
             for (MythicCharmRolls.RollPreview preview : previews) {
+                Style style = Style.EMPTY.withColor(TextColor.fromRgb(preview.color()));
                 TextComponent line = new TextComponent("");
-                line.append(new TextComponent(preview.name()).withStyle(ChatFormatting.WHITE));
-                line.append(new TextComponent(" " + preview.range()).withStyle(ChatFormatting.GRAY));
+                line.append(new TextComponent(preview.name()).withStyle(style));
+                line.append(new TextComponent(" " + preview.range()).withStyle(style));
                 lines.add(line);
             }
         }

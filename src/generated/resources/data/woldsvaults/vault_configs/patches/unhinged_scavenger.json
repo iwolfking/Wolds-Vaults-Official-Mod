@@ -1,0 +1,15 @@
+{
+  "ops": [
+    {
+      "op": "set",
+      "path": [
+        "tasks",
+        {
+          "target": "the_vault:wooden_chest"
+        },
+        "target"
+      ],
+      "value": "@the_vault:wooden"
+    }
+  ]
+}

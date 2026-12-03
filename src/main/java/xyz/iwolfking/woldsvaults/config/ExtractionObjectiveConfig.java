@@ -31,6 +31,8 @@ public class ExtractionObjectiveConfig extends Config implements WoldsTable {
     @Expose public GreedInfuserEntry GREED_INFUSER;
     @Expose public FluidPayoutEntry FLUID_PAYOUT;
     @Expose public AncientCrystalEntry ANCIENT_CRYSTAL;
+    @Expose public PadMarkerEntry PAD_MARKERS;
+    @Expose public PowerAlarmEntry POWER_ALARM;
 
     @Override
     public String getName() {
@@ -77,6 +79,8 @@ public class ExtractionObjectiveConfig extends Config implements WoldsTable {
         config.ANCIENT_CRYSTAL = new AncientCrystalEntry();
         config.ANCIENT_CRYSTAL.objectivePool = "";
         config.ANCIENT_CRYSTAL.excludedObjectiveTypes = new ArrayList<>();
+        config.PAD_MARKERS = new PadMarkerEntry();
+        config.POWER_ALARM = new PowerAlarmEntry();
         return config;
     }
 
@@ -138,6 +142,16 @@ public class ExtractionObjectiveConfig extends Config implements WoldsTable {
                 || crystal.excludedObjectiveTypes == null || crystal.objectivePool == null || crystal.objectivePool.isEmpty()
                 || crystal.capacityMin > crystal.capacityMax) {
             return "ANCIENT_CRYSTAL is missing a modifier source list, its sigils or objective pool, or has an inverted capacity";
+        }
+        PadMarkerEntry markers = this.PAD_MARKERS;
+        if (markers == null || markers.particleRangeBlocks < 0.0F || markers.beamRangeBlocks <= 0.0F || markers.beamHeightBlocks <= 0
+                || markers.beamRadius <= 0.0F || markers.labelRangeBlocks <= 0.0F || markers.labelScale <= 0.0F) {
+            return "PAD_MARKERS is missing, has a negative particle range, or a non-positive beam range, height or radius, label range or label scale";
+        }
+        PowerAlarmEntry alarm = this.POWER_ALARM;
+        if (alarm == null || alarm.durationTicks < 0 || alarm.intervalTicks <= 0 || alarm.volume <= 0.0F
+                || alarm.highPitch <= 0.0F || alarm.lowPitch <= 0.0F) {
+            return "POWER_ALARM is missing, has a negative duration, or a non-positive interval, volume or pitch";
         }
         return null;
     }
@@ -208,8 +222,8 @@ public class ExtractionObjectiveConfig extends Config implements WoldsTable {
         }
         RotationEntry rotation = waves.rotation;
         if (rotation == null || rotation.extraLaneAtPower == null || rotation.rerollTicks <= 0 || rotation.baseLanes <= 0 || rotation.targetsSolo <= 0
-                || rotation.lanesPerExtraPlayer < 0 || rotation.targetsPerExtraPlayer < 0) {
-            return "WAVES rotation is missing, or has a non-positive reroll time, lane count or solo target count, or a negative per-player step";
+                || rotation.lanesPerExtraPlayer < 0 || rotation.targetsPerExtraPlayer < 0 || rotation.pauseTicks < 0) {
+            return "WAVES rotation is missing, or has a non-positive reroll time, lane count or solo target count, or a negative per-player step or pause";
         }
         if (waves.waveSpeedMultiplier <= 0.0F) {
             return "WAVES waveSpeedMultiplier is not positive";
@@ -593,10 +607,12 @@ public class ExtractionObjectiveConfig extends Config implements WoldsTable {
      * {@code targetsPerExtraPlayer} per extra player, and deals {@code baseLanes} caves to them round-robin, one more for
      * each {@code extraLaneAtPower} entry the main rig's power reaches and {@code lanesPerExtraPlayer} per extra player.
      * A lane uses only a cave whose home is its rig. Players count when inside the site room as
-     * the job starts.
+     * the job starts. After each {@code rerollTicks} of spawning the room spawns nothing for {@code pauseTicks}, its
+     * wave clocks held, before the lanes reroll.
      */
     public static class RotationEntry {
         @Expose public int rerollTicks;
+        @Expose public int pauseTicks;
         @Expose public int baseLanes;
         @Expose public List<Integer> extraLaneAtPower = new ArrayList<>();
         @Expose public int lanesPerExtraPlayer;
@@ -673,8 +689,8 @@ public class ExtractionObjectiveConfig extends Config implements WoldsTable {
 
     /**
      * Thumpers, the two secondary rigs of a site room. Their pools are fractions of the keyed extractor's stats, taken
-     * when placed. Every mob and ram hit on a thumper is multiplied by {@code damageTakenMultiplier} after every other
-     * reduction. Each wrecked thumper cuts the main rig's progress rate by {@code progressLossPerThumper} and charges
+     * when placed. The share of a mob or ram hit that reaches a thumper's hull is multiplied by
+     * {@code damageTakenMultiplier} before armor; its shield takes the hit in full. Each wrecked thumper cuts the main rig's progress rate by {@code progressLossPerThumper} and charges
      * {@code destructionPenaltyFraction} of the main rig's own destruction durability loss.
      */
     public static class ThumperEntry {
@@ -820,5 +836,34 @@ public class ExtractionObjectiveConfig extends Config implements WoldsTable {
         @Expose public String objectivePool;
         @Expose public List<String> excludedObjectiveTypes;
         @Expose public List<WeightedId> sigils = new ArrayList<>();
+    }
+
+    /**
+     * Markers over every pad that still wants a rig. Pad particles reach players up to {@code particleRangeBlocks}
+     * outside the site room. Clients within {@code beamRangeBlocks} see a beacon beam {@code beamHeightBlocks} tall and
+     * {@code beamRadius} wide, in the site god's colour over the main pad and {@code thumperBeamColour} over thumper
+     * pads. Within {@code labelRangeBlocks} a label {@code labelHeightBlocks} above the pad tells the player what to do.
+     */
+    public static class PadMarkerEntry {
+        @Expose public float particleRangeBlocks;
+        @Expose public float beamRangeBlocks;
+        @Expose public int beamHeightBlocks;
+        @Expose public float beamRadius;
+        @Expose public int thumperBeamColour;
+        @Expose public float labelRangeBlocks;
+        @Expose public float labelHeightBlocks;
+        @Expose public float labelScale;
+    }
+
+    /**
+     * The alarm a rig sounds when it runs out of power: a beep every {@code intervalTicks} for {@code durationTicks},
+     * alternating between {@code highPitch} and {@code lowPitch} at {@code volume}. It stops early when the rig gets power.
+     */
+    public static class PowerAlarmEntry {
+        @Expose public int durationTicks;
+        @Expose public int intervalTicks;
+        @Expose public float volume;
+        @Expose public float highPitch;
+        @Expose public float lowPitch;
     }
 }

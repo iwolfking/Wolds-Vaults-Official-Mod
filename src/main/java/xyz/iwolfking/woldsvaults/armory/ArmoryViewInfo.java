@@ -9,12 +9,12 @@ import java.util.ArrayList;
 import java.util.List;
 
 /**
- * What every armory screen needs about the block and the open page: position, page, tab, upgrades, the 8 page
+ * What every armory screen needs about the block and the open page: position, page, tab, whether Load sets skills and gods, the 8 page
  * tabs (icon, title, player-given name or empty, saved) and the Load preview (refusal reasons, or the notes Load
  * would produce).
  */
-public record ArmoryViewInfo(BlockPos pos, int page, ArmoryTab tab, boolean creative, boolean skillsUpgrade,
-                             boolean godsUpgrade, List<ItemStack> pageIcons, List<String> pageTitles,
+public record ArmoryViewInfo(BlockPos pos, int page, ArmoryTab tab, boolean creative, boolean loadsSkills,
+                             boolean loadsGods, List<ItemStack> pageIcons, List<String> pageTitles,
                              List<String> pageNames, List<Boolean> pageSaved, List<String> loadRefusals,
                              List<String> loadNotes) {
 
@@ -32,8 +32,8 @@ public record ArmoryViewInfo(BlockPos pos, int page, ArmoryTab tab, boolean crea
             names.add(p.name() == null ? "" : p.name());
             saved.add(p.hasSave());
         }
-        return new ArmoryViewInfo(armory.getBlockPos(), page, tab, armory.isCreative(), armory.hasSkillsUpgrade(),
-                armory.hasGodsUpgrade(), icons, titles, names, saved, refusals, notes);
+        return new ArmoryViewInfo(armory.getBlockPos(), page, tab, armory.isCreative(), armory.loadsSkills(),
+                armory.loadsGods(), icons, titles, names, saved, refusals, notes);
     }
 
     public void write(FriendlyByteBuf buf) {
@@ -41,8 +41,8 @@ public record ArmoryViewInfo(BlockPos pos, int page, ArmoryTab tab, boolean crea
         buf.writeVarInt(this.page);
         buf.writeEnum(this.tab);
         buf.writeBoolean(this.creative);
-        buf.writeBoolean(this.skillsUpgrade);
-        buf.writeBoolean(this.godsUpgrade);
+        buf.writeBoolean(this.loadsSkills);
+        buf.writeBoolean(this.loadsGods);
         buf.writeVarInt(this.pageIcons.size());
         for (int i = 0; i < this.pageIcons.size(); i++) {
             buf.writeItem(this.pageIcons.get(i));
@@ -76,7 +76,7 @@ public record ArmoryViewInfo(BlockPos pos, int page, ArmoryTab tab, boolean crea
     }
 
     public ArmoryViewInfo withTab(ArmoryTab tab) {
-        return new ArmoryViewInfo(this.pos, this.page, tab, this.creative, this.skillsUpgrade, this.godsUpgrade,
+        return new ArmoryViewInfo(this.pos, this.page, tab, this.creative, this.loadsSkills, this.loadsGods,
                 this.pageIcons, this.pageTitles, this.pageNames, this.pageSaved, this.loadRefusals, this.loadNotes);
     }
 

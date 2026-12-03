@@ -18,6 +18,7 @@
     "MixinFishingHook",
     "MixinFlowingFluid",
     "MixinFortuneOreDropFormula",
+    "MixinApplyBonusCountFortuneCap",
     "MixinGameRuleCommand",
     "MixinItemEntity",
     "MixinItemStack",
@@ -35,6 +36,7 @@
     "MixinTagLoader",
     "MixinThrownTrident",
     "MixinServerLevelEffectCloudMerge",
+    "MixinMobEffectRegeneration",
     "RangedAttributeAccessor",
     "ThrownTridentAccessor",
     "accessors.AbstractArrowAccessor",
@@ -605,6 +607,7 @@
     "vaulthunters.fixes.MixinMonolithRenderer",
     "vaulthunters.fixes.MixinMultiJumpTrinket",
     "vaulthunters.fixes.MixinNecromancySkeletonEntity",
+    "vaulthunters.fixes.MixinNecromancyMinionTargeting",
     "vaulthunters.fixes.MixinObeliskObjectiveWaveSync",
     "vaulthunters.fixes.MixinOversizedSlotContainer",
     "vaulthunters.fixes.MixinPrestigePowerLevelMessage",
@@ -927,7 +930,13 @@
     "jei.MixinSubtypeRegistration",
     "vaulthunters.custom.MixinStatisticsElementContainerScreen",
     "vaulthunters.custom.MixinStatLabelElementBuilder",
-    "vaulthunters.custom.MixinStatListPlayerContainerElement"
+    "vaulthunters.custom.MixinStatListPlayerContainerElement",
+    "vaulthunters.custom.MixinVaultAccessibilityScreen",
+    "shadered.MixinFilterBlockEncodeComplexPass",
+    "shadered.MixinLightUploader",
+    "shadered.MixinRenderEventsForFbos",
+    "shadered.MixinSkyblockBatchData",
+    "shadered.MixinSkyblockQuads"
   ],
   "injectors": {
     "defaultRequire": 1

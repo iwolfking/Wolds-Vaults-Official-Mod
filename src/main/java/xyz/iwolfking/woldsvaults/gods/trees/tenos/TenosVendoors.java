@@ -6,9 +6,14 @@ import iskallia.vault.core.event.CommonEvents;
 import iskallia.vault.core.vault.Vault;
 import iskallia.vault.core.vault.VaultRegistry;
 import iskallia.vault.world.data.ServerVaults;
+import net.minecraft.core.BlockPos;
 import net.minecraft.resources.ResourceLocation;
 import net.minecraft.server.level.ServerPlayer;
+import net.minecraft.world.level.Level;
+import net.minecraft.world.level.block.DoorBlock;
 import net.minecraft.world.level.block.entity.BlockEntity;
+import net.minecraft.world.level.block.state.BlockState;
+import net.minecraft.world.level.block.state.properties.DoubleBlockHalf;
 import xyz.iwolfking.woldsvaults.WoldsVaults;
 import xyz.iwolfking.woldsvaults.api.core.WoldLogger;
 import xyz.iwolfking.woldsvaults.medallions.stages.VaultStages;
@@ -39,12 +44,21 @@ public final class TenosVendoors {
             if (!TenosNodes.isActive(player, TenosNodes.BARTER_EXPERT)) {
                 return;
             }
-            BlockEntity tile = data.getLevel().getBlockEntity(data.getPos());
+            BlockEntity tile = data.getLevel().getBlockEntity(lowerHalf(data.getLevel(), data.getPos()));
             if (!(tile instanceof TreasureDoorTileEntity door)) {
                 return;
             }
             enrichPalettes(door, ServerVaults.get(data.getLevel()).orElse(null));
         });
+    }
+
+    /** The door's lower half, which holds the room's palettes; the upper half's tile is blank. */
+    private static BlockPos lowerHalf(Level level, BlockPos pos) {
+        BlockState state = level.getBlockState(pos);
+        if (state.hasProperty(DoorBlock.HALF) && state.getValue(DoorBlock.HALF) == DoubleBlockHalf.UPPER) {
+            return pos.below();
+        }
+        return pos;
     }
 
     private static void enrichPalettes(TreasureDoorTileEntity door, Vault vault) {

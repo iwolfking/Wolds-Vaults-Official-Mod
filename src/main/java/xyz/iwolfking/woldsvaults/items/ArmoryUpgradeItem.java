@@ -9,6 +9,7 @@ import net.minecraft.world.item.ItemStack;
 import net.minecraft.world.item.Rarity;
 import net.minecraft.world.item.TooltipFlag;
 import net.minecraft.world.level.Level;
+import xyz.iwolfking.woldsvaults.armory.block.ArmoryBlockEntity;
 import xyz.iwolfking.woldsvaults.init.ModCreativeTabs;
 
 import javax.annotation.Nullable;
@@ -28,5 +29,8 @@ public class ArmoryUpgradeItem extends Item {
     public void appendHoverText(ItemStack stack, @Nullable Level level, List<Component> tooltip, TooltipFlag flag) {
         tooltip.add(new TextComponent("Armory upgrade").withStyle(ChatFormatting.GOLD));
         tooltip.add(new TextComponent(this.text).withStyle(ChatFormatting.GRAY));
+        if (level != null && !ArmoryBlockEntity.upgradesRequired()) {
+            tooltip.add(new TextComponent("Not needed: every armory already does this.").withStyle(ChatFormatting.DARK_GRAY));
+        }
     }
 }

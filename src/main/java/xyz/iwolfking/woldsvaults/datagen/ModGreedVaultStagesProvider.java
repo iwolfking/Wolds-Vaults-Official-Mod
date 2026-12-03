@@ -16,7 +16,8 @@ import java.util.Set;
 
 /**
  * The greed stages: per stage, its unlock rank and its pairs of normal palette or pool id and stage id. Stage 1
- * (Looter 1) swaps in the stage chests and strongboxes with a few enigma chests. Stage 2 (Looter 3) pairs the same
+ * (Looter 1) swaps in the stage chests and strongboxes with a few enigma chests, and the stage wooden and ornate
+ * dungeon barrels. Stage 2 (Looter 3) pairs the same
  * chest placeholders again with more enigma chests and swaps in the room base chain,
  * the treasure door, the vendoor pedestal tables (stock and Barter Expert) and the challenge and omega room pools.
  * Stage 3 (Hunter 2) swaps in the treasure rooms, their chests and the trove. Refuses a pair whose stage id the stage
@@ -38,6 +39,7 @@ public class ModGreedVaultStagesProvider extends AbstractWoldsTableProvider {
         palette(chests, "generic/gilded_chest_placeholder", GreedStageIds.id(1, "gilded_chest_placeholder"));
         palette(chests, "generic/living_chest_placeholder", GreedStageIds.id(1, "living_chest_placeholder"));
         palette(chests, "generic/wooden_chest_placeholder", GreedStageIds.id(1, "wooden_chest_placeholder"));
+        palette(chests, "dungeon_rooms/gilded_chest_placeholder", GreedStageIds.id(1, "dungeon_rooms/gilded_chest_placeholder"));
         table.stages.put("1", chests);
 
         Stage rooms = stage(GreedStageIds.unlockRank(2));

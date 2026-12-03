@@ -49,13 +49,15 @@ public class ModExtractionObjectiveProvider extends AbstractWoldsTableProvider {
         table.CELLS = cells();
         table.SITES = new ExtractionObjectiveConfig.SitesEntry();
         table.SITES.count = 3;
-        table.SITES.ringMinRooms = 4;
-        table.SITES.ringMaxRooms = 9;
+        table.SITES.ringMinRooms = 2;
+        table.SITES.ringMaxRooms = 6;
         table.SITES.minSeparationRooms = 3;
         table.GREED_INFUSER = greedInfuser();
         table.FLUID_PAYOUT = new ExtractionObjectiveConfig.FluidPayoutEntry();
         table.FLUID_PAYOUT.pickupLockSeconds = 45;
         table.ANCIENT_CRYSTAL = ancientCrystal();
+        table.PAD_MARKERS = padMarkers();
+        table.POWER_ALARM = powerAlarm();
         this.table("extraction_objective", table);
     }
 
@@ -228,6 +230,7 @@ public class ModExtractionObjectiveProvider extends AbstractWoldsTableProvider {
 
         waves.rotation = new ExtractionObjectiveConfig.RotationEntry();
         waves.rotation.rerollTicks = 900;
+        waves.rotation.pauseTicks = 100;
         waves.rotation.baseLanes = 3;
         waves.rotation.extraLaneAtPower = new ArrayList<>(List.of(200, 400));
         waves.rotation.lanesPerExtraPlayer = 1;
@@ -572,5 +575,28 @@ public class ModExtractionObjectiveProvider extends AbstractWoldsTableProvider {
             crystal.sigils.add(new WeightedId("ancient_" + step, 1.0F));
         }
         return crystal;
+    }
+
+    private static ExtractionObjectiveConfig.PadMarkerEntry padMarkers() {
+        ExtractionObjectiveConfig.PadMarkerEntry markers = new ExtractionObjectiveConfig.PadMarkerEntry();
+        markers.particleRangeBlocks = 48.0F;
+        markers.beamRangeBlocks = 160.0F;
+        markers.beamHeightBlocks = 40;
+        markers.beamRadius = 0.2F;
+        markers.thumperBeamColour = 0xA64DFF;
+        markers.labelRangeBlocks = 24.0F;
+        markers.labelHeightBlocks = 2.2F;
+        markers.labelScale = 0.03F;
+        return markers;
+    }
+
+    private static ExtractionObjectiveConfig.PowerAlarmEntry powerAlarm() {
+        ExtractionObjectiveConfig.PowerAlarmEntry alarm = new ExtractionObjectiveConfig.PowerAlarmEntry();
+        alarm.durationTicks = 80;
+        alarm.intervalTicks = 5;
+        alarm.volume = 1.0F;
+        alarm.highPitch = 1.8F;
+        alarm.lowPitch = 1.2F;
+        return alarm;
     }
 }

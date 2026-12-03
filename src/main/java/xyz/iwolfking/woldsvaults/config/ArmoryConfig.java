@@ -13,9 +13,11 @@ import java.util.Set;
  * contents copies one page may hold, in kilobytes of NBT. {@code linkedItems} lists the items whose contents live in
  * a world store under an id in their tag, and which store holds them. {@code strippedTags} lists the tags an issued
  * copy loses: owners and ids that tie an item to one player, run or vault. {@code refusedTags} lists the tags that
- * make an item impossible to save or issue.
+ * make an item impossible to save or issue. {@code loadNeedsUpgrades} makes a normal armory's Load set skills and
+ * gods only with the matching upgrade in place; when false, every armory loads them within the player's points.
  */
 public class ArmoryConfig extends Config implements WoldsTable {
+    @Expose public boolean loadNeedsUpgrades;
     @Expose public int contentsLimitKb;
     @Expose public List<LinkedItem> linkedItems;
     @Expose public List<StrippedTags> strippedTags;

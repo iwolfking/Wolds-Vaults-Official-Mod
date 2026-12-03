@@ -1,0 +1,109 @@
+{
+  "tile_processors": [
+    {
+      "type": "leveled",
+      "levels": [
+        {
+          "level": 0,
+          "type": "weighted_target",
+          "target": "the_vault:placeholder",
+          "output": {
+            "the_vault:placeholder{ Hidden: 1b }": 1
+          }
+        }
+      ]
+    },
+    {
+      "type": "placeholder",
+      "target": "WOODEN_CHEST",
+      "levels": [
+        {
+          "level": 0,
+          "probability": 0.75,
+          "success": {
+            "the_vault:ornate_barrel{LootTable:\"woldsvaults:greed/stage_1/ornate_dungeon_barrel\"}": 1,
+            "the_vault:wooden_barrel{LootTable:\"woldsvaults:greed/stage_1/wooden_dungeon_barrel\"}": 1,
+            "the_vault:living_barrel{LootTable:\"the_vault:living_dungeon_barrel\"}": 1,
+            "the_vault:gilded_barrel{LootTable:\"the_vault:gilded_dungeon_barrel\"}": 1
+          },
+          "failure": {
+            "minecraft:air": 1
+          }
+        },
+        {
+          "level": 40,
+          "probability": 0.75,
+          "success": {
+            "the_vault:ornate_barrel{LootTable:\"woldsvaults:greed/stage_1/ornate_dungeon_barrel\"}": 1,
+            "the_vault:wooden_barrel{LootTable:\"woldsvaults:greed/stage_1/wooden_dungeon_barrel\"}": 1,
+            "the_vault:gilded_barrel{LootTable:\"the_vault:gilded_dungeon_barrel\"}": 1,
+            "the_vault:living_barrel{LootTable:\"the_vault:living_dungeon_barrel_lvl40\"}": 1
+          },
+          "failure": {
+            "minecraft:air": 1
+          }
+        },
+        {
+          "level": 50,
+          "probability": 0.75,
+          "success": {
+            "the_vault:living_barrel{LootTable:\"the_vault:living_dungeon_barrel_lvl50\"}": 1,
+            "the_vault:ornate_barrel{LootTable:\"woldsvaults:greed/stage_1/ornate_dungeon_barrel_lvl50\"}": 1,
+            "the_vault:wooden_barrel{LootTable:\"woldsvaults:greed/stage_1/wooden_dungeon_barrel\"}": 1,
+            "the_vault:gilded_barrel{LootTable:\"the_vault:gilded_dungeon_barrel_lvl50\"}": 1
+          },
+          "failure": {
+            "minecraft:air": 1
+          }
+        }
+      ]
+    },
+    {
+      "type": "placeholder",
+      "target": "COIN_STACKS",
+      "levels": [
+        {
+          "level": 0,
+          "probability": 1.0,
+          "success": {
+            "the_vault:ornate_barrel{LootTable:\"woldsvaults:greed/stage_1/ornate_dungeon_barrel\"}": 1,
+            "the_vault:wooden_barrel{LootTable:\"woldsvaults:greed/stage_1/wooden_dungeon_barrel\"}": 1,
+            "the_vault:living_barrel{LootTable:\"the_vault:living_dungeon_barrel\"}": 1,
+            "the_vault:gilded_barrel{LootTable:\"the_vault:gilded_dungeon_barrel\"}": 1
+          },
+          "failure": {
+            "minecraft:air": 1
+          }
+        },
+        {
+          "level": 40,
+          "probability": 1.0,
+          "success": {
+            "the_vault:ornate_barrel{LootTable:\"woldsvaults:greed/stage_1/ornate_dungeon_barrel\"}": 1,
+            "the_vault:wooden_barrel{LootTable:\"woldsvaults:greed/stage_1/wooden_dungeon_barrel\"}": 1,
+            "the_vault:gilded_barrel{LootTable:\"the_vault:gilded_dungeon_barrel\"}": 1,
+            "the_vault:living_barrel{LootTable:\"the_vault:living_dungeon_barrel_lvl40\"}": 1
+          },
+          "failure": {
+            "minecraft:air": 1
+          }
+        },
+        {
+          "level": 50,
+          "probability": 1.0,
+          "success": {
+            "the_vault:ornate_barrel{LootTable:\"woldsvaults:greed/stage_1/ornate_dungeon_barrel_lvl50\"}": 1,
+            "the_vault:living_barrel{LootTable:\"the_vault:living_dungeon_barrel_lvl50\"}": 1,
+            "the_vault:wooden_barrel{LootTable:\"woldsvaults:greed/stage_1/wooden_dungeon_barrel\"}": 1,
+            "the_vault:gilded_barrel{LootTable:\"the_vault:gilded_dungeon_barrel_lvl50\"}": 1
+          },
+          "failure": {
+            "minecraft:air": 1
+          }
+        }
+      ]
+    }
+  ],
+  "entity_processors": [],
+  "decorators": []
+}

@@ -33,7 +33,7 @@ public abstract class MixinGreedCauldronBlockSacrifice {
             return;
         }
         if (!level.isClientSide() && hand == InteractionHand.MAIN_HAND && player instanceof ServerPlayer serverPlayer) {
-            SacrificeAltarLogic.openMenu(serverPlayer);
+            SacrificeAltarLogic.openMenu(serverPlayer, pos);
         }
         cir.setReturnValue(InteractionResult.SUCCESS);
     }

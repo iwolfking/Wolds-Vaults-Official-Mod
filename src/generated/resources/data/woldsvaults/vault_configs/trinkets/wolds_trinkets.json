@@ -69,7 +69,7 @@
     "the_vault:miners_headlamp": {
       "weight": 10,
       "name": "Miner's Headlamp",
-      "effectText": "Grants night vision, +25% Copiously",
+      "effectText": "Grants night vision, +75% Copiously",
       "color": 3120128,
       "minUses": 20,
       "maxUses": 30,
@@ -78,6 +78,7 @@
       "config": {
         "effect": "minecraft:night_vision",
         "addedAmplifier": 1,
+        "copiously": 0.75,
         "curiosSlot": "green_trinket"
       }
     },
