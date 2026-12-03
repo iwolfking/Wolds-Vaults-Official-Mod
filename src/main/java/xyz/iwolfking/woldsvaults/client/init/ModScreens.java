@@ -8,6 +8,7 @@ import xyz.iwolfking.woldsvaults.client.screens.FilterNecklaceContainerScreen;
 import xyz.iwolfking.woldsvaults.client.screens.PouchScreen;
 import xyz.iwolfking.woldsvaults.client.screens.ScavengerPouchScreen;
 import xyz.iwolfking.woldsvaults.client.screens.gods.GodTreeScreen;
+import xyz.iwolfking.woldsvaults.client.screens.gods.SacrificeAltarScreen;
 import xyz.iwolfking.woldsvaults.client.screens.greed.GreedMilestonesScreen;
 import xyz.iwolfking.woldsvaults.client.screens.SuppressorScreen;
 import xyz.iwolfking.woldsvaults.init.ModContainers;
@@ -40,6 +41,7 @@ public class ModScreens {
         MenuScreens.register(ModContainers.SUPPRESSOR_CONTAINER, SuppressorScreen::new);
         MenuScreens.register(ModContainers.ARMORY_CONTAINER, ArmoryScreen::new);
         MenuScreens.register(ModContainers.ARMORY_ABILITIES_CONTAINER, ArmoryAbilitiesScreen::new);
+        MenuScreens.register(ModContainers.SACRIFICE_ALTAR_CONTAINER, SacrificeAltarScreen::new);
         MenuScreens.register(ModContainers.ARMORY_TALENTS_CONTAINER, ArmoryTalentsScreen::new);
         MenuScreens.register(ModContainers.ARMORY_EXPERTISES_CONTAINER, ArmoryExpertisesScreen::new);
         MenuScreens.register(ModContainers.ARMORY_PRESTIGE_CONTAINER, ArmoryPrestigeScreen::new);

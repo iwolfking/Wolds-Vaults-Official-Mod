@@ -15,12 +15,10 @@ import java.util.List;
 import java.util.function.Supplier;
 import xyz.iwolfking.woldsvaults.client.screens.gods.SacrificeAltarScreen;
 
-/** Clientbound snapshot of the player's sacrificial-altar state, per god, with the current gate's progress. */
+/** Clientbound snapshot of the player's sacrificial-altar state, per god, with the current gate's progress; it only updates an open altar screen. */
 public class ClientboundSacrificeMenuMessage extends Message<ClientboundSacrificeMenuMessage> {
     @Nullable
     public VaultGod selectedGod;
-    /** True for a snapshot that only updates an altar screen the player already has open. */
-    public boolean refreshOnly;
     public final EnumMap<VaultGod, GodSnapshot> gods = new EnumMap<>(VaultGod.class);
 
     public static class GodSnapshot {
@@ -37,7 +35,6 @@ public class ClientboundSacrificeMenuMessage extends Message<ClientboundSacrific
     @Override
     public ClientboundSacrificeMenuMessage read(FriendlyByteBuf buffer) {
         ClientboundSacrificeMenuMessage message = new ClientboundSacrificeMenuMessage();
-        message.refreshOnly = buffer.readBoolean();
         message.selectedGod = buffer.readBoolean() ? buffer.readEnum(VaultGod.class) : null;
         int godCount = buffer.readVarInt();
         for (int i = 0; i < godCount; i++) {
@@ -60,7 +57,6 @@ public class ClientboundSacrificeMenuMessage extends Message<ClientboundSacrific
 
     @Override
     public void write(ClientboundSacrificeMenuMessage message, FriendlyByteBuf buffer) {
-        buffer.writeBoolean(message.refreshOnly);
         buffer.writeBoolean(message.selectedGod != null);
         if (message.selectedGod != null) {
             buffer.writeEnum(message.selectedGod);
@@ -86,7 +82,7 @@ public class ClientboundSacrificeMenuMessage extends Message<ClientboundSacrific
     @Override
     public void onMessage(ClientboundSacrificeMenuMessage message, Supplier<NetworkEvent.Context> context) {
         context.get().enqueueWork(() -> DistExecutor.unsafeRunWhenOn(Dist.CLIENT,
-                () -> () -> SacrificeAltarScreen.openOrRefresh(message)));
+                () -> () -> SacrificeAltarScreen.refresh(message)));
         context.get().setPacketHandled(true);
     }
 }

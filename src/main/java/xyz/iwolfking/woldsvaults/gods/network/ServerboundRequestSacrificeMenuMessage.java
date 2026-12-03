@@ -24,7 +24,7 @@ public class ServerboundRequestSacrificeMenuMessage extends Message<ServerboundR
         context.get().enqueueWork(() -> {
             ServerPlayer sender = context.get().getSender();
             if (sender != null) {
-                SacrificeAltarLogic.openMenu(sender);
+                SacrificeAltarLogic.refreshMenu(sender);
             }
         });
         context.get().setPacketHandled(true);
