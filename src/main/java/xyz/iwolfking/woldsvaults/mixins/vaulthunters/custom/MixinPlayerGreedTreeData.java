@@ -2,6 +2,9 @@ package xyz.iwolfking.woldsvaults.mixins.vaulthunters.custom;
 
 import iskallia.vault.world.data.PlayerGreedTraderData;
 import iskallia.vault.world.data.PlayerGreedTreeData;
+import iskallia.vault.world.data.PlayerVaultStatsData;
+import net.minecraft.ChatFormatting;
+import net.minecraft.network.chat.TextComponent;
 import net.minecraft.server.level.ServerPlayer;
 import net.minecraft.world.entity.player.Player;
 import org.spongepowered.asm.mixin.Mixin;
@@ -84,6 +87,18 @@ public abstract class MixinPlayerGreedTreeData {
         if (tier > this.woldsvaults$tierBeforeTierChange && player.server != null) {
             PlayerGreedTraderData.get(player.server).rerollOffers(player);
         }
+    }
+
+    /** Grants the configured expertise points for a single-rank climb; force-sets of other sizes grant nothing. */
+    @Inject(method = "setGreedTier", at = @At("TAIL"))
+    private void grantExpertiseOnRankUp(ServerPlayer player, int tier, CallbackInfo ci) {
+        int points = MilestoneRankLadder.getRankUpExpertise();
+        if (tier != this.woldsvaults$tierBeforeTierChange + 1 || points <= 0 || player.server == null) {
+            return;
+        }
+        PlayerVaultStatsData.get(player.server).getVaultStats(player).addExpertisePoints(points).sync(player.server);
+        player.displayClientMessage(new TextComponent("+" + points + " Expertise Point" + (points == 1 ? "" : "s"))
+                .withStyle(ChatFormatting.AQUA), false);
     }
 
     /** Blocks the two quest writes reachable without a network message: the greed command and lazy population. */

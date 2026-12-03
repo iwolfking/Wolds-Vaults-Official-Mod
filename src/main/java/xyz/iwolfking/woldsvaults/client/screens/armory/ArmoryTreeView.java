@@ -95,9 +95,9 @@ public final class ArmoryTreeView {
         return new TextComponent(ArmoryTabs.title(this.info.tab()) + " - Build " + (this.info.page() + 1));
     }
 
-    /** Whether Load on this armory would apply this tab: skills need the Skills upgrade, prestige a Creative Armory. */
+    /** Whether Load on this armory would apply this tab: skills when the armory loads them, prestige a Creative Armory. */
     public boolean canApply() {
-        return this.info.tab() == ArmoryTab.PRESTIGE ? this.info.creative() : this.info.skillsUpgrade();
+        return this.info.tab() == ArmoryTab.PRESTIGE ? this.info.creative() : this.info.loadsSkills();
     }
 
     /**

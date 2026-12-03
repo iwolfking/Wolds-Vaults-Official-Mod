@@ -1453,6 +1453,7 @@ public class ModLanguageProvider extends LanguageProvider {
         add("screen.woldsvaults.greed.take_trial.hyper", "A toned-down Hyper Vault. Clear the required boss cycles to pass.");
         add("screen.woldsvaults.greed.take_trial.vessel", "A fight with the Vessel. Deal the required damage before the timer runs out.");
         add("screen.woldsvaults.greed.take_trial.reward", "Reward: rank up and %1$s greed coins");
+        add("screen.woldsvaults.greed.take_trial.reward_expertise", "Expertise points per rank up: %1$s");
         add("screen.woldsvaults.greed.take_trial.none", "No trial remains - further ranks are earned with reputation alone.");
         add("screen.woldsvaults.greed.take_trial.herald", "Defeat the Herald to join the greed ladder.");
         add("screen.woldsvaults.greed.take_trial.locked.reputation", "%1$s more reputation to unlock the trial");

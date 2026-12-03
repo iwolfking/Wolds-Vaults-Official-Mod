@@ -17,7 +17,7 @@ import xyz.iwolfking.woldsvaults.medallions.GreedMedallionTier;
 import java.util.ArrayList;
 import java.util.List;
 
-/** Applies a greed medallion to a vault crystal through the workbench's anvil flow; false refuses. */
+/** Applies a greed medallion to a vault crystal through the workbench's anvil flow, without using it up; false refuses. */
 public class GreedMedallionModificationRecipe extends VanillaAnvilRecipe {
     @Override
     public boolean onSimpleCraft(AnvilContext context) {
@@ -44,10 +44,7 @@ public class GreedMedallionModificationRecipe extends VanillaAnvilRecipe {
         GreedMedallionApplication.apply(data, tier);
         data.write(output);
         context.setOutput(output);
-        context.onTake(context.getTake().append(() -> {
-            context.getInput()[0].shrink(1);
-            context.getInput()[1].shrink(1);
-        }));
+        context.onTake(context.getTake().append(() -> context.getInput()[0].shrink(1)));
         return true;
     }
 
