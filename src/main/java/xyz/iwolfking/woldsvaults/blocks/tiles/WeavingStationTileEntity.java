@@ -11,8 +11,7 @@ import net.minecraft.world.entity.player.Player;
 import net.minecraft.world.inventory.AbstractContainerMenu;
 import net.minecraft.world.level.block.state.BlockState;
 import org.jetbrains.annotations.Nullable;
-import xyz.iwolfking.woldsvaults.blocks.containers.ModBoxWorkstationContainer;
-import xyz.iwolfking.woldsvaults.blocks.containers.WeavingStationContainer;
+import xyz.iwolfking.woldsvaults.blocks.containers.weaving.WeavingStationContainer;
 import xyz.iwolfking.woldsvaults.init.ModBlocks;
 
 public class WeavingStationTileEntity extends ForgeRecipeTileEntity implements MenuProvider {

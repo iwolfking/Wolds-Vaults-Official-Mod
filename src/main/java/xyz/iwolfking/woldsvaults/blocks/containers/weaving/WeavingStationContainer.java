@@ -1,4 +1,4 @@
-package xyz.iwolfking.woldsvaults.blocks.containers;
+package xyz.iwolfking.woldsvaults.blocks.containers.weaving;
 
 import iskallia.vault.container.spi.ForgeRecipeContainer;
 import net.minecraft.core.BlockPos;
@@ -8,7 +8,6 @@ import net.minecraft.world.entity.player.Player;
 import net.minecraft.world.item.ItemStack;
 import net.minecraft.world.level.Level;
 import org.jetbrains.annotations.Nullable;
-import xyz.iwolfking.woldsvaults.blocks.tiles.ModBoxWorkstationTileEntity;
 import xyz.iwolfking.woldsvaults.blocks.tiles.WeavingStationTileEntity;
 import xyz.iwolfking.woldsvaults.init.ModContainers;
 
