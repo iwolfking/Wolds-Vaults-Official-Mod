@@ -18,7 +18,7 @@ public class SuppressorContainer extends AbstractContainerMenu {
     private final BlockPos blockPos;
 
     public SuppressorContainer(int windowId, Inventory inv, FriendlyByteBuf friendlyByteBuf) {
-        this(windowId, inv, getTileEntityFromBuffer(inv, friendlyByteBuf), 
+        this(windowId, inv, getTileEntityFromBuffer(inv, friendlyByteBuf),
              new SimpleContainerData(SuppressorTileEntity.SuppressorType.values().length * 2));
     }
 
@@ -40,19 +40,12 @@ public class SuppressorContainer extends AbstractContainerMenu {
 
     public SuppressorContainer(int windowId, Inventory inv, SuppressorTileEntity tileEntity, ContainerData data) {
         super(ModContainers.SUPPRESSOR_CONTAINER, windowId);
-        checkContainerDataCount(data, SuppressorTileEntity.SuppressorType.values().length * 2);
         this.tileEntity = tileEntity;
-        this.data = data;
+        ContainerData backingData = tileEntity != null ? tileEntity.getDataAccess() : data;
+        checkContainerDataCount(backingData, SuppressorTileEntity.SuppressorType.values().length * 2);
+        this.data = backingData;
         this.blockPos = tileEntity != null ? tileEntity.getBlockPos() : BlockPos.ZERO;
-        
-        if (tileEntity != null) {
-            ContainerData sourceData = tileEntity.getDataAccess();
-            for (int i = 0; i < data.getCount(); i++) {
-                data.set(i, sourceData.get(i));
-            }
-        }
-        
-        this.addDataSlots(data);
+        this.addDataSlots(this.data);
     }
 
     public BlockPos getBlockPos() {

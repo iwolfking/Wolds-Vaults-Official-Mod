@@ -166,24 +166,30 @@ public class SuppressorTileEntity extends BlockEntity {
     }
 
     public enum SuppressorType {
-        MAGNET("magnet_suppressor", true, 16),
-        BACKPACKS("bag_suppressor", true, 16),
-        HAMMER("hammer_suppressor", true, 16),
-        ABILITY("ability_suppressor", true, 16),
-        ENDER("enderman_suppressor", true, 64);
+        MAGNET("magnet_suppressor", "Magnet", true, 16),
+        BACKPACKS("bag_suppressor", "Backpack", true, 16),
+        HAMMER("hammer_suppressor", "Hammer", true, 16),
+        ABILITY("ability_suppressor", "Abilities", true, 16),
+        ENDER("enderman_suppressor", "Endermen", true, 64);
 
         private final String serializedName;
+        private final String title;
         private final boolean defaultEnabled;
         private final int defaultRange;
 
-        SuppressorType(String serializedName, boolean defaultEnabled, int defaultRange) {
+        SuppressorType(String serializedName, String title, boolean defaultEnabled, int defaultRange) {
             this.serializedName = serializedName;
             this.defaultEnabled = defaultEnabled;
             this.defaultRange = defaultRange;
+            this.title = title;
         }
 
         public String getSerializedName() {
             return serializedName;
+        }
+
+        public String getTitle() {
+            return title;
         }
 
         public boolean isDefaultEnabled() {

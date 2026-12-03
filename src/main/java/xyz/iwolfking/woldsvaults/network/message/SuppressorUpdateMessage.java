@@ -5,6 +5,7 @@ import net.minecraft.network.FriendlyByteBuf;
 import net.minecraft.server.level.ServerPlayer;
 import net.minecraft.world.level.block.entity.BlockEntity;
 import net.minecraftforge.network.NetworkEvent;
+import xyz.iwolfking.woldsvaults.blocks.containers.SuppressorContainer;
 import xyz.iwolfking.woldsvaults.blocks.tiles.SuppressorTileEntity;
 
 import java.util.function.Supplier;
@@ -57,6 +58,9 @@ public class SuppressorUpdateMessage {
                         config.setRange(range);
                         suppressor.setChanged();
                         player.level.sendBlockUpdated(pos, suppressor.getBlockState(), suppressor.getBlockState(), 3);
+                        if (player.containerMenu instanceof SuppressorContainer menu) {
+                            menu.broadcastChanges();
+                        }
                     }
                 }
             }
