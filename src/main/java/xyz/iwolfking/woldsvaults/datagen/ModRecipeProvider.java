@@ -251,16 +251,16 @@ public class ModRecipeProvider extends RecipeProvider implements IConditionBuild
                         'L', ResourceLocation.fromNamespaceAndPath("minecraft", "crafting_table")
                 ))));
 
-        ShapedRecipeBuilder.shaped(ModBlocks.WEAVING_STATION)
-                .define('N', iskallia.vault.init.ModItems.SILVER_SCRAP)
-                .define('I', iskallia.vault.init.ModItems.DRIFTWOOD)
-                .define('L', Blocks.FLETCHING_TABLE)
-                .define('C', iskallia.vault.init.ModItems.VAULT_DIAMOND)
-                .pattern("NCN")
-                .pattern("ILI")
-                .pattern("III")
-                .unlockedBy("has_vault_diamond", has(iskallia.vault.init.ModItems.VAULT_DIAMOND))
-                .save(pFinishedRecipeConsumer);
+//        ShapedRecipeBuilder.shaped(ModBlocks.WEAVING_STATION)
+//                .define('N', iskallia.vault.init.ModItems.SILVER_SCRAP)
+//                .define('I', iskallia.vault.init.ModItems.DRIFTWOOD)
+//                .define('L', Blocks.FLETCHING_TABLE)
+//                .define('C', iskallia.vault.init.ModItems.VAULT_DIAMOND)
+//                .pattern("NCN")
+//                .pattern("ILI")
+//                .pattern("III")
+//                .unlockedBy("has_vault_diamond", has(iskallia.vault.init.ModItems.VAULT_DIAMOND))
+//                .save(pFinishedRecipeConsumer);
 
         ShapedRecipeBuilder.shaped(ModItems.FILTER_NECKLACE)
                 .define('F', Registry.ITEM.get(ResourceLocation.fromNamespaceAndPath("create", "attribute_filter")))
@@ -272,44 +272,44 @@ public class ModRecipeProvider extends RecipeProvider implements IConditionBuild
                 .unlockedBy("has_attribute_filter", has(Registry.ITEM.get(ResourceLocation.fromNamespaceAndPath("create", "attribute_filter"))))
                 .save(pFinishedRecipeConsumer);
 
-        CompoundTag basicVanilla = new CompoundTag();
-        basicVanilla.putString("id", "woldsvaults:basic_vanilla");
-        ShapedRecipeBuilder.shaped(ModItems.TRINKET_POUCH)
-                .define('E', iskallia.vault.init.ModItems.VAULT_ESSENCE)
-                .define('L', Items.LEATHER)
-                .define('S', iskallia.vault.init.ModItems.MAGIC_SILK)
-                .define('V', iskallia.vault.init.ModItems.VAULT_DIAMOND)
-                .pattern("SES")
-                .pattern("SLS")
-                .pattern("LVL")
-                .unlockedBy("has_magic_silk", has(iskallia.vault.init.ModItems.MAGIC_SILK))
-                .save(output -> pFinishedRecipeConsumer.accept(new NbtOutputResult(output, basicVanilla)), WoldsVaults.id("trinket_pouch_basic_vanilla")); // thanks vazkii
-
-        CompoundTag basicAltR = new CompoundTag();
-        basicAltR.putString("id", "woldsvaults:basic_alt_r");
-        ShapedRecipeBuilder.shaped(ModItems.TRINKET_POUCH)
-                .define('E', iskallia.vault.init.ModItems.LARIMAR_GEM)
-                .define('L', Items.LEATHER)
-                .define('S', iskallia.vault.init.ModItems.MAGIC_SILK)
-                .define('V', iskallia.vault.init.ModItems.VAULT_DIAMOND)
-                .pattern("SES")
-                .pattern("SLS")
-                .pattern("LVL")
-                .unlockedBy("has_magic_silk", has(iskallia.vault.init.ModItems.MAGIC_SILK))
-                .save(output -> pFinishedRecipeConsumer.accept(new NbtOutputResult(output, basicAltR)), WoldsVaults.id("trinket_pouch_basic_alt_r")); // thanks vazkii
-
-        CompoundTag basicAltG = new CompoundTag();
-        basicAltG.putString("id", "woldsvaults:basic_alt_g");
-        ShapedRecipeBuilder.shaped(ModItems.TRINKET_POUCH)
-                .define('E', iskallia.vault.init.ModItems.BENITOITE_GEM)
-                .define('L', Items.LEATHER)
-                .define('S', iskallia.vault.init.ModItems.MAGIC_SILK)
-                .define('V', iskallia.vault.init.ModItems.VAULT_DIAMOND)
-                .pattern("SES")
-                .pattern("SLS")
-                .pattern("LVL")
-                .unlockedBy("has_magic_silk", has(iskallia.vault.init.ModItems.MAGIC_SILK))
-                .save(output -> pFinishedRecipeConsumer.accept(new NbtOutputResult(output, basicAltG)), WoldsVaults.id("trinket_pouch_basic_alt_g")); // thanks vazkii
+//        CompoundTag basicVanilla = new CompoundTag();
+//        basicVanilla.putString("id", "woldsvaults:basic_vanilla");
+//        ShapedRecipeBuilder.shaped(ModItems.TRINKET_POUCH)
+//                .define('E', iskallia.vault.init.ModItems.VAULT_ESSENCE)
+//                .define('L', Items.LEATHER)
+//                .define('S', iskallia.vault.init.ModItems.MAGIC_SILK)
+//                .define('V', iskallia.vault.init.ModItems.VAULT_DIAMOND)
+//                .pattern("SES")
+//                .pattern("SLS")
+//                .pattern("LVL")
+//                .unlockedBy("has_magic_silk", has(iskallia.vault.init.ModItems.MAGIC_SILK))
+//                .save(output -> pFinishedRecipeConsumer.accept(new NbtOutputResult(output, basicVanilla)), WoldsVaults.id("trinket_pouch_basic_vanilla")); // thanks vazkii
+//
+//        CompoundTag basicAltR = new CompoundTag();
+//        basicAltR.putString("id", "woldsvaults:basic_alt_r");
+//        ShapedRecipeBuilder.shaped(ModItems.TRINKET_POUCH)
+//                .define('E', iskallia.vault.init.ModItems.LARIMAR_GEM)
+//                .define('L', Items.LEATHER)
+//                .define('S', iskallia.vault.init.ModItems.MAGIC_SILK)
+//                .define('V', iskallia.vault.init.ModItems.VAULT_DIAMOND)
+//                .pattern("SES")
+//                .pattern("SLS")
+//                .pattern("LVL")
+//                .unlockedBy("has_magic_silk", has(iskallia.vault.init.ModItems.MAGIC_SILK))
+//                .save(output -> pFinishedRecipeConsumer.accept(new NbtOutputResult(output, basicAltR)), WoldsVaults.id("trinket_pouch_basic_alt_r")); // thanks vazkii
+//
+//        CompoundTag basicAltG = new CompoundTag();
+//        basicAltG.putString("id", "woldsvaults:basic_alt_g");
+//        ShapedRecipeBuilder.shaped(ModItems.TRINKET_POUCH)
+//                .define('E', iskallia.vault.init.ModItems.BENITOITE_GEM)
+//                .define('L', Items.LEATHER)
+//                .define('S', iskallia.vault.init.ModItems.MAGIC_SILK)
+//                .define('V', iskallia.vault.init.ModItems.VAULT_DIAMOND)
+//                .pattern("SES")
+//                .pattern("SLS")
+//                .pattern("LVL")
+//                .unlockedBy("has_magic_silk", has(iskallia.vault.init.ModItems.MAGIC_SILK))
+//                .save(output -> pFinishedRecipeConsumer.accept(new NbtOutputResult(output, basicAltG)), WoldsVaults.id("trinket_pouch_basic_alt_g")); // thanks vazkii
 
 
         ShapedRecipeBuilder.shaped(ModItems.IDONA_DAGGER)
