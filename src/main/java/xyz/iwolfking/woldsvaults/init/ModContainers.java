@@ -8,6 +8,7 @@ import net.minecraftforge.common.extensions.IForgeMenuType;
 import net.minecraftforge.event.RegistryEvent;
 import xyz.iwolfking.woldsvaults.blocks.containers.*;
 import xyz.iwolfking.woldsvaults.gods.container.GodTreeContainer;
+import xyz.iwolfking.woldsvaults.gods.container.SacrificeAltarContainer;
 import xyz.iwolfking.woldsvaults.items.filter_necklace.menus.FilterNecklaceMenu;
 import xyz.iwolfking.woldsvaults.items.scavenger_pouch.menu.ScavengerPouchContainer;
 import xyz.iwolfking.woldsvaults.milestones.container.GreedMilestonesContainer;
@@ -46,6 +47,7 @@ public class ModContainers {
     public static MenuType<NBTElementContainer<ExpertiseTree>> ARMORY_EXPERTISES_CONTAINER;
     public static MenuType<NBTElementContainer<PrestigeTree>> ARMORY_PRESTIGE_CONTAINER;
     public static MenuType<ArmoryGodContainer> ARMORY_GODS_CONTAINER;
+    public static MenuType<SacrificeAltarContainer> SACRIFICE_ALTAR_CONTAINER;
 
     public static void register(RegistryEvent.Register<MenuType<?>> event) {
         VAULT_SALVAGER_CONTAINER = IForgeMenuType.create((windowId, inventory, buffer) -> {
@@ -94,6 +96,7 @@ public class ModContainers {
         ARMORY_PRESTIGE_CONTAINER = IForgeMenuType.create((windowId, inventory, buf) ->
                 ArmoryTreeContainer.client(() -> ARMORY_PRESTIGE_CONTAINER, windowId, inventory, buf, new PrestigeTree()));
         ARMORY_GODS_CONTAINER = IForgeMenuType.create(ArmoryGodContainer::client);
+        SACRIFICE_ALTAR_CONTAINER = IForgeMenuType.create(SacrificeAltarContainer::client);
         event.getRegistry().registerAll(new MenuType[]{VAULT_SALVAGER_CONTAINER.setRegistryName("vault_salvager_container"), AUGMENT_CRAFTING_TABLE_CONTAINER.setRegistryName("augment_crafting_table"), VAULT_INFUSER_CONTAINER.setRegistryName("vault_infuser"), MOD_BOX_WORKSTATION_CONTAINER.setRegistryName("mod_box_workstation"), WEAVING_STATION_CONTAINER.setRegistryName("weaving_station_container"), FILTER_NECKLACE_CONTAINER.setRegistryName("filter_necklace_container"), SCAVENGER_POUCH_CONTAINER.setRegistryName("scavenger_pouch_container"), TRINKET_FUSION_CONTAINER.setRegistryName("trinket_fusion_container"), GREED_MILESTONES_CONTAINER.setRegistryName("greed_milestones_container"), GOD_TREE_CONTAINER.setRegistryName("god_tree_container"),
                 EXTRACTOR_ASSEMBLER_CONTAINER.setRegistryName("extractor_assembler_container"), EXTRACTOR_FORGE_CONTAINER.setRegistryName("extractor_forge_container"),
                 VAULT_FABRICATOR_CONTAINER.setRegistryName("vault_fabricator_container"),
@@ -102,6 +105,7 @@ public class ModContainers {
                 ARMORY_CONTAINER.setRegistryName("armory"), ARMORY_ABILITIES_CONTAINER.setRegistryName("armory_abilities"),
                 ARMORY_TALENTS_CONTAINER.setRegistryName("armory_talents"), ARMORY_EXPERTISES_CONTAINER.setRegistryName("armory_expertises"),
                 ARMORY_PRESTIGE_CONTAINER.setRegistryName("armory_prestige"), ARMORY_GODS_CONTAINER.setRegistryName("armory_gods")});
+        event.getRegistry().register(SACRIFICE_ALTAR_CONTAINER.setRegistryName("sacrifice_altar_container"));
 
 
     }

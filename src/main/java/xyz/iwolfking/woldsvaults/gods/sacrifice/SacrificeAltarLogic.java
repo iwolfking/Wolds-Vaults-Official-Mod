@@ -11,15 +11,18 @@ import net.minecraft.server.level.ServerPlayer;
 import net.minecraft.sounds.SoundEvents;
 import net.minecraft.sounds.SoundSource;
 import net.minecraft.world.entity.item.ItemEntity;
+import net.minecraft.world.SimpleMenuProvider;
 import net.minecraft.world.entity.player.Player;
 import net.minecraft.world.item.ItemStack;
 import net.minecraft.world.level.BlockGetter;
 import net.minecraft.world.phys.AABB;
 import net.minecraft.world.phys.Vec3;
+import net.minecraftforge.network.NetworkHooks;
 import net.minecraftforge.network.PacketDistributor;
 import net.minecraftforge.registries.ForgeRegistries;
 import xyz.iwolfking.woldsvaults.gods.GodAlignmentData;
 import xyz.iwolfking.woldsvaults.gods.GodLevels;
+import xyz.iwolfking.woldsvaults.gods.container.SacrificeAltarContainer;
 import xyz.iwolfking.woldsvaults.gods.network.ClientboundSacrificeMenuMessage;
 import xyz.iwolfking.woldsvaults.network.NetworkHandler;
 
@@ -30,26 +33,46 @@ import xyz.iwolfking.woldsvaults.api.core.WoldLogger;
 import net.minecraft.world.item.Items;
 
 /**
- * Server logic for the Greed Cauldron's sacrificial-altar role: builds the menu snapshot, routes deposits
+ * Server logic for the Greed Cauldron's sacrificial-altar role: opens the menu, builds its snapshot, routes deposits
  * into {@link GodSacrificeData} against the owner's selected god, and fires the sacrifice on a rising
  * redstone edge once the gate is complete and the owner's god XP has filled the level that gate opens.
  * Gate 0 is the Initiation, which opens no level and so asks for no experience.
  */
 public final class SacrificeAltarLogic {
     private static final double PULL_RANGE = 4.0;
+    private static final TextComponent MENU_TITLE = new TextComponent("Sacrificial Altar");
 
     private SacrificeAltarLogic() {
     }
 
-    public static void openMenu(ServerPlayer player) {
-        NetworkHandler.INSTANCE.send(PacketDistributor.PLAYER.with(() -> player), buildSnapshot(player));
+    /** Opens the altar menu for the cauldron at {@code pos} and sends its first snapshot. */
+    public static void openMenu(ServerPlayer player, BlockPos pos) {
+        NetworkHooks.openGui(player, new SimpleMenuProvider((windowId, inventory, opener) ->
+                new SacrificeAltarContainer(windowId, inventory, pos), MENU_TITLE), buffer -> buffer.writeBlockPos(pos));
+        refreshMenu(player);
     }
 
     /** Refreshes the altar screen if the player has it open, and never opens it. */
     public static void refreshMenu(ServerPlayer player) {
-        ClientboundSacrificeMenuMessage snapshot = buildSnapshot(player);
-        snapshot.refreshOnly = true;
-        NetworkHandler.INSTANCE.send(PacketDistributor.PLAYER.with(() -> player), snapshot);
+        NetworkHandler.INSTANCE.send(PacketDistributor.PLAYER.with(() -> player), buildSnapshot(player));
+    }
+
+    /**
+     * Puts what the owner's current gate still needs from {@code stack} into the cauldron at {@code pos} and returns
+     * the count taken; the caller removes that many from the stack.
+     */
+    public static int offer(ServerPlayer player, BlockPos pos, ItemStack stack) {
+        ServerLevel level = player.getLevel();
+        if (stack.isEmpty() || !(level.getBlockEntity(pos) instanceof GreedCauldronTileEntity tile) || tile.getOwnerUuid() == null) {
+            return 0;
+        }
+        int accepted = depositForOwner(level, tile.getOwnerUuid(), stack, false);
+        if (accepted > 0) {
+            GreedCauldronTileEntity.spawnConsumeParticles(level, pos);
+            level.playSound(null, pos, SoundEvents.BUBBLE_COLUMN_BUBBLE_POP, SoundSource.BLOCKS, 0.6F, 1.4F);
+            refreshMenu(player);
+        }
+        return accepted;
     }
 
     public static void selectGod(ServerPlayer player, VaultGod god) {

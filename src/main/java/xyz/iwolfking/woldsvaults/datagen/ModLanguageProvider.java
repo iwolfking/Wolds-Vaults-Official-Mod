@@ -805,6 +805,17 @@ public class ModLanguageProvider extends LanguageProvider {
         add("jei.woldsvaults.medallion_crate.page", "%s Medallion Vault Crate");
         add("jei.woldsvaults.medallion_crate.coins", "Before the objective multiplier");
         add("jei.woldsvaults.medallion_crate.rolls", "Pool rolls: %s");
+        add("jei.woldsvaults.god_sacrifice", "Greed Cauldron Sacrifices");
+        add("jei.woldsvaults.god_sacrifice.page", "%s - %s");
+        add("jei.woldsvaults.god_sacrifice.needed", "Needed: %s");
+        add("jei.woldsvaults.god_sacrifice.xp", "Also needs full god experience for the level");
+        add("jei.woldsvaults.crate_tier", "Crate Tier Rewards");
+        add("jei.woldsvaults.crate_tier.rare", "Rare Crate Tier");
+        add("jei.woldsvaults.crate_tier.epic", "Epic Crate Tier");
+        add("jei.woldsvaults.crate_tier.omega", "Omega Crate Tier");
+        add("jei.woldsvaults.crate_tier.rolls", "Rolls per stack: %s");
+        add("jei.woldsvaults.crate_tier.greed_coins", "Times your greed tier");
+        add("jei.woldsvaults.crate_tier.etching", "Random etching at your greed tier");
         add("jei.woldsvaults.vault_fabricator", "Vault Fabricator");
         add("jei.woldsvaults.vault_fabricator.cost", "%s FE over %s s");
         add("jei.woldsvaults.extraction_forge", "Extraction Forge");

@@ -128,6 +128,8 @@ public class WoldsVaultsJeiPlugin implements IModPlugin {
     public static final RecipeType<LabeledLootInfo> GREED_VAULT_ALTAR = RecipeType.create(WoldsVaults.MOD_ID, "greed_vault_altar", LabeledLootInfo.class);
     public static final RecipeType<LabeledLootInfo> PIGLIN_BARTERING = RecipeType.create(WoldsVaults.MOD_ID, "piglin_bartering", LabeledLootInfo.class);
     public static final RecipeType<LabeledLootInfo> MEDALLION_CRATE = RecipeType.create(WoldsVaults.MOD_ID, "medallion_crate", LabeledLootInfo.class);
+    public static final RecipeType<LabeledLootInfo> GOD_SACRIFICE = RecipeType.create(WoldsVaults.MOD_ID, "god_sacrifice", LabeledLootInfo.class);
+    public static final RecipeType<LabeledLootInfo> CRATE_TIER = RecipeType.create(WoldsVaults.MOD_ID, "crate_tier", LabeledLootInfo.class);
 
 
     public WoldsVaultsJeiPlugin() {}
@@ -215,6 +217,8 @@ public class WoldsVaultsJeiPlugin implements IModPlugin {
         registration.addRecipeCatalyst(new ItemStack(iskallia.vault.init.ModBlocks.VAULT_ALTAR), GREED_VAULT_ALTAR);
         registration.addRecipeCatalyst(new ItemStack(Items.GOLD_INGOT), PIGLIN_BARTERING);
         ModItems.GREED_MEDALLIONS.values().forEach(medallion -> registration.addRecipeCatalyst(new ItemStack(medallion), MEDALLION_CRATE));
+        registration.addRecipeCatalyst(new ItemStack(iskallia.vault.init.ModBlocks.GREED_CAULDRON), GOD_SACRIFICE);
+        registration.addRecipeCatalyst(new ItemStack(iskallia.vault.init.ModBlocks.VAULT_CRATE), CRATE_TIER);
 
         registration.addRecipeCatalyst(new ItemStack(ModBlocks.VAULT_FABRICATOR_BLOCK), VaultFabricatorCategory.TYPE);
         registration.addRecipeCatalyst(new ItemStack(ModBlocks.EXTRACTOR_FORGE_BLOCK), ExtractionForgeCategory.TYPE);
@@ -274,6 +278,10 @@ public class WoldsVaultsJeiPlugin implements IModPlugin {
         registration.addRecipeCategories(makeLabeledLootInfoCategory(guiHelper, PIGLIN_BARTERING, Items.GOLD_INGOT, new TextComponent("Piglin Bartering")));
         registration.addRecipeCategories(makeLabeledLootInfoCategory(guiHelper, MEDALLION_CRATE, ModItems.GREED_MEDALLIONS.get(GreedMedallionTier.LEGEND),
                 new TranslatableComponent("jei.woldsvaults.medallion_crate")));
+        registration.addRecipeCategories(makeLabeledIngredientPoolCategory(guiHelper, GOD_SACRIFICE, iskallia.vault.init.ModBlocks.GREED_CAULDRON,
+                new TranslatableComponent("jei.woldsvaults.god_sacrifice")));
+        registration.addRecipeCategories(makeLabeledLootInfoCategory(guiHelper, CRATE_TIER, iskallia.vault.init.ModBlocks.VAULT_CRATE,
+                new TranslatableComponent("jei.woldsvaults.crate_tier")));
 
         registration.addRecipeCategories(new VaultFabricatorCategory(guiHelper));
         registration.addRecipeCategories(new ExtractionForgeCategory(guiHelper));
@@ -348,6 +356,8 @@ public class WoldsVaultsJeiPlugin implements IModPlugin {
         registration.addRecipes(GREED_VAULT_ALTAR, getGreedVaultAltarIngredients());
         registration.addRecipes(PIGLIN_BARTERING, getPiglinBartering());
         registration.addRecipes(MEDALLION_CRATE, MedallionCrateLootPages.create());
+        registration.addRecipes(GOD_SACRIFICE, GodSacrificePages.create());
+        registration.addRecipes(CRATE_TIER, HyperCrateTierPages.create());
 
         List<ExtractionForgeCategory.Page> forgePages = ExtractionForgeCategory.pages();
         registration.addRecipes(VaultFabricatorCategory.TYPE, VaultFabricatorCategory.pages());
