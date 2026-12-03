@@ -18,7 +18,9 @@ public enum WoldActiveFlags {
     IS_DERIVED_ATTACKING,
     IS_LIGHTNING_FIEND_ATTACKING,
     IS_LIGHTNING_CHAINING,
-    IS_MELEE_ATTACKING;
+    IS_MELEE_ATTACKING,
+    IS_EXPLOSION_ATTACKING,
+    IS_LIGHTNING_ATTACKING;
 
     private final ThreadLocal<Integer> activeReferences = ThreadLocal.withInitial(() -> 0);
 

@@ -37,15 +37,28 @@ public final class GodConstellationLines {
 
     private record Line(float x0, float y0, float x1, float y1, float length, int seed, Palette palette) {}
 
+    /** How a line between two stars is lit: both ends reached, only the first end, or neither. */
+    public enum Glow { LIT, WARM, FAINT }
+
+    /**
+     * A line from (x0, y0) to (x1, y1), already trimmed to the stars' edges, coloured from one accent family the way a
+     * god tree edge is; sparks run from the first end.
+     */
+    public record Segment(float x0, float y0, float x1, float y1, int seed, Glow glow, int accent, int accentDim,
+                          int accentDeep) {}
+
     private GodConstellationLines() {
     }
 
     public static void render(PoseStack poseStack, VaultGod god, Collection<GodTreeModel.Edge> edges,
                               Map<String, GodNodeWidget> widgets, float minX, float minY, float maxX, float maxY,
                               float viewportScale) {
-        Palette lit = new Palette(GodTreeTheme.accent(god), towardWhite(GodTreeTheme.accent(god), 0.75F), 0.55F, 1.0F, 34.0F, true);
-        Palette warm = new Palette(GodTreeTheme.accentDim(god), GodTreeTheme.accent(god), 0.45F, 0.9F, 26.0F, true);
-        Palette faint = new Palette(GodTreeTheme.accentDeep(god), GodTreeTheme.accentDim(god), 0.4F, 0.0F, 0.0F, false);
+        int accent = GodTreeTheme.accent(god);
+        int accentDim = GodTreeTheme.accentDim(god);
+        int accentDeep = GodTreeTheme.accentDeep(god);
+        Palette lit = palette(Glow.LIT, accent, accentDim, accentDeep);
+        Palette warm = palette(Glow.WARM, accent, accentDim, accentDeep);
+        Palette faint = palette(Glow.FAINT, accent, accentDim, accentDeep);
         float reach = SPREAD / 2.0F + WANDER + 1.0F;
         List<Line> lines = new ArrayList<>();
         for (GodTreeModel.Edge edge : edges) {
@@ -55,10 +68,36 @@ public final class GodConstellationLines {
                 lines.add(line);
             }
         }
+        draw(poseStack, lines, viewportScale);
+    }
+
+    /** Draws free-standing segments with the god tree's strands and sparks; {@code viewportScale} is 1 on an unzoomed screen. */
+    public static void renderSegments(PoseStack poseStack, Collection<Segment> segments, float viewportScale) {
+        List<Line> lines = new ArrayList<>();
+        for (Segment segment : segments) {
+            float dx = segment.x1() - segment.x0();
+            float dy = segment.y1() - segment.y0();
+            float length = (float) Math.sqrt(dx * dx + dy * dy);
+            if (length >= 0.001F) {
+                lines.add(new Line(segment.x0(), segment.y0(), segment.x1(), segment.y1(), length, segment.seed(),
+                        palette(segment.glow(), segment.accent(), segment.accentDim(), segment.accentDeep())));
+            }
+        }
+        draw(poseStack, lines, viewportScale);
+    }
+
+    private static Palette palette(Glow glow, int accent, int accentDim, int accentDeep) {
+        return switch (glow) {
+            case LIT -> new Palette(accent, towardWhite(accent, 0.75F), 0.55F, 1.0F, 34.0F, true);
+            case WARM -> new Palette(accentDim, accent, 0.45F, 0.9F, 26.0F, true);
+            case FAINT -> new Palette(accentDeep, accentDim, 0.4F, 0.0F, 0.0F, false);
+        };
+    }
+
+    private static void draw(PoseStack poseStack, List<Line> lines, float viewportScale) {
         if (lines.isEmpty()) {
             return;
         }
-
         float screenPerUnit = viewportScale * (float) Minecraft.getInstance().getWindow().getGuiScale();
         float strandWidth = Math.max(0.45F, 1.0F / screenPerUnit);
         float pieceLength = Math.max(2.0F, PIECE_PIXELS / screenPerUnit);

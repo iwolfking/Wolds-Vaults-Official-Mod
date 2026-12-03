@@ -57,13 +57,11 @@ public class RankMedallionElement extends AbstractSpatialElement<RankMedallionEl
     public void render(IElementRenderer renderer, @NotNull PoseStack poseStack, int mouseX, int mouseY, float partialTick) {
         ISpatial world = this.getWorldSpatial();
         int currentRank = this.rank.getAsInt();
-        ResourceLocation texture = resolveTexture(currentRank);
-        int textureSize = texture == null ? 0 : TEXTURE_SIZES.getOrDefault(texture, 0);
-        if (texture != null && textureSize > 0) {
-            drawMedallion(poseStack, texture, world, textureSize);
-            return;
+        int size = Math.min(world.width(), world.height());
+        if (!drawArt(poseStack, currentRank, world.x() + (world.width() - size) / 2,
+                world.y() + (world.height() - size) / 2, world.z(), size, 1.0F)) {
+            drawFallback(renderer, poseStack, world, currentRank);
         }
-        drawFallback(renderer, poseStack, world, currentRank);
     }
 
     private static ResourceLocation resolveTexture(int rank) {
@@ -92,19 +90,27 @@ public class RankMedallionElement extends AbstractSpatialElement<RankMedallionEl
         }
     }
 
-    private static void drawMedallion(PoseStack poseStack, ResourceLocation texture, ISpatial world, int textureSize) {
-        int size = Math.min(world.width(), world.height());
-        int x = world.x() + (world.width() - size) / 2;
-        int y = world.y() + (world.height() - size) / 2;
+    /**
+     * Draws a rank's medallion art at {@code size}, ranks past Legend using Legend's; returns false, drawing nothing,
+     * when the art is missing.
+     */
+    static boolean drawArt(PoseStack poseStack, int rank, int x, int y, int z, int size, float alpha) {
+        ResourceLocation texture = resolveTexture(rank);
+        int textureSize = texture == null ? 0 : TEXTURE_SIZES.getOrDefault(texture, 0);
+        if (textureSize <= 0) {
+            return false;
+        }
         RenderSystem.setShader(GameRenderer::getPositionTexShader);
-        RenderSystem.setShaderColor(1.0F, 1.0F, 1.0F, 1.0F);
+        RenderSystem.setShaderColor(1.0F, 1.0F, 1.0F, alpha);
         RenderSystem.setShaderTexture(0, texture);
         RenderSystem.enableBlend();
         RenderSystem.defaultBlendFunc();
         poseStack.pushPose();
-        poseStack.translate(0.0D, 0.0D, world.z());
+        poseStack.translate(0.0D, 0.0D, z);
         GuiComponent.blit(poseStack, x, y, size, size, 0.0F, 0.0F, textureSize, textureSize, textureSize, textureSize);
         poseStack.popPose();
+        RenderSystem.setShaderColor(1.0F, 1.0F, 1.0F, 1.0F);
+        return true;
     }
 
     private static void drawFallback(IElementRenderer renderer, PoseStack poseStack, ISpatial world, int rank) {

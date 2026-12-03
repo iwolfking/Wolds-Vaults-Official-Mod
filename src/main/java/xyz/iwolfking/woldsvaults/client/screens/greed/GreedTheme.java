@@ -1,13 +1,18 @@
 package xyz.iwolfking.woldsvaults.client.screens.greed;
 
+import net.minecraft.client.Minecraft;
 import net.minecraft.network.chat.Component;
+import net.minecraft.network.chat.FormattedText;
 import net.minecraft.network.chat.MutableComponent;
 import net.minecraft.network.chat.Style;
 import net.minecraft.network.chat.TextComponent;
 import net.minecraft.network.chat.TranslatableComponent;
 import xyz.iwolfking.woldsvaults.milestones.MilestoneRankLadder;
 
+import java.util.ArrayList;
+import java.util.List;
 import java.util.Locale;
+import java.util.Optional;
 
 /** Palette, rank naming and number formatting shared by every greed screen widget. */
 public final class GreedTheme {
@@ -25,10 +30,25 @@ public final class GreedTheme {
     public static final int TEXT_TITLE = 0xFFFFFFFF;
 
     public static final String LANG_ROOT = "screen.woldsvaults.greed.";
+    public static final int TOOLTIP_WIDTH = 200;
 
     private static final String[] ROMAN = {"", "I", "II", "III", "IV", "V", "VI", "VII", "VIII", "IX", "X"};
 
     private GreedTheme() {
+    }
+
+    /** Splits a styled line into tooltip lines no wider than {@link #TOOLTIP_WIDTH}, each piece keeping its style. */
+    public static List<Component> wrap(Component text) {
+        List<Component> lines = new ArrayList<>();
+        for (FormattedText line : Minecraft.getInstance().font.getSplitter().splitLines(text, TOOLTIP_WIDTH, Style.EMPTY)) {
+            MutableComponent piece = new TextComponent("");
+            line.visit((style, part) -> {
+                piece.append(new TextComponent(part).setStyle(style));
+                return Optional.empty();
+            }, Style.EMPTY);
+            lines.add(piece);
+        }
+        return lines;
     }
 
     public static MutableComponent text(String value, int color) {

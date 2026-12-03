@@ -13,7 +13,7 @@ import net.minecraft.world.entity.player.Inventory;
 import xyz.iwolfking.woldsvaults.milestones.container.GreedMilestonesContainer;
 
 /**
- * The greed tab of the player menu, carrying the same six sub-tabs Mr. Greedy shows but with claiming
+ * The greed tab of the player menu, carrying the same sub-tabs Mr. Greedy shows but with claiming
  * disabled: the server only pays out reputation while the greed trader container is open.
  */
 public class GreedMilestonesScreen extends AbstractSkillTabElementContainerScreen<GreedMilestonesContainer> {

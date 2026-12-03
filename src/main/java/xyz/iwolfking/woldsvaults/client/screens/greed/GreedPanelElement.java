@@ -39,8 +39,8 @@ import java.util.*;
 import org.lwjgl.glfw.GLFW;
 
 /**
- * The greed UI below the window frame: the six-tab strip plus either the rank summary (Main) or the
- * tab category's achievement list. Resizable, swapping {@link GreedMetrics} table with the panel size.
+ * The greed UI below the window frame: the tab strip plus the rank summary (Main), the rank map (Ranks) or a
+ * category's milestone list. Resizable, swapping {@link GreedMetrics} table with the panel size.
  */
 public class GreedPanelElement extends ContainerElement<GreedPanelElement> {
     public static final int WIDTH = 345;
@@ -64,6 +64,7 @@ public class GreedPanelElement extends ContainerElement<GreedPanelElement> {
     private float savedScroll;
     private int lastSignature;
     private boolean rebuildPending;
+    private boolean scrollToRank;
     private SearchField search;
     private String searchQuery = "";
     private static SortKey sortKey = SortKey.NAME;
@@ -98,6 +99,7 @@ public class GreedPanelElement extends ContainerElement<GreedPanelElement> {
     public void setTab(GreedTab tab) {
         this.tab = tab;
         this.savedScroll = 0.0F;
+        this.scrollToRank = tab == GreedTab.RANKS;
         this.requestRebuild();
     }
 
@@ -164,6 +166,8 @@ public class GreedPanelElement extends ContainerElement<GreedPanelElement> {
         GreedScrollList content = this.buildContentList(top);
         if (this.tab == GreedTab.MAIN) {
             this.buildMain(content);
+        } else if (this.tab == GreedTab.RANKS) {
+            this.buildRanks(content, this.panelHeight - top - this.metrics.margin - BODY_PAD - 2);
         } else {
             this.buildList(content);
         }
@@ -183,18 +187,27 @@ public class GreedPanelElement extends ContainerElement<GreedPanelElement> {
                 LabelTextStyle.defaultStyle().center().wrap()));
     }
 
+    /** One tab per {@link GreedTab}, each as wide as its label plus an even share of the room left over. */
     private void buildTabStrip() {
         GreedTab[] tabs = GreedTab.values();
+        Font font = Minecraft.getInstance().font;
         int available = this.panelWidth - this.metrics.margin * 2;
-        int tabWidth = (available - (tabs.length - 1)) / tabs.length;
+        int[] labels = new int[tabs.length];
+        int labelTotal = 0;
+        for (int i = 0; i < tabs.length; i++) {
+            labels[i] = font.width(tabs[i].getTitle());
+            labelTotal += labels[i];
+        }
+        int pad = Math.max(0, (available - (tabs.length - 1) - labelTotal) / tabs.length);
+        int x = this.metrics.margin;
         for (int i = 0; i < tabs.length; i++) {
             GreedTab entry = tabs[i];
             boolean selected = entry == this.tab;
-            int x = this.metrics.margin + i * (tabWidth + 1);
-            int width = i == tabs.length - 1 ? this.metrics.margin + available - x : tabWidth;
+            int width = i == tabs.length - 1 ? this.metrics.margin + available - x : labels[i] + pad;
             this.addElement(new GreedSubTabElement(
                     Spatials.positionXYZ(x, this.metrics.tabStripY, selected ? 5 : 1).size(width, this.metrics.tabHeight),
                     entry, selected, this::setTab));
+            x += width + 1;
         }
     }
 
@@ -505,18 +518,19 @@ public class GreedPanelElement extends ContainerElement<GreedPanelElement> {
         RankMedallionElement medallion = new RankMedallionElement(
                 Spatials.positionXYZ(columnX + (columnWidth - m.medallionSize) / 2, medallionY, 1)
                         .size(m.medallionSize, m.medallionSize), ClientMilestoneData::getRank);
-        medallion.tooltip(Tooltips.multi(() -> List.of(GreedTheme.rankName(ClientMilestoneData.getRank()))));
+        medallion.tooltip(Tooltips.multi(() -> rankTooltip(ClientMilestoneData.getRank())));
         content.addElement(medallion);
 
         int barY = medallionY + m.medallionSize + 6;
-        int barX = columnX + m.repFlankWidth + 4;
-        int barWidth = columnWidth - (m.repFlankWidth + 4) * 2;
+        int flank = flankWidth(rank, m);
+        int barX = columnX + flank + 4;
+        int barWidth = columnWidth - (flank + 4) * 2;
 
         var currentFlank = new LabelElement<>(Spatials.positionXYZ(columnX, barY + (m.repBarHeight - 8) / 2, 1),
-                (ISize) Spatials.size(m.repFlankWidth, 9),
-                GreedTheme.text(GreedTheme.rankShortLabel(rank), GreedTheme.GOLD),
+                (ISize) Spatials.size(flank, 9),
+                GreedTheme.rankName(rank).copy().setStyle(Style.EMPTY.withColor(GreedTheme.GOLD)),
                 LabelTextStyle.defaultStyle().center());
-        currentFlank.tooltip(Tooltips.multi(() -> List.of(GreedTheme.rankName(rank))));
+        currentFlank.tooltip(Tooltips.multi(() -> rankTooltip(rank)));
         content.addElement(currentFlank);
 
         float fill = nextThreshold <= 0 ? 1.0F
@@ -526,14 +540,14 @@ public class GreedPanelElement extends ContainerElement<GreedPanelElement> {
                 () -> fill,
                 () -> GreedTheme.text(reputation + "/" + nextThreshold, GreedTheme.TEXT_TITLE),
                 GreedTheme.GOLD_DIM);
-        repBar.molten().progressTooltip(reputation, nextThreshold);
+        repBar.molten().tooltip(Tooltips.multi(() -> reputationTooltip(reputation, nextThreshold, rank)));
         content.addElement(repBar);
 
         var nextFlank = new LabelElement<>(Spatials.positionXYZ(barX + barWidth + 4, barY + (m.repBarHeight - 8) / 2, 1),
-                (ISize) Spatials.size(m.repFlankWidth, 9),
-                GreedTheme.text(GreedTheme.rankShortLabel(rank + 1), GreedTheme.TEXT_DIM),
+                (ISize) Spatials.size(flank, 9),
+                GreedTheme.rankName(rank + 1).copy().setStyle(Style.EMPTY.withColor(GreedTheme.TEXT_DIM)),
                 LabelTextStyle.defaultStyle().center());
-        nextFlank.tooltip(Tooltips.multi(() -> List.of(GreedTheme.rankName(rank + 1))));
+        nextFlank.tooltip(Tooltips.multi(() -> nextRankTooltip(rank)));
         content.addElement(nextFlank);
 
         int gainY = barY + m.repBarHeight + 7;
@@ -549,10 +563,11 @@ public class GreedPanelElement extends ContainerElement<GreedPanelElement> {
                 .filter(Objects::nonNull).sorted(MilestoneDefinition.compareByProgress().reversed()).toList();
         int afterPinned;
         if (pinned.isEmpty()) {
+            Component hint = GreedTheme.langColored("pinned_task.empty", GreedTheme.TEXT_DIM);
+            int hintLines = Minecraft.getInstance().font.split(hint, columnWidth - 8).size();
             content.addElement(new LabelElement<>(Spatials.positionXYZ(columnX + 4, pinnedY + 13, 1),
-                    (ISize) Spatials.size(columnWidth - 8, 9),
-                    GreedTheme.langColored("pinned_task.empty", GreedTheme.TEXT_DIM), LabelTextStyle.defaultStyle()));
-            afterPinned = pinnedY + 24;
+                    (ISize) Spatials.size(columnWidth - 8, hintLines * 9), hint, LabelTextStyle.defaultStyle().wrap()));
+            afterPinned = pinnedY + 13 + hintLines * 9 + 2;
         } else {
             afterPinned = this.stackRows(content, pinned, columnX, columnWidth, pinnedY + 11, false, false,
                     GreedRowStyle.current());
@@ -560,14 +575,78 @@ public class GreedPanelElement extends ContainerElement<GreedPanelElement> {
 
 
         int bottomY = afterPinned + 6;
-        content.addElement(new LabelElement<>(Spatials.positionXYZ(columnX, bottomY, 1),
-                (ISize) Spatials.size(columnWidth, 9), activeGodLine(), LabelTextStyle.defaultStyle()));
+        var godLabel = new LabelElement<>(Spatials.positionXYZ(columnX, bottomY, 1),
+                (ISize) Spatials.size(columnWidth, 9), activeGodLine(), LabelTextStyle.defaultStyle());
+        godLabel.tooltip(Tooltips.multi(() -> GreedTheme.wrap(GreedTheme.langColored("active_god.tooltip", GreedTheme.TEXT))));
+        content.addElement(godLabel);
         var rerollLabel = new LabelElement<>(Spatials.positionXYZ(columnX, bottomY + 11, 1),
                 (ISize) Spatials.size(columnWidth, 9),
                 GreedTheme.langColored("shop_reroll_cost", GreedTheme.TEXT, ClientMilestoneData.getShopRerollCost()),
                 LabelTextStyle.defaultStyle());
         rerollLabel.tooltip(Tooltips.multi(() -> List.of(GreedTheme.lang("shop_reroll_cost.tooltip"))));
         content.addElement(rerollLabel);
+    }
+
+    /** Room for the widest rank name on the ladder, so the reputation bar keeps one width from rank to rank. */
+    private static int flankWidth(int rank, GreedMetrics m) {
+        Font font = Minecraft.getInstance().font;
+        int widest = Math.max(m.repFlankWidth, Math.max(font.width(GreedTheme.rankName(rank)), font.width(GreedTheme.rankName(rank + 1))));
+        for (int each = MilestoneRankLadder.FIRST_RANK; each <= MilestoneRankLadder.LEGEND_RANK; each++) {
+            widest = Math.max(widest, font.width(GreedTheme.rankName(each)));
+        }
+        return widest;
+    }
+
+    private static List<Component> rankTooltip(int rank) {
+        List<Component> lines = new ArrayList<>();
+        lines.add(GreedTheme.rankName(rank).copy().setStyle(Style.EMPTY.withColor(GreedTheme.GOLD)));
+        lines.addAll(GreedTheme.wrap(GreedTheme.langColored("rank.tooltip", GreedTheme.TEXT)));
+        return lines;
+    }
+
+    private static List<Component> reputationTooltip(int reputation, int threshold, int rank) {
+        List<Component> lines = new ArrayList<>();
+        lines.add(GreedTheme.progress(reputation, threshold));
+        lines.addAll(GreedTheme.wrap(GreedTheme.langColored("rep_bar.tooltip", GreedTheme.TEXT, GreedTheme.rankName(rank + 1))));
+        lines.addAll(GreedTheme.wrap(GreedTheme.langColored("milestone_pay.tooltip", GreedTheme.TEXT_DIM)));
+        return lines;
+    }
+
+    private static List<Component> nextRankTooltip(int rank) {
+        List<Component> lines = new ArrayList<>();
+        lines.add(GreedTheme.langColored("next_rank", GreedTheme.GOLD, GreedTheme.rankName(rank + 1)));
+        lines.addAll(GreedTheme.wrap(GreedTheme.langColored("next_rank.tooltip", GreedTheme.TEXT_DIM)));
+        return lines;
+    }
+
+    /** The next rank-up's trial: what it is, what it pays and the god level it needs; or that none is left. */
+    private static List<Component> trialTooltip(int targetRank) {
+        List<Component> lines = new ArrayList<>();
+        lines.add(GreedTheme.langColored("next_rank", GreedTheme.GOLD, GreedTheme.rankName(targetRank)));
+        if (!ClientMilestoneData.hasTrial()) {
+            lines.addAll(GreedTheme.wrap(GreedTheme.langColored("take_trial.none", GreedTheme.TEXT)));
+            return lines;
+        }
+        lines.addAll(GreedTheme.wrap(GreedTheme.langColored(ClientMilestoneData.isTrialHyper()
+                ? "take_trial.hyper" : "take_trial.vessel", GreedTheme.TEXT)));
+        lines.add(GreedTheme.langColored("take_trial.reward", GreedTheme.TEXT_DIM,
+                MilestoneRankLadder.getTrialCoinReward(targetRank)));
+        int gate = MilestoneRankLadder.getGodLevelGate(targetRank);
+        if (gate > 0) {
+            lines.add(GreedTheme.langColored("trial.god_gate", GreedTheme.TEXT_DIM, gate));
+        }
+        return lines;
+    }
+
+    /** The rank map, scrolled to the player's own star when the tab has just been opened. */
+    private void buildRanks(GreedScrollList content, int viewHeight) {
+        RankMapElement map = new RankMapElement(0, 0, 1, this.bodyInnerWidth() - 2, this.innerWidth(),
+                ClientMilestoneData.getRank());
+        content.addElement(map);
+        if (this.scrollToRank) {
+            this.scrollToRank = false;
+            content.setScrollValue(map.scrollFor(viewHeight));
+        }
     }
 
     /** The {@code claimAll} button; disabled with a hint on the player tab, where the server refuses claims. */
@@ -641,10 +720,11 @@ public class GreedPanelElement extends ContainerElement<GreedPanelElement> {
         return MilestoneFrame.rarity(definition.getCompletedTiers(value), definition.getTierCount());
     }
 
-    /** The "gain on rank up" plate; becomes a "Take Trial" button when ready, but only on a rebuild. */
+    /** The next-rank plate; becomes a "Take Trial" button when ready, but only on a rebuild. */
     private static void buildGainBox(GreedScrollList content, int x, int y, int width, GreedMetrics m, int rank) {
-        content.addElement(new GreedFillElement(Spatials.positionXYZ(x, y, 1)
-                .size(width, m.unlockBoxHeight), GreedTheme.PLATE, GreedTheme.GOLD_DEEP));
+        GreedFillElement box = new GreedFillElement(Spatials.positionXYZ(x, y, 1)
+                .size(width, m.unlockBoxHeight), GreedTheme.PLATE, GreedTheme.GOLD_DEEP);
+        content.addElement(box);
         int targetRank = rank + 1;
         if (ClientMilestoneData.isTrialReady()) {
             GreedButtonElement take = new GreedTrialButtonElement(
@@ -660,8 +740,10 @@ public class GreedPanelElement extends ContainerElement<GreedPanelElement> {
             content.addElement(take);
             return;
         }
+        box.tooltip(Tooltips.multi(() -> trialTooltip(targetRank)));
         content.addElement(new LabelElement<>(Spatials.positionXYZ(x + 4, y + 4, 2),
-                GreedTheme.langColored("gain_on_rank_up", GreedTheme.GOLD), LabelTextStyle.defaultStyle()));
+                GreedTheme.langColored("next_rank", GreedTheme.GOLD, GreedTheme.rankName(targetRank)),
+                LabelTextStyle.defaultStyle()));
         content.addElement(new LabelElement<>(Spatials.positionXYZ(x + 4, y + 15, 2),
                 (ISize) Spatials.size(width - 8, m.unlockBoxHeight - 30),
                 nextRankUnlocks(rank), LabelTextStyle.defaultStyle().wrap()));

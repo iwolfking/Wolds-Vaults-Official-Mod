@@ -24,6 +24,7 @@ import xyz.iwolfking.woldsvaults.milestones.network.ServerboundPinMilestoneMessa
 
 import java.util.ArrayList;
 import java.util.List;
+import java.util.function.IntFunction;
 import java.util.function.Supplier;
 
 /**
@@ -520,11 +521,41 @@ public class MilestoneRowElement extends ContainerElement<MilestoneRowElement> {
         title.tooltip(Tooltips.multi(this::tooltipLines));
     }
 
+    /** The row's hover: name, requirement, what counts where the requirement leaves doubt, and what each tier pays. */
     private List<Component> tooltipLines() {
-        return List.of(
-                new TranslatableComponent(this.definition.getNameKey()).setStyle(Style.EMPTY.withColor(GreedTheme.GOLD)),
-                new TranslatableComponent(this.definition.getDescriptionKey()).setStyle(Style.EMPTY.withColor(GreedTheme.TEXT_DIM)),
-                this.tierLine(GreedTheme.TEXT, GreedTheme.TEXT_DIM, " | "));
+        List<Component> lines = new ArrayList<>();
+        lines.add(new TranslatableComponent(this.definition.getNameKey()).setStyle(Style.EMPTY.withColor(GreedTheme.GOLD)));
+        lines.addAll(GreedTheme.wrap(new TranslatableComponent(this.definition.getDescriptionKey())
+                .setStyle(Style.EMPTY.withColor(GreedTheme.TEXT_DIM))));
+        String hintKey = this.definition.getNameKey() + ".hint";
+        if (I18n.exists(hintKey)) {
+            lines.addAll(GreedTheme.wrap(new TranslatableComponent(hintKey).setStyle(Style.EMPTY.withColor(GreedTheme.TEXT))));
+        }
+        if (this.definition.getChallengeCrystalId() != null) {
+            int required = this.definition.getRequiredRank();
+            lines.addAll(GreedTheme.wrap(required > 0
+                    ? GreedTheme.langColored("row.challenge_hint", GreedTheme.TEXT, GreedTheme.rankName(required))
+                    : GreedTheme.langColored("row.challenge_hint.any", GreedTheme.TEXT)));
+        }
+        if (this.tiers == 1) {
+            lines.add(GreedTheme.langColored("row.reward", GreedTheme.TEXT, this.definition.getReputation(0)));
+        } else {
+            lines.add(this.tierList("row.tiers", tier -> this.format(this.definition.getThreshold(tier))));
+            lines.add(this.tierList("row.reputation", tier -> String.valueOf(this.definition.getReputation(tier))));
+        }
+        return lines;
+    }
+
+    private Component tierList(String labelKey, IntFunction<String> value) {
+        MutableComponent line = GreedTheme.langColored(labelKey, GreedTheme.TEXT_DIM);
+        for (int tier = 0; tier < this.tiers; tier++) {
+            if (tier > 0) {
+                line.append(GreedTheme.text(" / ", GreedTheme.TEXT_DIM));
+            }
+            boolean current = !this.finished && tier == this.completed;
+            line.append(GreedTheme.text(value.apply(tier), current ? GreedTheme.GOLD : GreedTheme.TEXT));
+        }
+        return line;
     }
 
     private Component tierLine(int colour, int dimColour, String divider) {

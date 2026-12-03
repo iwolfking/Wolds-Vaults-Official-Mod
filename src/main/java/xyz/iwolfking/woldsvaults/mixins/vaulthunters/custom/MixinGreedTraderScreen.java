@@ -2,10 +2,12 @@ package xyz.iwolfking.woldsvaults.mixins.vaulthunters.custom;
 
 import com.mojang.blaze3d.vertex.PoseStack;
 import io.github.lightman314.lightmanscurrency.util.InventoryUtil;
+import iskallia.vault.client.atlas.TextureAtlasRegion;
 import iskallia.vault.client.data.ClientShardTradeData;
 import iskallia.vault.client.gui.framework.ScreenTextures;
 import iskallia.vault.client.gui.framework.element.DynamicLabelElement;
 import iskallia.vault.client.gui.framework.element.ItemStackDisplayElement;
+import iskallia.vault.client.gui.framework.element.TabElement;
 import iskallia.vault.client.gui.framework.element.TextureAtlasElement;
 import iskallia.vault.client.gui.framework.element.spi.IElement;
 import iskallia.vault.client.gui.framework.render.Tooltips;
@@ -45,6 +47,7 @@ import org.spongepowered.asm.mixin.injection.callback.CallbackInfo;
 import org.spongepowered.asm.mixin.injection.callback.CallbackInfoReturnable;
 import xyz.iwolfking.woldsvaults.api.lib.ui.CountDownElement;
 import xyz.iwolfking.woldsvaults.api.util.GreedShopHelper;
+import xyz.iwolfking.woldsvaults.client.screens.greed.GreedTheme;
 
 import java.time.LocalDateTime;
 import java.time.LocalTime;
@@ -75,6 +78,17 @@ public class MixinGreedTraderScreen  extends AbstractElementContainerScreen<Gree
                     target = "Liskallia/vault/client/gui/screen/GreedTraderScreen;createTab(ZLiskallia/vault/client/atlas/TextureAtlasRegion;ILjava/lang/Runnable;)Liskallia/vault/client/gui/framework/element/TabElement;"))
     private int closeGapLeftByQuestsTab(int y) {
         return y + 30;
+    }
+
+    /** Names the icon-only Shop and Challenges tabs on hover. */
+    @Inject(method = "createTab", at = @At("RETURN"))
+    private void nameTab(boolean selected, TextureAtlasRegion icon, int y, Runnable onClick,
+                         CallbackInfoReturnable<TabElement<?>> cir) {
+        String key = icon == ScreenTextures.ICON_GREED_COIN ? "trader.tab.shop"
+                : icon == ScreenTextures.TAB_ICON_PORTAL_VAULT ? "trader.tab.challenges" : null;
+        if (key != null) {
+            cir.getReturnValue().tooltip(Tooltips.single(() -> GreedTheme.lang(key)));
+        }
     }
 
     /** Reprices the Restock tooltip from reputation to greedy tickets. The count here is display only. */

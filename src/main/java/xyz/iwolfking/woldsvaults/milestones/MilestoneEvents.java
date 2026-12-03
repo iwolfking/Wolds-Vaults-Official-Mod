@@ -25,6 +25,7 @@ import net.minecraftforge.eventbus.api.SubscribeEvent;
 import net.minecraftforge.fml.common.Mod;
 import net.minecraftforge.server.ServerLifecycleHooks;
 import xyz.iwolfking.woldsvaults.WoldsVaults;
+import xyz.iwolfking.woldsvaults.events.WoldActiveFlags;
 import xyz.iwolfking.woldsvaults.gods.GodAlignmentData;
 import xyz.iwolfking.woldsvaults.gods.event.GodLevelUpEvent;
 
@@ -176,7 +177,7 @@ public class MilestoneEvents {
         Milestones.advance(killer, MilestoneIds.SLAYERRR, 1L);
         vaultState.onMobKill();
 
-        if (source.isExplosion()) {
+        if (source.isExplosion() || WoldActiveFlags.IS_EXPLOSION_ATTACKING.isSet()) {
             Milestones.advance(killer, MilestoneIds.BOOM, 1L);
         }
         if (isLightning(source)) {
@@ -211,9 +212,17 @@ public class MilestoneEvents {
                 && killer.getUUID().equals(victim.getPersistentData().getUUID(MilestoneDispatcher.CHAIN_ATTACKER_TAG));
     }
 
+    /** Lightning bolts, Vault Hunters' lightning abilities (Lightning Strike, Ball Lightning, Charged Bolts, Smite and
+     *  its toggles, Blast Wave, Storm Arrow), lightning element hits and the Lightning Fiend set. */
     private static boolean isLightning(DamageSource source) {
         return DamageSource.LIGHTNING_BOLT.equals(source)
                 || source.getDirectEntity() instanceof LightningBolt
-                || ActiveFlags.IS_LIGHTNING_ORB_ATTACKING.isSet();
+                || ActiveFlags.IS_LIGHTNING_ORB_ATTACKING.isSet()
+                || ActiveFlags.IS_SMITE_ATTACKING.isSet()
+                || ActiveFlags.IS_SMITE_BASE_ATTACKING.isSet()
+                || WoldActiveFlags.IS_LIGHTNING_ATTACKING.isSet()
+                || WoldActiveFlags.LIGHTNING_ELEMENT_ATTACK.isSet()
+                || WoldActiveFlags.IS_LIGHTNING_CHAINING.isSet()
+                || WoldActiveFlags.IS_LIGHTNING_FIEND_ATTACKING.isSet();
     }
 }
