@@ -28,8 +28,8 @@ import java.util.List;
  */
 @Mod.EventBusSubscriber(modid = WoldsVaults.MOD_ID)
 public final class MagibashHits {
-    public static final float AP_COEFFICIENT = 0.5F;
-    public static final float MYTHIC_AP_COEFFICIENT = 1.0F;
+    public static final float AP_COEFFICIENT = 0.3F;
+    public static final float MYTHIC_AP_COEFFICIENT = 0.6F;
 
     private static final Deque<Pending> QUEUE = new ArrayDeque<>();
 
