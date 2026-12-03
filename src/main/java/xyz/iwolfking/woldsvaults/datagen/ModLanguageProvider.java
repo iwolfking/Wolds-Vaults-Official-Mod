@@ -571,6 +571,7 @@ public class ModLanguageProvider extends LanguageProvider {
         add("woldsvaults.spellcraft.tooltip.spells", "Spells: ");
         add("woldsvaults.spellcraft.tooltip.no_spells", "none yet");
         add("woldsvaults.spellcraft.tooltip.hold_alt", "Hold Alt for glyphs and spells");
+        add("woldsvaults.spellcraft.tooltip.open_hint", "Right click to open Spellcraft");
         add("woldsvaults.spellcraft.tooltip.legend", "Depth %s     most per spell, arcana cost");
         add("woldsvaults.spellcraft.tooltip.glyphs", "Glyphs");
         add("woldsvaults.spellcraft.tooltip.spells_header", "Spells");
