@@ -925,7 +925,13 @@
     "jei.MixinSubtypeRegistration",
     "vaulthunters.custom.MixinStatisticsElementContainerScreen",
     "vaulthunters.custom.MixinStatLabelElementBuilder",
-    "vaulthunters.custom.MixinStatListPlayerContainerElement"
+    "vaulthunters.custom.MixinStatListPlayerContainerElement",
+    "vaulthunters.custom.MixinVaultAccessibilityScreen",
+    "shadered.MixinFilterBlockEncodeComplexPass",
+    "shadered.MixinLightUploader",
+    "shadered.MixinRenderEventsForFbos",
+    "shadered.MixinSkyblockBatchData",
+    "shadered.MixinSkyblockQuads"
   ],
   "injectors": {
     "defaultRequire": 1
