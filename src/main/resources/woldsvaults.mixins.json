@@ -35,6 +35,7 @@
     "MixinTagLoader",
     "MixinThrownTrident",
     "MixinServerLevelEffectCloudMerge",
+    "MixinMobEffectRegeneration",
     "RangedAttributeAccessor",
     "ThrownTridentAccessor",
     "accessors.AbstractArrowAccessor",
