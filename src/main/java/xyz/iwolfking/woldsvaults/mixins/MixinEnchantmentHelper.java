@@ -10,13 +10,16 @@ import org.spongepowered.asm.mixin.Overwrite;
 import org.spongepowered.asm.mixin.Shadow;
 import org.spongepowered.asm.mixin.Unique;
 
+import xyz.iwolfking.woldsvaults.api.data.WoldConstants;
+import xyz.iwolfking.woldsvaults.gods.trees.tenos.TenosDrillmaster;
+
 import java.util.Map;
 
 @Mixin(EnchantmentHelper.class)
 public abstract class MixinEnchantmentHelper {
 
     @Unique
-    private static Map<Enchantment, Integer> MAX_ENCHANTMENT_LEVEL_VALUE_MAP = Map.of(Enchantments.BLOCK_FORTUNE, 5, Enchantments.BLOCK_EFFICIENCY, 7);
+    private static Map<Enchantment, Integer> MAX_ENCHANTMENT_LEVEL_VALUE_MAP = Map.of(Enchantments.BLOCK_FORTUNE, WoldConstants.BASE_FORTUNE_CAP, Enchantments.BLOCK_EFFICIENCY, 7);
 
 
     @Shadow
@@ -40,6 +43,9 @@ public abstract class MixinEnchantmentHelper {
         }
         if(MAX_ENCHANTMENT_LEVEL_VALUE_MAP.containsKey(enchantment)) {
             int maxLevel = MAX_ENCHANTMENT_LEVEL_VALUE_MAP.get(enchantment);
+            if(enchantment == Enchantments.BLOCK_FORTUNE && TenosDrillmaster.hasRaisedFortuneCap(entity)) {
+                maxLevel = TenosDrillmaster.raisedFortuneCap();
+            }
             if(i > maxLevel) {
                 return maxLevel;
             }

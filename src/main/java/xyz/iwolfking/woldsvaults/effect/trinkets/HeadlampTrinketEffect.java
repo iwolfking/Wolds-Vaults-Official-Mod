@@ -6,15 +6,15 @@ import iskallia.vault.gear.attribute.VaultGearAttributeInstance;
 import iskallia.vault.gear.attribute.custom.effect.EffectGearAttribute;
 import iskallia.vault.gear.trinket.GearAttributeTrinket;
 import iskallia.vault.gear.trinket.TrinketEffect;
-import iskallia.vault.gear.trinket.effects.PotionEffectTrinket;
 import iskallia.vault.init.ModGearAttributes;
 import net.minecraft.resources.ResourceLocation;
 import net.minecraft.world.effect.MobEffect;
 import net.minecraftforge.registries.ForgeRegistries;
+import xyz.iwolfking.woldsvaults.api.core.WoldLogger;
 
 import java.util.List;
 
-public class HeadlampTrinketEffect extends TrinketEffect<PotionEffectTrinket.Config> implements GearAttributeTrinket {
+public class HeadlampTrinketEffect extends TrinketEffect<HeadlampTrinketEffect.Config> implements GearAttributeTrinket {
     private final MobEffect effect;
     private final int addedAmplifier;
     public HeadlampTrinketEffect(ResourceLocation name, MobEffect effect, int addedAmplifier) {
@@ -23,17 +23,21 @@ public class HeadlampTrinketEffect extends TrinketEffect<PotionEffectTrinket.Con
         this.addedAmplifier = addedAmplifier;
     }
 
-    public Class<PotionEffectTrinket.Config> getConfigClass() {
-        return iskallia.vault.gear.trinket.effects.PotionEffectTrinket.Config.class;
+    public Class<Config> getConfigClass() {
+        return Config.class;
     }
 
-    public PotionEffectTrinket.Config getDefaultConfig() {
-        return new iskallia.vault.gear.trinket.effects.PotionEffectTrinket.Config(this.effect.getRegistryName(), this.addedAmplifier);
+    public Config getDefaultConfig() {
+        return new Config(this.effect.getRegistryName(), this.addedAmplifier, 0.0F);
     }
 
+    /** The potion effect and the Copiously bonus the trinket config sets. */
     public List<VaultGearAttributeInstance<?>> getAttributes() {
-        iskallia.vault.gear.trinket.effects.PotionEffectTrinket.Config cfg = this.getConfig();
-        return Lists.newArrayList(new VaultGearAttributeInstance<>(ModGearAttributes.EFFECT, new EffectGearAttribute(cfg.getEffect(), cfg.getAddedAmplifier())), new VaultGearAttributeInstance<>(ModGearAttributes.COPIOUSLY, 0.25F));
+        Config cfg = this.getConfig();
+        if (cfg.getCopiously() <= 0.0F) {
+            WoldLogger.errorOnce("headlamp_copiously", "Trinket {} has no copiously value in its config; it grants no Copiously", this.getRegistryName());
+        }
+        return Lists.newArrayList(new VaultGearAttributeInstance<>(ModGearAttributes.EFFECT, new EffectGearAttribute(cfg.getEffect(), cfg.getAddedAmplifier())), new VaultGearAttributeInstance<>(ModGearAttributes.COPIOUSLY, cfg.getCopiously()));
     }
 
     public static class Config extends TrinketEffect.Config {
@@ -41,10 +45,13 @@ public class HeadlampTrinketEffect extends TrinketEffect<PotionEffectTrinket.Con
         private ResourceLocation effect;
         @Expose
         private int addedAmplifier;
+        @Expose
+        private float copiously;
 
-        public Config(ResourceLocation effect, int addedAmplifier) {
+        public Config(ResourceLocation effect, int addedAmplifier, float copiously) {
             this.effect = effect;
             this.addedAmplifier = addedAmplifier;
+            this.copiously = copiously;
         }
 
         public MobEffect getEffect() {
@@ -53,6 +60,10 @@ public class HeadlampTrinketEffect extends TrinketEffect<PotionEffectTrinket.Con
 
         public int getAddedAmplifier() {
             return this.addedAmplifier;
+        }
+
+        public float getCopiously() {
+            return this.copiously;
         }
     }
 }

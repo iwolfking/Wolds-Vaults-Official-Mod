@@ -15,6 +15,7 @@ import org.spongepowered.asm.mixin.injection.callback.CallbackInfoReturnable;
 import xyz.iwolfking.woldsvaults.api.lib.ElementalType;
 import xyz.iwolfking.woldsvaults.api.lib.IWoldAbilityEnhancements;
 import xyz.iwolfking.woldsvaults.api.util.ElementHelper;
+import xyz.iwolfking.woldsvaults.events.WoldActiveFlags;
 import iskallia.vault.skill.base.SkillContext;
 import iskallia.vault.skill.ability.effect.spi.core.Ability;
 
@@ -51,7 +52,9 @@ public class MixinChargedBoltsAbility implements IWoldAbilityEnhancements {
             types = woldsVaults$chargedBoltsElements.getOrDefault(player.getUUID(), List.of());
         }
         boolean[] result = new boolean[]{false};
-        ElementHelper.runWithElements(types, () -> result[0] = original.call(instance, source, amount));
+        List<ElementalType> elements = types;
+        WoldActiveFlags.IS_LIGHTNING_ATTACKING.runWithFlag(() ->
+                ElementHelper.runWithElements(elements, () -> result[0] = original.call(instance, source, amount)));
         return result[0];
     }
 

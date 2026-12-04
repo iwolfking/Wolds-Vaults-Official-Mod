@@ -30,27 +30,9 @@
           {
             "minLevel": 0,
             "maxLevel": -1,
-            "weight": 10,
+            "weight": 20,
             "value": {
               "value": "Spear"
-            }
-          }
-        ]
-      },
-      {
-        "attribute": "the_vault:weapon_type",
-        "group": "BaseWeaponType",
-        "identifier": "the_vault:base_weapon_type_mace",
-        "tags": [
-          "weaponType"
-        ],
-        "tiers": [
-          {
-            "minLevel": 0,
-            "maxLevel": -1,
-            "weight": 10,
-            "value": {
-              "value": "Lance"
             }
           }
         ]
@@ -271,9 +253,9 @@
             "maxLevel": -1,
             "weight": 100,
             "value": {
-              "min": 0.03,
-              "max": 0.05,
-              "step": 0.01
+              "min": 0.015,
+              "max": 0.025,
+              "step": 0.005
             }
           },
           {
@@ -281,9 +263,9 @@
             "maxLevel": -1,
             "weight": 100,
             "value": {
-              "min": 0.05,
-              "max": 0.07,
-              "step": 0.01
+              "min": 0.025,
+              "max": 0.035,
+              "step": 0.005
             }
           },
           {
@@ -291,9 +273,9 @@
             "maxLevel": -1,
             "weight": 100,
             "value": {
-              "min": 0.07,
-              "max": 0.1,
-              "step": 0.01
+              "min": 0.035,
+              "max": 0.05,
+              "step": 0.005
             }
           }
         ]

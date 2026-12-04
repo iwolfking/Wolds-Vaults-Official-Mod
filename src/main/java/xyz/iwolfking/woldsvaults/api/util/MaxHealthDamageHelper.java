@@ -1,35 +1,19 @@
 package xyz.iwolfking.woldsvaults.api.util;
 
-import atomicstryker.infernalmobs.common.InfernalMobsCore;
 import gaia.entity.AbstractGaiaEntity;
-import iskallia.vault.entity.boss.ArtifactBossEntity;
-import iskallia.vault.entity.boss.TheVesselEntity;
-import iskallia.vault.entity.champion.ChampionLogic;
 import net.minecraft.world.damagesource.DamageSource;
 import net.minecraft.world.effect.MobEffectInstance;
 import net.minecraft.world.entity.Entity;
 import net.minecraft.world.entity.LivingEntity;
 import net.minecraft.world.entity.player.Player;
-import xyz.iwolfking.woldsvaults.WoldsVaults;
 import xyz.iwolfking.woldsvaults.api.core.WoldLogger;
 import xyz.iwolfking.woldsvaults.events.HyperVaultEvents;
 
 public class MaxHealthDamageHelper {
 
+    /** The share of maximum health damage a target outside {@link HealthDamageBudget#covers} takes. */
     public static float getDamageReductionForType(LivingEntity target) {
-        if(target instanceof TheVesselEntity) {
-            return 0.01F;
-        }
-        else if(target instanceof ArtifactBossEntity) {
-            return 0.1F;
-        }
-        else if(VaultMobUtils.isSpecialMob(target)) {
-            return 0.25F;
-        }
-        else if(ChampionLogic.isChampion(target) || InfernalMobsCore.getMobModifiers(target) != null) {
-            return 0.5F;
-        }
-        else if(target instanceof AbstractGaiaEntity) {
+        if(target instanceof AbstractGaiaEntity) {
             return 0.75F;
         }
         else {
@@ -43,11 +27,10 @@ public class MaxHealthDamageHelper {
             return;
         }
 
-        float maxHealthPercent = instance.getAmplifier() * 0.025F;
-
-        maxHealthPercent *= getDamageReductionForType(entity);
-
-        float healthReduction = Math.max((entity.getMaxHealth() * maxHealthPercent), instance.getAmplifier() + 1);
+        float raw = entity.getMaxHealth() * instance.getAmplifier() * 0.025F;
+        float healthReduction = HealthDamageBudget.covers(entity)
+                ? HealthDamageBudget.spend(entity, raw)
+                : Math.max(raw * getDamageReductionForType(entity), instance.getAmplifier() + 1);
 
         if (!Float.isFinite(healthReduction) && HyperVaultEvents.isInHyperVault(entity)) {
             WoldLogger.error("HYPER NaN-guard: skipped a non-finite Bleed tick on {} (max health {}).",
@@ -57,19 +40,26 @@ public class MaxHealthDamageHelper {
 
         entity.setHealth(entity.getHealth() - healthReduction);
         if (entity.isDeadOrDying()) {
-            if(source instanceof Player player) {
-                entity.die(DamageSource.playerAttack(player));
+            try {
+                if(source instanceof Player player) {
+                    entity.die(DamageSource.playerAttack(player));
+                }
+                else {
+                    entity.die(DamageSource.MAGIC);
+                }
             }
-            else {
-                entity.die(DamageSource.MAGIC);
+            catch (Exception e) {
+                WoldLogger.error("Bleed death handling threw for {} at {}; the entity is left at zero health with death processing incomplete.", entity.getType().getRegistryName(), entity.blockPosition(), e);
             }
         }
     }
 
     public static float applyScaledMaxHealthDamageBonus(LivingEntity target, float original, float maxHealthPercent) {
-        maxHealthPercent *= getDamageReductionForType(target);
-
-        float result = original + (target.getMaxHealth() * maxHealthPercent);
+        float raw = target.getMaxHealth() * maxHealthPercent;
+        float bonus = HealthDamageBudget.covers(target)
+                ? HealthDamageBudget.spend(target, raw)
+                : raw * getDamageReductionForType(target);
+        float result = original + bonus;
         if (!Float.isFinite(result) && HyperVaultEvents.isInHyperVault(target)) {
             WoldLogger.error("HYPER NaN-guard: non-finite reaving bonus against {} dropped (max health {}).",
                     target.getType().getRegistryName(), target.getMaxHealth());
