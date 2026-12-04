@@ -122,24 +122,6 @@
             }
           }
         ]
-      },
-      {
-        "attribute": "the_vault:weapon_type",
-        "group": "BaseWeaponType",
-        "identifier": "the_vault:base_weapon_type_dagger",
-        "tags": [
-          "weaponType"
-        ],
-        "tiers": [
-          {
-            "minLevel": 0,
-            "maxLevel": -1,
-            "weight": 10,
-            "value": {
-              "value": "Dagger"
-            }
-          }
-        ]
       }
     ],
     "IMPLICIT": [
@@ -154,8 +136,8 @@
             "maxLevel": 15,
             "weight": 10,
             "value": {
-              "min": 5,
-              "max": 8,
+              "min": 3,
+              "max": 5,
               "step": 1
             }
           },
@@ -164,8 +146,8 @@
             "maxLevel": 47,
             "weight": 10,
             "value": {
-              "min": 9,
-              "max": 12,
+              "min": 6,
+              "max": 8,
               "step": 1
             }
           },
@@ -174,8 +156,8 @@
             "maxLevel": 57,
             "weight": 10,
             "value": {
-              "min": 13,
-              "max": 16,
+              "min": 9,
+              "max": 11,
               "step": 1
             }
           },
@@ -184,8 +166,8 @@
             "maxLevel": 63,
             "weight": 10,
             "value": {
-              "min": 17,
-              "max": 20,
+              "min": 12,
+              "max": 15,
               "step": 1
             }
           },
@@ -194,8 +176,8 @@
             "maxLevel": 71,
             "weight": 10,
             "value": {
-              "min": 21,
-              "max": 24,
+              "min": 16,
+              "max": 20,
               "step": 1
             }
           },
@@ -204,8 +186,8 @@
             "maxLevel": 82,
             "weight": 10,
             "value": {
-              "min": 25,
-              "max": 28,
+              "min": 21,
+              "max": 25,
               "step": 1
             }
           },
@@ -214,8 +196,8 @@
             "maxLevel": 89,
             "weight": 10,
             "value": {
-              "min": 29,
-              "max": 32,
+              "min": 26,
+              "max": 29,
               "step": 1
             }
           },
@@ -224,13 +206,23 @@
             "maxLevel": -1,
             "weight": 10,
             "value": {
-              "min": 33,
-              "max": 36,
+              "min": 30,
+              "max": 33,
               "step": 1
             }
           },
           {
             "minLevel": 72,
+            "maxLevel": -1,
+            "weight": 10,
+            "value": {
+              "min": 34,
+              "max": 36,
+              "step": 1
+            }
+          },
+          {
+            "minLevel": 83,
             "maxLevel": -1,
             "weight": 10,
             "value": {
@@ -240,22 +232,12 @@
             }
           },
           {
-            "minLevel": 83,
-            "maxLevel": -1,
-            "weight": 10,
-            "value": {
-              "min": 41,
-              "max": 44,
-              "step": 1
-            }
-          },
-          {
             "minLevel": 90,
             "maxLevel": -1,
             "weight": 10,
             "value": {
-              "min": 45,
-              "max": 48,
+              "min": 41,
+              "max": 45,
               "step": 1
             }
           },
@@ -264,8 +246,8 @@
             "maxLevel": -1,
             "weight": 10,
             "value": {
-              "min": 49,
-              "max": 52,
+              "min": 46,
+              "max": 49,
               "step": 1
             }
           },
@@ -274,8 +256,8 @@
             "maxLevel": -1,
             "weight": 10,
             "value": {
-              "min": 53,
-              "max": 56,
+              "min": 50,
+              "max": 53,
               "step": 1
             }
           }
@@ -292,8 +274,8 @@
             "maxLevel": -1,
             "weight": 10,
             "value": {
-              "min": -2.1,
-              "max": -2.0,
+              "min": -2.6,
+              "max": -2.5,
               "step": 1.0
             }
           },
@@ -302,8 +284,8 @@
             "maxLevel": -1,
             "weight": 10,
             "value": {
-              "min": -1.99,
-              "max": -1.9,
+              "min": -2.5,
+              "max": -2.4,
               "step": 1.0
             }
           }
@@ -375,6 +357,260 @@
               "min": 2.2,
               "max": 3.0,
               "step": 1.0
+            }
+          }
+        ]
+      },
+      {
+        "attribute": "the_vault:double_hit_chance",
+        "group": "ModOnHitType",
+        "identifier": "the_vault:mod_double_hit_chance",
+        "tags": [],
+        "tiers": [
+          {
+            "minLevel": 0,
+            "maxLevel": 70,
+            "weight": 10,
+            "value": {
+              "min": 0.04,
+              "max": 0.06,
+              "step": 1.0
+            }
+          },
+          {
+            "minLevel": 28,
+            "maxLevel": -1,
+            "weight": 10,
+            "value": {
+              "min": 0.07,
+              "max": 0.09,
+              "step": 1.0
+            }
+          },
+          {
+            "minLevel": 45,
+            "maxLevel": -1,
+            "weight": 10,
+            "value": {
+              "min": 0.1,
+              "max": 0.12,
+              "step": 1.0
+            }
+          },
+          {
+            "minLevel": 75,
+            "maxLevel": -1,
+            "weight": 10,
+            "value": {
+              "min": 0.13,
+              "max": 0.15,
+              "step": 1.0
+            }
+          },
+          {
+            "minLevel": 101,
+            "maxLevel": -1,
+            "weight": 10,
+            "value": {
+              "min": 0.16,
+              "max": 0.2,
+              "step": 1.0
+            }
+          },
+          {
+            "minLevel": 102,
+            "maxLevel": -1,
+            "weight": 10,
+            "value": {
+              "min": 0.21,
+              "max": 0.25,
+              "step": 1.0
+            }
+          }
+        ]
+      },
+      {
+        "attribute": "the_vault:lucky_hit_chance",
+        "group": "ModLuckyHit",
+        "identifier": "the_vault:mod_lucky_hit",
+        "tags": [],
+        "tiers": [
+          {
+            "minLevel": 25,
+            "maxLevel": 79,
+            "weight": 10,
+            "value": {
+              "min": 0.05,
+              "max": 0.07,
+              "step": 1.0
+            }
+          },
+          {
+            "minLevel": 40,
+            "maxLevel": -1,
+            "weight": 10,
+            "value": {
+              "min": 0.07,
+              "max": 0.1,
+              "step": 1.0
+            }
+          },
+          {
+            "minLevel": 60,
+            "maxLevel": -1,
+            "weight": 10,
+            "value": {
+              "min": 0.11,
+              "max": 0.14,
+              "step": 1.0
+            }
+          },
+          {
+            "minLevel": 80,
+            "maxLevel": -1,
+            "weight": 10,
+            "value": {
+              "min": 0.15,
+              "max": 0.18,
+              "step": 1.0
+            }
+          },
+          {
+            "minLevel": 101,
+            "maxLevel": -1,
+            "weight": 10,
+            "value": {
+              "min": 0.19,
+              "max": 0.23,
+              "step": 1.0
+            }
+          },
+          {
+            "minLevel": 102,
+            "maxLevel": -1,
+            "weight": 10,
+            "value": {
+              "min": 0.24,
+              "max": 0.3,
+              "step": 1.0
+            }
+          }
+        ]
+      },
+      {
+        "attribute": "the_vault:on_hit_aoe",
+        "group": "ModOnHitType",
+        "identifier": "the_vault:mod_on_hit_aoe",
+        "tags": [],
+        "tiers": [
+          {
+            "minLevel": 0,
+            "maxLevel": -1,
+            "weight": 10,
+            "value": {
+              "min": 1,
+              "max": 1,
+              "step": 1
+            }
+          },
+          {
+            "minLevel": 25,
+            "maxLevel": -1,
+            "weight": 10,
+            "value": {
+              "min": 2,
+              "max": 2,
+              "step": 1
+            }
+          },
+          {
+            "minLevel": 50,
+            "maxLevel": -1,
+            "weight": 10,
+            "value": {
+              "min": 3,
+              "max": 3,
+              "step": 1
+            }
+          },
+          {
+            "minLevel": 101,
+            "maxLevel": -1,
+            "weight": 10,
+            "value": {
+              "min": 4,
+              "max": 4,
+              "step": 1
+            }
+          },
+          {
+            "minLevel": 102,
+            "maxLevel": -1,
+            "weight": 10,
+            "value": {
+              "min": 5,
+              "max": 5,
+              "step": 1
+            }
+          }
+        ]
+      },
+      {
+        "attribute": "the_vault:on_hit_chain",
+        "group": "ModOnHitType",
+        "identifier": "the_vault:mod_on_hit_chain",
+        "tags": [
+          "focusChaining"
+        ],
+        "tiers": [
+          {
+            "minLevel": 0,
+            "maxLevel": -1,
+            "weight": 10,
+            "value": {
+              "min": 2,
+              "max": 3,
+              "step": 1
+            }
+          },
+          {
+            "minLevel": 25,
+            "maxLevel": -1,
+            "weight": 10,
+            "value": {
+              "min": 3,
+              "max": 4,
+              "step": 1
+            }
+          },
+          {
+            "minLevel": 50,
+            "maxLevel": -1,
+            "weight": 10,
+            "value": {
+              "min": 4,
+              "max": 5,
+              "step": 1
+            }
+          },
+          {
+            "minLevel": 101,
+            "maxLevel": -1,
+            "weight": 10,
+            "value": {
+              "min": 6,
+              "max": 7,
+              "step": 1
+            }
+          },
+          {
+            "minLevel": 102,
+            "maxLevel": -1,
+            "weight": 10,
+            "value": {
+              "min": 7,
+              "max": 10,
+              "step": 1
             }
           }
         ]
@@ -786,74 +1022,6 @@
             }
           }
         ]
-      },
-      {
-        "attribute": "the_vault:lucky_hit_chance",
-        "group": "ModLuckyHit",
-        "identifier": "the_vault:mod_lucky_hit",
-        "tags": [],
-        "tiers": [
-          {
-            "minLevel": 25,
-            "maxLevel": 79,
-            "weight": 10,
-            "value": {
-              "min": 0.03,
-              "max": 0.05,
-              "step": 1.0
-            }
-          },
-          {
-            "minLevel": 40,
-            "maxLevel": -1,
-            "weight": 10,
-            "value": {
-              "min": 0.06,
-              "max": 0.08,
-              "step": 1.0
-            }
-          },
-          {
-            "minLevel": 60,
-            "maxLevel": -1,
-            "weight": 10,
-            "value": {
-              "min": 0.09,
-              "max": 0.11,
-              "step": 1.0
-            }
-          },
-          {
-            "minLevel": 80,
-            "maxLevel": -1,
-            "weight": 10,
-            "value": {
-              "min": 0.12,
-              "max": 0.15,
-              "step": 1.0
-            }
-          },
-          {
-            "minLevel": 101,
-            "maxLevel": -1,
-            "weight": 10,
-            "value": {
-              "min": 0.16,
-              "max": 0.2,
-              "step": 1.0
-            }
-          },
-          {
-            "minLevel": 102,
-            "maxLevel": -1,
-            "weight": 10,
-            "value": {
-              "min": 0.21,
-              "max": 0.25,
-              "step": 1.0
-            }
-          }
-        ]
       }
     ],
     "SUFFIX": [
@@ -1014,6 +1182,84 @@
         ]
       },
       {
+        "attribute": "the_vault:hit_hearts",
+        "group": "ModDurability",
+        "identifier": "the_vault:mod_hit_hearts",
+        "tags": [],
+        "tiers": [
+          {
+            "minLevel": 0,
+            "maxLevel": -1,
+            "weight": 10,
+            "value": {
+              "min": 0.05,
+              "max": 0.1,
+              "step": 0.01
+            }
+          },
+          {
+            "minLevel": 30,
+            "maxLevel": -1,
+            "weight": 10,
+            "value": {
+              "min": 0.11,
+              "max": 0.15,
+              "step": 0.01
+            }
+          },
+          {
+            "minLevel": 45,
+            "maxLevel": -1,
+            "weight": 10,
+            "value": {
+              "min": 0.16,
+              "max": 0.2,
+              "step": 0.01
+            }
+          },
+          {
+            "minLevel": 65,
+            "maxLevel": -1,
+            "weight": 10,
+            "value": {
+              "min": 0.21,
+              "max": 0.25,
+              "step": 0.01
+            }
+          },
+          {
+            "minLevel": 86,
+            "maxLevel": -1,
+            "weight": 10,
+            "value": {
+              "min": 0.26,
+              "max": 0.3,
+              "step": 0.01
+            }
+          },
+          {
+            "minLevel": 101,
+            "maxLevel": -1,
+            "weight": 10,
+            "value": {
+              "min": 0.31,
+              "max": 0.4,
+              "step": 0.01
+            }
+          },
+          {
+            "minLevel": 102,
+            "maxLevel": -1,
+            "weight": 10,
+            "value": {
+              "min": 0.41,
+              "max": 0.55,
+              "step": 0.01
+            }
+          }
+        ]
+      },
+      {
         "attribute": "the_vault:echoing_chance",
         "group": "ModAttackEcho",
         "identifier": "the_vault:mod_echoing_chance",
@@ -1082,368 +1328,6 @@
         ]
       },
       {
-        "attribute": "the_vault:attack_range",
-        "group": "ModRangeSpeed",
-        "identifier": "the_vault:mod_attack_range",
-        "tags": [],
-        "tiers": [
-          {
-            "minLevel": 0,
-            "maxLevel": -1,
-            "weight": 10,
-            "value": {
-              "min": 0.1,
-              "max": 0.2,
-              "step": 1.0
-            }
-          },
-          {
-            "minLevel": 20,
-            "maxLevel": -1,
-            "weight": 10,
-            "value": {
-              "min": 0.21,
-              "max": 0.3,
-              "step": 1.0
-            }
-          },
-          {
-            "minLevel": 45,
-            "maxLevel": -1,
-            "weight": 10,
-            "value": {
-              "min": 0.31,
-              "max": 0.4,
-              "step": 1.0
-            }
-          },
-          {
-            "minLevel": 75,
-            "maxLevel": -1,
-            "weight": 10,
-            "value": {
-              "min": 0.41,
-              "max": 0.5,
-              "step": 1.0
-            }
-          },
-          {
-            "minLevel": 101,
-            "maxLevel": -1,
-            "weight": 10,
-            "value": {
-              "min": 0.51,
-              "max": 0.75,
-              "step": 1.0
-            }
-          },
-          {
-            "minLevel": 102,
-            "maxLevel": -1,
-            "weight": 10,
-            "value": {
-              "min": 0.76,
-              "max": 1.0,
-              "step": 1.0
-            }
-          }
-        ]
-      },
-      {
-        "attribute": "the_vault:attack_speed_percent",
-        "group": "ModRangeSpeed",
-        "identifier": "the_vault:mod_attack_speed",
-        "tags": [],
-        "tiers": [
-          {
-            "minLevel": 0,
-            "maxLevel": -1,
-            "weight": 10,
-            "value": {
-              "min": 0.05,
-              "max": 0.1,
-              "step": 1.0
-            }
-          },
-          {
-            "minLevel": 36,
-            "maxLevel": -1,
-            "weight": 10,
-            "value": {
-              "min": 0.11,
-              "max": 0.15,
-              "step": 1.0
-            }
-          },
-          {
-            "minLevel": 65,
-            "maxLevel": -1,
-            "weight": 10,
-            "value": {
-              "min": 0.16,
-              "max": 0.2,
-              "step": 1.0
-            }
-          },
-          {
-            "minLevel": 96,
-            "maxLevel": -1,
-            "weight": 10,
-            "value": {
-              "min": 0.21,
-              "max": 0.25,
-              "step": 1.0
-            }
-          },
-          {
-            "minLevel": 101,
-            "maxLevel": -1,
-            "weight": 10,
-            "value": {
-              "min": 0.26,
-              "max": 0.3,
-              "step": 1.0
-            }
-          },
-          {
-            "minLevel": 102,
-            "maxLevel": -1,
-            "weight": 10,
-            "value": {
-              "min": 0.31,
-              "max": 0.35,
-              "step": 1.0
-            }
-          }
-        ]
-      },
-      {
-        "attribute": "the_vault:effect_cloud",
-        "group": "ModHealBleedCloud",
-        "identifier": "the_vault:mod_bleed_cloud",
-        "tags": [],
-        "tiers": [
-          {
-            "minLevel": 0,
-            "maxLevel": -1,
-            "weight": 4,
-            "value": {
-              "tooltipDisplayName": "Bleed I",
-              "potion": "minecraft:empty",
-              "additionalEffects": [
-                {
-                  "effect": "the_vault:bleed",
-                  "duration": 40,
-                  "amplifier": 0
-                }
-              ],
-              "duration": 80,
-              "radius": 4.0,
-              "color": 16711680,
-              "affectsOwner": false,
-              "triggerChance": 0.03
-            }
-          },
-          {
-            "minLevel": 32,
-            "maxLevel": -1,
-            "weight": 4,
-            "value": {
-              "tooltipDisplayName": "Bleed II",
-              "potion": "minecraft:empty",
-              "additionalEffects": [
-                {
-                  "effect": "the_vault:bleed",
-                  "duration": 40,
-                  "amplifier": 1
-                }
-              ],
-              "duration": 120,
-              "radius": 4.0,
-              "color": 16711680,
-              "affectsOwner": false,
-              "triggerChance": 0.03
-            }
-          },
-          {
-            "minLevel": 64,
-            "maxLevel": -1,
-            "weight": 4,
-            "value": {
-              "tooltipDisplayName": "Bleed III",
-              "potion": "minecraft:empty",
-              "additionalEffects": [
-                {
-                  "effect": "the_vault:bleed",
-                  "duration": 40,
-                  "amplifier": 2
-                }
-              ],
-              "duration": 160,
-              "radius": 5.0,
-              "color": 16711680,
-              "affectsOwner": false,
-              "triggerChance": 0.03
-            }
-          },
-          {
-            "minLevel": 101,
-            "maxLevel": -1,
-            "weight": 4,
-            "value": {
-              "tooltipDisplayName": "Bleed IV",
-              "potion": "minecraft:empty",
-              "additionalEffects": [
-                {
-                  "effect": "the_vault:bleed",
-                  "duration": 40,
-                  "amplifier": 3
-                }
-              ],
-              "duration": 200,
-              "radius": 5.0,
-              "color": 16711680,
-              "affectsOwner": false,
-              "triggerChance": 0.03
-            }
-          },
-          {
-            "minLevel": 102,
-            "maxLevel": -1,
-            "weight": 4,
-            "value": {
-              "tooltipDisplayName": "Bleed V",
-              "potion": "minecraft:empty",
-              "additionalEffects": [
-                {
-                  "effect": "the_vault:bleed",
-                  "duration": 40,
-                  "amplifier": 4
-                }
-              ],
-              "duration": 240,
-              "radius": 5.0,
-              "color": 16711680,
-              "affectsOwner": false,
-              "triggerChance": 0.03
-            }
-          }
-        ]
-      },
-      {
-        "attribute": "the_vault:effect_cloud",
-        "group": "ModHealBleedCloud",
-        "identifier": "the_vault:mod_heal_cloud",
-        "tags": [],
-        "tiers": [
-          {
-            "minLevel": 0,
-            "maxLevel": -1,
-            "weight": 4,
-            "value": {
-              "tooltipDisplayName": "Healing I",
-              "potion": "minecraft:empty",
-              "additionalEffects": [
-                {
-                  "effect": "minecraft:instant_health",
-                  "duration": 20,
-                  "amplifier": 0
-                }
-              ],
-              "duration": 80,
-              "radius": 4.0,
-              "color": 16262179,
-              "affectsOwner": true,
-              "triggerChance": 0.03
-            }
-          },
-          {
-            "minLevel": 32,
-            "maxLevel": -1,
-            "weight": 4,
-            "value": {
-              "tooltipDisplayName": "Healing II",
-              "potion": "minecraft:empty",
-              "additionalEffects": [
-                {
-                  "effect": "minecraft:instant_health",
-                  "duration": 20,
-                  "amplifier": 0
-                }
-              ],
-              "duration": 120,
-              "radius": 4.0,
-              "color": 16262179,
-              "affectsOwner": true,
-              "triggerChance": 0.03
-            }
-          },
-          {
-            "minLevel": 64,
-            "maxLevel": -1,
-            "weight": 4,
-            "value": {
-              "tooltipDisplayName": "Healing III",
-              "potion": "minecraft:empty",
-              "additionalEffects": [
-                {
-                  "effect": "minecraft:instant_health",
-                  "duration": 20,
-                  "amplifier": 0
-                }
-              ],
-              "duration": 160,
-              "radius": 5.0,
-              "color": 16262179,
-              "affectsOwner": true,
-              "triggerChance": 0.03
-            }
-          },
-          {
-            "minLevel": 101,
-            "maxLevel": -1,
-            "weight": 4,
-            "value": {
-              "tooltipDisplayName": "Healing IV",
-              "potion": "minecraft:empty",
-              "additionalEffects": [
-                {
-                  "effect": "minecraft:instant_health",
-                  "duration": 20,
-                  "amplifier": 1
-                }
-              ],
-              "duration": 200,
-              "radius": 5.0,
-              "color": 16262179,
-              "affectsOwner": true,
-              "triggerChance": 0.03
-            }
-          },
-          {
-            "minLevel": 102,
-            "maxLevel": -1,
-            "weight": 4,
-            "value": {
-              "tooltipDisplayName": "Healing V",
-              "potion": "minecraft:empty",
-              "additionalEffects": [
-                {
-                  "effect": "minecraft:instant_health",
-                  "duration": 20,
-                  "amplifier": 2
-                }
-              ],
-              "duration": 240,
-              "radius": 5.0,
-              "color": 16262179,
-              "affectsOwner": true,
-              "triggerChance": 0.03
-            }
-          }
-        ]
-      },
-      {
         "attribute": "the_vault:effect_cloud",
         "group": "ModPoisonCloud",
         "identifier": "the_vault:mod_poison_cloud",
@@ -1460,14 +1344,14 @@
                 {
                   "effect": "minecraft:poison",
                   "duration": 60,
-                  "amplifier": 3
+                  "amplifier": 1
                 }
               ],
               "duration": 120,
               "radius": 4.0,
               "color": 5149489,
               "affectsOwner": false,
-              "triggerChance": 0.075
+              "triggerChance": 0.03
             }
           },
           {
@@ -1481,14 +1365,14 @@
                 {
                   "effect": "minecraft:poison",
                   "duration": 60,
-                  "amplifier": 5
+                  "amplifier": 3
                 }
               ],
               "duration": 160,
               "radius": 4.0,
               "color": 5149489,
               "affectsOwner": false,
-              "triggerChance": 0.075
+              "triggerChance": 0.03
             }
           },
           {
@@ -1502,14 +1386,14 @@
                 {
                   "effect": "minecraft:poison",
                   "duration": 60,
-                  "amplifier": 7
+                  "amplifier": 5
                 }
               ],
               "duration": 200,
               "radius": 4.0,
               "color": 5149489,
               "affectsOwner": false,
-              "triggerChance": 0.075
+              "triggerChance": 0.03
             }
           },
           {
@@ -1523,14 +1407,14 @@
                 {
                   "effect": "minecraft:poison",
                   "duration": 60,
-                  "amplifier": 9
+                  "amplifier": 7
                 }
               ],
               "duration": 240,
               "radius": 4.0,
               "color": 5149489,
               "affectsOwner": false,
-              "triggerChance": 0.075
+              "triggerChance": 0.03
             }
           },
           {
@@ -1544,14 +1428,14 @@
                 {
                   "effect": "minecraft:poison",
                   "duration": 60,
-                  "amplifier": 12
+                  "amplifier": 9
                 }
               ],
               "duration": 300,
               "radius": 4.0,
               "color": 5149489,
               "affectsOwner": false,
-              "triggerChance": 0.075
+              "triggerChance": 0.03
             }
           }
         ]
@@ -1580,7 +1464,7 @@
               "radius": 4.0,
               "color": 5926017,
               "affectsOwner": false,
-              "triggerChance": 0.075
+              "triggerChance": 0.03
             }
           },
           {
@@ -1601,7 +1485,7 @@
               "radius": 4.0,
               "color": 5926017,
               "affectsOwner": false,
-              "triggerChance": 0.075
+              "triggerChance": 0.03
             }
           },
           {
@@ -1622,7 +1506,7 @@
               "radius": 4.0,
               "color": 5926017,
               "affectsOwner": false,
-              "triggerChance": 0.075
+              "triggerChance": 0.03
             }
           },
           {
@@ -1643,7 +1527,7 @@
               "radius": 4.0,
               "color": 5926017,
               "affectsOwner": false,
-              "triggerChance": 0.075
+              "triggerChance": 0.03
             }
           },
           {
@@ -1664,7 +1548,7 @@
               "radius": 4.0,
               "color": 5926017,
               "affectsOwner": false,
-              "triggerChance": 0.075
+              "triggerChance": 0.03
             }
           }
         ]
@@ -1693,7 +1577,7 @@
               "radius": 4.0,
               "color": 65526,
               "affectsOwner": false,
-              "triggerChance": 0.075
+              "triggerChance": 0.03
             }
           },
           {
@@ -1714,7 +1598,7 @@
               "radius": 4.0,
               "color": 65526,
               "affectsOwner": false,
-              "triggerChance": 0.075
+              "triggerChance": 0.03
             }
           },
           {
@@ -1735,7 +1619,7 @@
               "radius": 4.0,
               "color": 65526,
               "affectsOwner": false,
-              "triggerChance": 0.075
+              "triggerChance": 0.03
             }
           },
           {
@@ -1756,7 +1640,7 @@
               "radius": 4.0,
               "color": 65526,
               "affectsOwner": false,
-              "triggerChance": 0.075
+              "triggerChance": 0.03
             }
           },
           {
@@ -1777,7 +1661,7 @@
               "radius": 4.0,
               "color": 65526,
               "affectsOwner": false,
-              "triggerChance": 0.075
+              "triggerChance": 0.03
             }
           }
         ]
@@ -1806,7 +1690,7 @@
               "radius": 4.0,
               "color": -12566464,
               "affectsOwner": false,
-              "triggerChance": 0.075
+              "triggerChance": 0.03
             }
           },
           {
@@ -1827,7 +1711,7 @@
               "radius": 4.0,
               "color": -12566464,
               "affectsOwner": false,
-              "triggerChance": 0.075
+              "triggerChance": 0.03
             }
           },
           {
@@ -1848,7 +1732,7 @@
               "radius": 4.0,
               "color": -12566464,
               "affectsOwner": false,
-              "triggerChance": 0.075
+              "triggerChance": 0.03
             }
           },
           {
@@ -1869,7 +1753,7 @@
               "radius": 4.0,
               "color": -12566464,
               "affectsOwner": false,
-              "triggerChance": 0.075
+              "triggerChance": 0.03
             }
           },
           {
@@ -1890,7 +1774,7 @@
               "radius": 4.0,
               "color": -12566464,
               "affectsOwner": false,
-              "triggerChance": 0.075
+              "triggerChance": 0.03
             }
           }
         ]

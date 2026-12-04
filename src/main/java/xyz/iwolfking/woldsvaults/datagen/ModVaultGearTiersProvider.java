@@ -1150,7 +1150,7 @@ public class ModVaultGearTiersProvider extends AbstractWoldsVaultGearConfigProvi
         });
 
         add("rod", builder -> {
-            builder.key(VaultMod.id("dagger")).add(VaultGearTierConfig.ModifierAffixTagGroup.BASE_ATTRIBUTES, vaultGearAttributeGroupBuilder -> {
+            builder.key(VaultMod.id("rod")).add(VaultGearTierConfig.ModifierAffixTagGroup.BASE_ATTRIBUTES, vaultGearAttributeGroupBuilder -> {
                 vaultGearAttributeGroupBuilder
                         .addModifier(iskallia.vault.init.ModGearAttributes.DURABILITY, "BaseDurability", "base_durability",   List.of(), vaultGearModifierTiersBuilder -> {
                             vaultGearModifierTiersBuilder.add(0,  40, 10, 1800, 2600, 1);
@@ -1175,36 +1175,33 @@ public class ModVaultGearTiersProvider extends AbstractWoldsVaultGearConfigProvi
                         .addModifier(iskallia.vault.init.ModGearAttributes.LIVING,     "BaseLiving",     "base_no_living",    List.of(), vaultGearModifierTiersBuilder -> {
                             vaultGearModifierTiersBuilder.add(0,-1,98,false);
                         });
-                vaultGearAttributeGroupBuilder.addModifier(ModGearAttributes.WEAPON_TYPE, "BaseWeaponType", "base_weapon_type_dagger", List.of("weaponType"), vaultGearModifierTiersBuilder -> {
-                    vaultGearModifierTiersBuilder.add(0, -1, 10, "Dagger");
-                });
             });
 
-            builder.key(VaultMod.id("dagger")).add(VaultGearTierConfig.ModifierAffixTagGroup.IMPLICIT,        vaultGearAttributeGroupBuilder -> {
+            builder.key(VaultMod.id("rod")).add(VaultGearTierConfig.ModifierAffixTagGroup.IMPLICIT,        vaultGearAttributeGroupBuilder -> {
                 vaultGearAttributeGroupBuilder
                         .addModifier(iskallia.vault.init.ModGearAttributes.ATTACK_DAMAGE, "BaseAttackDamage", "base_attack_damage", List.of(), vaultGearModifierTiersBuilder -> {
-                            vaultGearModifierTiersBuilder.add(0,   15, 10, 5,  8,  1);
-                            vaultGearModifierTiersBuilder.add(10,  47, 10, 9,  12, 1);
-                            vaultGearModifierTiersBuilder.add(16,  57, 10, 13, 16, 1);
-                            vaultGearModifierTiersBuilder.add(25,  63, 10, 17, 20, 1);
-                            vaultGearModifierTiersBuilder.add(36,  71, 10, 21, 24, 1);
-                            vaultGearModifierTiersBuilder.add(48,  82, 10, 25, 28, 1);
-                            vaultGearModifierTiersBuilder.add(58,  89, 10, 29, 32, 1);
-                            vaultGearModifierTiersBuilder.add(64,  -1, 10, 33, 36, 1);
-                            vaultGearModifierTiersBuilder.add(72,  -1, 10, 37, 40, 1);
-                            vaultGearModifierTiersBuilder.add(83,  -1, 10, 41, 44, 1);
-                            vaultGearModifierTiersBuilder.add(90,  -1, 10, 45, 48, 1);
-                            vaultGearModifierTiersBuilder.add(95,  -1, 10, 49, 52, 1);
-                            vaultGearModifierTiersBuilder.add(100, -1, 10, 53, 56, 1);
+                            vaultGearModifierTiersBuilder.add(0,   15, 10, 3,  5,  1);
+                            vaultGearModifierTiersBuilder.add(10,  47, 10, 6,  8, 1);
+                            vaultGearModifierTiersBuilder.add(16,  57, 10, 9, 11, 1);
+                            vaultGearModifierTiersBuilder.add(25,  63, 10, 12, 15, 1);
+                            vaultGearModifierTiersBuilder.add(36,  71, 10, 16, 20, 1);
+                            vaultGearModifierTiersBuilder.add(48,  82, 10, 21, 25, 1);
+                            vaultGearModifierTiersBuilder.add(58,  89, 10, 26, 29, 1);
+                            vaultGearModifierTiersBuilder.add(64,  -1, 10, 30, 33, 1);
+                            vaultGearModifierTiersBuilder.add(72,  -1, 10, 34, 36, 1);
+                            vaultGearModifierTiersBuilder.add(83,  -1, 10, 37, 40, 1);
+                            vaultGearModifierTiersBuilder.add(90,  -1, 10, 41, 45, 1);
+                            vaultGearModifierTiersBuilder.add(95,  -1, 10, 46, 49, 1);
+                            vaultGearModifierTiersBuilder.add(100, -1, 10, 50, 53, 1);
                         });
                 vaultGearAttributeGroupBuilder
                         .addModifier(iskallia.vault.init.ModGearAttributes.ATTACK_SPEED,  "BaseAttackSpeed",  "base_attack_speed",  List.of(), vaultGearModifierTiersBuilder -> {
-                            vaultGearModifierTiersBuilder.add(0, -1, 10, -2.1,  -2.0, 1);
-                            vaultGearModifierTiersBuilder.add(50,-1, 10, -1.99, -1.9, 1);
+                            vaultGearModifierTiersBuilder.add(0, -1, 10, -2.6,  -2.5, 1);
+                            vaultGearModifierTiersBuilder.add(50,-1, 10, -2.5, -2.4, 1);
                         });
             });
 
-            builder.key(VaultMod.id("dagger")).add(VaultGearTierConfig.ModifierAffixTagGroup.PREFIX,          vaultGearAttributeGroupBuilder -> {
+            builder.key(VaultMod.id("rod")).add(VaultGearTierConfig.ModifierAffixTagGroup.PREFIX,          vaultGearAttributeGroupBuilder -> {
                 vaultGearAttributeGroupBuilder
                         .addModifier(iskallia.vault.init.ModGearAttributes.SOUL_QUANTITY,    "ModSoulChance",     "mod_soul_chance",     List.of(), vaultGearModifierTiersBuilder -> {
                             vaultGearModifierTiersBuilder.add(0,   70, 10, 0.20, 0.40, 1);
@@ -1213,6 +1210,40 @@ public class ModVaultGearTiersProvider extends AbstractWoldsVaultGearConfigProvi
                             vaultGearModifierTiersBuilder.add(75,  -1, 10, 1.21, 1.60, 1);
                             vaultGearModifierTiersBuilder.add(101, -1, 10, 1.60, 2.20, 1);
                             vaultGearModifierTiersBuilder.add(102, -1, 10, 2.20, 3.00, 1);
+                        });
+                vaultGearAttributeGroupBuilder
+                        .addModifier(iskallia.vault.init.ModGearAttributes.DOUBLE_HIT_CHANCE,    "ModOnHitType",     "mod_double_hit_chance",     List.of(), vaultGearModifierTiersBuilder -> {
+                            vaultGearModifierTiersBuilder.add(0,   70, 10, 0.04, 0.06, 1);
+                            vaultGearModifierTiersBuilder.add(28,  -1, 10, 0.07, 0.09, 1);
+                            vaultGearModifierTiersBuilder.add(45,  -1, 10, 0.1, 0.12, 1);
+                            vaultGearModifierTiersBuilder.add(75,  -1, 10, 0.13, 0.15, 1);
+                            vaultGearModifierTiersBuilder.add(101, -1, 10, 0.16, 0.2, 1);
+                            vaultGearModifierTiersBuilder.add(102, -1, 10, 0.21, 0.25, 1);
+                        });
+                vaultGearAttributeGroupBuilder
+                        .addModifier(iskallia.vault.init.ModGearAttributes.LUCKY_HIT_CHANCE, "ModLuckyHit",       "mod_lucky_hit",       List.of(), vaultGearModifierTiersBuilder -> {
+                            vaultGearModifierTiersBuilder.add(25,  79, 10, 0.05, 0.07, 1);
+                            vaultGearModifierTiersBuilder.add(40,  -1, 10, 0.07, 0.1, 1);
+                            vaultGearModifierTiersBuilder.add(60,  -1, 10, 0.11, 0.14, 1);
+                            vaultGearModifierTiersBuilder.add(80,  -1, 10, 0.15, 0.18, 1);
+                            vaultGearModifierTiersBuilder.add(101, -1, 10, 0.19, 0.23, 1);
+                            vaultGearModifierTiersBuilder.add(102, -1, 10, 0.24, 0.3, 1);
+                        });
+                vaultGearAttributeGroupBuilder
+                        .addModifier(iskallia.vault.init.ModGearAttributes.ON_HIT_AOE, "ModOnHitType",       "mod_on_hit_aoe",       List.of(), vaultGearModifierTiersBuilder -> {
+                            vaultGearModifierTiersBuilder.add(0,  -1, 10, 1, 1, 1);
+                            vaultGearModifierTiersBuilder.add(25,  -1, 10, 2, 2, 1);
+                            vaultGearModifierTiersBuilder.add(50,  -1, 10, 3, 3, 1);
+                            vaultGearModifierTiersBuilder.add(101, -1, 10, 4, 4, 1);
+                            vaultGearModifierTiersBuilder.add(102, -1, 10, 5, 5, 1);
+                        });
+                vaultGearAttributeGroupBuilder
+                        .addModifier(iskallia.vault.init.ModGearAttributes.ON_HIT_CHAIN, "ModOnHitType",       "mod_on_hit_chain",       List.of("focusChaining"), vaultGearModifierTiersBuilder -> {
+                            vaultGearModifierTiersBuilder.add(0,  -1, 10, 2, 3, 1);
+                            vaultGearModifierTiersBuilder.add(25,  -1, 10, 3, 4, 1);
+                            vaultGearModifierTiersBuilder.add(50,  -1, 10, 4, 5, 1);
+                            vaultGearModifierTiersBuilder.add(101, -1, 10, 6, 7, 1);
+                            vaultGearModifierTiersBuilder.add(102, -1, 10, 7, 10, 1);
                         });
                 vaultGearAttributeGroupBuilder
                         .addModifier(iskallia.vault.init.ModGearAttributes.DAMAGE_CHAMPION,  "ModChampionDamage", "mod_champion_damage", List.of(), vaultGearModifierTiersBuilder -> {
@@ -1268,18 +1299,9 @@ public class ModVaultGearTiersProvider extends AbstractWoldsVaultGearConfigProvi
                             vaultGearModifierTiersBuilder.add(101, -1, 10, 0.31, 0.40, 1);
                             vaultGearModifierTiersBuilder.add(102, -1, 10, 0.41, 0.50, 1);
                         });
-                vaultGearAttributeGroupBuilder
-                        .addModifier(iskallia.vault.init.ModGearAttributes.LUCKY_HIT_CHANCE, "ModLuckyHit",       "mod_lucky_hit",       List.of(), vaultGearModifierTiersBuilder -> {
-                            vaultGearModifierTiersBuilder.add(25,  79, 10, 0.03, 0.05, 1);
-                            vaultGearModifierTiersBuilder.add(40,  -1, 10, 0.06, 0.08, 1);
-                            vaultGearModifierTiersBuilder.add(60,  -1, 10, 0.09, 0.11, 1);
-                            vaultGearModifierTiersBuilder.add(80,  -1, 10, 0.12, 0.15, 1);
-                            vaultGearModifierTiersBuilder.add(101, -1, 10, 0.16, 0.20, 1);
-                            vaultGearModifierTiersBuilder.add(102, -1, 10, 0.21, 0.25, 1);
-                        });
             });
 
-            builder.key(VaultMod.id("dagger")).add(VaultGearTierConfig.ModifierAffixTagGroup.SUFFIX,          vaultGearAttributeGroupBuilder -> {
+            builder.key(VaultMod.id("rod")).add(VaultGearTierConfig.ModifierAffixTagGroup.SUFFIX,          vaultGearAttributeGroupBuilder -> {
                 vaultGearAttributeGroupBuilder
                         .addModifier(iskallia.vault.init.ModGearAttributes.DURABILITY,           "ModDurability",     "mod_durability",     List.of(), vaultGearModifierTiersBuilder -> {
                             vaultGearModifierTiersBuilder.add(11,  -1, 10, 500,  900,  1);
@@ -1301,6 +1323,16 @@ public class ModVaultGearTiersProvider extends AbstractWoldsVaultGearConfigProvi
                             vaultGearModifierTiersBuilder.add(102, -1, 10, 26, 30, 1);
                         });
                 vaultGearAttributeGroupBuilder
+                        .addModifier(iskallia.vault.init.ModGearAttributes.HIT_HEARTS,       "ModDurability",     "mod_hit_hearts", List.of(), vaultGearModifierTiersBuilder -> {
+                            vaultGearModifierTiersBuilder.add(0,   -1, 10, 0.05,  0.10,  0.01);
+                            vaultGearModifierTiersBuilder.add(30,   -1, 10, 0.11,  0.15,  0.01);
+                            vaultGearModifierTiersBuilder.add(45,   -1, 10, 0.16,  0.2,  0.01);
+                            vaultGearModifierTiersBuilder.add(65,   -1, 10, 0.21,  0.25,  0.01);
+                            vaultGearModifierTiersBuilder.add(86,   -1, 10, 0.26,  0.3,  0.01);
+                            vaultGearModifierTiersBuilder.add(101,  -1, 10, 0.31,  0.4,  0.01);
+                            vaultGearModifierTiersBuilder.add(102,  -1, 10, 0.41,  0.55,  0.01);
+                        });
+                vaultGearAttributeGroupBuilder
                         .addModifier(                    ModGearAttributes.ECHOING_CHANCE,       "ModAttackEcho",     "mod_echoing_chance", List.of(), vaultGearModifierTiersBuilder -> {
                             vaultGearModifierTiersBuilder.add(50,   85, 10, 0.05,  0.10,  0.01);
                             vaultGearModifierTiersBuilder.add(60,   -1, 10, 0.11,  0.14,  0.01);
@@ -1310,229 +1342,194 @@ public class ModVaultGearTiersProvider extends AbstractWoldsVaultGearConfigProvi
                             vaultGearModifierTiersBuilder.add(102,  -1, 10, 0.27,  0.30,  0.01);
                         });
                 vaultGearAttributeGroupBuilder
-                        .addModifier(iskallia.vault.init.ModGearAttributes.ATTACK_RANGE,         "ModRangeSpeed",     "mod_attack_range",   List.of(), vaultGearModifierTiersBuilder -> {
-                            vaultGearModifierTiersBuilder.add(0,   -1, 10, 0.10, 0.20, 1);
-                            vaultGearModifierTiersBuilder.add(20,  -1, 10, 0.21, 0.30, 1);
-                            vaultGearModifierTiersBuilder.add(45,  -1, 10, 0.31, 0.40, 1);
-                            vaultGearModifierTiersBuilder.add(75,  -1, 10, 0.41, 0.50, 1);
-                            vaultGearModifierTiersBuilder.add(101, -1, 10, 0.51, 0.75, 1);
-                            vaultGearModifierTiersBuilder.add(102, -1, 10, 0.76, 1.00, 1);
-                        });
-                vaultGearAttributeGroupBuilder
-                        .addModifier(iskallia.vault.init.ModGearAttributes.ATTACK_SPEED_PERCENT, "ModRangeSpeed",     "mod_attack_speed",   List.of(), vaultGearModifierTiersBuilder -> {
-                            vaultGearModifierTiersBuilder.add(0,   -1, 10, 0.05, 0.10, 1);
-                            vaultGearModifierTiersBuilder.add(36,  -1, 10, 0.11, 0.15, 1);
-                            vaultGearModifierTiersBuilder.add(65,  -1, 10, 0.16, 0.20, 1);
-                            vaultGearModifierTiersBuilder.add(96,  -1, 10, 0.21, 0.25, 1);
-                            vaultGearModifierTiersBuilder.add(101, -1, 10, 0.26, 0.30, 1);
-                            vaultGearModifierTiersBuilder.add(102, -1, 10, 0.31, 0.35, 1);
-                        });
-                vaultGearAttributeGroupBuilder
-                        .addModifier(iskallia.vault.init.ModGearAttributes.EFFECT_CLOUD,         "ModHealBleedCloud", "mod_bleed_cloud",    List.of(), vaultGearModifierTiersBuilder -> {
-                            vaultGearModifierTiersBuilder.add(0,  -1, 4, "Bleed I",   ResourceLocation.withDefaultNamespace("empty"), 80,  4.0f, ModEffects.BLEED.getColor(), false, 0.03F, ModEffects.BLEED.getRegistryName(), 40, 0);
-                            vaultGearModifierTiersBuilder.add(32, -1, 4, "Bleed II",  ResourceLocation.withDefaultNamespace("empty"), 120, 4.0f, ModEffects.BLEED.getColor(), false, 0.03F, ModEffects.BLEED.getRegistryName(), 40, 1);
-                            vaultGearModifierTiersBuilder.add(64, -1, 4, "Bleed III", ResourceLocation.withDefaultNamespace("empty"), 160, 5.0f, ModEffects.BLEED.getColor(), false, 0.03F, ModEffects.BLEED.getRegistryName(), 40, 2);
-                            vaultGearModifierTiersBuilder.add(101,-1, 4, "Bleed IV",  ResourceLocation.withDefaultNamespace("empty"), 200, 5.0f, ModEffects.BLEED.getColor(), false, 0.03F, ModEffects.BLEED.getRegistryName(), 40, 3);
-                            vaultGearModifierTiersBuilder.add(102,-1, 4, "Bleed V",   ResourceLocation.withDefaultNamespace("empty"), 240, 5.0f, ModEffects.BLEED.getColor(), false, 0.03F, ModEffects.BLEED.getRegistryName(), 40, 4);
-                        });
-                vaultGearAttributeGroupBuilder
-                        .addModifier(iskallia.vault.init.ModGearAttributes.EFFECT_CLOUD,         "ModHealBleedCloud", "mod_heal_cloud",     List.of(), vaultGearModifierTiersBuilder -> {
-                            vaultGearModifierTiersBuilder.add(0,  -1, 4, "Healing I",   ResourceLocation.withDefaultNamespace("empty"), 80,  4.0f, MobEffects.HEAL.getColor(), true, 0.03F, MobEffects.HEAL.getRegistryName(), 20, 0);
-                            vaultGearModifierTiersBuilder.add(32, -1, 4, "Healing II",  ResourceLocation.withDefaultNamespace("empty"), 120, 4.0f, MobEffects.HEAL.getColor(), true, 0.03F, MobEffects.HEAL.getRegistryName(), 20, 0);
-                            vaultGearModifierTiersBuilder.add(64, -1, 4, "Healing III", ResourceLocation.withDefaultNamespace("empty"), 160, 5.0f, MobEffects.HEAL.getColor(), true, 0.03F, MobEffects.HEAL.getRegistryName(), 20, 0);
-                            vaultGearModifierTiersBuilder.add(101,-1, 4, "Healing IV",  ResourceLocation.withDefaultNamespace("empty"), 200, 5.0f, MobEffects.HEAL.getColor(), true, 0.03F, MobEffects.HEAL.getRegistryName(), 20, 1);
-                            vaultGearModifierTiersBuilder.add(102,-1, 4, "Healing V",   ResourceLocation.withDefaultNamespace("empty"), 240, 5.0f, MobEffects.HEAL.getColor(), true, 0.03F, MobEffects.HEAL.getRegistryName(), 20, 2);
-                        });
-                vaultGearAttributeGroupBuilder
                         .addModifier(iskallia.vault.init.ModGearAttributes.EFFECT_CLOUD,         "ModPoisonCloud",    "mod_poison_cloud",   List.of(), vaultGearModifierTiersBuilder -> {
-                            vaultGearModifierTiersBuilder.add(0,  -1, 10, "Poison I",   ResourceLocation.withDefaultNamespace("empty"), 120, 4.0f, MobEffects.POISON.getColor(), false, 0.075F, MobEffects.POISON.getRegistryName(), 60, 3);
-                            vaultGearModifierTiersBuilder.add(32, -1, 10, "Poison II",  ResourceLocation.withDefaultNamespace("empty"), 160, 4.0f, MobEffects.POISON.getColor(), false, 0.075F, MobEffects.POISON.getRegistryName(), 60, 5);
-                            vaultGearModifierTiersBuilder.add(64, -1, 10, "Poison III", ResourceLocation.withDefaultNamespace("empty"), 200, 4.0f, MobEffects.POISON.getColor(), false, 0.075F, MobEffects.POISON.getRegistryName(), 60, 7);
-                            vaultGearModifierTiersBuilder.add(101,-1, 10, "Poison IV",  ResourceLocation.withDefaultNamespace("empty"), 240, 4.0f, MobEffects.POISON.getColor(), false, 0.075F, MobEffects.POISON.getRegistryName(), 60, 9);
-                            vaultGearModifierTiersBuilder.add(102,-1, 10, "Poison V",   ResourceLocation.withDefaultNamespace("empty"), 300, 4.0f, MobEffects.POISON.getColor(), false, 0.075F, MobEffects.POISON.getRegistryName(), 60, 12);
+                            vaultGearModifierTiersBuilder.add(0,  -1, 10, "Poison I",   ResourceLocation.withDefaultNamespace("empty"), 120, 4.0f, MobEffects.POISON.getColor(), false, 0.03F, MobEffects.POISON.getRegistryName(), 60, 1);
+                            vaultGearModifierTiersBuilder.add(32, -1, 10, "Poison II",  ResourceLocation.withDefaultNamespace("empty"), 160, 4.0f, MobEffects.POISON.getColor(), false, 0.03F, MobEffects.POISON.getRegistryName(), 60, 3);
+                            vaultGearModifierTiersBuilder.add(64, -1, 10, "Poison III", ResourceLocation.withDefaultNamespace("empty"), 200, 4.0f, MobEffects.POISON.getColor(), false, 0.03F, MobEffects.POISON.getRegistryName(), 60, 5);
+                            vaultGearModifierTiersBuilder.add(101,-1, 10, "Poison IV",  ResourceLocation.withDefaultNamespace("empty"), 240, 4.0f, MobEffects.POISON.getColor(), false, 0.03F, MobEffects.POISON.getRegistryName(), 60, 7);
+                            vaultGearModifierTiersBuilder.add(102,-1, 10, "Poison V",   ResourceLocation.withDefaultNamespace("empty"), 300, 4.0f, MobEffects.POISON.getColor(), false, 0.03F, MobEffects.POISON.getRegistryName(), 60, 9);
                         });
                 vaultGearAttributeGroupBuilder
                         .addModifier(iskallia.vault.init.ModGearAttributes.EFFECT_CLOUD,         "ModSlownessCloud",  "mod_slowness_cloud", List.of(), vaultGearModifierTiersBuilder -> {
-                            vaultGearModifierTiersBuilder.add(0,  -1, 10, "Slowness I",   ResourceLocation.withDefaultNamespace("empty"), 120, 4.0f, MobEffects.MOVEMENT_SLOWDOWN.getColor(), false, 0.075F, MobEffects.MOVEMENT_SLOWDOWN.getRegistryName(), 120, 0);
-                            vaultGearModifierTiersBuilder.add(32, -1, 10, "Slowness II",  ResourceLocation.withDefaultNamespace("empty"), 160, 4.0f, MobEffects.MOVEMENT_SLOWDOWN.getColor(), false, 0.075F, MobEffects.MOVEMENT_SLOWDOWN.getRegistryName(), 140, 1);
-                            vaultGearModifierTiersBuilder.add(64, -1, 10, "Slowness III", ResourceLocation.withDefaultNamespace("empty"), 200, 4.0f, MobEffects.MOVEMENT_SLOWDOWN.getColor(), false, 0.075F, MobEffects.MOVEMENT_SLOWDOWN.getRegistryName(), 160, 2);
-                            vaultGearModifierTiersBuilder.add(101,-1, 10, "Slowness IV",  ResourceLocation.withDefaultNamespace("empty"), 240, 4.0f, MobEffects.MOVEMENT_SLOWDOWN.getColor(), false, 0.075F, MobEffects.MOVEMENT_SLOWDOWN.getRegistryName(), 180, 3);
-                            vaultGearModifierTiersBuilder.add(102,-1, 10, "Slowness V",   ResourceLocation.withDefaultNamespace("empty"), 300, 4.0f, MobEffects.MOVEMENT_SLOWDOWN.getColor(), false, 0.075F, MobEffects.MOVEMENT_SLOWDOWN.getRegistryName(), 200, 4);
+                            vaultGearModifierTiersBuilder.add(0,  -1, 10, "Slowness I",   ResourceLocation.withDefaultNamespace("empty"), 120, 4.0f, MobEffects.MOVEMENT_SLOWDOWN.getColor(), false, 0.03F, MobEffects.MOVEMENT_SLOWDOWN.getRegistryName(), 120, 0);
+                            vaultGearModifierTiersBuilder.add(32, -1, 10, "Slowness II",  ResourceLocation.withDefaultNamespace("empty"), 160, 4.0f, MobEffects.MOVEMENT_SLOWDOWN.getColor(), false, 0.03F, MobEffects.MOVEMENT_SLOWDOWN.getRegistryName(), 140, 1);
+                            vaultGearModifierTiersBuilder.add(64, -1, 10, "Slowness III", ResourceLocation.withDefaultNamespace("empty"), 200, 4.0f, MobEffects.MOVEMENT_SLOWDOWN.getColor(), false, 0.03F, MobEffects.MOVEMENT_SLOWDOWN.getRegistryName(), 160, 2);
+                            vaultGearModifierTiersBuilder.add(101,-1, 10, "Slowness IV",  ResourceLocation.withDefaultNamespace("empty"), 240, 4.0f, MobEffects.MOVEMENT_SLOWDOWN.getColor(), false, 0.03F, MobEffects.MOVEMENT_SLOWDOWN.getRegistryName(), 180, 3);
+                            vaultGearModifierTiersBuilder.add(102,-1, 10, "Slowness V",   ResourceLocation.withDefaultNamespace("empty"), 300, 4.0f, MobEffects.MOVEMENT_SLOWDOWN.getColor(), false, 0.03F, MobEffects.MOVEMENT_SLOWDOWN.getRegistryName(), 200, 4);
                         });
                 vaultGearAttributeGroupBuilder
                         .addModifier(iskallia.vault.init.ModGearAttributes.EFFECT_CLOUD,         "ModChillCloud",     "mod_chill_cloud",    List.of(), vaultGearModifierTiersBuilder -> {
-                            vaultGearModifierTiersBuilder.add(0,  -1, 10, "Chilling I",   ResourceLocation.withDefaultNamespace("empty"), 120, 4.0f, ModEffects.CHILLED.getColor(), false, 0.075F, ModEffects.CHILLED.getRegistryName(), 140, 0);
-                            vaultGearModifierTiersBuilder.add(32, -1, 10, "Chilling II",  ResourceLocation.withDefaultNamespace("empty"), 160, 4.0f, ModEffects.CHILLED.getColor(), false, 0.075F, ModEffects.CHILLED.getRegistryName(), 140, 0);
-                            vaultGearModifierTiersBuilder.add(64, -1, 10, "Chilling III", ResourceLocation.withDefaultNamespace("empty"), 200, 4.0f, ModEffects.CHILLED.getColor(), false, 0.075F, ModEffects.CHILLED.getRegistryName(), 140, 0);
-                            vaultGearModifierTiersBuilder.add(101,-1, 10, "Chilling IV",  ResourceLocation.withDefaultNamespace("empty"), 240, 4.0f, ModEffects.CHILLED.getColor(), false, 0.075F, ModEffects.CHILLED.getRegistryName(), 140, 0);
-                            vaultGearModifierTiersBuilder.add(102,-1, 10, "Chilling V",   ResourceLocation.withDefaultNamespace("empty"), 300, 4.0f, ModEffects.CHILLED.getColor(), false, 0.075F, ModEffects.CHILLED.getRegistryName(), 140, 0);
+                            vaultGearModifierTiersBuilder.add(0,  -1, 10, "Chilling I",   ResourceLocation.withDefaultNamespace("empty"), 120, 4.0f, ModEffects.CHILLED.getColor(), false, 0.03F, ModEffects.CHILLED.getRegistryName(), 140, 0);
+                            vaultGearModifierTiersBuilder.add(32, -1, 10, "Chilling II",  ResourceLocation.withDefaultNamespace("empty"), 160, 4.0f, ModEffects.CHILLED.getColor(), false, 0.03F, ModEffects.CHILLED.getRegistryName(), 140, 0);
+                            vaultGearModifierTiersBuilder.add(64, -1, 10, "Chilling III", ResourceLocation.withDefaultNamespace("empty"), 200, 4.0f, ModEffects.CHILLED.getColor(), false, 0.03F, ModEffects.CHILLED.getRegistryName(), 140, 0);
+                            vaultGearModifierTiersBuilder.add(101,-1, 10, "Chilling IV",  ResourceLocation.withDefaultNamespace("empty"), 240, 4.0f, ModEffects.CHILLED.getColor(), false, 0.03F, ModEffects.CHILLED.getRegistryName(), 140, 0);
+                            vaultGearModifierTiersBuilder.add(102,-1, 10, "Chilling V",   ResourceLocation.withDefaultNamespace("empty"), 300, 4.0f, ModEffects.CHILLED.getColor(), false, 0.03F, ModEffects.CHILLED.getRegistryName(), 140, 0);
                         });
                 vaultGearAttributeGroupBuilder
                         .addModifier(iskallia.vault.init.ModGearAttributes.EFFECT_CLOUD,         "ModFearCloud",      "mod_fear_cloud",     List.of(), vaultGearModifierTiersBuilder -> {
-                            vaultGearModifierTiersBuilder.add(0,  -1, 10, "Fear I",   ResourceLocation.withDefaultNamespace("empty"), 120, 4.0f, ModEffects.TAUNT_REPEL_MOB.getColor(), false, 0.075F, ModEffects.TAUNT_REPEL_MOB.getRegistryName(), 60,  0);
-                            vaultGearModifierTiersBuilder.add(32, -1, 10, "Fear II",  ResourceLocation.withDefaultNamespace("empty"), 160, 4.0f, ModEffects.TAUNT_REPEL_MOB.getColor(), false, 0.075F, ModEffects.TAUNT_REPEL_MOB.getRegistryName(), 60,  0);
-                            vaultGearModifierTiersBuilder.add(64, -1, 10, "Fear III", ResourceLocation.withDefaultNamespace("empty"), 200, 4.0f, ModEffects.TAUNT_REPEL_MOB.getColor(), false, 0.075F, ModEffects.TAUNT_REPEL_MOB.getRegistryName(), 60,  0);
-                            vaultGearModifierTiersBuilder.add(101,-1, 10, "Fear IV",  ResourceLocation.withDefaultNamespace("empty"), 240, 4.0f, ModEffects.TAUNT_REPEL_MOB.getColor(), false, 0.075F, ModEffects.TAUNT_REPEL_MOB.getRegistryName(), 120, 0);
-                            vaultGearModifierTiersBuilder.add(102,-1, 10, "Fear V",   ResourceLocation.withDefaultNamespace("empty"), 300, 4.0f, ModEffects.TAUNT_REPEL_MOB.getColor(), false, 0.075F, ModEffects.TAUNT_REPEL_MOB.getRegistryName(), 120, 0);
+                            vaultGearModifierTiersBuilder.add(0,  -1, 10, "Fear I",   ResourceLocation.withDefaultNamespace("empty"), 120, 4.0f, ModEffects.TAUNT_REPEL_MOB.getColor(), false, 0.03F, ModEffects.TAUNT_REPEL_MOB.getRegistryName(), 60,  0);
+                            vaultGearModifierTiersBuilder.add(32, -1, 10, "Fear II",  ResourceLocation.withDefaultNamespace("empty"), 160, 4.0f, ModEffects.TAUNT_REPEL_MOB.getColor(), false, 0.03F, ModEffects.TAUNT_REPEL_MOB.getRegistryName(), 60,  0);
+                            vaultGearModifierTiersBuilder.add(64, -1, 10, "Fear III", ResourceLocation.withDefaultNamespace("empty"), 200, 4.0f, ModEffects.TAUNT_REPEL_MOB.getColor(), false, 0.03F, ModEffects.TAUNT_REPEL_MOB.getRegistryName(), 60,  0);
+                            vaultGearModifierTiersBuilder.add(101,-1, 10, "Fear IV",  ResourceLocation.withDefaultNamespace("empty"), 240, 4.0f, ModEffects.TAUNT_REPEL_MOB.getColor(), false, 0.03F, ModEffects.TAUNT_REPEL_MOB.getRegistryName(), 120, 0);
+                            vaultGearModifierTiersBuilder.add(102,-1, 10, "Fear V",   ResourceLocation.withDefaultNamespace("empty"), 300, 4.0f, ModEffects.TAUNT_REPEL_MOB.getColor(), false, 0.03F, ModEffects.TAUNT_REPEL_MOB.getRegistryName(), 120, 0);
                         });
             });
         });
 
         add("rod_mythic", builder -> {
-            builder.key(VaultMod.id("dagger_mythic")).add(VaultGearTierConfig.ModifierAffixTagGroup.BASE_ATTRIBUTES, vaultGearAttributeGroupBuilder -> {
+            builder.key(VaultMod.id("rod_mythic")).add(VaultGearTierConfig.ModifierAffixTagGroup.BASE_ATTRIBUTES, vaultGearAttributeGroupBuilder -> {
                 vaultGearAttributeGroupBuilder
                         .addModifier(iskallia.vault.init.ModGearAttributes.DURABILITY, "BaseDurability", "base_durability",   List.of(), vaultGearModifierTiersBuilder -> {
-                            vaultGearModifierTiersBuilder.add(100, -1, 10, 6201, 8000, 1);
+                            vaultGearModifierTiersBuilder.add(0,  -1, 10, 12000, 16000, 1);
                         });
                 vaultGearAttributeGroupBuilder
                         .addModifier(iskallia.vault.init.ModGearAttributes.SOULBOUND,  "BaseSoulbound",  "base_soulbound",    List.of(), vaultGearModifierTiersBuilder -> {
-                            vaultGearModifierTiersBuilder.add(100, -1, 50, true);
+                            vaultGearModifierTiersBuilder.add(0, -1, 20, true);
                         });
                 vaultGearAttributeGroupBuilder
                         .addModifier(iskallia.vault.init.ModGearAttributes.SOULBOUND,  "BaseSoulbound",  "base_no_soulbound", List.of(), vaultGearModifierTiersBuilder -> {
-                            vaultGearModifierTiersBuilder.add(100, -1, 50, false);
+                            vaultGearModifierTiersBuilder.add(0, -1, 80, false);
                         });
                 vaultGearAttributeGroupBuilder
-                        .addModifier(                    ModGearAttributes.DIVINE,     "BaseDivine",     "base_divine",       List.of(), vaultGearModifierTiersBuilder -> {
-                            vaultGearModifierTiersBuilder.add(100,-1,4,true);
+                        .addModifier(iskallia.vault.init.ModGearAttributes.LIVING,     "BaseLiving",     "base_living",       List.of(), vaultGearModifierTiersBuilder -> {
+                            vaultGearModifierTiersBuilder.add(0,-1,2,true);
                         });
                 vaultGearAttributeGroupBuilder
-                        .addModifier(                    ModGearAttributes.DIVINE,     "BaseDivine",     "base_no_divine",    List.of(), vaultGearModifierTiersBuilder -> {
-                            vaultGearModifierTiersBuilder.add(100,-1,96,false);
+                        .addModifier(iskallia.vault.init.ModGearAttributes.LIVING,     "BaseLiving",     "base_no_living",    List.of(), vaultGearModifierTiersBuilder -> {
+                            vaultGearModifierTiersBuilder.add(0,-1,98,false);
                         });
-                vaultGearAttributeGroupBuilder.addModifier(ModGearAttributes.WEAPON_TYPE, "BaseWeaponType", "base_weapon_type_dagger", List.of("weaponType"), vaultGearModifierTiersBuilder -> {
-                    vaultGearModifierTiersBuilder.add(0, -1, 10, "Dagger");
-                });
+                vaultGearAttributeGroupBuilder
+                        .addModifier(ModGearAttributes.DIVINE,     "BaseDivine",     "base_divine",       List.of(), vaultGearModifierTiersBuilder -> {
+                            vaultGearModifierTiersBuilder.add(0,-1,2,true);
+                        });
+                vaultGearAttributeGroupBuilder
+                        .addModifier(ModGearAttributes.DIVINE,     "BaseDivine",     "base_no_divine",    List.of(), vaultGearModifierTiersBuilder -> {
+                            vaultGearModifierTiersBuilder.add(0,-1,98,false);
+                        });
             });
 
-            builder.key(VaultMod.id("dagger_mythic")).add(VaultGearTierConfig.ModifierAffixTagGroup.IMPLICIT, vaultGearAttributeGroupBuilder -> {
+            builder.key(VaultMod.id("rod_mythic")).add(VaultGearTierConfig.ModifierAffixTagGroup.IMPLICIT,        vaultGearAttributeGroupBuilder -> {
                 vaultGearAttributeGroupBuilder
                         .addModifier(iskallia.vault.init.ModGearAttributes.ATTACK_DAMAGE, "BaseAttackDamage", "base_attack_damage", List.of(), vaultGearModifierTiersBuilder -> {
-                            vaultGearModifierTiersBuilder.add(100, -1, 10, 60, 75, 1);
+                            vaultGearModifierTiersBuilder.add(0, -1, 10, 65, 75, 1);
                         });
                 vaultGearAttributeGroupBuilder
                         .addModifier(iskallia.vault.init.ModGearAttributes.ATTACK_SPEED,  "BaseAttackSpeed",  "base_attack_speed",  List.of(), vaultGearModifierTiersBuilder -> {
-                            vaultGearModifierTiersBuilder.add(100,-1, 10, -1.95, -1.85, 1);
+                            vaultGearModifierTiersBuilder.add(0,-1, 10, -2.45, -2.35, 1);
                         });
             });
 
-            builder.key(VaultMod.id("dagger_mythic")).add(VaultGearTierConfig.ModifierAffixTagGroup.PREFIX, vaultGearAttributeGroupBuilder -> {
+            builder.key(VaultMod.id("rod_mythic")).add(VaultGearTierConfig.ModifierAffixTagGroup.PREFIX,          vaultGearAttributeGroupBuilder -> {
                 vaultGearAttributeGroupBuilder
                         .addModifier(iskallia.vault.init.ModGearAttributes.SOUL_QUANTITY,    "ModSoulChance",     "mod_soul_chance",     List.of(), vaultGearModifierTiersBuilder -> {
-                            vaultGearModifierTiersBuilder.add(100, -1, 10, 1.50, 2.00, 1);
-                            vaultGearModifierTiersBuilder.add(101, -1, 10, 2.01, 3.50, 1);
-                            vaultGearModifierTiersBuilder.add(102, -1, 10, 3.51, 5.00, 1);
+                            vaultGearModifierTiersBuilder.add(0,  -1, 10, 1.61, 2.0, 1);
+                            vaultGearModifierTiersBuilder.add(101, -1, 10, 2.01, 2.4, 1);
+                            vaultGearModifierTiersBuilder.add(102, -1, 10, 2.41, 2.8, 1);
                         });
                 vaultGearAttributeGroupBuilder
-                        .addModifier(iskallia.vault.init.ModGearAttributes.DAMAGE_CHAMPION,  "ModChampionDamage", "mod_champion_damage", List.of(), vaultGearModifierTiersBuilder -> {
-                            vaultGearModifierTiersBuilder.add(100, -1, 10, 0.75, 1.25, 1);
-                            vaultGearModifierTiersBuilder.add(101, -1, 10, 1.40, 1.80, 1);
-                            vaultGearModifierTiersBuilder.add(102, -1, 10, 1.80, 2.40, 1);
-                        });
-                vaultGearAttributeGroupBuilder
-                        .addModifier(iskallia.vault.init.ModGearAttributes.DAMAGE_DUNGEON,   "ModDungeonDamage",  "mod_dungeon_damage",  List.of(), vaultGearModifierTiersBuilder -> {
-                            vaultGearModifierTiersBuilder.add(100, -1, 10, 0.75, 1.25, 1);
-                            vaultGearModifierTiersBuilder.add(101, -1, 10, 1.40, 1.80, 1);
-                            vaultGearModifierTiersBuilder.add(102, -1, 10, 1.80, 2.40, 1);
-                        });
-                vaultGearAttributeGroupBuilder
-                        .addModifier(iskallia.vault.init.ModGearAttributes.DAMAGE_TANK,      "ModTankDamage",     "mod_tank_damage",     List.of(), vaultGearModifierTiersBuilder -> {
-                            vaultGearModifierTiersBuilder.add(100, -1, 10, 0.75, 1.25, 1);
-                            vaultGearModifierTiersBuilder.add(101, -1, 10, 1.40, 1.80, 1);
-                            vaultGearModifierTiersBuilder.add(102, -1, 10, 1.80, 2.40, 1);
-                        });
-                vaultGearAttributeGroupBuilder
-                        .addModifier(iskallia.vault.init.ModGearAttributes.DAMAGE_DWELLER,   "ModDwellerDamage",  "mod_dweller_damage",  List.of(), vaultGearModifierTiersBuilder -> {
-                            vaultGearModifierTiersBuilder.add(100, -1, 10, 0.75, 1.25, 1);
-                            vaultGearModifierTiersBuilder.add(101, -1, 10, 1.40, 1.80, 1);
-                            vaultGearModifierTiersBuilder.add(102, -1, 10, 1.80, 2.40, 1);
-                        });
-                vaultGearAttributeGroupBuilder
-                        .addModifier(iskallia.vault.init.ModGearAttributes.DAMAGE_ASSASSIN,  "ModAssassinDamage", "mod_assassin_damage", List.of(), vaultGearModifierTiersBuilder -> {
-                            vaultGearModifierTiersBuilder.add(100, -1, 10, 0.75, 1.25, 1);
-                            vaultGearModifierTiersBuilder.add(101, -1, 10, 1.40, 1.80, 1);
-                            vaultGearModifierTiersBuilder.add(102, -1, 10, 1.80, 2.40, 1);
-                        });
-                vaultGearAttributeGroupBuilder
-                        .addModifier(iskallia.vault.init.ModGearAttributes.DAMAGE_HORDE,     "ModHordeDamage",    "mod_horde_damage",    List.of(), vaultGearModifierTiersBuilder -> {
-                            vaultGearModifierTiersBuilder.add(100, -1, 10, 0.75, 1.25, 1);
-                            vaultGearModifierTiersBuilder.add(101, -1, 10, 1.40, 1.80, 1);
-                            vaultGearModifierTiersBuilder.add(102, -1, 10, 1.80, 2.40, 1);
+                        .addModifier(iskallia.vault.init.ModGearAttributes.DOUBLE_HIT_CHANCE,    "ModOnHitType",     "mod_double_hit_chance",     List.of(), vaultGearModifierTiersBuilder -> {
+                            vaultGearModifierTiersBuilder.add(0,  -1, 10, 0.16, 0.2, 1);
+                            vaultGearModifierTiersBuilder.add(101, -1, 10, 0.21, 0.25, 1);
+                            vaultGearModifierTiersBuilder.add(102, -1, 10, 0.26, 0.3, 1);
                         });
                 vaultGearAttributeGroupBuilder
                         .addModifier(iskallia.vault.init.ModGearAttributes.LUCKY_HIT_CHANCE, "ModLuckyHit",       "mod_lucky_hit",       List.of(), vaultGearModifierTiersBuilder -> {
-                            vaultGearModifierTiersBuilder.add(100, -1, 10, 0.15, 0.19, 1);
-                            vaultGearModifierTiersBuilder.add(101, -1, 10, 0.20, 0.24, 1);
-                            vaultGearModifierTiersBuilder.add(102, -1, 10, 0.25, 0.30, 1);
+                            vaultGearModifierTiersBuilder.add(0,  -1, 10, 0.19, 0.23, 1);
+                            vaultGearModifierTiersBuilder.add(101, -1, 10, 0.24, 0.27, 1);
+                            vaultGearModifierTiersBuilder.add(102, -1, 10, 0.28, 0.35, 1);
+                        });
+                vaultGearAttributeGroupBuilder
+                        .addModifier(iskallia.vault.init.ModGearAttributes.ON_HIT_AOE, "ModOnHitType",       "mod_on_hit_aoe",       List.of(), vaultGearModifierTiersBuilder -> {
+                            vaultGearModifierTiersBuilder.add(0,  -1, 10, 4, 5, 1);
+                            vaultGearModifierTiersBuilder.add(101, -1, 10, 5, 6, 1);
+                            vaultGearModifierTiersBuilder.add(102, -1, 10, 6, 7, 1);
+                        });
+                vaultGearAttributeGroupBuilder
+                        .addModifier(iskallia.vault.init.ModGearAttributes.ON_HIT_CHAIN, "ModOnHitType",       "mod_on_hit_chain",       List.of("focusChaining"), vaultGearModifierTiersBuilder -> {
+                            vaultGearModifierTiersBuilder.add(0,  -1, 10, 5, 7, 1);
+                            vaultGearModifierTiersBuilder.add(101, -1, 10, 7, 9, 1);
+                            vaultGearModifierTiersBuilder.add(102, -1, 10, 9, 11, 1);
+                        });
+                vaultGearAttributeGroupBuilder
+                        .addModifier(iskallia.vault.init.ModGearAttributes.DAMAGE_CHAMPION,  "ModChampionDamage", "mod_champion_damage", List.of(), vaultGearModifierTiersBuilder -> {
+                            vaultGearModifierTiersBuilder.add(0,  -1, 10, 0.31, 0.4, 1);
+                            vaultGearModifierTiersBuilder.add(101, -1, 10, 0.41, 0.50, 1);
+                            vaultGearModifierTiersBuilder.add(102, -1, 10, 0.51, 0.6, 1);
+                        });
+                vaultGearAttributeGroupBuilder
+                        .addModifier(iskallia.vault.init.ModGearAttributes.DAMAGE_DUNGEON,   "ModDungeonDamage",  "mod_dungeon_damage",  List.of(), vaultGearModifierTiersBuilder -> {
+                            vaultGearModifierTiersBuilder.add(0,  -1, 10, 0.31, 0.4, 1);
+                            vaultGearModifierTiersBuilder.add(101, -1, 10, 0.41, 0.50, 1);
+                            vaultGearModifierTiersBuilder.add(102, -1, 10, 0.51, 0.6, 1);
+                        });
+                vaultGearAttributeGroupBuilder
+                        .addModifier(iskallia.vault.init.ModGearAttributes.DAMAGE_TANK,      "ModTankDamage",     "mod_tank_damage",     List.of(), vaultGearModifierTiersBuilder -> {
+                            vaultGearModifierTiersBuilder.add(0,  -1, 10, 0.31, 0.4, 1);
+                            vaultGearModifierTiersBuilder.add(101, -1, 10, 0.41, 0.50, 1);
+                            vaultGearModifierTiersBuilder.add(102, -1, 10, 0.51, 0.6, 1);
+                        });
+                vaultGearAttributeGroupBuilder
+                        .addModifier(iskallia.vault.init.ModGearAttributes.DAMAGE_DWELLER,   "ModDwellerDamage",  "mod_dweller_damage",  List.of(), vaultGearModifierTiersBuilder -> {
+                            vaultGearModifierTiersBuilder.add(0,  -1, 10, 0.31, 0.4, 1);
+                            vaultGearModifierTiersBuilder.add(101, -1, 10, 0.41, 0.50, 1);
+                            vaultGearModifierTiersBuilder.add(102, -1, 10, 0.51, 0.6, 1);
+                        });
+                vaultGearAttributeGroupBuilder
+                        .addModifier(iskallia.vault.init.ModGearAttributes.DAMAGE_ASSASSIN,  "ModAssassinDamage", "mod_assassin_damage", List.of(), vaultGearModifierTiersBuilder -> {
+                            vaultGearModifierTiersBuilder.add(0,  -1, 10, 0.31, 0.4, 1);
+                            vaultGearModifierTiersBuilder.add(101, -1, 10, 0.41, 0.50, 1);
+                            vaultGearModifierTiersBuilder.add(102, -1, 10, 0.51, 0.6, 1);
+                        });
+                vaultGearAttributeGroupBuilder
+                        .addModifier(iskallia.vault.init.ModGearAttributes.DAMAGE_HORDE,     "ModHordeDamage",    "mod_horde_damage",    List.of(), vaultGearModifierTiersBuilder -> {
+                            vaultGearModifierTiersBuilder.add(0,  -1, 10, 0.31, 0.4, 1);
+                            vaultGearModifierTiersBuilder.add(101, -1, 10, 0.41, 0.50, 1);
+                            vaultGearModifierTiersBuilder.add(102, -1, 10, 0.51, 0.6, 1);
                         });
             });
 
-            builder.key(VaultMod.id("dagger_mythic")).add(VaultGearTierConfig.ModifierAffixTagGroup.SUFFIX, vaultGearAttributeGroupBuilder -> {
-                vaultGearAttributeGroupBuilder
-                        .addModifier(iskallia.vault.init.ModGearAttributes.DURABILITY,           "ModDurability",     "mod_durability",     List.of(), vaultGearModifierTiersBuilder -> {
-                            vaultGearModifierTiersBuilder.add(100, -1, 10, 4200, 5000,  1);
-                            vaultGearModifierTiersBuilder.add(101, -1, 10, 5001, 7400,  1);
-                            vaultGearModifierTiersBuilder.add(102, -1, 10, 7401, 10000, 1);
-                        });
+            builder.key(VaultMod.id("rod_mythic")).add(VaultGearTierConfig.ModifierAffixTagGroup.SUFFIX,          vaultGearAttributeGroupBuilder -> {
                 vaultGearAttributeGroupBuilder
                         .addModifier(iskallia.vault.init.ModGearAttributes.ATTACK_DAMAGE,        "ModAttackEcho",     "mod_attack_damage",  List.of(), vaultGearModifierTiersBuilder -> {
-                            vaultGearModifierTiersBuilder.add(100, -1, 10, 20, 25, 1);
-                            vaultGearModifierTiersBuilder.add(101, -1, 10, 26, 30, 1);
-                            vaultGearModifierTiersBuilder.add(102, -1, 10, 31, 40, 1);
+                            vaultGearModifierTiersBuilder.add(0, -1, 10, 25, 35, 1);
+                            vaultGearModifierTiersBuilder.add(101, -1, 10, 36, 45, 1);
+                            vaultGearModifierTiersBuilder.add(102, -1, 10, 46, 60, 1);
+                        });
+                vaultGearAttributeGroupBuilder
+                        .addModifier(iskallia.vault.init.ModGearAttributes.HIT_HEARTS,       "ModDurability",     "mod_hit_hearts", List.of(), vaultGearModifierTiersBuilder -> {
+                            vaultGearModifierTiersBuilder.add(0,   -1, 10, 0.31,  0.36,  0.01);
+                            vaultGearModifierTiersBuilder.add(101,  -1, 10, 0.36,  0.42,  0.01);
+                            vaultGearModifierTiersBuilder.add(102,  -1, 10, 0.43,  0.55,  0.01);
                         });
                 vaultGearAttributeGroupBuilder
                         .addModifier(                    ModGearAttributes.ECHOING_CHANCE,       "ModAttackEcho",     "mod_echoing_chance", List.of(), vaultGearModifierTiersBuilder -> {
-                            vaultGearModifierTiersBuilder.add(100,  -1, 10, 0.20,  0.26,  0.01);
-                            vaultGearModifierTiersBuilder.add(101,  -1, 10, 0.27,  0.33,  0.01);
-                            vaultGearModifierTiersBuilder.add(102,  -1, 10, 0.34,  0.40,  0.01);
-                        });
-                vaultGearAttributeGroupBuilder
-                        .addModifier(iskallia.vault.init.ModGearAttributes.ATTACK_RANGE,         "ModRangeSpeed",     "mod_attack_range",   List.of(), vaultGearModifierTiersBuilder -> {
-                            vaultGearModifierTiersBuilder.add(100, -1, 10, 0.50, 0.75, 1);
-                            vaultGearModifierTiersBuilder.add(101, -1, 10, 0.76, 1.00, 1);
-                            vaultGearModifierTiersBuilder.add(102, -1, 10, 1.01, 1.25, 1);
-                        });
-                vaultGearAttributeGroupBuilder
-                        .addModifier(iskallia.vault.init.ModGearAttributes.ATTACK_SPEED_PERCENT, "ModRangeSpeed",     "mod_attack_speed",   List.of(), vaultGearModifierTiersBuilder -> {
-                            vaultGearModifierTiersBuilder.add(100, -1, 10, 0.26, 0.30, 1);
-                            vaultGearModifierTiersBuilder.add(101, -1, 10, 0.31, 0.35, 1);
-                            vaultGearModifierTiersBuilder.add(102, -1, 10, 0.36, 0.40, 1);
-                        });
-                vaultGearAttributeGroupBuilder
-                        .addModifier(iskallia.vault.init.ModGearAttributes.EFFECT_CLOUD,         "ModHealBleedCloud", "mod_bleed_cloud",    List.of(), vaultGearModifierTiersBuilder -> {
-                            vaultGearModifierTiersBuilder.add(100,-1, 4, "Bleed IV",  ResourceLocation.withDefaultNamespace("empty"), 160, 5.0f, ModEffects.BLEED.getColor(), false, 0.03F, ModEffects.BLEED.getRegistryName(), 40, 3);
-                            vaultGearModifierTiersBuilder.add(101,-1, 4, "Bleed V",   ResourceLocation.withDefaultNamespace("empty"), 200, 5.0f, ModEffects.BLEED.getColor(), false, 0.03F, ModEffects.BLEED.getRegistryName(), 40, 4);
-                            vaultGearModifierTiersBuilder.add(102,-1, 4, "Bleed VI",  ResourceLocation.withDefaultNamespace("empty"), 240, 5.0f, ModEffects.BLEED.getColor(), false, 0.03F, ModEffects.BLEED.getRegistryName(), 40, 5);
-                        });
-                vaultGearAttributeGroupBuilder
-                        .addModifier(iskallia.vault.init.ModGearAttributes.EFFECT_CLOUD,         "ModHealBleedCloud", "mod_heal_cloud",     List.of(), vaultGearModifierTiersBuilder -> {
-                            vaultGearModifierTiersBuilder.add(100,-1, 4, "Healing IV",  ResourceLocation.withDefaultNamespace("empty"), 200, 5.0f, MobEffects.HEAL.getColor(), true, 0.03F, MobEffects.HEAL.getRegistryName(), 20, 0);
-                            vaultGearModifierTiersBuilder.add(101,-1, 4, "Healing V",   ResourceLocation.withDefaultNamespace("empty"), 240, 5.0f, MobEffects.HEAL.getColor(), true, 0.03F, MobEffects.HEAL.getRegistryName(), 20, 1);
-                            vaultGearModifierTiersBuilder.add(102,-1, 4, "Healing VI",  ResourceLocation.withDefaultNamespace("empty"), 280, 5.0f, MobEffects.HEAL.getColor(), true, 0.03F, MobEffects.HEAL.getRegistryName(), 20, 2);
+                            vaultGearModifierTiersBuilder.add(0,   -1, 10, 0.2,  0.24,  0.01);
+                            vaultGearModifierTiersBuilder.add(101,  -1, 10, 0.25,  0.28,  0.01);
+                            vaultGearModifierTiersBuilder.add(102,  -1, 10, 0.29,  0.34,  0.01);
                         });
                 vaultGearAttributeGroupBuilder
                         .addModifier(iskallia.vault.init.ModGearAttributes.EFFECT_CLOUD,         "ModPoisonCloud",    "mod_poison_cloud",   List.of(), vaultGearModifierTiersBuilder -> {
-                            vaultGearModifierTiersBuilder.add(100,-1, 10, "Poison IV",  ResourceLocation.withDefaultNamespace("empty"), 240, 4.0f, MobEffects.POISON.getColor(), false, 0.075F, MobEffects.POISON.getRegistryName(), 60, 9);
-                            vaultGearModifierTiersBuilder.add(101,-1, 10, "Poison V",   ResourceLocation.withDefaultNamespace("empty"), 300, 4.0f, MobEffects.POISON.getColor(), false, 0.075F, MobEffects.POISON.getRegistryName(), 60, 12);
-                            vaultGearModifierTiersBuilder.add(102,-1, 10, "Poison VI",  ResourceLocation.withDefaultNamespace("empty"), 300, 4.0f, MobEffects.POISON.getColor(), false, 0.075F, MobEffects.POISON.getRegistryName(), 60, 12);
+                            vaultGearModifierTiersBuilder.add(0, -1, 10, "Poison IV", ResourceLocation.withDefaultNamespace("empty"), 240, 4.0f, MobEffects.POISON.getColor(), false, 0.03F, MobEffects.POISON.getRegistryName(), 60, 7);
+                            vaultGearModifierTiersBuilder.add(101,-1, 10, "Poison V",  ResourceLocation.withDefaultNamespace("empty"), 300, 4.0f, MobEffects.POISON.getColor(), false, 0.03F, MobEffects.POISON.getRegistryName(), 60, 9);
+                            vaultGearModifierTiersBuilder.add(102,-1, 10, "Poison VI",   ResourceLocation.withDefaultNamespace("empty"), 360, 4.0f, MobEffects.POISON.getColor(), false, 0.03F, MobEffects.POISON.getRegistryName(), 60, 12);
                         });
                 vaultGearAttributeGroupBuilder
                         .addModifier(iskallia.vault.init.ModGearAttributes.EFFECT_CLOUD,         "ModSlownessCloud",  "mod_slowness_cloud", List.of(), vaultGearModifierTiersBuilder -> {
-                            vaultGearModifierTiersBuilder.add(100,-1, 10, "Slowness IV",  ResourceLocation.withDefaultNamespace("empty"), 240, 4.0f, MobEffects.MOVEMENT_SLOWDOWN.getColor(), false, 0.075F, MobEffects.MOVEMENT_SLOWDOWN.getRegistryName(), 180, 3);
-                            vaultGearModifierTiersBuilder.add(101,-1, 10, "Slowness V",   ResourceLocation.withDefaultNamespace("empty"), 300, 4.0f, MobEffects.MOVEMENT_SLOWDOWN.getColor(), false, 0.075F, MobEffects.MOVEMENT_SLOWDOWN.getRegistryName(), 200, 4);
-                            vaultGearModifierTiersBuilder.add(102,-1, 10, "Slowness VI",  ResourceLocation.withDefaultNamespace("empty"), 360, 4.0f, MobEffects.MOVEMENT_SLOWDOWN.getColor(), false, 0.075F, MobEffects.MOVEMENT_SLOWDOWN.getRegistryName(), 240, 5);
+                            vaultGearModifierTiersBuilder.add(0, -1, 10, "Slowness IV", ResourceLocation.withDefaultNamespace("empty"), 200, 4.0f, MobEffects.MOVEMENT_SLOWDOWN.getColor(), false, 0.03F, MobEffects.MOVEMENT_SLOWDOWN.getRegistryName(), 180, 3);
+                            vaultGearModifierTiersBuilder.add(101,-1, 10, "Slowness V",  ResourceLocation.withDefaultNamespace("empty"), 240, 4.0f, MobEffects.MOVEMENT_SLOWDOWN.getColor(), false, 0.03F, MobEffects.MOVEMENT_SLOWDOWN.getRegistryName(), 200, 4);
+                            vaultGearModifierTiersBuilder.add(102,-1, 10, "Slowness VI",   ResourceLocation.withDefaultNamespace("empty"), 300, 4.0f, MobEffects.MOVEMENT_SLOWDOWN.getColor(), false, 0.03F, MobEffects.MOVEMENT_SLOWDOWN.getRegistryName(), 220, 5);
                         });
                 vaultGearAttributeGroupBuilder
                         .addModifier(iskallia.vault.init.ModGearAttributes.EFFECT_CLOUD,         "ModChillCloud",     "mod_chill_cloud",    List.of(), vaultGearModifierTiersBuilder -> {
-                            vaultGearModifierTiersBuilder.add(100,-1, 10, "Chilling IV",  ResourceLocation.withDefaultNamespace("empty"), 240, 4.0f, ModEffects.CHILLED.getColor(), false, 0.075F, ModEffects.CHILLED.getRegistryName(), 140, 1);
-                            vaultGearModifierTiersBuilder.add(101,-1, 10, "Chilling V",   ResourceLocation.withDefaultNamespace("empty"), 300, 4.0f, ModEffects.CHILLED.getColor(), false, 0.075F, ModEffects.CHILLED.getRegistryName(), 140, 1);
-                            vaultGearModifierTiersBuilder.add(102,-1, 10, "Chilling VI",  ResourceLocation.withDefaultNamespace("empty"), 360, 4.0f, ModEffects.CHILLED.getColor(), false, 0.075F, ModEffects.CHILLED.getRegistryName(), 140, 1);
+                            vaultGearModifierTiersBuilder.add(0, -1, 10, "Chilling IV", ResourceLocation.withDefaultNamespace("empty"), 240, 4.0f, ModEffects.CHILLED.getColor(), false, 0.03F, ModEffects.CHILLED.getRegistryName(), 140, 0);
+                            vaultGearModifierTiersBuilder.add(101,-1, 10, "Chilling V",  ResourceLocation.withDefaultNamespace("empty"), 280, 4.0f, ModEffects.CHILLED.getColor(), false, 0.03F, ModEffects.CHILLED.getRegistryName(), 140, 0);
+                            vaultGearModifierTiersBuilder.add(102,-1, 10, "Chilling VI",   ResourceLocation.withDefaultNamespace("empty"), 320, 4.0f, ModEffects.CHILLED.getColor(), false, 0.03F, ModEffects.CHILLED.getRegistryName(), 140, 0);
                         });
                 vaultGearAttributeGroupBuilder
                         .addModifier(iskallia.vault.init.ModGearAttributes.EFFECT_CLOUD,         "ModFearCloud",      "mod_fear_cloud",     List.of(), vaultGearModifierTiersBuilder -> {
-                            vaultGearModifierTiersBuilder.add(101,-1, 10, "Fear IV",  ResourceLocation.withDefaultNamespace("empty"), 240, 4.0f, ModEffects.TAUNT_REPEL_MOB.getColor(), false, 0.075F, ModEffects.TAUNT_REPEL_MOB.getRegistryName(), 120, 0);
-                            vaultGearModifierTiersBuilder.add(102,-1, 10, "Fear V",   ResourceLocation.withDefaultNamespace("empty"), 300, 4.0f, ModEffects.TAUNT_REPEL_MOB.getColor(), false, 0.075F, ModEffects.TAUNT_REPEL_MOB.getRegistryName(), 120, 0);
-                            vaultGearModifierTiersBuilder.add(102,-1, 10, "Fear VI",  ResourceLocation.withDefaultNamespace("empty"), 360, 4.0f, ModEffects.TAUNT_REPEL_MOB.getColor(), false, 0.075F, ModEffects.TAUNT_REPEL_MOB.getRegistryName(), 120, 0);
+                            vaultGearModifierTiersBuilder.add(0, -1, 10, "Fear IV", ResourceLocation.withDefaultNamespace("empty"), 240, 4.0f, ModEffects.TAUNT_REPEL_MOB.getColor(), false, 0.03F, ModEffects.TAUNT_REPEL_MOB.getRegistryName(), 120,  0);
+                            vaultGearModifierTiersBuilder.add(101,-1, 10, "Fear V",  ResourceLocation.withDefaultNamespace("empty"), 280, 4.0f, ModEffects.TAUNT_REPEL_MOB.getColor(), false, 0.03F, ModEffects.TAUNT_REPEL_MOB.getRegistryName(), 140, 0);
+                            vaultGearModifierTiersBuilder.add(102,-1, 10, "Fear VI",   ResourceLocation.withDefaultNamespace("empty"), 320, 4.0f, ModEffects.TAUNT_REPEL_MOB.getColor(), false, 0.03F, ModEffects.TAUNT_REPEL_MOB.getRegistryName(), 160, 0);
                         });
             });
         });
