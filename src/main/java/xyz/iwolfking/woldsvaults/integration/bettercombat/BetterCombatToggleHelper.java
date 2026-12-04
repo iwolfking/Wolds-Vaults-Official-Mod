@@ -16,7 +16,7 @@ public class BetterCombatToggleHelper {
         ModOptions.ENABLE_BETTER_COMBAT_ANIMATIONS.writeJson();
         Minecraft mc = Minecraft.getInstance();
         if(mc.player != null) {
-            mc.player.displayClientMessage(new TextComponent("Better Combat toggled ").withStyle(ChatFormatting.AQUA).append(!currentValue ? new TextComponent("OFF!").withStyle(ChatFormatting.RED) : new TextComponent("ON!").withStyle(ChatFormatting.GREEN)), true);
+            mc.player.displayClientMessage(new TextComponent("Better Combat toggled ").withStyle(ChatFormatting.AQUA).append(currentValue ? new TextComponent("OFF!").withStyle(ChatFormatting.RED) : new TextComponent("ON!").withStyle(ChatFormatting.GREEN)), true);
         }
     }
 }
