@@ -13,6 +13,8 @@ import org.spongepowered.asm.mixin.Unique;
 import org.spongepowered.asm.mixin.injection.At;
 import org.spongepowered.asm.mixin.injection.Inject;
 import org.spongepowered.asm.mixin.injection.callback.CallbackInfoReturnable;
+import xyz.iwolfking.vhapi.api.events.vault.ClientVaultEvents;
+import xyz.iwolfking.vhapi.api.events.vault.impl.client.SocketRefusalEvent;
 import xyz.iwolfking.woldsvaults.api.lib.crystal_workbench.CrystalWorkbenchPreviewContext;
 
 import java.util.ArrayList;
@@ -55,16 +57,27 @@ public class MixinCrystalWorkbenchPreview {
                 if (miscSocket != null && miscSocket.ordinal() < states.length) {
                     ItemStack miscStack = ctx.workspace.socket(miscSocket);
                     if (!miscStack.isEmpty()) {
-                        ItemStack baseCrystal = ctx.workspace.crystal().copy();
-                        Optional<AnvilExecutor.Application> app = AnvilExecutor.applyOnce(ctx.player, baseCrystal, miscStack);
+                        ItemStack crystalForMisc = ctx.workspace.crystal().copy();
+                        Optional<AnvilExecutor.Application> app = AnvilExecutor.applyOnce(ctx.player, crystalForMisc, miscStack);
                         if (app.isPresent()) {
                             states[miscSocket.ordinal()] = new CrystalWorkbenchPreview.SocketState(true, true, "");
                             ctx.miscApplication = app.get();
                         } else {
+                            String defaultReason = "This modifier doesn't fit on this crystal";
+                            SocketRefusalEvent.Data eventData = new SocketRefusalEvent.Data(
+                                    miscSocket,
+                                    miscStack,
+                                    crystalForMisc,
+                                    defaultReason
+                            );
+                            ClientVaultEvents.SOCKET_REFUSAL_EVENT.invoke(eventData);
+                            String finalReason = eventData.getReason() != null && !eventData.getReason().isBlank()
+                                    ? eventData.getReason()
+                                    : defaultReason;
                             states[miscSocket.ordinal()] = new CrystalWorkbenchPreview.SocketState(
                                     true,
                                     false,
-                                    "This modifier doesn't fit this crystal"
+                                    finalReason
                             );
                         }
                     }
@@ -112,7 +125,12 @@ public class MixinCrystalWorkbenchPreview {
             CallbackInfoReturnable<String> cir
     ) {
         if (socket == woldsVaults$miscSocket()) {
-            cir.setReturnValue("This modifier doesn't fit this crystal");
+            String defaultReason = "This modifier doesn't fit on this crystal";
+            SocketRefusalEvent.Data eventData = new SocketRefusalEvent.Data(socket, item, crystal, defaultReason);
+            ClientVaultEvents.SOCKET_REFUSAL_EVENT.invoke(eventData);
+            cir.setReturnValue(eventData.getReason() != null && !eventData.getReason().isBlank()
+                    ? eventData.getReason()
+                    : defaultReason);
         }
     }
 

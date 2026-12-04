@@ -8,6 +8,7 @@ import iskallia.vault.core.vault.modifier.registry.VaultModifierRegistry;
 import iskallia.vault.core.vault.modifier.spi.VaultModifier;
 import iskallia.vault.item.CompanionItem;
 import iskallia.vault.item.crystal.CrystalData;
+import iskallia.vault.item.crystal.properties.CapacityCrystalProperties;
 import iskallia.vault.recipe.anvil.AnvilContext;
 import net.minecraft.network.chat.TextComponent;
 import net.minecraft.resources.ResourceLocation;
@@ -17,13 +18,16 @@ import org.spongepowered.asm.mixin.Mixin;
 import org.spongepowered.asm.mixin.injection.At;
 import org.spongepowered.asm.mixin.injection.Inject;
 import org.spongepowered.asm.mixin.injection.callback.CallbackInfo;
+import xyz.iwolfking.woldsvaults.WoldsVaults;
 import xyz.iwolfking.woldsvaults.api.core.WoldLogger;
+import xyz.iwolfking.woldsvaults.api.crystal.properties.WoldCrystalProperties;
 import xyz.iwolfking.woldsvaults.api.util.CrystalDataUtils;
 import xyz.iwolfking.woldsvaults.items.lib.IVaultCrystalModifier;
 import xyz.iwolfking.woldsvaults.modifiers.vault.PlayerNoTemporalShardModifier;
 
 import java.util.Collection;
 import java.util.List;
+import java.util.UUID;
 
 @Mixin(value = CompanionItem.class, remap = false)
 public class MixinCompanionItem implements IVaultCrystalModifier {
@@ -38,6 +42,8 @@ public class MixinCompanionItem implements IVaultCrystalModifier {
     @Override
     public boolean applyCrystalRecipe(AnvilContext context, CrystalData data, ItemStack ingredient, ItemStack output) {
         if(ingredient.getItem() instanceof CompanionItem) {
+            ItemStack companionStack = context.getInput()[1];
+
             if(context.getPlayer().isEmpty()) {
                 return false;
             }
@@ -46,8 +52,15 @@ public class MixinCompanionItem implements IVaultCrystalModifier {
                 return false;
             }
 
+            int maxNumberOfCompanions = (data.getProperties().getLevel().orElse(0) / 25) + 1;
+
+            if (data.getProperties() instanceof WoldCrystalProperties existingWoldProps) {
+                if(existingWoldProps.getUsedCompanions().size() >= maxNumberOfCompanions || existingWoldProps.getUsedCompanions().contains(CompanionItem.getCompanionUUID(companionStack))) {
+                    return false;
+                }
+            }
+
             Collection<Pair<Integer, List<ResourceLocation>>> relics = CompanionItem.getAllRelics(ingredient).values();
-            WoldLogger.info(String.valueOf(relics.size()));
             relics.forEach(integerListPair -> {
                 List<ResourceLocation> modifierIds = integerListPair.getSecond();
                 modifierIds.forEach(modifierId -> {
@@ -63,18 +76,37 @@ public class MixinCompanionItem implements IVaultCrystalModifier {
                 });
             });
 
-            VaultModifierStack stack = new VaultModifierStack(VaultModifierRegistry.get(VaultMod.id("no_companion")), 1);
+            VaultModifierStack companionlessModifier = new VaultModifierStack(VaultModifierRegistry.get(VaultMod.id("no_companion")), 1);
+            VaultModifierStack soloModifier = new VaultModifierStack(VaultModifierRegistry.get(WoldsVaults.id("solo")), 1);
 
-            if(data.addModifierByCrafting(stack, true, true)) {
-                data.addModifierByCrafting(stack, true, false);
+            CrystalDataUtils.addModifierByCraftingIfNotPresent(companionlessModifier, data);
+            CrystalDataUtils.addModifierByCraftingIfNotPresent(soloModifier, data);
+
+
+            WoldCrystalProperties woldProps;
+            if (data.getProperties() instanceof WoldCrystalProperties existingWoldProps) {
+                woldProps = existingWoldProps;
+            } else {
+                WoldCrystalProperties created = new WoldCrystalProperties();
+                if (data.getProperties() instanceof CapacityCrystalProperties capProps) {
+                    capProps.getVolume().ifPresent(created::setVolume);
+                    created.setSize(capProps.getSize());
+                }
+                data.setProperties(created);
+                woldProps = created;
             }
+
+            UUID companionUuid = CompanionItem.getCompanionUUID(companionStack);
+            woldProps.addUsedCompanion(companionUuid);
 
             data.write(output);
             context.setOutput(output);
 
             context.onTake(context.getTake().append(() -> {
                 context.getInput()[0].shrink(1);
-                CompanionItem.setCompanionCooldown(context.getInput()[1], 5);
+                if (!companionStack.isEmpty() && companionStack.getItem() instanceof CompanionItem) {
+                    CompanionItem.startCompanionCooldown(companionStack);
+                }
             }));
             return true;
         }

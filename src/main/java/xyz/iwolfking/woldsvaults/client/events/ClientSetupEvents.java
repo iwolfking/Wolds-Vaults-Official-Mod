@@ -34,6 +34,7 @@ public class ClientSetupEvents {
         ModVaultOptionsMenuTab.init();
         ModWorldRulesTab.init();
         ModVaultForgeTabs.init();
+        VaultScreenEvents.init();
         registerClientTooltips();
     }
 

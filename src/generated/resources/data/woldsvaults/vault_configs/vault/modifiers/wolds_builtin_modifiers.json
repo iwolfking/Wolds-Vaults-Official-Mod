@@ -4147,6 +4147,20 @@
         }
       }
     },
+    "woldsvaults:modifier_type/max_players": {
+      "woldsvaults:solo": {
+        "properties": {
+          "maxPlayers": 1
+        },
+        "display": {
+          "name": "Solo",
+          "color": "#EBFF8D",
+          "description": "Only one player may enter this vault",
+          "descriptionFormatted": "Only one player may enter this vault",
+          "icon": "the_vault:impossible"
+        }
+      }
+    },
     "the_vault:modifier_type/chance_chest_trap": {
       "woldsvaults:trap_chance": {
         "properties": {
