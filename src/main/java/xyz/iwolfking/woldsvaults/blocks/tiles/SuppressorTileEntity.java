@@ -38,9 +38,14 @@ public class SuppressorTileEntity extends BlockEntity {
 
     private final Map<SuppressorType, Config> suppressorConfigs = new EnumMap<>(SuppressorType.class);
 
+    private static final int REDSTONE_MODE_INDEX = SuppressorType.values().length * 2;
+
     protected final ContainerData dataAccess = new ContainerData() {
         @Override
         public int get(int index) {
+            if (index == REDSTONE_MODE_INDEX) {
+                return redstoneMode.ordinal();
+            }
             SuppressorType type = getTypeFromIndex(index / 2);
             if (type == null) return 0;
             Config config = suppressorConfigs.get(type);
@@ -55,6 +60,10 @@ public class SuppressorTileEntity extends BlockEntity {
 
         @Override
         public void set(int index, int value) {
+            if (index == REDSTONE_MODE_INDEX) {
+                setRedstoneMode(RedstoneMode.fromOrdinal(value));
+                return;
+            }
             SuppressorType type = getTypeFromIndex(index / 2);
             if (type == null) return;
             Config config = suppressorConfigs.get(type);
@@ -70,7 +79,7 @@ public class SuppressorTileEntity extends BlockEntity {
 
         @Override
         public int getCount() {
-            return SuppressorType.values().length * 2;
+            return REDSTONE_MODE_INDEX + 1;
         }
     };
 
@@ -98,6 +107,10 @@ public class SuppressorTileEntity extends BlockEntity {
     }
 
     public boolean isActive(SuppressorType type, Vec3 position) {
+        if (!isRedstoneAllowed()) {
+            return false;
+        }
+
         Config config = suppressorConfigs.get(type);
         if (config == null || !config.isEnabled()) {
             return false;
@@ -134,6 +147,7 @@ public class SuppressorTileEntity extends BlockEntity {
     @Override
     protected void saveAdditional(CompoundTag tag) {
         super.saveAdditional(tag);
+        tag.putString("RedstoneMode", this.redstoneMode.name());
         for (Map.Entry<SuppressorType, Config> entry : suppressorConfigs.entrySet()) {
             CompoundTag configTag = new CompoundTag();
             configTag.putBoolean("Enabled", entry.getValue().isEnabled());
@@ -145,6 +159,13 @@ public class SuppressorTileEntity extends BlockEntity {
     @Override
     public void load(CompoundTag tag) {
         super.load(tag);
+        if (tag.contains("RedstoneMode")) {
+            try {
+                this.redstoneMode = RedstoneMode.valueOf(tag.getString("RedstoneMode"));
+            } catch (IllegalArgumentException ignored) {
+                this.redstoneMode = RedstoneMode.IGNORE;
+            }
+        }
         for (SuppressorType type : SuppressorType.values()) {
             if (tag.contains(type.getSerializedName())) {
                 CompoundTag configTag = tag.getCompound(type.getSerializedName());
@@ -199,5 +220,52 @@ public class SuppressorTileEntity extends BlockEntity {
         public int getDefaultRange() {
             return defaultRange;
         }
+    }
+
+    public enum RedstoneMode {
+        IGNORE("Ignore"),
+        DISABLED_ON_POWER("Disable on Power"),
+        ACTIVE_ON_POWER("Enable on Power");
+
+        private final String label;
+
+        RedstoneMode(String label) {
+            this.label = label;
+        }
+
+        public String getLabel() {
+            return label;
+        }
+
+        public static RedstoneMode fromOrdinal(int ordinal) {
+            RedstoneMode[] values = values();
+            return (ordinal >= 0 && ordinal < values.length) ? values[ordinal] : IGNORE;
+        }
+    }
+
+    private RedstoneMode redstoneMode = RedstoneMode.IGNORE;
+
+    public RedstoneMode getRedstoneMode() {
+        return redstoneMode;
+    }
+
+    public void setRedstoneMode(RedstoneMode redstoneMode) {
+        this.redstoneMode = redstoneMode == null ? RedstoneMode.IGNORE : redstoneMode;
+        setChanged();
+    }
+
+    public boolean isPowered() {
+        if (this.level == null) {
+            return false;
+        }
+        return this.level.hasNeighborSignal(this.worldPosition);
+    }
+
+    public boolean isRedstoneAllowed() {
+        return switch (this.redstoneMode) {
+            case IGNORE -> true;
+            case DISABLED_ON_POWER -> !isPowered();
+            case ACTIVE_ON_POWER -> isPowered();
+        };
     }
 }

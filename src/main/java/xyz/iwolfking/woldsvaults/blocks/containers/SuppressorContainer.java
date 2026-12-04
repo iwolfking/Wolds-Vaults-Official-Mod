@@ -16,10 +16,11 @@ public class SuppressorContainer extends AbstractContainerMenu {
     private final ContainerData data;
     public final SuppressorTileEntity tileEntity;
     private final BlockPos blockPos;
+    private static final int DATA_COUNT = SuppressorTileEntity.SuppressorType.values().length * 2 + 1;
 
     public SuppressorContainer(int windowId, Inventory inv, FriendlyByteBuf friendlyByteBuf) {
         this(windowId, inv, getTileEntityFromBuffer(inv, friendlyByteBuf),
-             new SimpleContainerData(SuppressorTileEntity.SuppressorType.values().length * 2));
+             new SimpleContainerData(DATA_COUNT));
     }
 
     private static SuppressorTileEntity getTileEntityFromBuffer(Inventory inv, FriendlyByteBuf buffer) {
@@ -69,5 +70,9 @@ public class SuppressorContainer extends AbstractContainerMenu {
 
     public int getRange(SuppressorTileEntity.SuppressorType type) {
         return data.get(type.ordinal() * 2 + 1);
+    }
+
+    public SuppressorTileEntity.RedstoneMode getRedstoneMode() {
+        return SuppressorTileEntity.RedstoneMode.fromOrdinal(data.get(SuppressorTileEntity.SuppressorType.values().length * 2));
     }
 }

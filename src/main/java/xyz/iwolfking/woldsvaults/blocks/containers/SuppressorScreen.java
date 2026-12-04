@@ -55,9 +55,16 @@ public class SuppressorScreen extends AbstractContainerScreen<SuppressorContaine
         return this.pendingRanges.getOrDefault(type, this.menu.getRange(type));
     }
 
-    private void sendUpdate(SuppressorTileEntity.SuppressorType type, boolean enabled, int range) {
+    private void sendUpdate(
+            SuppressorTileEntity.SuppressorType type,
+            boolean enabled,
+            int range,
+            SuppressorTileEntity.RedstoneMode redstoneMode
+    ) {
         int clamped = Mth.clamp(range, MIN_RANGE, MAX_RANGE);
-        ModNetwork.CHANNEL.sendToServer(new SuppressorUpdateMessage(this.menu.getBlockPos(), type, enabled, clamped));
+        ModNetwork.CHANNEL.sendToServer(
+                new SuppressorUpdateMessage(this.menu.getBlockPos(), type, enabled, clamped, redstoneMode)
+        );
     }
 
     @Override
@@ -85,6 +92,8 @@ public class SuppressorScreen extends AbstractContainerScreen<SuppressorContaine
         float sliderWidth = 74.0F;
 
         SuppressorTileEntity.SuppressorType[] types = SuppressorTileEntity.SuppressorType.values();
+        SuppressorTileEntity.RedstoneMode redstoneMode = this.menu.getRedstoneMode();
+
         for (int i = 0; i < types.length; i++) {
             SuppressorTileEntity.SuppressorType type = types[i];
             int y = startY + (i * rowHeight);
@@ -98,7 +107,7 @@ public class SuppressorScreen extends AbstractContainerScreen<SuppressorContaine
 
             this.widgets.toggle("suppressor:toggle:" + type.name(), enabled, toggleX, y + 5.5F)
                     .tooltip(() -> List.of(new TextComponent(rawLabel + ": " + (enabled ? "Enabled" : "Disabled"))))
-                    .onClick(() -> this.sendUpdate(type, !enabled, range))
+                    .onClick(() -> this.sendUpdate(type, !enabled, range, redstoneMode))
                     .draw();
 
             this.widgets.slider("suppressor:range:" + type.name(), fraction, "Range: " + range, sliderX, y, sliderWidth)
@@ -113,22 +122,36 @@ public class SuppressorScreen extends AbstractContainerScreen<SuppressorContaine
                     .onRelease(() -> {
                         Integer dragged = this.pendingRanges.remove(type);
                         if (dragged != null) {
-                            this.sendUpdate(type, enabled, dragged);
+                            this.sendUpdate(type, enabled, dragged, redstoneMode);
                         }
                     })
                     .onNudge(delta -> {
                         int nextRange = Mth.clamp(range + delta, MIN_RANGE, MAX_RANGE);
                         if (nextRange != range) {
-                            this.sendUpdate(type, enabled, nextRange);
+                            this.sendUpdate(type, enabled, nextRange, redstoneMode);
                         }
                     })
                     .onRightClick(() -> {
                         if (range != MIN_RANGE) {
-                            this.sendUpdate(type, enabled, MIN_RANGE);
+                            this.sendUpdate(type, enabled, MIN_RANGE, redstoneMode);
                         }
                     })
                     .draw();
         }
+
+        int redstoneY = startY + (types.length * rowHeight) + 2;
+        String redstoneLabel = this.canvas.fitText("Redstone", toggleX - startX - 6);
+        this.canvas.text(redstoneLabel, startX, redstoneY + 6, titleColor, shadow);
+
+        float cycleX = toggleX;
+        float cycleWidth = (this.leftPos + this.imageWidth - 12.0F) - cycleX;
+        this.widgets.cycle("suppressor:redstone", redstoneMode.getLabel(), cycleX, redstoneY, cycleWidth)
+                .tooltip(() -> List.of(
+                        new TextComponent("Redstone: " + redstoneMode.getLabel()),
+                        new TextComponent("Click left/right, right-click, or scroll to cycle")
+                ))
+                .onStep(this::stepRedstoneMode)
+                .draw();
     }
 
     @Override
@@ -186,5 +209,15 @@ public class SuppressorScreen extends AbstractContainerScreen<SuppressorContaine
             return true;
         }
         return super.mouseScrolled(mouseX, mouseY, delta);
+    }
+
+    private void stepRedstoneMode(int direction) {
+        SuppressorTileEntity.SuppressorType firstType = SuppressorTileEntity.SuppressorType.values()[0];
+        boolean enabled = this.menu.isEnabled(firstType);
+        int range = this.effectiveRange(firstType);
+        SuppressorTileEntity.RedstoneMode current = this.menu.getRedstoneMode();
+        SuppressorTileEntity.RedstoneMode[] modes = SuppressorTileEntity.RedstoneMode.values();
+        SuppressorTileEntity.RedstoneMode next = modes[Math.floorMod(current.ordinal() + direction, modes.length)];
+        this.sendUpdate(firstType, enabled, range, next);
     }
 }

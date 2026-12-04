@@ -15,12 +15,20 @@ public class SuppressorUpdateMessage {
     private final SuppressorTileEntity.SuppressorType type;
     private final boolean enabled;
     private final int range;
+    private final SuppressorTileEntity.RedstoneMode redstoneMode;
 
-    public SuppressorUpdateMessage(BlockPos pos, SuppressorTileEntity.SuppressorType type, boolean enabled, int range) {
+    public SuppressorUpdateMessage(
+            BlockPos pos,
+            SuppressorTileEntity.SuppressorType type,
+            boolean enabled,
+            int range,
+            SuppressorTileEntity.RedstoneMode redstoneMode
+    ) {
         this.pos = pos;
         this.type = type;
         this.enabled = enabled;
         this.range = range;
+        this.redstoneMode = redstoneMode == null ? SuppressorTileEntity.RedstoneMode.IGNORE : redstoneMode;
     }
 
     public SuppressorUpdateMessage(FriendlyByteBuf buffer) {
@@ -28,6 +36,7 @@ public class SuppressorUpdateMessage {
         this.type = buffer.readEnum(SuppressorTileEntity.SuppressorType.class);
         this.enabled = buffer.readBoolean();
         this.range = buffer.readInt();
+        this.redstoneMode = buffer.readEnum(SuppressorTileEntity.RedstoneMode.class);
     }
 
     public void encode(FriendlyByteBuf buffer) {
@@ -35,6 +44,7 @@ public class SuppressorUpdateMessage {
         buffer.writeEnum(type);
         buffer.writeBoolean(enabled);
         buffer.writeInt(range);
+        buffer.writeEnum(redstoneMode);
     }
 
     public static SuppressorUpdateMessage decode(FriendlyByteBuf buffer) {
@@ -42,7 +52,8 @@ public class SuppressorUpdateMessage {
         SuppressorTileEntity.SuppressorType type = buffer.readEnum(SuppressorTileEntity.SuppressorType.class);
         boolean enabled = buffer.readBoolean();
         int range = buffer.readInt();
-        return new SuppressorUpdateMessage(pos, type, enabled, range);
+        SuppressorTileEntity.RedstoneMode redstoneMode = buffer.readEnum(SuppressorTileEntity.RedstoneMode.class);
+        return new SuppressorUpdateMessage(pos, type, enabled, range, redstoneMode);
     }
 
     public boolean handle(Supplier<NetworkEvent.Context> supplier) {
@@ -52,10 +63,18 @@ public class SuppressorUpdateMessage {
             if (player != null && player.level != null) {
                 BlockEntity blockEntity = player.level.getBlockEntity(pos);
                 if (blockEntity instanceof SuppressorTileEntity suppressor) {
+                    boolean changed = false;
                     SuppressorTileEntity.Config config = suppressor.getConfig(type);
                     if (config != null) {
                         config.setEnabled(enabled);
                         config.setRange(range);
+                        changed = true;
+                    }
+                    if (suppressor.getRedstoneMode() != redstoneMode) {
+                        suppressor.setRedstoneMode(redstoneMode);
+                        changed = true;
+                    }
+                    if (changed) {
                         suppressor.setChanged();
                         player.level.sendBlockUpdated(pos, suppressor.getBlockState(), suppressor.getBlockState(), 3);
                         if (player.containerMenu instanceof SuppressorContainer menu) {
