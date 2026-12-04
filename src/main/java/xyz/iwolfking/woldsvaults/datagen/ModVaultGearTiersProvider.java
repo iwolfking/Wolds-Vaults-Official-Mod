@@ -1662,6 +1662,15 @@ public class ModVaultGearTiersProvider extends AbstractWoldsVaultGearConfigProvi
                             vaultGearModifierTiersBuilder.add(101, -1, 10, 0.16, 0.20, 1);
                             vaultGearModifierTiersBuilder.add(102, -1, 10, 0.21, 0.25, 1);
                         });
+                vaultGearAttributeGroupBuilder
+                        .addModifier(iskallia.vault.init.ModGearAttributes.DOUBLE_HIT_CHANCE,    "ModOnHitType",     "mod_double_hit_chance",     List.of(), vaultGearModifierTiersBuilder -> {
+                            vaultGearModifierTiersBuilder.add(0,   70, 10, 0.02, 0.03, 1);
+                            vaultGearModifierTiersBuilder.add(28,  -1, 10, 0.04, 0.06, 1);
+                            vaultGearModifierTiersBuilder.add(45,  -1, 10, 0.07, 0.08, 1);
+                            vaultGearModifierTiersBuilder.add(75,  -1, 10, 0.09, 0.1, 1);
+                            vaultGearModifierTiersBuilder.add(101, -1, 10, 0.11, 0.12, 1);
+                            vaultGearModifierTiersBuilder.add(102, -1, 10, 0.13, 0.15, 1);
+                        });
             });
 
             builder.key(VaultMod.id("dagger")).add(VaultGearTierConfig.ModifierAffixTagGroup.SUFFIX,          vaultGearAttributeGroupBuilder -> {
@@ -1849,6 +1858,12 @@ public class ModVaultGearTiersProvider extends AbstractWoldsVaultGearConfigProvi
                             vaultGearModifierTiersBuilder.add(100, -1, 10, 0.15, 0.19, 1);
                             vaultGearModifierTiersBuilder.add(101, -1, 10, 0.20, 0.24, 1);
                             vaultGearModifierTiersBuilder.add(102, -1, 10, 0.25, 0.30, 1);
+                        });
+                vaultGearAttributeGroupBuilder
+                        .addModifier(iskallia.vault.init.ModGearAttributes.DOUBLE_HIT_CHANCE,    "ModOnHitType",     "mod_double_hit_chance",     List.of(), vaultGearModifierTiersBuilder -> {
+                            vaultGearModifierTiersBuilder.add(0,  -1, 10, 0.1, 0.15, 1);
+                            vaultGearModifierTiersBuilder.add(101, -1, 10, 0.16, 0.2, 1);
+                            vaultGearModifierTiersBuilder.add(102, -1, 10, 0.21, 0.25, 1);
                         });
             });
 
