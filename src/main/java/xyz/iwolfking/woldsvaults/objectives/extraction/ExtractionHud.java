@@ -5,7 +5,6 @@ import com.mojang.blaze3d.vertex.PoseStack;
 import com.mojang.blaze3d.vertex.Tesselator;
 import iskallia.vault.client.gui.helper.LightmapHelper;
 import iskallia.vault.core.util.RegionPos;
-import iskallia.vault.init.ModOptions;
 import net.minecraft.client.Minecraft;
 import net.minecraft.client.gui.Font;
 import net.minecraft.client.gui.GuiComponent;
@@ -51,7 +50,7 @@ public final class ExtractionHud {
         }
         ExtractionSite nearby = findNearbyDrillingSite(sites, Math.max(1, cellX), Math.max(1, cellZ), player);
         if (nearby != null) {
-            renderPlacedHud(matrixStack, nearby, sites, ModOptions.ELIXIR_ORB_NUMBERS.getValue(), player, partialTicks);
+            renderPlacedHud(matrixStack, nearby, sites, player, partialTicks);
         } else {
             renderIdleHud(matrixStack, sites);
         }
@@ -74,7 +73,7 @@ public final class ExtractionHud {
         return null;
     }
 
-    private static void renderPlacedHud(PoseStack matrixStack, ExtractionSite site, ExtractionSite[] sites, boolean showNumbers, Player player, float partialTicks) {
+    private static void renderPlacedHud(PoseStack matrixStack, ExtractionSite site, ExtractionSite[] sites, Player player, float partialTicks) {
         float progress = site.progressFraction();
         float hpFrac = frac(site.get(ExtractionSite.HP), site.get(ExtractionSite.MAX_HP));
         float shieldFrac = frac(site.get(ExtractionSite.SHIELD), site.get(ExtractionSite.MAX_SHIELD));
@@ -118,34 +117,30 @@ public final class ExtractionHud {
         }
         matrixStack.popPose();
 
-        if (showNumbers) {
-            Font font = Minecraft.getInstance().font;
-            MultiBufferSource.BufferSource buffer = MultiBufferSource.immediate(Tesselator.getInstance().getBuilder());
-            matrixStack.pushPose();
-            matrixStack.translate(-115.0D, 0.0D, 100.0D);
-            matrixStack.scale(0.7F, 0.7F, 0.7F);
-            drawCentered(font, buffer, matrixStack, String.format("%.2f%%", progress * 100.0F), 99.0F / 0.7F, (13.0F - 3.5F) / 0.7F, 0xFFF6E4);
-            drawCentered(font, buffer, matrixStack, String.format("%,.0f/%,.0f", site.get(ExtractionSite.HP), site.get(ExtractionSite.MAX_HP)), 80.5F / 0.7F, (27.0F - 3.5F) / 0.7F, 0xE2FFEA);
-            drawCentered(font, buffer, matrixStack, String.format("%,.0f/%,.0f", site.get(ExtractionSite.SHIELD), site.get(ExtractionSite.MAX_SHIELD)), 80.5F / 0.7F, (39.0F - 3.5F) / 0.7F, 0xE2F4FF);
-            buffer.endBatch();
-            matrixStack.popPose();
-            {
-                matrixStack.pushPose();
-                matrixStack.translate(-115.0D, 0.0D, 100.0D);
-                matrixStack.scale(0.5F, 0.5F, 0.5F);
-                for (int slot = 0; slot < ExtractionSite.THUMPER_SLOTS; slot++) {
-                    int state = site.getThumperState(slot);
-                    String label = state == ExtractionSite.THUMPER_STANDING
-                            ? String.format("%,.0f/%,.0f", site.get(ExtractionSite.THUMPER_HP[slot]), site.get(ExtractionSite.THUMPER_MAX_HP[slot]))
-                            : state == ExtractionSite.THUMPER_WRECKED ? "WRECKED" : "EMPTY";
-                    float cx = THUMPER_BAR_X[slot] + THUMPER_BAR_W / 2.0F;
-                    drawCentered(font, buffer, matrixStack, label, cx / 0.5F, (THUMPER_BAR_Y + 3.0F) / 0.5F,
-                            state == ExtractionSite.THUMPER_WRECKED ? 0xFF8A80 : 0xE2FFEA);
-                }
-                buffer.endBatch();
-                matrixStack.popPose();
-            }
+        Font font = Minecraft.getInstance().font;
+        MultiBufferSource.BufferSource buffer = MultiBufferSource.immediate(Tesselator.getInstance().getBuilder());
+        matrixStack.pushPose();
+        matrixStack.translate(-115.0D, 0.0D, 100.0D);
+        matrixStack.scale(0.7F, 0.7F, 0.7F);
+        drawCentered(font, buffer, matrixStack, String.format("%.2f%%", progress * 100.0F), 99.0F / 0.7F, (13.0F - 3.5F) / 0.7F, 0xFFF6E4);
+        drawCentered(font, buffer, matrixStack, String.format("%,.0f/%,.0f", site.get(ExtractionSite.HP), site.get(ExtractionSite.MAX_HP)), 80.5F / 0.7F, (27.0F - 3.5F) / 0.7F, 0xE2FFEA);
+        drawCentered(font, buffer, matrixStack, String.format("%,.0f/%,.0f", site.get(ExtractionSite.SHIELD), site.get(ExtractionSite.MAX_SHIELD)), 80.5F / 0.7F, (39.0F - 3.5F) / 0.7F, 0xE2F4FF);
+        buffer.endBatch();
+        matrixStack.popPose();
+        matrixStack.pushPose();
+        matrixStack.translate(-115.0D, 0.0D, 100.0D);
+        matrixStack.scale(0.5F, 0.5F, 0.5F);
+        for (int slot = 0; slot < ExtractionSite.THUMPER_SLOTS; slot++) {
+            int state = site.getThumperState(slot);
+            String label = state == ExtractionSite.THUMPER_STANDING
+                    ? String.format("%,.0f/%,.0f", site.get(ExtractionSite.THUMPER_HP[slot]), site.get(ExtractionSite.THUMPER_MAX_HP[slot]))
+                    : state == ExtractionSite.THUMPER_WRECKED ? "WRECKED" : "EMPTY";
+            float cx = THUMPER_BAR_X[slot] + THUMPER_BAR_W / 2.0F;
+            drawCentered(font, buffer, matrixStack, label, cx / 0.5F, (THUMPER_BAR_Y + 3.0F) / 0.5F,
+                    state == ExtractionSite.THUMPER_WRECKED ? 0xFF8A80 : 0xE2FFEA);
         }
+        buffer.endBatch();
+        matrixStack.popPose();
     }
 
     private static void renderIdleHud(PoseStack matrixStack, ExtractionSite[] sites) {

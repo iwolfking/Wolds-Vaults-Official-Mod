@@ -719,6 +719,7 @@ public class ExtractionSpawnManager extends ObjectiveManager<ExtractionObjective
         EntityScaler.scale(vault, living);
         this.applyStatFloor(living, state);
         living.getPersistentData().putDouble(MOB_FACTOR_KEY, Math.max(GreedMedallionEffects.mobStatMultiplier(vault), state.floorFactor));
+        scaleVaultSlows(living, ModConfigs.EXTRACTION_OBJECTIVE.WAVES.vaultSlowMultiplier);
         applyWaveSpeed(living, ModConfigs.EXTRACTION_OBJECTIVE.WAVES.waveSpeedMultiplier);
         setAttributeBase(living, Attributes.KNOCKBACK_RESISTANCE, ModConfigs.EXTRACTION_OBJECTIVE.WAVES.knockbackResistance);
         if (afterScale != null) {
@@ -805,6 +806,29 @@ public class ExtractionSpawnManager extends ObjectiveManager<ExtractionObjective
             return false;
         }
         return true;
+    }
+
+    /**
+     * Scales by {@code keep} every speed cut the vault's modifiers gave the mob as it spawned (negative
+     * {@code MULTIPLY_BASE} movement and flying speed modifiers, such as Glued Mobs).
+     */
+    private static void scaleVaultSlows(LivingEntity living, float keep) {
+        if (keep >= 1.0F) {
+            return;
+        }
+        for (Attribute attribute : List.of(Attributes.MOVEMENT_SPEED, Attributes.FLYING_SPEED)) {
+            AttributeInstance instance = living.getAttribute(attribute);
+            if (instance == null) {
+                continue;
+            }
+            for (AttributeModifier modifier : List.copyOf(instance.getModifiers())) {
+                if (modifier.getOperation() != AttributeModifier.Operation.MULTIPLY_BASE || modifier.getAmount() >= 0.0D) {
+                    continue;
+                }
+                instance.removeModifier(modifier);
+                instance.addTransientModifier(new AttributeModifier(modifier.getId(), modifier.getName(), modifier.getAmount() * keep, modifier.getOperation()));
+            }
+        }
     }
 
     private static void applyWaveSpeed(LivingEntity living, float multiplier) {

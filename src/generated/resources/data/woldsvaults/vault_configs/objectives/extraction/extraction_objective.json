@@ -397,6 +397,7 @@
     "knockbackResistance": 1.0,
     "pushMultiplier": 0.2,
     "maxChilledAmplifier": 1,
+    "vaultSlowMultiplier": 0.33,
     "laneHighlight": {
       "colour": 16718362,
       "idleColour": 16777215,

@@ -229,8 +229,9 @@ public class ExtractionObjectiveConfig extends Config implements WoldsTable {
             return "WAVES waveSpeedMultiplier is not positive";
         }
         if (waves.knockbackResistance < 0.0F || waves.knockbackResistance > 1.0F || waves.maxChilledAmplifier < 0
-                || waves.pushMultiplier < 0.0F || waves.pushMultiplier > 1.0F) {
-            return "WAVES knockbackResistance or pushMultiplier is outside 0..1, or maxChilledAmplifier is negative";
+                || waves.pushMultiplier < 0.0F || waves.pushMultiplier > 1.0F
+                || waves.vaultSlowMultiplier < 0.0F || waves.vaultSlowMultiplier > 1.0F) {
+            return "WAVES knockbackResistance, pushMultiplier or vaultSlowMultiplier is outside 0..1, or maxChilledAmplifier is negative";
         }
         LaneHighlightEntry highlight = waves.laneHighlight;
         if (highlight == null || highlight.sizePerBlock <= 0.0F || highlight.minSizeBlocks <= 0.0F || highlight.maxSizeBlocks < highlight.minSizeBlocks
@@ -648,8 +649,9 @@ public class ExtractionObjectiveConfig extends Config implements WoldsTable {
      * surge across every active lane when {@code surgeSiege}. Counts are multiplied by {@code roomCountMultiplier},
      * ramping linearly to x{@code rampAtFullProgress} at the end of the job. Every wave mob walks at
      * x{@code waveSpeedMultiplier} speed, has {@code knockbackResistance}, keeps x{@code pushMultiplier} of any velocity
-     * other things give it between its own ticks (pulls, pushes, launches) and holds Chilled at most at amplifier
-     * {@code maxChilledAmplifier}. Each active lane's cave is highlighted on clients ({@code laneHighlight}).
+     * other things give it between its own ticks (pulls, pushes, launches), holds Chilled at most at amplifier
+     * {@code maxChilledAmplifier} and keeps x{@code vaultSlowMultiplier} of every speed cut vault modifiers gave it at
+     * spawn (Glued Mobs). Each active lane's cave is highlighted on clients ({@code laneHighlight}).
      */
     public static class WavesEntry {
         @Expose public float roomCountMultiplier;
@@ -664,6 +666,7 @@ public class ExtractionObjectiveConfig extends Config implements WoldsTable {
         @Expose public float knockbackResistance;
         @Expose public float pushMultiplier;
         @Expose public int maxChilledAmplifier;
+        @Expose public float vaultSlowMultiplier;
         @Expose public LaneHighlightEntry laneHighlight;
         @Expose public RotationEntry rotation;
         @Expose public LanesEntry lanes;

@@ -214,6 +214,7 @@ public class ModExtractionObjectiveProvider extends AbstractWoldsTableProvider {
         waves.knockbackResistance = 1.0F;
         waves.pushMultiplier = 0.2F;
         waves.maxChilledAmplifier = 1;
+        waves.vaultSlowMultiplier = 0.33F;
 
         waves.laneHighlight = new ExtractionObjectiveConfig.LaneHighlightEntry();
         waves.laneHighlight.colour = 0xFF1A1A;
