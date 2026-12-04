@@ -8,6 +8,7 @@ import iskallia.vault.block.VaultChestBlock;
 import iskallia.vault.block.VaultOreBlock;
 import iskallia.vault.block.entity.VaultChestTileEntity;
 import iskallia.vault.core.event.CommonEvents;
+import iskallia.vault.core.event.common.EntityDeathEvent;
 import iskallia.vault.core.vault.Vault;
 import iskallia.vault.core.vault.VaultLevel;
 import iskallia.vault.entity.VaultBoss;
@@ -63,6 +64,7 @@ import net.minecraft.world.entity.EquipmentSlot;
 import net.minecraft.world.entity.LivingEntity;
 import net.minecraft.world.entity.ai.targeting.TargetingConditions;
 import net.minecraft.world.entity.player.Player;
+import net.minecraft.world.entity.projectile.FishingHook;
 import net.minecraft.world.item.ItemStack;
 import net.minecraft.world.level.Level;
 import net.minecraft.world.level.block.Blocks;
@@ -123,6 +125,23 @@ public class LivingEntityEvents {
 
     public static void init() {
          ANCHOR_SLAM_SOUND  = Registry.SOUND_EVENT.get(ResourceLocation.parse("bettercombat:anchor_slam"));
+    }
+
+    @SubscribeEvent
+    public static void onLivingDeath(LivingDeathEvent event) {
+        LivingEntity target = event.getEntityLiving();
+        if (target.level.isClientSide) {
+            return;
+        }
+
+        if(event.getSource().getEntity() instanceof ServerPlayer serverPlayer) {
+            if (target.level instanceof ServerLevel) {
+                if(serverPlayer.fishing != null && serverPlayer.fishing.getHookedIn() != null && serverPlayer.fishing.getHookedIn().equals(target)) {
+                    serverPlayer.fishing.discard();
+                }
+            }
+        }
+
     }
 
     @SubscribeEvent
