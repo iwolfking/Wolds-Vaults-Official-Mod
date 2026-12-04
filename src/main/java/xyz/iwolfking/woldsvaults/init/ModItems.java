@@ -1,13 +1,12 @@
 package xyz.iwolfking.woldsvaults.init;
 
+import com.radimous.vhatcaniroll.logic.Wolds;
 import iskallia.vault.VaultMod;
-import iskallia.vault.item.BasicItem;
-import iskallia.vault.item.BasicMobEggItem;
-import iskallia.vault.item.BasicScavengerItem;
-import iskallia.vault.item.ItemVaultCrystalSeal;
-import iskallia.vault.item.LootableItem;
-import iskallia.vault.item.VaultBasicFoodItem;
-
+import iskallia.vault.event.ActiveFlags;
+import iskallia.vault.item.*;
+import iskallia.vault.util.MathUtilities;
+import iskallia.vault.world.data.PlayerVaultStatsData;
+import net.minecraft.server.level.ServerPlayer;
 import net.minecraft.world.food.FoodProperties;
 import net.minecraft.world.item.*;
 import net.minecraftforge.event.RegistryEvent;
@@ -33,6 +32,7 @@ import xyz.iwolfking.woldsvaults.items.gear.*;
 import xyz.iwolfking.woldsvaults.items.rings.*;
 
 import java.util.*;
+import java.util.stream.IntStream;
 
 import static iskallia.vault.init.ModItems.GEAR_GROUP;
 import static iskallia.vault.init.ModItems.VAULT_MOD_GROUP;
@@ -246,6 +246,8 @@ public class ModItems {
     public static ConfigurableFloatingTextBlockItem CONFIGURABLE_FLOATING_TEXT;
     public static TimeTrialTrophyItem TIME_TRIAL_TROPHY;
 
+    public static VaultXPFoodItem THE_MEAT_MONOLITH;
+
     //Buckets
     public static BucketItem PRISMATIC_GLUE_BUCKET = (BucketItem) new BucketItem(ModFluids.PRISMATIC_GLUE, new Item.Properties().craftRemainder(Items.BUCKET).stacksTo(1).tab(ModCreativeTabs.WOLDS_VAULTS)).setRegistryName(WoldsVaults.id("prismatic_glue_bucket"));
     public static BucketItem MOLTEN_TRINKET_BUCKET = (BucketItem) new BucketItem(ModFluids.MOLTEN_TRINKET, new Item.Properties().craftRemainder(Items.BUCKET).stacksTo(1).tab(ModCreativeTabs.WOLDS_VAULTS)).setRegistryName(WoldsVaults.id("molten_trinket_bucket"));
@@ -416,6 +418,7 @@ public class ModItems {
         registry.register(CONCENTRATED_VOID);
         registry.register(INFUSED_AUGMENT);
         registry.register(INFUSION_PREVENTION);
+        registry.register(THE_MEAT_MONOLITH);
         COLORED_UNOBTANIUMS.forEach((s, bi) -> {
             registry.register(bi);
         });
@@ -624,5 +627,15 @@ public class ModItems {
         GREED_TREE_RESET_ITEM = new GreedTreeResetItem(WoldsVaults.id("greed_neuralizer"));
         CONCEALED_CHAOS = new ConcealedChaosItem(WoldsVaults.id("concealed_chaos"), new Item.Properties().tab(ModCreativeTabs.WOLDS_VAULTS));
         INFUSION_PREVENTION = new InfusionPreventionItem(WoldsVaults.id("crystal_duller"));
+        THE_MEAT_MONOLITH = new VaultXPFoodItem(WoldsVaults.id("the_meat_monolith"), new Item.Properties().tab(ModCreativeTabs.WOLDS_VAULTS)) {
+            @Override
+            public void grantExp(ServerPlayer serverPlayer, int count) {
+                PlayerVaultStatsData statsData = PlayerVaultStatsData.get(serverPlayer.getLevel());
+                int min = iskallia.vault.init.ModConfigs.VAULT_ITEMS.SPICY_HEARTY_BURGER.minExp;
+                int max = iskallia.vault.init.ModConfigs.VAULT_ITEMS.SPICY_HEARTY_BURGER.maxExp;
+                int exp = IntStream.range(0, count).map(i -> MathUtilities.getRandomInt(min * 9, max * 9)).sum();
+                ActiveFlags.IS_BURGER_XP.runIfNotSet(() -> statsData.addVaultExp(serverPlayer, exp));
+            }
+        };
     }
 }

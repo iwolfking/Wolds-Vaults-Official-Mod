@@ -193,6 +193,10 @@
       "value": "Use to reset your Greed Tree unlocks!"
     },
     {
+      "item": "woldsvaults:the_meat_monolith",
+      "value": "Consume to gain 180000-360000 XP!"
+    },
+    {
       "item": "woldsvaults:owned_crafting_table",
       "value": "Use with <aqua>Integrated Dynamics's<yellow> Crafting Interface<white> when you want to utilize research locked recipes!"
     },
