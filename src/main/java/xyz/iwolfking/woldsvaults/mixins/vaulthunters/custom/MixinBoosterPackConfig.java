@@ -1,7 +1,10 @@
 package xyz.iwolfking.woldsvaults.mixins.vaulthunters.custom;
 
+import com.llamalad7.mixinextras.injector.wrapoperation.Operation;
+import com.llamalad7.mixinextras.injector.wrapoperation.WrapOperation;
 import iskallia.vault.config.card.BoosterPackConfig;
 import iskallia.vault.core.card.Card;
+import iskallia.vault.core.random.JavaRandom;
 import iskallia.vault.core.random.RandomSource;
 import iskallia.vault.core.util.WeightedList;
 import iskallia.vault.skill.base.Skill;
@@ -12,11 +15,11 @@ import org.spongepowered.asm.mixin.Mixin;
 import org.spongepowered.asm.mixin.Shadow;
 import org.spongepowered.asm.mixin.Unique;
 import org.spongepowered.asm.mixin.injection.At;
-import org.spongepowered.asm.mixin.injection.Redirect;
 import xyz.iwolfking.woldsvaults.api.lib.IPlayerOutcomeHandler;
 import xyz.iwolfking.woldsvaults.expertises.GamblerExpertise;
 
-import java.util.*;
+import java.util.List;
+import java.util.Optional;
 import java.util.concurrent.atomic.AtomicInteger;
 
 @Mixin(value = BoosterPackConfig.class, remap = false)
@@ -28,33 +31,65 @@ public abstract class MixinBoosterPackConfig implements IPlayerOutcomeHandler {
     @Unique
     private static Player woldsVaults$playerRef = null;
 
+    @Unique
+    private static String woldsVaults$packIdRef = null;
+
+    @Unique
+    private static RandomSource woldsVaults$randomRef = null;
+
     @Override
     public List<Card> woldsVaults$getOutcomes(Player player, String id, RandomSource random) {
-       if(player != null) {
-           woldsVaults$playerRef = player;
-       }
-       return getOutcomes(id, random);
+        String prevId = woldsVaults$packIdRef;
+        RandomSource prevRandom = woldsVaults$randomRef;
+        woldsVaults$packIdRef = id;
+        woldsVaults$randomRef = random;
+        try {
+            return woldsVaults$getOutcomes(player);
+        } finally {
+            woldsVaults$packIdRef = prevId;
+            woldsVaults$randomRef = prevRandom;
+        }
     }
 
-    @Redirect( method = "getOutcomes", at = @At(value = "INVOKE", target = "Liskallia/vault/core/util/WeightedList;getRandom(Liskallia/vault/core/random/RandomSource;)Ljava/util/Optional;"))
-    private Optional<Integer> addGamblerExpertise(WeightedList<Integer> instance, RandomSource random) {
-        if(woldsVaults$playerRef == null) {
-            return instance.getRandom(random);
+    @Override
+    public List<Card> woldsVaults$getOutcomes(Player player) {
+        Player prevPlayer = woldsVaults$playerRef;
+        woldsVaults$playerRef = player;
+        try {
+            String id = woldsVaults$packIdRef != null ? woldsVaults$packIdRef : "the_vault:default";
+            RandomSource random = woldsVaults$randomRef != null ? woldsVaults$randomRef : JavaRandom.ofNanoTime();
+            return this.getOutcomes(id, random);
+        } finally {
+            woldsVaults$playerRef = prevPlayer;
+        }
+    }
+
+    @WrapOperation(
+            method = "getOutcomes(Ljava/lang/String;Liskallia/vault/core/random/RandomSource;)Ljava/util/List;",
+            at = @At(
+                    value = "INVOKE",
+                    target = "Liskallia/vault/core/util/WeightedList;getRandom(Liskallia/vault/core/random/RandomSource;)Ljava/util/Optional;"
+            )
+    )
+    private <T> Optional<T> addGamblerExpertise(WeightedList<T> instance, RandomSource random, Operation<Optional<T>> original) {
+        RandomSource effectiveRandom = random != null ? random : JavaRandom.ofNanoTime();
+        Optional<T> result = original.call(instance, effectiveRandom);
+        Player player = woldsVaults$playerRef;
+        if (player == null || player.getServer() == null || result.isEmpty() || !(result.get() instanceof Integer baseRolls)) {
+            return result;
         }
 
-        int value = instance.getRandom(random).orElse(0);
+        ExpertiseTree tree = PlayerExpertisesData.get(player.getServer()).getExpertises(player);
         AtomicInteger addedRolls = new AtomicInteger(0);
-        if(woldsVaults$playerRef.getServer() != null) {
-            ExpertiseTree tree = PlayerExpertisesData.get(woldsVaults$playerRef.getServer()).getExpertises(woldsVaults$playerRef);
-            tree.getAll(GamblerExpertise.class, Skill::isUnlocked).forEach(
-                    gamblerExpertise -> {
-                        addedRolls.getAndAdd(gamblerExpertise.getAdditionalChoices());
-                    }
-            );
-            value += addedRolls.get();
+        tree.getAll(GamblerExpertise.class, Skill::isUnlocked)
+                .forEach(expertise -> addedRolls.addAndGet(expertise.getAdditionalChoices()));
+
+        if (addedRolls.get() == 0) {
+            return result;
         }
 
-        woldsVaults$playerRef = null;
-        return Optional.of(value);
+        @SuppressWarnings("unchecked")
+        T updated = (T) Integer.valueOf(baseRolls + addedRolls.get());
+        return Optional.of(updated);
     }
 }

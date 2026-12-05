@@ -1,6 +1,7 @@
 package xyz.iwolfking.woldsvaults.datagen;
 
 import com.supermartijn642.rechiseled.registration.data.*;
+import iskallia.vault.init.ModConfigs;
 import net.minecraft.data.DataGenerator;
 import net.minecraftforge.common.data.ExistingFileHelper;
 import net.minecraftforge.eventbus.api.SubscribeEvent;
@@ -22,11 +23,12 @@ public class DataGenerators {
             gen.addProvider(new ModLanguageProvider(gen));
             gen.addProvider(new ModBlockStateProvider(gen, efh));
             gen.addProvider(new ModItemModelProvider(gen, efh));
-            gen.addProvider(new ModCitProvider(gen));
             gen.addProvider(new ModSoundDefinitionsProvider(gen, efh));
         }
 
         if (event.includeServer()) {
+            ModConfigs.register();
+            ModConfigs.registerGen();
             ModBlockTagProvider blockTags = new ModBlockTagProvider(gen, efh);
             gen.addProvider(new ModRecipeProvider(gen));
             gen.addProvider(new ModBlockLootTableProvider(gen));
@@ -90,8 +92,6 @@ public class DataGenerators {
             gen.addProvider(new ModLegacyLootTablesProvider(gen));
             gen.addProvider(new ModGatewayProvider(gen));
             gen.addProvider(new ModChallengeCrystalProvider(gen));
-            gen.addProvider(new ModGreedTraderProvider(gen));
-            gen.addProvider(new ModGreedCauldronProvider(gen));
             gen.addProvider(new ModCompanionProvider(gen));
             gen.addProvider(new ModCompanionRelicsProvider(gen));
             gen.addProvider(new ModImplicitDeckCoresProvider(gen));
@@ -99,6 +99,14 @@ public class DataGenerators {
             gen.addProvider(new ModTalentStyleProvider(gen));
             gen.addProvider(new ModRecipeTagProvider(gen, efh));
             gen.addProvider(new ModEntityTagProvider(gen, efh));
+            gen.addProvider(new ModCrystalSealRecipeProvider(gen));
+            gen.addProvider(new ModForgedFociRecipesProvider(gen));
+            gen.addProvider(new ModCustomisationDiscoveryProvider(gen));
+            gen.addProvider(new ModVaultStashProvider(gen));
+            gen.addProvider(new ModVaultChestProvider(gen));
+            gen.addProvider(new ModChallengeActionsProvider(gen));
+            gen.addProvider(new ModJewelRecipesProvider(gen));
+            gen.addProvider(new ModAntiquesProvider(gen));
         }
     }
 

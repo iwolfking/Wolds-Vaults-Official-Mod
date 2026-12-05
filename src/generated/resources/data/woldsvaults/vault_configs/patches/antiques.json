@@ -1,0 +1,105 @@
+{
+  "ops": [
+    {
+      "op": "set",
+      "path": [
+        "antiques",
+        "the_vault:lucky_cat_medallion",
+        "reward"
+      ],
+      "value": {
+        "results": [
+          {
+            "item": {
+              "item": "the_vault:trinket",
+              "nbt": "{\"the_vault:state\":2,\"the_vault:trinket\":\"the_vault:centipede_feet\",vaultUses:30}"
+            },
+            "weight": 1.0
+          },
+          {
+            "item": {
+              "item": "the_vault:trinket",
+              "nbt": "{\"the_vault:state\":2,\"the_vault:trinket\":\"the_vault:chromatic_feather\",vaultUses:30}"
+            },
+            "weight": 1.0
+          },
+          {
+            "item": {
+              "item": "the_vault:trinket",
+              "nbt": "{\"the_vault:state\":2,\"the_vault:trinket\":\"the_vault:elven_socks\",vaultUses:30}"
+            },
+            "weight": 1.0
+          },
+          {
+            "item": {
+              "item": "the_vault:trinket",
+              "nbt": "{\"the_vault:state\":2,\"the_vault:trinket\":\"the_vault:high_heels\",vaultUses:30}"
+            },
+            "weight": 1.0
+          },
+          {
+            "item": {
+              "item": "the_vault:trinket",
+              "nbt": "{\"the_vault:state\":2,\"the_vault:trinket\":\"the_vault:swift_amulet\",vaultUses:30}"
+            },
+            "weight": 1.0
+          },
+          {
+            "item": {
+              "item": "the_vault:trinket",
+              "nbt": "{\"the_vault:state\":2,\"the_vault:trinket\":\"the_vault:stone_of_jordan\",vaultUses:30}"
+            },
+            "weight": 1.0
+          },
+          {
+            "item": {
+              "item": "the_vault:trinket",
+              "nbt": "{\"the_vault:state\":2,\"the_vault:trinket\":\"the_vault:wings\",vaultUses:30}"
+            },
+            "weight": 1.0
+          },
+          {
+            "item": {
+              "item": "the_vault:trinket",
+              "nbt": "{\"the_vault:state\":2,\"the_vault:trinket\":\"the_vault:running_shoes\",vaultUses:30}"
+            },
+            "weight": 1.0
+          },
+          {
+            "item": {
+              "item": "the_vault:trinket",
+              "nbt": "{\"the_vault:state\":2,\"the_vault:trinket\":\"the_vault:shadow_cloak\",vaultUses:30}"
+            },
+            "weight": 1.0
+          },
+          {
+            "item": {
+              "item": "the_vault:trinket",
+              "nbt": "{\"the_vault:state\":2,\"the_vault:trinket\":\"the_vault:slimey\",vaultUses:30}"
+            },
+            "weight": 1.0
+          },
+          {
+            "item": {
+              "item": "the_vault:trinket",
+              "nbt": "{\"the_vault:state\":2,\"the_vault:trinket\":\"the_vault:aether\",vaultUses:30}"
+            },
+            "weight": 1.0
+          },
+          {
+            "item": {
+              "item": "the_vault:trinket",
+              "nbt": "{\"the_vault:state\":2,\"the_vault:trinket\":\"the_vault:weighted_boots\",vaultUses:30}"
+            },
+            "weight": 1.0
+          }
+        ],
+        "count": {
+          "min": 1,
+          "max": 1
+        },
+        "type": "the_vault:item_list"
+      }
+    }
+  ]
+}

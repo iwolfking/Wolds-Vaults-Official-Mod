@@ -1,0 +1,193 @@
+{
+  "entries": [
+    {
+      "roll": {
+        "type": "uniform",
+        "min": 12,
+        "max": 15
+      },
+      "pool": [
+        {
+          "weight": 70,
+          "pool": [
+            {
+              "weight": 1,
+              "item": {
+                "id": "the_vault:jewel_pouch",
+                "count": {
+                  "type": "uniform",
+                  "min": 1,
+                  "max": 1
+                }
+              }
+            }
+          ]
+        },
+        {
+          "weight": 20,
+          "pool": [
+            {
+              "weight": 1,
+              "item": {
+                "id": "the_vault:jewel_pouch",
+                "count": {
+                  "type": "uniform",
+                  "min": 1,
+                  "max": 1
+                }
+              }
+            }
+          ]
+        },
+        {
+          "weight": 8,
+          "pool": [
+            {
+              "weight": 3,
+              "item": {
+                "id": "the_vault:jewel_pouch",
+                "count": {
+                  "type": "uniform",
+                  "min": 1,
+                  "max": 1
+                }
+              }
+            },
+            {
+              "weight": 6,
+              "item": {
+                "id": "the_vault:dreamstone",
+                "count": {
+                  "type": "uniform",
+                  "min": 1,
+                  "max": 1
+                }
+              }
+            },
+            {
+              "weight": 3,
+              "item": {
+                "id": "the_vault:magnet",
+                "count": {
+                  "type": "uniform",
+                  "min": 1,
+                  "max": 1
+                },
+                "nbt": "{\"the_vault:gear_roll_type_pool\":\"map_loot\"}"
+              }
+            },
+            {
+              "weight": 3,
+              "item": {
+                "id": "the_vault:plushie",
+                "count": {
+                  "type": "uniform",
+                  "min": 1,
+                  "max": 1
+                },
+                "nbt": "{\"the_vault:gear_roll_type_pool\":\"map_loot\"}"
+              }
+            },
+            {
+              "weight": 3,
+              "item": {
+                "id": "the_vault:loot_sack",
+                "count": {
+                  "type": "uniform",
+                  "min": 1,
+                  "max": 1
+                },
+                "nbt": "{\"the_vault:gear_roll_type_pool\":\"map_loot\"}"
+              }
+            }
+          ]
+        },
+        {
+          "weight": 2,
+          "pool": [
+            {
+              "weight": 60,
+              "item": {
+                "id": "the_vault:jewel_pouch",
+                "count": {
+                  "type": "uniform",
+                  "min": 1,
+                  "max": 1
+                }
+              }
+            },
+            {
+              "weight": 20,
+              "item": {
+                "id": "the_vault:gilded_chest_scroll",
+                "count": {
+                  "type": "uniform",
+                  "min": 1,
+                  "max": 1
+                }
+              }
+            },
+            {
+              "weight": 20,
+              "item": {
+                "id": "the_vault:key_piece",
+                "count": {
+                  "type": "uniform",
+                  "min": 1,
+                  "max": 1
+                }
+              }
+            },
+            {
+              "weight": 90,
+              "item": {
+                "id": "the_vault:magnet",
+                "count": {
+                  "type": "uniform",
+                  "min": 1,
+                  "max": 1
+                },
+                "nbt": "{\"the_vault:gear_roll_type_pool\":\"map_loot\"}"
+              }
+            },
+            {
+              "weight": 70,
+              "item": {
+                "id": "the_vault:plushie",
+                "count": {
+                  "type": "uniform",
+                  "min": 1,
+                  "max": 1
+                },
+                "nbt": "{\"the_vault:gear_roll_type_pool\":\"map_loot\"}"
+              }
+            },
+            {
+              "weight": 70,
+              "item": {
+                "id": "the_vault:loot_sack",
+                "count": {
+                  "type": "uniform",
+                  "min": 1,
+                  "max": 1
+                },
+                "nbt": "{\"the_vault:gear_roll_type_pool\":\"map_loot\"}"
+              }
+            },
+            {
+              "weight": 25,
+              "item": {
+                "id": "the_vault:trinket",
+                "count": {
+                  "type": "uniform",
+                  "min": 1,
+                  "max": 1
+                }
+              }
+            }
+          ]
+        }
+      ]
+    }
+  ]
+}

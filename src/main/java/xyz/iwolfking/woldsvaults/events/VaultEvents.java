@@ -90,10 +90,10 @@ public class VaultEvents {
 
         for (CompleteBountyTask task : completeBountyTasks) {
             if (data.getProgress(task) < task.getMaxProgress() && data.canStartTasks(task.quest)) {
-                if(task.getTaskType().equals(VaultMod.id("any")) || task.getTaskType() == null) {
+                if(task.getTaskType().equals("any") || task.getTaskType() == null) {
                     data.setProgress(task, 1L);
                 }
-                else if(task.getTaskType().equals(event.getTask().getTaskType())) {
+                else if(task.getTaskType().equals(event.getScroll().getType())) {
                     data.setProgress(task, 1L);
                 }
             }

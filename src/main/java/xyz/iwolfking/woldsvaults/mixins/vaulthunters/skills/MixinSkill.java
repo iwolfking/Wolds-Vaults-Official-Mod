@@ -9,8 +9,6 @@ import org.spongepowered.asm.mixin.injection.callback.CallbackInfo;
 import xyz.iwolfking.woldsvaults.abilities.*;
 import xyz.iwolfking.woldsvaults.expertises.*;
 import xyz.iwolfking.woldsvaults.prestige.*;
-import xyz.iwolfking.woldsvaults.talent.bottle.HealthyElixirTalent;
-import xyz.iwolfking.woldsvaults.talent.bottle.PotentElixirTalent;
 import xyz.iwolfking.woldsvaults.talent.lib.StackOnHitAttributeTalent;
 import xyz.iwolfking.woldsvaults.talent.loot_trigger.HeartFragmentPerLootedContainerTalent;
 import xyz.iwolfking.woldsvaults.talent.lucky_hit.CooldownReductionLuckyHitTalent;
@@ -68,8 +66,6 @@ public class MixinSkill extends TypeSupplierAdapter<Skill> {
         this.register("heart_fragment_on_loot", HeartFragmentPerLootedContainerTalent.class, HeartFragmentPerLootedContainerTalent::new);
         this.register("mind_meld", MindMeldTalent.class, MindMeldTalent::new);
         this.register("momentum_engine", MomentumEngineTalent.class, MomentumEngineTalent::new);
-        this.register("potent_elixir", PotentElixirTalent.class, PotentElixirTalent::new);
-        this.register("healthy_elixir", HealthyElixirTalent.class, HealthyElixirTalent::new);
         this.register("debuff_damage_bonus", DebuffDamageBonusTalent.class, DebuffDamageBonusTalent::new);
         this.register("dual_wield_gear_attribute", StatBoostDualWieldTalent.class, StatBoostDualWieldTalent::new);
         this.register("dual_wield_effect", EffectGrantDualWieldTalent.class, EffectGrantDualWieldTalent::new);

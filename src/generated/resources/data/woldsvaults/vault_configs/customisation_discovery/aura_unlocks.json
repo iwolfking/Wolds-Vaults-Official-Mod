@@ -1,0 +1,28 @@
+{
+  "prefixes": {},
+  "suffixes": {},
+  "emblems": {},
+  "trails": {
+    "dweller": {
+      "level": 100,
+      "type": "vault_level"
+    },
+    "cheeser": {
+      "level": 200,
+      "type": "vault_level"
+    },
+    "goblin": {
+      "level": 300,
+      "type": "vault_level"
+    },
+    "champion": {
+      "level": 400,
+      "type": "vault_level"
+    },
+    "legend": {
+      "level": 500,
+      "type": "vault_level"
+    }
+  },
+  "gearModels": {}
+}

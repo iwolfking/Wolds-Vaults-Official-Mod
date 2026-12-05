@@ -1,0 +1,47 @@
+{
+  "POOL": {
+    "Oops, All Iron Mods": {
+      "weight": 1,
+      "entries": [
+        {
+          "value": {
+            "id": "irongenerators:gold_generator",
+            "amountMin": 1,
+            "amountMax": 1
+          },
+          "weight": 25
+        },
+        {
+          "value": {
+            "id": "irongenerators:diamond_generator",
+            "amountMin": 1,
+            "amountMax": 1
+          },
+          "weight": 10
+        },
+        {
+          "value": {
+            "id": "irongenerators:obsidian_generator",
+            "amountMin": 1,
+            "amountMax": 1
+          },
+          "weight": 5
+        },
+        {
+          "value": {
+            "id": "irongenerators:iron_generator",
+            "amountMin": 1,
+            "amountMax": 1
+          },
+          "weight": 35
+        }
+      ]
+    }
+  },
+  "vhapi:conditions": [
+    {
+      "type": "mod_loaded",
+      "modid": "irongenerators"
+    }
+  ]
+}

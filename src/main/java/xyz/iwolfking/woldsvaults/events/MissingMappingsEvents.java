@@ -126,6 +126,12 @@ public class MissingMappingsEvents {
             }
         });
 
+        event.getMappings(WoldsVaults.MOD_ID).forEach(mapping -> {
+            if(mapping.key.equals(WoldsVaults.id("augment_piece"))) {
+                mapping.remap(iskallia.vault.init.ModItems.AUGMENT_PIECE);
+            }
+        });
+
         event.getMappings(VaultMod.MOD_ID).forEach(mapping -> {
                 if (mapping.key.equals(VaultMod.id("chromatic_gold_ingot"))) {
                     mapping.remap(ModItems.CHROMATIC_GOLD_INGOT);

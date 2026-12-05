@@ -40,6 +40,14 @@ public class CrystalDataUtils {
         addModifierFromPool(modifierId, data, level, 1);
     }
 
+    public static void addModifierByCraftingIfNotPresent(VaultModifierStack modifierStack, CrystalData data) {
+        if(!hasCountOfModifiers(modifierStack.getModifierId(), data, 1)) {
+            if(data.addModifierByCrafting(modifierStack, true, true)) {
+                data.addModifierByCrafting(modifierStack, true, false);
+            }
+        }
+    }
+
 
     public static void addModifierFromPool(ResourceLocation modifierPoolId, CrystalData data, int level, int count) {
         Map<VaultModifier<?>, Integer> modifierCounts = new HashMap<>();

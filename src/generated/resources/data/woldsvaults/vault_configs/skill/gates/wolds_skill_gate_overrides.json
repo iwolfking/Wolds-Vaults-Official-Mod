@@ -284,6 +284,10 @@
             "type": "constant"
           },
           {
+            "id": "Loot Manager",
+            "type": "constant"
+          },
+          {
             "id": "Curvy Pipes",
             "type": "constant"
           },
@@ -304,6 +308,10 @@
             "type": "constant"
           },
           {
+            "id": "Augment Crafting",
+            "type": "constant"
+          },
+          {
             "id": "Oops, All Iron Mods",
             "type": "constant"
           },
@@ -313,10 +321,6 @@
           },
           {
             "id": "Colossal Chests",
-            "type": "constant"
-          },
-          {
-            "id": "Better Wallets",
             "type": "constant"
           },
           {

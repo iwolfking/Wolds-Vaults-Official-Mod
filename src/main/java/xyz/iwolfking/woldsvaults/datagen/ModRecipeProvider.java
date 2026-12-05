@@ -121,16 +121,16 @@ public class ModRecipeProvider extends RecipeProvider implements IConditionBuild
                 .unlockedBy("has_pog", has(iskallia.vault.init.ModItems.POG))
                 .save(pFinishedRecipeConsumer);
 
-        ShapedRecipeBuilder.shaped(ModItems.SCAVENGER_POUCH_ITEM)
-                .define('G', iskallia.vault.init.ModItems.VAULT_DIAMOND)
-                .define('P', iskallia.vault.init.ModItems.CRYSTAL_SEAL_HUNTER)
-                .define('s', iskallia.vault.init.ModItems.MAGIC_SILK)
-                .define('S', iskallia.vault.init.ModBlocks.MAGIC_SILK_BLOCK)
-                .pattern(" s ")
-                .pattern("sPs")
-                .pattern("SGS")
-                .unlockedBy("has_pog", has(iskallia.vault.init.ModItems.POG))
-                .save(pFinishedRecipeConsumer);
+//        ShapedRecipeBuilder.shaped(ModItems.SCAVENGER_POUCH_ITEM)
+//                .define('G', iskallia.vault.init.ModItems.VAULT_DIAMOND)
+//                .define('P', iskallia.vault.init.ModItems.CRYSTAL_SEAL_HUNTER)
+//                .define('s', iskallia.vault.init.ModItems.MAGIC_SILK)
+//                .define('S', iskallia.vault.init.ModBlocks.MAGIC_SILK_BLOCK)
+//                .pattern(" s ")
+//                .pattern("sPs")
+//                .pattern("SGS")
+//                .unlockedBy("has_pog", has(iskallia.vault.init.ModItems.POG))
+//                .save(pFinishedRecipeConsumer);
 
         ShapedRecipeBuilder.shaped(ModBlocks.CONFIGURABLE_FLOATING_TEXT_BLOCK)
                 .define('A', iskallia.vault.init.ModBlocks.MAGIC_SILK_BLOCK)
@@ -251,16 +251,16 @@ public class ModRecipeProvider extends RecipeProvider implements IConditionBuild
                         'L', ResourceLocation.fromNamespaceAndPath("minecraft", "crafting_table")
                 ))));
 
-        ShapedRecipeBuilder.shaped(ModBlocks.WEAVING_STATION)
-                .define('N', iskallia.vault.init.ModItems.SILVER_SCRAP)
-                .define('I', iskallia.vault.init.ModItems.DRIFTWOOD)
-                .define('L', Blocks.FLETCHING_TABLE)
-                .define('C', iskallia.vault.init.ModItems.VAULT_DIAMOND)
-                .pattern("NCN")
-                .pattern("ILI")
-                .pattern("III")
-                .unlockedBy("has_vault_diamond", has(iskallia.vault.init.ModItems.VAULT_DIAMOND))
-                .save(pFinishedRecipeConsumer);
+//        ShapedRecipeBuilder.shaped(ModBlocks.WEAVING_STATION)
+//                .define('N', iskallia.vault.init.ModItems.SILVER_SCRAP)
+//                .define('I', iskallia.vault.init.ModItems.DRIFTWOOD)
+//                .define('L', Blocks.FLETCHING_TABLE)
+//                .define('C', iskallia.vault.init.ModItems.VAULT_DIAMOND)
+//                .pattern("NCN")
+//                .pattern("ILI")
+//                .pattern("III")
+//                .unlockedBy("has_vault_diamond", has(iskallia.vault.init.ModItems.VAULT_DIAMOND))
+//                .save(pFinishedRecipeConsumer);
 
         ShapedRecipeBuilder.shaped(ModItems.FILTER_NECKLACE)
                 .define('F', Registry.ITEM.get(ResourceLocation.fromNamespaceAndPath("create", "attribute_filter")))
@@ -272,44 +272,44 @@ public class ModRecipeProvider extends RecipeProvider implements IConditionBuild
                 .unlockedBy("has_attribute_filter", has(Registry.ITEM.get(ResourceLocation.fromNamespaceAndPath("create", "attribute_filter"))))
                 .save(pFinishedRecipeConsumer);
 
-        CompoundTag basicVanilla = new CompoundTag();
-        basicVanilla.putString("id", "woldsvaults:basic_vanilla");
-        ShapedRecipeBuilder.shaped(ModItems.TRINKET_POUCH)
-                .define('E', iskallia.vault.init.ModItems.VAULT_ESSENCE)
-                .define('L', Items.LEATHER)
-                .define('S', iskallia.vault.init.ModItems.MAGIC_SILK)
-                .define('V', iskallia.vault.init.ModItems.VAULT_DIAMOND)
-                .pattern("SES")
-                .pattern("SLS")
-                .pattern("LVL")
-                .unlockedBy("has_magic_silk", has(iskallia.vault.init.ModItems.MAGIC_SILK))
-                .save(output -> pFinishedRecipeConsumer.accept(new NbtOutputResult(output, basicVanilla)), WoldsVaults.id("trinket_pouch_basic_vanilla")); // thanks vazkii
-
-        CompoundTag basicAltR = new CompoundTag();
-        basicAltR.putString("id", "woldsvaults:basic_alt_r");
-        ShapedRecipeBuilder.shaped(ModItems.TRINKET_POUCH)
-                .define('E', iskallia.vault.init.ModItems.LARIMAR_GEM)
-                .define('L', Items.LEATHER)
-                .define('S', iskallia.vault.init.ModItems.MAGIC_SILK)
-                .define('V', iskallia.vault.init.ModItems.VAULT_DIAMOND)
-                .pattern("SES")
-                .pattern("SLS")
-                .pattern("LVL")
-                .unlockedBy("has_magic_silk", has(iskallia.vault.init.ModItems.MAGIC_SILK))
-                .save(output -> pFinishedRecipeConsumer.accept(new NbtOutputResult(output, basicAltR)), WoldsVaults.id("trinket_pouch_basic_alt_r")); // thanks vazkii
-
-        CompoundTag basicAltG = new CompoundTag();
-        basicAltG.putString("id", "woldsvaults:basic_alt_g");
-        ShapedRecipeBuilder.shaped(ModItems.TRINKET_POUCH)
-                .define('E', iskallia.vault.init.ModItems.BENITOITE_GEM)
-                .define('L', Items.LEATHER)
-                .define('S', iskallia.vault.init.ModItems.MAGIC_SILK)
-                .define('V', iskallia.vault.init.ModItems.VAULT_DIAMOND)
-                .pattern("SES")
-                .pattern("SLS")
-                .pattern("LVL")
-                .unlockedBy("has_magic_silk", has(iskallia.vault.init.ModItems.MAGIC_SILK))
-                .save(output -> pFinishedRecipeConsumer.accept(new NbtOutputResult(output, basicAltG)), WoldsVaults.id("trinket_pouch_basic_alt_g")); // thanks vazkii
+//        CompoundTag basicVanilla = new CompoundTag();
+//        basicVanilla.putString("id", "woldsvaults:basic_vanilla");
+//        ShapedRecipeBuilder.shaped(ModItems.TRINKET_POUCH)
+//                .define('E', iskallia.vault.init.ModItems.VAULT_ESSENCE)
+//                .define('L', Items.LEATHER)
+//                .define('S', iskallia.vault.init.ModItems.MAGIC_SILK)
+//                .define('V', iskallia.vault.init.ModItems.VAULT_DIAMOND)
+//                .pattern("SES")
+//                .pattern("SLS")
+//                .pattern("LVL")
+//                .unlockedBy("has_magic_silk", has(iskallia.vault.init.ModItems.MAGIC_SILK))
+//                .save(output -> pFinishedRecipeConsumer.accept(new NbtOutputResult(output, basicVanilla)), WoldsVaults.id("trinket_pouch_basic_vanilla")); // thanks vazkii
+//
+//        CompoundTag basicAltR = new CompoundTag();
+//        basicAltR.putString("id", "woldsvaults:basic_alt_r");
+//        ShapedRecipeBuilder.shaped(ModItems.TRINKET_POUCH)
+//                .define('E', iskallia.vault.init.ModItems.LARIMAR_GEM)
+//                .define('L', Items.LEATHER)
+//                .define('S', iskallia.vault.init.ModItems.MAGIC_SILK)
+//                .define('V', iskallia.vault.init.ModItems.VAULT_DIAMOND)
+//                .pattern("SES")
+//                .pattern("SLS")
+//                .pattern("LVL")
+//                .unlockedBy("has_magic_silk", has(iskallia.vault.init.ModItems.MAGIC_SILK))
+//                .save(output -> pFinishedRecipeConsumer.accept(new NbtOutputResult(output, basicAltR)), WoldsVaults.id("trinket_pouch_basic_alt_r")); // thanks vazkii
+//
+//        CompoundTag basicAltG = new CompoundTag();
+//        basicAltG.putString("id", "woldsvaults:basic_alt_g");
+//        ShapedRecipeBuilder.shaped(ModItems.TRINKET_POUCH)
+//                .define('E', iskallia.vault.init.ModItems.BENITOITE_GEM)
+//                .define('L', Items.LEATHER)
+//                .define('S', iskallia.vault.init.ModItems.MAGIC_SILK)
+//                .define('V', iskallia.vault.init.ModItems.VAULT_DIAMOND)
+//                .pattern("SES")
+//                .pattern("SLS")
+//                .pattern("LVL")
+//                .unlockedBy("has_magic_silk", has(iskallia.vault.init.ModItems.MAGIC_SILK))
+//                .save(output -> pFinishedRecipeConsumer.accept(new NbtOutputResult(output, basicAltG)), WoldsVaults.id("trinket_pouch_basic_alt_g")); // thanks vazkii
 
 
         ShapedRecipeBuilder.shaped(ModItems.IDONA_DAGGER)
@@ -536,95 +536,18 @@ public class ModRecipeProvider extends RecipeProvider implements IConditionBuild
                 .unlockedBy("has_gorginite_cluster", has(iskallia.vault.init.ModItems.GORGINITE_CLUSTER))
                 .save(pFinishedRecipeConsumer);
 
-        ShapedRecipeBuilder.shaped(ModItems.CRYSTAL_SEAL_UNHINGED)
-                .define('X', iskallia.vault.init.ModItems.DREAMSTONE)
-                .define('O', iskallia.vault.init.ModItems.CRYSTAL_SEAL_HUNTER)
-                .define('G', iskallia.vault.init.ModBlocks.PACKED_VAULT_MEAT_BLOCK)
-                .define('B', iskallia.vault.init.ModItems.EXTRAORDINARY_PAINITE)
-                .pattern("XGX")
-                .pattern("XOX")
-                .pattern("XBX")
-                .unlockedBy("has_scav_seal", has(iskallia.vault.init.ModItems.CRYSTAL_SEAL_HUNTER))
-                .save(pFinishedRecipeConsumer);
 
-        ShapedRecipeBuilder.shaped(ModItems.CRYSTAL_SEAL_UNHINGED_SCAVINGO)
-                .define('X', iskallia.vault.init.ModItems.DREAMSTONE)
-                .define('O', iskallia.vault.init.ModItems.CRYSTAL_SEAL_COLLECTOR)
-                .define('G', iskallia.vault.init.ModBlocks.VAULT_MEAT_BLOCK)
-                .define('B', iskallia.vault.init.ModItems.PERFECT_PAINITE)
-                .pattern("XGX")
-                .pattern("XOX")
-                .pattern("XBX")
-                .unlockedBy("has_scavingo_seal", has(iskallia.vault.init.ModItems.CRYSTAL_SEAL_COLLECTOR))
-                .save(pFinishedRecipeConsumer);
-
-        ShapedRecipeBuilder.shaped(ModItems.CRYSTAL_SEAL_SPIRITS)
-                .define('X', iskallia.vault.init.ModItems.ETERNAL_SOUL)
-                .define('O', iskallia.vault.init.ModItems.CRYSTAL_SEAL_SCOUT)
-                .define('G', Blocks.SOUL_SAND)
-                .define('B', iskallia.vault.init.ModItems.EXTRAORDINARY_WUTODIE)
-                .pattern("XGX")
-                .pattern("XOX")
-                .pattern("XBX")
-                .unlockedBy("has_brazier_seal", has(iskallia.vault.init.ModItems.CRYSTAL_SEAL_SCOUT))
-                .save(pFinishedRecipeConsumer);
-
-        ShapedRecipeBuilder.shaped(iskallia.vault.init.ModItems.CRYSTAL_SEAL_ARCHITECT)
-                .define('X', iskallia.vault.init.ModItems.WUTODIC_SILVER_INGOT)
-                .define('O', iskallia.vault.init.ModItems.CRYSTAL_SEAL_EMPTY)
-                .define('G', Blocks.SCAFFOLDING)
-                .define('B', iskallia.vault.init.ModItems.PERFECT_LARIMAR)
-                .define('L', iskallia.vault.init.ModItems.VAULT_ESSENCE)
-                .pattern("LGL")
-                .pattern("XOX")
-                .pattern("LBL")
-                .unlockedBy("has_blank_seal", has(iskallia.vault.init.ModItems.CRYSTAL_SEAL_EMPTY))
-                .save(pFinishedRecipeConsumer);
-
-        ShapedRecipeBuilder.shaped(ModItems.CRYSTAL_SEAL_ENCHANTER)
-                .define('X', ModBlocks.VAULT_ESSENCE_BLOCK)
-                .define('O', iskallia.vault.init.ModItems.CRYSTAL_SEAL_SAGE)
-                .define('G', Blocks.ENCHANTING_TABLE)
-                .define('B', iskallia.vault.init.ModItems.EXTRAORDINARY_ALEXANDRITE)
-                .pattern("XGX")
-                .pattern("XOX")
-                .pattern("XBX")
-                .unlockedBy("has_elixir_seal", has(iskallia.vault.init.ModItems.CRYSTAL_SEAL_SAGE))
-                .save(pFinishedRecipeConsumer);
-
-        ShapedRecipeBuilder.shaped(ModItems.CRYSTAL_SEAL_TITAN)
-                .define('X', ModBlocks.VAULT_ESSENCE_BLOCK)
-                .define('O', iskallia.vault.init.ModItems.CRYSTAL_SEAL_EXECUTIONER)
-                .define('G', Items.DIAMOND_SWORD)
-                .define('B', iskallia.vault.init.ModBlocks.VAULT_DIAMOND_BLOCK)
-                .pattern("XGX")
-                .pattern("XOX")
-                .pattern("XBX")
-                .unlockedBy("has_executioner_seal", has(iskallia.vault.init.ModItems.CRYSTAL_SEAL_EXECUTIONER))
-                .save(pFinishedRecipeConsumer);
-
-        ShapedRecipeBuilder.shaped(ModItems.CRYSTAL_SEAL_DOOMSAYER)
-                .define('X', ModBlocks.VAULT_ESSENCE_BLOCK)
-                .define('O', iskallia.vault.init.ModItems.CRYSTAL_SEAL_PROPHET)
-                .define('G', Items.ENDER_EYE)
-                .define('B', iskallia.vault.init.ModBlocks.VAULT_DIAMOND_BLOCK)
-                .pattern("XGX")
-                .pattern("XOX")
-                .pattern("XBX")
-                .unlockedBy("has_prophet_seal", has(iskallia.vault.init.ModItems.CRYSTAL_SEAL_PROPHET))
-                .save(pFinishedRecipeConsumer);
-
-        ShapedRecipeBuilder.shaped(ModItems.CRYSTAL_SEAL_SURVIVOR)
-                .define('R', iskallia.vault.init.ModItems.RED_VAULT_ESSENCE)
-                .define('X', iskallia.vault.init.ModItems.VAULT_ESSENCE)
-                .define('O', iskallia.vault.init.ModItems.CRYSTAL_SEAL_EMPTY)
-                .define('G', iskallia.vault.init.ModItems.POG)
-                .define('B', iskallia.vault.init.ModBlocks.VAULT_DIAMOND_BLOCK)
-                .pattern("RGR")
-                .pattern("XOX")
-                .pattern("XBX")
-                .unlockedBy("has_red_essence", has(iskallia.vault.init.ModItems.RED_VAULT_ESSENCE))
-                .save(pFinishedRecipeConsumer);
+//        ShapedRecipeBuilder.shaped(iskallia.vault.init.ModItems.CRYSTAL_SEAL_ARCHITECT)
+//                .define('X', iskallia.vault.init.ModItems.WUTODIC_SILVER_INGOT)
+//                .define('O', iskallia.vault.init.ModItems.CRYSTAL_SEAL_EMPTY)
+//                .define('G', Blocks.SCAFFOLDING)
+//                .define('B', iskallia.vault.init.ModItems.PERFECT_LARIMAR)
+//                .define('L', iskallia.vault.init.ModItems.VAULT_ESSENCE)
+//                .pattern("LGL")
+//                .pattern("XOX")
+//                .pattern("LBL")
+//                .unlockedBy("has_blank_seal", has(iskallia.vault.init.ModItems.CRYSTAL_SEAL_EMPTY))
+//                .save(pFinishedRecipeConsumer);
 
         ShapedRecipeBuilder.shaped(ModItems.INSCRIPTION_BOX)
                 .define('X', iskallia.vault.init.ModItems.WUTODIC_MASS)
@@ -848,7 +771,7 @@ public class ModRecipeProvider extends RecipeProvider implements IConditionBuild
                 .save(pFinishedRecipeConsumer);
 
         ShapedRecipeBuilder.shaped(ModItems.UBER_CHAOS_CATALYST)
-                .define('C', iskallia.vault.init.ModItems.VAULT_CATALYST_CHAOS)
+                .define('C', iskallia.vault.init.ModItems.CRYSTAL_SEAL_CHAOS)
                 .define('O', ModItems.HEART_OF_CHAOS)
                 .pattern("CCC")
                 .pattern("COC")

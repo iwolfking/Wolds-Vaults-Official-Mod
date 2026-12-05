@@ -8,6 +8,7 @@ import iskallia.vault.block.VaultChestBlock;
 import iskallia.vault.block.VaultOreBlock;
 import iskallia.vault.block.entity.VaultChestTileEntity;
 import iskallia.vault.core.event.CommonEvents;
+import iskallia.vault.core.event.common.EntityDeathEvent;
 import iskallia.vault.core.vault.Vault;
 import iskallia.vault.core.vault.VaultLevel;
 import iskallia.vault.entity.VaultBoss;
@@ -16,8 +17,6 @@ import iskallia.vault.entity.boss.VaultBossEntity;
 import iskallia.vault.entity.champion.ChampionLogic;
 import iskallia.vault.entity.entity.PetEntity;
 import iskallia.vault.entity.entity.VaultFireball;
-import iskallia.vault.entity.champion.IChampionAffix;
-import iskallia.vault.entity.champion.PotionAuraAffix;
 import iskallia.vault.entity.entity.elite.EliteDrownedEntity;
 import iskallia.vault.entity.entity.elite.EliteEndermanEntity;
 import iskallia.vault.entity.entity.elite.EliteHuskEntity;
@@ -65,6 +64,7 @@ import net.minecraft.world.entity.EquipmentSlot;
 import net.minecraft.world.entity.LivingEntity;
 import net.minecraft.world.entity.ai.targeting.TargetingConditions;
 import net.minecraft.world.entity.player.Player;
+import net.minecraft.world.entity.projectile.FishingHook;
 import net.minecraft.world.item.ItemStack;
 import net.minecraft.world.level.Level;
 import net.minecraft.world.level.block.Blocks;
@@ -125,6 +125,23 @@ public class LivingEntityEvents {
 
     public static void init() {
          ANCHOR_SLAM_SOUND  = Registry.SOUND_EVENT.get(ResourceLocation.parse("bettercombat:anchor_slam"));
+    }
+
+    @SubscribeEvent
+    public static void onLivingDeath(LivingDeathEvent event) {
+        LivingEntity target = event.getEntityLiving();
+        if (target.level.isClientSide) {
+            return;
+        }
+
+        if(event.getSource().getEntity() instanceof ServerPlayer serverPlayer) {
+            if (target.level instanceof ServerLevel) {
+                if(serverPlayer.fishing != null && serverPlayer.fishing.getHookedIn() != null && serverPlayer.fishing.getHookedIn().equals(target)) {
+                    serverPlayer.fishing.discard();
+                }
+            }
+        }
+
     }
 
     @SubscribeEvent
@@ -284,36 +301,6 @@ public class LivingEntityEvents {
                     onArrival.run();
                 }
             });
-        }
-    }
-
-    @SubscribeEvent
-    public static void onChampionDeath(LivingDeathEvent event) {
-        LivingEntity entity = event.getEntityLiving();
-
-        if (entity.level.isClientSide() || !(entity instanceof ChampionLogic.IChampionLogicHolder holder)) {
-            return;
-        }
-
-        if (ChampionLogic.isChampion(entity)) {
-            ChampionLogic logic = holder.getChampionLogic();
-            if (logic == null) return;
-
-            for (IChampionAffix affix : logic.getAffixes()) {
-                if (affix instanceof PotionAuraAffix potionAura) {
-                    if (potionAura.getMobEffect() != null) {
-                        entity.level.getEntities(
-                                EntityTypeTest.forClass(LivingEntity.class),
-                                entity.getBoundingBox().inflate(potionAura.getRange() * 2),
-                                e -> e != entity && !(e instanceof Player)
-                        ).forEach(mob -> {
-                            if (mob.hasEffect(potionAura.getMobEffect())) {
-                                mob.removeEffect(potionAura.getMobEffect());
-                            }
-                        });
-                    }
-                }
-            }
         }
     }
 

@@ -2,42 +2,42 @@ package xyz.iwolfking.woldsvaults.mixins.vaulthunters.custom;
 
 import com.mojang.authlib.GameProfile;
 import iskallia.vault.block.entity.UnboxingStationTileEntity;
-import iskallia.vault.config.card.BoosterPackConfig;
-import iskallia.vault.core.card.Card;
-import iskallia.vault.core.random.RandomSource;
-import net.minecraft.core.BlockPos;
+import iskallia.vault.item.BoosterPackItem;
 import net.minecraft.server.level.ServerLevel;
-import net.minecraft.world.level.block.entity.BlockEntity;
-import net.minecraft.world.level.block.entity.BlockEntityType;
-import net.minecraft.world.level.block.state.BlockState;
+import net.minecraft.world.entity.Entity;
+import net.minecraft.world.item.ItemStack;
+import net.minecraft.world.level.Level;
 import net.minecraftforge.common.UsernameCache;
 import net.minecraftforge.common.util.FakePlayer;
 import org.spongepowered.asm.mixin.Mixin;
 import org.spongepowered.asm.mixin.Shadow;
 import org.spongepowered.asm.mixin.injection.At;
 import org.spongepowered.asm.mixin.injection.Redirect;
-import xyz.iwolfking.woldsvaults.api.lib.IPlayerOutcomeHandler;
 
 import java.util.List;
 import java.util.UUID;
 
 @Mixin(value = UnboxingStationTileEntity.class, remap = false)
-public abstract class MixinUnboxingStationTileEntity extends BlockEntity {
+public abstract class MixinUnboxingStationTileEntity {
+
     @Shadow
     private UUID ownerId;
 
-    public MixinUnboxingStationTileEntity(BlockEntityType<?> pType, BlockPos pPos, BlockState pBlockState) {
-        super(pType, pPos, pBlockState);
-    }
-
-    @Redirect(method = "generateOutcomesForBoosterPack", at = @At(value = "INVOKE", target = "Liskallia/vault/config/card/BoosterPackConfig;getOutcomes(Ljava/lang/String;Liskallia/vault/core/random/RandomSource;)Ljava/util/List;"))
-    private List<Card> passPlayerToOutcomes(BoosterPackConfig instance, String id, RandomSource random) {
-        if(ownerId != null) {
-            if(this.getLevel() instanceof ServerLevel serverLevel) {
-                return ((IPlayerOutcomeHandler)instance).woldsVaults$getOutcomes(new FakePlayer(serverLevel, new GameProfile(ownerId, UsernameCache.getLastKnownUsername(ownerId))), id, random);
-            }
+    @Redirect(
+            method = "generateOutcomesForBoosterPack(Lnet/minecraft/world/item/ItemStack;)V",
+            at = @At(
+                    value = "INVOKE",
+                    target = "Liskallia/vault/item/BoosterPackItem;rollOutcomes(Lnet/minecraft/world/item/ItemStack;Lnet/minecraft/world/level/Level;Lnet/minecraft/world/entity/Entity;)Ljava/util/List;"
+            )
+    )
+    private List<ItemStack> woldsvaults$passPlayerToRollOutcomes(ItemStack stack, Level level, Entity entity) {
+        if (this.ownerId != null && level instanceof ServerLevel serverLevel) {
+            String lastKnownName = UsernameCache.getLastKnownUsername(this.ownerId);
+            String profileName = lastKnownName != null ? lastKnownName : this.ownerId.toString();
+            FakePlayer fakePlayer = new FakePlayer(serverLevel, new GameProfile(this.ownerId, profileName));
+            return BoosterPackItem.rollOutcomes(stack, level, fakePlayer);
         }
 
-        return instance.getOutcomes(id, random);
+        return BoosterPackItem.rollOutcomes(stack, level, entity);
     }
 }

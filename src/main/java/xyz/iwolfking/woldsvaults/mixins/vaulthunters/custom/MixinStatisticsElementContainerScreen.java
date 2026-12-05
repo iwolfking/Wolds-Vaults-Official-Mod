@@ -16,7 +16,7 @@ import org.spongepowered.asm.mixin.injection.callback.CallbackInfo;
 )
 @Mixin(value = StatisticsElementContainerScreen.class, remap = false)
 public class MixinStatisticsElementContainerScreen {
-    @Inject(method = "lambda$new$15", at = @At(value = "HEAD"), cancellable = true)
+    @Inject(method = "openQuests", at = @At(value = "HEAD"), cancellable = true)
     private static void replaceQuestButton(CallbackInfo ci) {
         ci.cancel();
         ClientQuestFile.INSTANCE.openQuestGui();

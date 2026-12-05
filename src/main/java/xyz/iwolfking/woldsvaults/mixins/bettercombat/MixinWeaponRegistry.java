@@ -16,6 +16,7 @@ import org.spongepowered.asm.mixin.Mixin;
 import org.spongepowered.asm.mixin.injection.At;
 import org.spongepowered.asm.mixin.injection.Inject;
 import org.spongepowered.asm.mixin.injection.callback.CallbackInfoReturnable;
+import xyz.iwolfking.woldsvaults.client.init.ModOptions;
 import xyz.iwolfking.woldsvaults.config.forge.WoldsVaultsConfig;
 import xyz.iwolfking.woldsvaults.init.ModGearAttributes;
 
@@ -28,7 +29,7 @@ import xyz.iwolfking.woldsvaults.init.ModGearAttributes;
 public class MixinWeaponRegistry {
     @Inject(method = "getAttributes(Lnet/minecraft/world/item/ItemStack;)Lnet/bettercombat/api/WeaponAttributes;", at = @At(value = "INVOKE", target = "Lnet/minecraft/world/item/ItemStack;getItem()Lnet/minecraft/world/item/Item;", shift = At.Shift.AFTER), cancellable = true, remap = true)
     private static void ignoreFallbackForWeaponTypeAttribute(ItemStack itemStack, CallbackInfoReturnable<WeaponAttributes> cir) {
-        if(WoldsVaultsConfig.CLIENT.weaponsShouldntBeBetter.get()) {
+        if(!ModOptions.ENABLE_BETTER_COMBAT_ANIMATIONS.getValue()) {
             cir.setReturnValue(null);
         }
 

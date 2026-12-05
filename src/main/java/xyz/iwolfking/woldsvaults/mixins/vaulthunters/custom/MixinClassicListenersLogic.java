@@ -4,10 +4,12 @@ import com.llamalad7.mixinextras.injector.wrapoperation.Operation;
 import com.llamalad7.mixinextras.injector.wrapoperation.WrapOperation;
 import com.llamalad7.mixinextras.sugar.Local;
 import iskallia.vault.VaultMod;
+import iskallia.vault.config.VaultCrystalConfig;
 import iskallia.vault.config.entry.LevelEntryList;
 import iskallia.vault.core.vault.Vault;
 import iskallia.vault.core.vault.VaultUtils;
 import iskallia.vault.core.vault.WorldManager;
+import iskallia.vault.core.vault.objective.Objectives;
 import iskallia.vault.core.vault.player.ClassicListenersLogic;
 import iskallia.vault.gear.trinket.TrinketEffect;
 import iskallia.vault.gear.trinket.TrinketHelper;
@@ -23,20 +25,19 @@ import net.minecraft.server.level.ServerPlayer;
 import net.minecraft.world.entity.LivingEntity;
 import net.minecraft.world.item.ItemStack;
 import org.spongepowered.asm.mixin.Mixin;
+import org.spongepowered.asm.mixin.Unique;
 import org.spongepowered.asm.mixin.injection.At;
 import org.spongepowered.asm.mixin.injection.Inject;
 import org.spongepowered.asm.mixin.injection.Redirect;
 import org.spongepowered.asm.mixin.injection.callback.CallbackInfoReturnable;
 import xyz.iwolfking.woldsvaults.init.ModItems;
 
-import java.util.Optional;
-import java.util.Set;
+import java.util.Map;
 import java.util.UUID;
-import java.util.stream.Collectors;
 
 @Mixin(value = ClassicListenersLogic.class, remap = false)
 public class MixinClassicListenersLogic {
-    @Redirect(method = "lambda$onJoin$12", at = @At(value = "INVOKE", target = "Liskallia/vault/item/gear/VaultUsesHelper;addUsedVault(Lnet/minecraft/world/item/ItemStack;Ljava/util/UUID;)V"))
+    @Redirect(method = "lambda$onJoin$15", at = @At(value = "INVOKE", target = "Liskallia/vault/item/gear/VaultUsesHelper;addUsedVault(Lnet/minecraft/world/item/ItemStack;Ljava/util/UUID;)V"))
     private void trinketerEffectsNecklaces(ItemStack stack, UUID vaultId, @Local(argsOnly = true) ServerPlayer player) {
         double damageAvoidanceChance = PlayerExpertisesData.get(player.getLevel())
                 .getExpertises(player)
@@ -55,7 +56,7 @@ public class MixinClassicListenersLogic {
         }
     }
 
-    @Redirect(method = "lambda$onJoin$13", at = @At(value = "INVOKE", target = "Liskallia/vault/item/gear/VaultUsesHelper;addUsedVault(Lnet/minecraft/world/item/ItemStack;Ljava/util/UUID;)V"))
+    @Redirect(method = "lambda$onJoin$14", at = @At(value = "INVOKE", target = "Liskallia/vault/item/gear/VaultUsesHelper;addUsedVault(Lnet/minecraft/world/item/ItemStack;Ljava/util/UUID;)V"))
     private void trinketerEffectsGodCharms(ItemStack stack, UUID vaultId, @Local(argsOnly = true) ServerPlayer player) {
         double damageAvoidanceChance = PlayerExpertisesData.get(player.getLevel())
                 .getExpertises(player)
@@ -75,7 +76,7 @@ public class MixinClassicListenersLogic {
     }
 
     @Inject(
-            method = {"getVaultObjective"},
+            method = {"getVaultObjective(Ljava/lang/String;)Ljava/lang/String;"},
             at = {@At("HEAD")},
             cancellable = true
     )
@@ -88,7 +89,7 @@ public class MixinClassicListenersLogic {
         }
     }
 
-    @WrapOperation(method = "lambda$shouldAddFree$31", at = @At(value = "INVOKE", target = "Lnet/minecraft/resources/ResourceLocation;equals(Ljava/lang/Object;)Z", ordinal = 0))
+    @WrapOperation(method = "lambda$shouldAddFree$37", at = @At(value = "INVOKE", target = "Lnet/minecraft/resources/ResourceLocation;equals(Ljava/lang/Object;)Z", ordinal = 0))
     private static boolean combinedTrinketCountsAsTrinket(ResourceLocation instance, Object pOther, Operation<Boolean> original) {
         if(pOther instanceof ResourceLocation stackId) {
             if(stackId.equals(ModItems.COMBINED_TRINKET.getRegistryName()) && instance.equals(iskallia.vault.init.ModItems.TRINKET.getRegistryName())) {
@@ -99,51 +100,44 @@ public class MixinClassicListenersLogic {
         return original.call(instance, pOther);
     }
 
-    @WrapOperation(method = {"printJoinMessage", "lambda$initServer$1"/*leave*/}, at = @At(value = "INVOKE", target = "Liskallia/vault/core/vault/player/ClassicListenersLogic;getVaultObjective(Ljava/lang/String;)Ljava/lang/String;"))
-    private static String improveRaidChatMessage(ClassicListenersLogic instance, String key, Operation<String> original, @Local(argsOnly = true) Vault vault){
-        if (!"raid".equals(key)) {
-            return original.call(instance, key);
-        }
-        Set<ResourceLocation> infRaidThemes =
-            Optional.ofNullable(ModConfigs.VAULT_CRYSTAL.THEMES.get(VaultMod.id("infinite_raid")))
-                .orElse(new LevelEntryList<>())
-                .stream()
-                .map(themeEntry -> themeEntry.pool.keySet())
-                .flatMap(Set::stream)
-                .collect(Collectors.toSet());
-
-        Set<ResourceLocation> infBrutalRaidThemes =
-            Optional.ofNullable(ModConfigs.VAULT_CRYSTAL.THEMES.get(VaultMod.id("infinite_raid_hard")))
-            .orElse(new LevelEntryList<>())
-            .stream()
-            .map(themeEntry -> themeEntry.pool.keySet())
-            .flatMap(Set::stream)
-            .collect(Collectors.toSet());
-
-        ResourceLocation themeReg = vault.get(Vault.WORLD).get(WorldManager.THEME);
-        if (themeReg != null) {
-            if (infRaidThemes.contains(themeReg)) {
-                return "∞ Raid";
-            }
-            if (infBrutalRaidThemes.contains(themeReg)) {
-                return "∞ Brutal Raid";
-            }
+    @Inject(
+            method = "getVaultObjective(Liskallia/vault/core/vault/Vault;)Ljava/lang/String;",
+            at = @At("HEAD"),
+            cancellable = true
+    )
+    private void improveRaidChatMessage(Vault vault, CallbackInfoReturnable<String> cir) {
+        String key = vault.get(Vault.OBJECTIVES).get(Objectives.KEY);
+        if (!"raid".equalsIgnoreCase(key)) {
+            return;
         }
 
-        return original.call(instance, key);
+        WorldManager world = vault.get(Vault.WORLD);
+        ResourceLocation themeReg = world != null ? world.get(WorldManager.THEME) : null;
+        if (themeReg == null) {
+            return;
+        }
+
+        if (woldsVaults$isThemeInPool(VaultMod.id("infinite_raid"), themeReg)) {
+            cir.setReturnValue("∞ Raid");
+        } else if (woldsVaults$isThemeInPool(VaultMod.id("infinite_raid_hard"), themeReg)) {
+            cir.setReturnValue("∞ Brutal Raid");
+        }
     }
 
-    @WrapOperation(method = "lambda$onJoin$19", at = @At(value = "INVOKE",
+    @Unique
+    private static boolean woldsVaults$isThemeInPool(ResourceLocation themeId, ResourceLocation targetTheme) {
+        LevelEntryList<VaultCrystalConfig.ThemeEntry> entries = ModConfigs.VAULT_CRYSTAL.THEMES.get(themeId);
+        if (entries == null) {
+            return false;
+        }
+        return entries.stream().anyMatch(entry ->
+                entry != null && entry.pool != null && entry.pool.containsKey(targetTheme));
+    }
+
+    @WrapOperation(method = "lambda$onJoin$21", at = @At(value = "INVOKE",
             target = "Liskallia/vault/gear/trinket/TrinketHelper;getTrinkets(Lnet/minecraft/world/entity/LivingEntity;)Ljava/util/List;"))
     private List<TrinketHelper.TrinketStack<TrinketEffect<?>>> skipPersonalTrinketUsesInRoyale(LivingEntity entity,
             Operation<List<TrinketHelper.TrinketStack<TrinketEffect<?>>>> original, @Local(argsOnly = true) Vault vault) {
         return VaultUtils.isRoyaleVault(vault) ? List.of() : original.call(entity);
-    }
-
-    @WrapOperation(method = "lambda$onJoin$19", at = @At(value = "INVOKE",
-            target = "Liskallia/vault/gear/trinket/TrinketHelper;getTrinkets(Lnet/minecraft/world/entity/LivingEntity;Ljava/lang/Class;)Ljava/util/List;"))
-    private <T extends TrinketEffect<?>> List<TrinketHelper.TrinketStack<T>> skipPersonalTimeBonusInRoyale(LivingEntity entity,
-            Class<T> effectClass, Operation<List<TrinketHelper.TrinketStack<T>>> original, @Local(argsOnly = true) Vault vault) {
-        return VaultUtils.isRoyaleVault(vault) ? List.of() : original.call(entity, effectClass);
     }
 }

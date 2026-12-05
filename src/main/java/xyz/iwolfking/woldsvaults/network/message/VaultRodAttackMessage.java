@@ -36,7 +36,6 @@ public class VaultRodAttackMessage {
                     if (hook.getHookedIn() instanceof LivingEntity target) {
                         ItemStack mainHandItem = player.getMainHandItem();
                         if (mainHandItem.is(ModItems.VAULT_ROD)) {
-                            WoldLogger.debug("Triggering vault rod attack on server for target: " + target.getName().getString());
                             player.attack(target);
                         }
                     }
@@ -49,7 +48,6 @@ public class VaultRodAttackMessage {
     @OnlyIn(Dist.CLIENT)
     @SubscribeEvent(priority = EventPriority.HIGH)
     public static void clientHook(InputEvent.ClickInputEvent event) {
-        WoldLogger.debug("FIRING HOOK EVENT");
         Minecraft mc = Minecraft.getInstance();
         LocalPlayer player = mc.player;
 
@@ -57,7 +55,6 @@ public class VaultRodAttackMessage {
         WoldLogger.debug(String.valueOf(event.isAttack()));
 
         if (player == null || !event.isAttack()) return;
-        WoldLogger.debug(String.valueOf(player.getMainHandItem().is(ModItems.VAULT_ROD)));
 
         if (!player.getMainHandItem().is(ModItems.VAULT_ROD)) return;
 
@@ -65,7 +62,6 @@ public class VaultRodAttackMessage {
         WoldLogger.info(String.valueOf(hook));
         if (hook == null) return;
 
-        WoldLogger.debug("Client clicked with Vault Rod while hook is out! Sending packet.");
         ModNetwork.sendToServer(new VaultRodAttackMessage());
         event.setCanceled(true);
     }

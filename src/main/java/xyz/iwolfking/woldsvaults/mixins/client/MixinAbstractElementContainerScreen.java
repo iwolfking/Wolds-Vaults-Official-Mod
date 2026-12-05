@@ -24,15 +24,15 @@ public abstract class MixinAbstractElementContainerScreen<C extends AbstractCont
 
     @Inject(method = "init", at = @At("TAIL"))
     private void woldsvaults$addWorkstationTabs(CallbackInfo ci) {
-        if (WoldsVaultsConfig.CLIENT.showWorkstationTabs.get() && !(((Object) this) instanceof StatisticsElementContainerScreen)) {
-            woldsvaults$tabButtons.clear();
-            List<Button> created = WorkstationScreenTabs.createTabs((AbstractContainerScreen<?>) (Object) this);
-            woldsvaults$tabButtons.addAll(created);
-            WorkstationScreenTabs.registerButtons((AbstractContainerScreen<?>) (Object) this, created);
-            for (Button btn : woldsvaults$tabButtons) {
-                ((Screen) (Object) this).renderables.add(btn);
-            }
-        }
+//        if (WoldsVaultsConfig.CLIENT.showWorkstationTabs.get() && !(((Object) this) instanceof StatisticsElementContainerScreen)) {
+//            woldsvaults$tabButtons.clear();
+//            List<Button> created = WorkstationScreenTabs.createTabs((AbstractContainerScreen<?>) (Object) this);
+//            woldsvaults$tabButtons.addAll(created);
+//            WorkstationScreenTabs.registerButtons((AbstractContainerScreen<?>) (Object) this, created);
+//            for (Button btn : woldsvaults$tabButtons) {
+//                ((Screen) (Object) this).renderables.add(btn);
+//            }
+//        }
 
     }
 

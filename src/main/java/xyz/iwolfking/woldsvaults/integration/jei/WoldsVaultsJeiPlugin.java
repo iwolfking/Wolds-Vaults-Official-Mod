@@ -9,7 +9,10 @@ import dev.attackeight.just_enough_vh.jei.TheVaultJEIPlugin;
 import dev.attackeight.just_enough_vh.jei.category.ForgeItemRecipeCategory;
 import iskallia.vault.VaultMod;
 import iskallia.vault.config.ShopPedestalConfig;
+import iskallia.vault.config.VaultModifierPoolsConfig;
 import iskallia.vault.config.entry.IntRangeEntry;
+import iskallia.vault.config.entry.LevelEntryList;
+import iskallia.vault.config.entry.SingleItemEntry;
 import iskallia.vault.config.entry.recipe.ConfigForgeRecipe;
 import iskallia.vault.core.card.CardEntry;
 import iskallia.vault.core.card.modifier.card.TaskLootCardModifier;
@@ -23,8 +26,10 @@ import iskallia.vault.gear.data.VaultGearData;
 import iskallia.vault.gear.item.VaultGearItem;
 import iskallia.vault.gear.trinket.TrinketEffect;
 import iskallia.vault.gear.trinket.TrinketEffectRegistry;
+import iskallia.vault.item.AugmentItem;
 import iskallia.vault.item.gear.TrinketItem;
 import iskallia.vault.util.StringUtils;
+import iskallia.vault.world.VaultDifficulty;
 import jeresources.util.LootTableHelper;
 import mezz.jei.api.IModPlugin;
 import mezz.jei.api.JeiPlugin;
@@ -61,10 +66,13 @@ import shadows.gateways.gate.GatewayManager;
 import shadows.gateways.gate.Reward;
 import xyz.iwolfking.vhapi.api.registry.CapstoneRecipeRegistry;
 import xyz.iwolfking.vhapi.api.util.ConditionalModUtils;
+import xyz.iwolfking.vhapi.api.util.ResourceLocUtils;
 import xyz.iwolfking.vhapi.integration.jevh.LabeledLootInfo;
 import xyz.iwolfking.vhapi.integration.jevh.LabeledLootInfoRecipeCategory;
+import xyz.iwolfking.vhapi.integration.jevh.VHAPIJEIPlugin;
 import xyz.iwolfking.woldsvaults.WoldsVaults;
 import xyz.iwolfking.woldsvaults.api.core.WoldLogger;
+import xyz.iwolfking.woldsvaults.config.ThemeModifiersConfig;
 import xyz.iwolfking.woldsvaults.config.lib.GenericLootableConfig;
 import xyz.iwolfking.woldsvaults.config.lib.GenericShopPedestalConfig;
 import xyz.iwolfking.woldsvaults.init.*;
@@ -74,6 +82,7 @@ import xyz.iwolfking.woldsvaults.integration.jei.category.lib.ShopTierCategory;
 import xyz.iwolfking.woldsvaults.integration.jei.compat.CageriumJEIProvider;
 import xyz.iwolfking.woldsvaults.integration.mekanism.recipe.jei.MekanismJEIProvider;
 import xyz.iwolfking.woldsvaults.items.CombinedTrinketItem;
+import xyz.iwolfking.woldsvaults.items.InfusedAugmentItem;
 import xyz.iwolfking.woldsvaults.items.LayoutModificationItem;
 import xyz.iwolfking.woldsvaults.mixins.vaulthunters.accessors.TaskLootCardModifierConfigAccessor;
 import xyz.iwolfking.woldsvaults.recipes.lib.TrinketFusionRecipe;
@@ -118,6 +127,7 @@ public class WoldsVaultsJeiPlugin implements IModPlugin {
     public static final RecipeType<LabeledLootInfo> GATEWAY_REWARDS = RecipeType.create(WoldsVaults.MOD_ID, "gateway_rewards", LabeledLootInfo.class);
     public static final RecipeType<LabeledLootInfo> GREED_VAULT_ALTAR = RecipeType.create(WoldsVaults.MOD_ID, "greed_vault_altar", LabeledLootInfo.class);
     public static final RecipeType<LabeledLootInfo> PIGLIN_BARTERING = RecipeType.create(WoldsVaults.MOD_ID, "piglin_bartering", LabeledLootInfo.class);
+    public static final RecipeType<LabeledLootInfo> THEME_INFUSION = RecipeType.create(WoldsVaults.MOD_ID, "theme_infusion", LabeledLootInfo.class);
 
 
     public WoldsVaultsJeiPlugin() {}
@@ -181,6 +191,7 @@ public class WoldsVaultsJeiPlugin implements IModPlugin {
         registration.addRecipeCatalyst(new ItemStack(ModItems.UNIDENTIFIED_GATEWAY_PEARL), GATEWAY_REWARDS);
         registration.addRecipeCatalyst(new ItemStack(iskallia.vault.init.ModBlocks.VAULT_ALTAR), GREED_VAULT_ALTAR);
         registration.addRecipeCatalyst(new ItemStack(Items.GOLD_INGOT), PIGLIN_BARTERING);
+        registration.addRecipeCatalyst(iskallia.vault.init.ModItems.VAULT_CRYSTAL.getDefaultInstance(), THEME_INFUSION);
 
         registration.addRecipeCatalyst(
                 new ItemStack(ModBlocks.TRINKET_FUSION_BLOCK),
@@ -234,6 +245,7 @@ public class WoldsVaultsJeiPlugin implements IModPlugin {
         registration.addRecipeCategories(makeLabeledLootInfoCategory(guiHelper, GATEWAY_REWARDS, ModItems.UNIDENTIFIED_GATEWAY_PEARL, new TextComponent("Gateway Rewards")));
         registration.addRecipeCategories(makeLabeledIngredientPoolCategory(guiHelper, GREED_VAULT_ALTAR, iskallia.vault.init.ModBlocks.VAULT_ALTAR, new TextComponent("Greed Vault Altar")));
         registration.addRecipeCategories(makeLabeledLootInfoCategory(guiHelper, PIGLIN_BARTERING, Items.GOLD_INGOT, new TextComponent("Piglin Bartering")));
+        registration.addRecipeCategories(makeLabeledLootInfoCategory(guiHelper, THEME_INFUSION, ModItems.INFUSED_AUGMENT, new TextComponent("Infused Themes")));
 
         if(ConditionalModUtils.isModPresent("cagerium")) {
             registration.addRecipeCategories(makeLabeledIngredientPoolCategory(guiHelper, CageriumJEIProvider.CAGERIUM_EGG_SUPPORT, Cagerium.CAGE.get(), new TextComponent("Cagerium Egg Support")));
@@ -303,6 +315,7 @@ public class WoldsVaultsJeiPlugin implements IModPlugin {
         registration.addRecipes(GATEWAY_REWARDS, getGatewayRewards());
         registration.addRecipes(GREED_VAULT_ALTAR, getGreedVaultAltarIngredients());
         registration.addRecipes(PIGLIN_BARTERING, getPiglinBartering());
+        registration.addRecipes(THEME_INFUSION, getInfusedThemeRewards());
 
         //Add Wold capstones to VHAPI's Capstone recipe registry
         CapstoneRecipeRegistry.register(registration, ModItems.ALL_SEEING_EYE_CAPSTONE, VaultMod.id("all_seeing_eye"));
@@ -571,6 +584,113 @@ public class WoldsVaultsJeiPlugin implements IModPlugin {
             lootInfo.add(LabeledLootInfo.of(drops, new TextComponent("Piglin Bartering"), null));
         }
         return lootInfo;
+    }
+
+    public static List<LabeledLootInfo> getInfusedThemeRewards() {
+        List<LabeledLootInfo> toReturn = new ArrayList<>();
+
+        ThemeModifiersConfig config = ModConfigs.THEME_MODIFIERS;
+        if (config == null) {
+            return toReturn;
+        }
+
+        Map<String, ThemeModifiersConfig.ModifierPoolInfusionEntry> entriesToProcess = new LinkedHashMap<>();
+
+        config.THEME_SPECIFIC_ENTRIES.forEach((themeId, entry) -> {
+            if (themeId != null && entry != null) {
+                entriesToProcess.put(ResourceLocUtils.formatReadableName(themeId), entry);
+            }
+        });
+
+        config.THEME_GROUP_ENTRIES.forEach((groupName, entry) -> {
+            if (groupName != null && entry != null) {
+                entriesToProcess.put(groupName + " Theme Group", entry);
+            }
+        });
+
+        for (Map.Entry<String, ThemeModifiersConfig.ModifierPoolInfusionEntry> themeEntry : entriesToProcess.entrySet()) {
+            String themeDisplayName = themeEntry.getKey();
+            ThemeModifiersConfig.ModifierPoolInfusionEntry infusionEntry = themeEntry.getValue();
+
+            ResourceLocation modifierPoolId = infusionEntry.getModifierPool();
+            if (modifierPoolId == null) {
+                continue;
+            }
+
+            LevelEntryList<VaultModifierPoolsConfig.Level> poolEntries =
+                    iskallia.vault.init.ModConfigs.VAULT_MODIFIER_POOLS.pools.get(modifierPoolId);
+
+            if (poolEntries == null || poolEntries.isEmpty()) {
+                continue;
+            }
+
+            String chanceSummary = formatInfusionChanceSummary(infusionEntry);
+
+            for (VaultModifierPoolsConfig.Level poolLevelEntry : poolEntries) {
+                List<ItemStack> formattedModifiers = new ArrayList<>();
+                AtomicInteger totalWeight = new AtomicInteger(0);
+
+                poolLevelEntry.entries.forEach(entry -> {
+                    entry.pool.forEach((modifier, weight) -> {
+                        if (weight > 0) {
+                            totalWeight.addAndGet(weight.intValue());
+                        }
+                    });
+                });
+
+                if (totalWeight.get() <= 0) {
+                    continue;
+                }
+
+                poolLevelEntry.entries.forEach(entry -> {
+                    entry.pool.forEach((modifier, weight) -> {
+                        if (weight > 0) {
+                            ItemStack modifierStack;
+                            if (modifier.equals(VaultMod.id("dummy")) || modifier.equals(VaultMod.id("empty"))) {
+                                modifierStack = ItemStack.EMPTY;
+                            } else {
+                                modifierStack = VHAPIJEIPlugin.createModifierItemStack(modifier);
+                            }
+
+                            formattedModifiers.add(formatItemStack(
+                                    modifierStack,
+                                    entry.min,
+                                    entry.max,
+                                    weight,
+                                    totalWeight.get(),
+                                    null
+                            ));
+                        }
+                    });
+                });
+
+                if (!formattedModifiers.isEmpty()) {
+                    Component title = new TextComponent(themeDisplayName + " Infusion (Lv " + poolLevelEntry.level + "+)");
+                    Component subtitle = new TextComponent(chanceSummary).withStyle(ChatFormatting.DARK_GRAY);
+
+                    toReturn.addAll(LabeledLootInfo.pages(formattedModifiers, title, subtitle));
+                }
+            }
+        }
+
+        return toReturn;
+    }
+
+    private static String formatInfusionChanceSummary(ThemeModifiersConfig.ModifierPoolInfusionEntry entry) {
+        float chanceLv50 = entry.getInfuseChance(50, VaultDifficulty.HARD) * 100.0F;
+        float chanceLv90 = entry.getInfuseChance(90, VaultDifficulty.HARD) * 100.0F;
+
+        if (chanceLv50 <= 0.0F && chanceLv90 <= 0.0F) {
+            return "Infuse Chance: Disabled";
+        }
+
+        if (chanceLv50 == chanceLv90) {
+            return String.format(Locale.ROOT, "Infuse Chance: %.1f%% (Hard: %.1f%%)",
+                    chanceLv50, chanceLv90);
+        }
+
+        return String.format(Locale.ROOT, "Infuse Chance: %.1f%% (Lv 50) - %.1f%% (Lv 90+)",
+                chanceLv50, chanceLv90);
     }
 
     private static void addItemStack(List<ItemStack> drops, Item item, int count) {

@@ -1,6 +1,32 @@
 {
   "parent": "minecraft:item/generated",
   "textures": {
-    "layer0": "woldsvaults:item/god_blessing_idona"
-  }
+    "layer0": "the_vault:item/god_blessing_idona"
+  },
+  "overrides": [
+    {
+      "predicate": {
+        "woldsvaults:god_offering": 0.01
+      },
+      "model": "the_vault:item/god_blessing_idona"
+    },
+    {
+      "predicate": {
+        "woldsvaults:god_offering": 0.02
+      },
+      "model": "the_vault:item/god_blessing_tenos"
+    },
+    {
+      "predicate": {
+        "woldsvaults:god_offering": 0.03
+      },
+      "model": "the_vault:item/god_blessing_velara"
+    },
+    {
+      "predicate": {
+        "woldsvaults:god_offering": 0.04
+      },
+      "model": "the_vault:item/god_blessing_wendarr"
+    }
+  ]
 }

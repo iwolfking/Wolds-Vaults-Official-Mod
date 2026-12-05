@@ -9,10 +9,6 @@
       "value": "Used in the Black Market to reroll the offers."
     },
     {
-      "item": "woldsvaults:augment_piece",
-      "value": "Used in the Augment Assembly Pedestal to craft Augments, can be obtained by recycling Augments."
-    },
-    {
       "item": "woldsvaults:mercy_orb",
       "value": "Combine in anvil with a weapon to enchant it with Curse of Mercy, preventing it from killing mobs."
     },
@@ -195,6 +191,10 @@
     {
       "item": "woldsvaults:greed_neuralizer",
       "value": "Use to reset your Greed Tree unlocks!"
+    },
+    {
+      "item": "woldsvaults:the_meat_monolith",
+      "value": "Consume to gain 180000-360000 XP!"
     },
     {
       "item": "woldsvaults:owned_crafting_table",

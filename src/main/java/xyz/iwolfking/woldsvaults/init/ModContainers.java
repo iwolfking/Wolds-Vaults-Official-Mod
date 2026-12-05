@@ -1,12 +1,12 @@
 package xyz.iwolfking.woldsvaults.init;
 
-import iskallia.vault.container.inventory.VaultKeyringContainer;
 import net.minecraft.core.BlockPos;
 import net.minecraft.world.inventory.MenuType;
 import net.minecraft.world.level.Level;
 import net.minecraftforge.common.extensions.IForgeMenuType;
 import net.minecraftforge.event.RegistryEvent;
 import xyz.iwolfking.woldsvaults.blocks.containers.*;
+import xyz.iwolfking.woldsvaults.blocks.containers.weaving.WeavingStationContainer;
 import xyz.iwolfking.woldsvaults.items.filter_necklace.menus.FilterNecklaceMenu;
 import xyz.iwolfking.woldsvaults.items.scavenger_pouch.menu.ScavengerPouchContainer;
 import xyz.iwolfking.woldsvaults.items.trinket_pouch.menu.PouchMenu;

@@ -128,6 +128,7 @@ public class ModLanguageProvider extends LanguageProvider {
         add(ModBlocks.MOLTEN_TRINKET_BLOCK, "Molten Trinket");
         add(ModItems.DUST_OF_POWER, "Dust of Power");
         add(ModItems.CONCEALED_CHAOS, "Concealed Chaos");
+        add(ModItems.THE_MEAT_MONOLITH, "The Meat Monolith");
         add(ModEntities.LOGINAR, "Alien");
         add(ModEntities.ASTRAL_STALKER, "Astral Stalker");
         add(ModEntities.NEBULA_SENTINEL, "Nebula Sentinel");
@@ -500,7 +501,6 @@ public class ModLanguageProvider extends LanguageProvider {
         add(ArsSpawnEggItems.DRYGMY_SPAWN_EGG, "Drygmy Spawn Egg");
         add("itemGroup.woldsvaults", "Wold's Vaults");
         add("item.woldsvaults.zephyr_charm", "Zephyr Charm");
-        add("item.woldsvaults.augment_piece", "Augment Piece");
         add("item.the_vault.scavenger_benitoite_gemstone", "Benitoite Gemstone");
         add("item.the_vault.scavenger_wutodic_gemstone", "Wutodic Gemstone");
         add("item.the_vault.scavenger_echoing_gemstone", "Echoing Gemstone");
@@ -615,6 +615,7 @@ public class ModLanguageProvider extends LanguageProvider {
         add("item.the_vault.trident", "Vault Trident");
         add("item.the_vault.battlestaff", "Vault Battlestaff");
         add(ModItems.SCEPTER, "Vault Scepter");
+        add(ModItems.VAULT_ROD, "Vault Rod");
         add(ModItems.DAGGER_MAIN, "Vault Dagger");
         add(ModItems.DAGGER_SUB, "Vault Dagger (Sub)");
         add("item.the_vault.map", "Vault Map");

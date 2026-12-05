@@ -14,22 +14,34 @@ import org.spongepowered.asm.mixin.injection.At;
 
 @Mixin(value = EtchingHelper.class, remap = false)
 public class MixinEtchingHelper {
-    @WrapOperation(method = "getEtchings", at = @At(value = "INVOKE", target = "Liskallia/vault/gear/data/VaultGearData;hasData(Lnet/minecraft/world/item/ItemStack;)Z"))
-    private static boolean checkEquipmentSlotValidity(ItemStack itemStack, Operation<Boolean> original, @Local(name = "slot") EquipmentSlot slot, @Local(argsOnly = true) LivingEntity entity) {
-        if(original.call(itemStack)) {
-            if(itemStack.getItem() instanceof VaultGearItem gear) {
-                if(!gear.isIntendedForSlot(itemStack, slot)) {
-                    if(slot.equals(EquipmentSlot.OFFHAND) && entity instanceof EntityPlayer_BetterCombat entityPlayerBetterCombat) {
-                        if(entityPlayerBetterCombat.getCurrentAttack() != null && entityPlayerBetterCombat.getCurrentAttack().isOffHand()) {
-                            return gear.isIntendedForSlot(itemStack, EquipmentSlot.MAINHAND);
-                        }
-                    }
+    @WrapOperation(
+            method = "readWornEtchingRolls(Lnet/minecraft/world/entity/LivingEntity;)Ljava/util/List;",
+            at = @At(
+                    value = "INVOKE",
+                    target = "Liskallia/vault/gear/data/VaultGearData;hasData(Lnet/minecraft/world/item/ItemStack;)Z"
+            )
+    )
+    private static boolean checkEquipmentSlotValidity(
+            ItemStack itemStack,
+            Operation<Boolean> original,
+            @Local(name = "slot") EquipmentSlot slot,
+            @Local(argsOnly = true) LivingEntity entity
+    ) {
+        if (!original.call(itemStack)) {
+            return false;
+        }
 
-                    return false;
+        if (itemStack.getItem() instanceof VaultGearItem gear) {
+            if (!gear.isIntendedForSlot(itemStack, slot)) {
+                if (slot == EquipmentSlot.OFFHAND && entity instanceof EntityPlayer_BetterCombat betterCombat) {
+                    if (betterCombat.getCurrentAttack() != null && betterCombat.getCurrentAttack().isOffHand()) {
+                        return gear.isIntendedForSlot(itemStack, EquipmentSlot.MAINHAND);
+                    }
                 }
+                return false;
             }
         }
 
-        return false;
+        return true;
     }
 }

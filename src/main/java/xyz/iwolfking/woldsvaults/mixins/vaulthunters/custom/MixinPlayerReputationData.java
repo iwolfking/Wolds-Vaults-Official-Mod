@@ -25,7 +25,7 @@ import java.util.function.BiConsumer;
 @Mixin(value = PlayerReputationData.class, remap = false)
 public class MixinPlayerReputationData {
     @Inject(method = "attemptFavour", at = @At("HEAD"), cancellable = true)
-    private static void returnOldFavourHandling(Player player, VaultGod god, CallbackInfoReturnable<Integer> cir) {
+    private static void returnOldFavourHandling(Player player, VaultGod god, int bonusReputation, CallbackInfoReturnable<Integer> cir) {
         if(GameruleHelper.isEnabled(ModGameRules.ENABLE_OLD_AFFINITY_HANDLING, player.getLevel())) {
             float chance = VaultGodAffinityHelper.getAffinityPercent(player, god);
             if (!(player.getRandom().nextFloat() + 0.5F <= chance)) {
@@ -65,7 +65,7 @@ public class MixinPlayerReputationData {
      * further down lives in a lambda (a separate synthetic method), so it deliberately stays
      * at 50 — unlocks are a threshold, not the cap.
      */
-    @ModifyConstant(method = "addReputation", constant = @Constant(intValue = 50), require = 1)
+    @ModifyConstant(method = "lambda$addReputation$1", constant = @Constant(intValue = 50), require = 1)
     private static int woldsVaults$addGuardCap(int baseCap) {
         return GodMasteryHelper.currentCap();
     }

@@ -16,10 +16,11 @@ public class SuppressorContainer extends AbstractContainerMenu {
     private final ContainerData data;
     public final SuppressorTileEntity tileEntity;
     private final BlockPos blockPos;
+    private static final int DATA_COUNT = SuppressorTileEntity.SuppressorType.values().length * 2 + 1;
 
     public SuppressorContainer(int windowId, Inventory inv, FriendlyByteBuf friendlyByteBuf) {
-        this(windowId, inv, getTileEntityFromBuffer(inv, friendlyByteBuf), 
-             new SimpleContainerData(SuppressorTileEntity.SuppressorType.values().length * 2));
+        this(windowId, inv, getTileEntityFromBuffer(inv, friendlyByteBuf),
+             new SimpleContainerData(DATA_COUNT));
     }
 
     private static SuppressorTileEntity getTileEntityFromBuffer(Inventory inv, FriendlyByteBuf buffer) {
@@ -40,19 +41,12 @@ public class SuppressorContainer extends AbstractContainerMenu {
 
     public SuppressorContainer(int windowId, Inventory inv, SuppressorTileEntity tileEntity, ContainerData data) {
         super(ModContainers.SUPPRESSOR_CONTAINER, windowId);
-        checkContainerDataCount(data, SuppressorTileEntity.SuppressorType.values().length * 2);
         this.tileEntity = tileEntity;
-        this.data = data;
+        ContainerData backingData = tileEntity != null ? tileEntity.getDataAccess() : data;
+        checkContainerDataCount(backingData, SuppressorTileEntity.SuppressorType.values().length * 2);
+        this.data = backingData;
         this.blockPos = tileEntity != null ? tileEntity.getBlockPos() : BlockPos.ZERO;
-        
-        if (tileEntity != null) {
-            ContainerData sourceData = tileEntity.getDataAccess();
-            for (int i = 0; i < data.getCount(); i++) {
-                data.set(i, sourceData.get(i));
-            }
-        }
-        
-        this.addDataSlots(data);
+        this.addDataSlots(this.data);
     }
 
     public BlockPos getBlockPos() {
@@ -76,5 +70,9 @@ public class SuppressorContainer extends AbstractContainerMenu {
 
     public int getRange(SuppressorTileEntity.SuppressorType type) {
         return data.get(type.ordinal() * 2 + 1);
+    }
+
+    public SuppressorTileEntity.RedstoneMode getRedstoneMode() {
+        return SuppressorTileEntity.RedstoneMode.fromOrdinal(data.get(SuppressorTileEntity.SuppressorType.values().length * 2));
     }
 }

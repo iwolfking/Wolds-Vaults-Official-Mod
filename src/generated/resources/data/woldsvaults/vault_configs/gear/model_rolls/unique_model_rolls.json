@@ -180,5 +180,27 @@
     "SPECIAL": [],
     "CHAOTIC": [],
     "MYTHIC": []
+  },
+  "SCEPTER_MODEL_ROLLS": {
+    "SCRAPPY": [],
+    "COMMON": [],
+    "RARE": [],
+    "EPIC": [],
+    "OMEGA": [],
+    "UNIQUE": [],
+    "SPECIAL": [],
+    "CHAOTIC": [],
+    "MYTHIC": []
+  },
+  "ROD_MODEL_ROLLS": {
+    "SCRAPPY": [],
+    "COMMON": [],
+    "RARE": [],
+    "EPIC": [],
+    "OMEGA": [],
+    "UNIQUE": [],
+    "SPECIAL": [],
+    "CHAOTIC": [],
+    "MYTHIC": []
   }
 }

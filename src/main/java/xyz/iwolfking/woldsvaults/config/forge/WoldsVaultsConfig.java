@@ -7,57 +7,47 @@ import java.util.Arrays;
 
 public class WoldsVaultsConfig
 {
-    public static class Client {
-        public final ForgeConfigSpec.ConfigValue<Boolean> showVanillaVaultMap;
-        public final ForgeConfigSpec.ConfigValue<Boolean> hideXaerosMinimapInVaults;
-        public final ForgeConfigSpec.ConfigValue<Boolean> hideJadeInVaults;
-        public final ForgeConfigSpec.ConfigValue<Boolean> playVaultMusic;
-        public final ForgeConfigSpec.ConfigValue<Boolean> weaponsShouldntBeBetter;
+//    public static class Client {
+//        public final ForgeConfigSpec.ConfigValue<Boolean> showVanillaVaultMap;
+//        public final ForgeConfigSpec.ConfigValue<Boolean> hideXaerosMinimapInVaults;
+//        public final ForgeConfigSpec.ConfigValue<Boolean> hideJadeInVaults;
+//        public final ForgeConfigSpec.ConfigValue<Boolean> playVaultMusic;
+//        public final ForgeConfigSpec.ConfigValue<Boolean> weaponsShouldntBeBetter;
+//
+//        public final ForgeConfigSpec.ConfigValue<OutputFormat> tooltipOutputFormat;
+//        public final ForgeConfigSpec.BooleanValue hideVaultLootInfoTooltip;
+//        public final ForgeConfigSpec.BooleanValue serverTransferReloadSkip;
+//        public final ForgeConfigSpec.BooleanValue showWorkstationTabs;
+//
+//        public Client(ForgeConfigSpec.Builder builder)
+//        {
+//            this.showVanillaVaultMap = builder.comment("Whether to show the built-in Vault Map in the HUD").define("showVanillaVaultMap", false);
+//            this.hideXaerosMinimapInVaults = builder.comment("Whether to hide Xaero's Minimap while in Vaults.").define("hideXaerosMinimapInVaults", false);
+//            this.hideJadeInVaults = builder.comment("Whether to hide Jade while in Vaults.").define("hideJadeInVaults", false);
+//            this.playVaultMusic = builder.comment("Whether to play special tracks while inside the Vault").define("playVaultMusic", false);
+//            this.weaponsShouldntBeBetter = builder.comment("Whether to enable Better Combat or not (default: false)").define("weaponsShouldntBeBetter", false);
+//            this.serverTransferReloadSkip = builder.comment("Skip reloading of certain parts of the game when transferring to different server").define("serverTransferReloadSkip", true);
+//            this.showWorkstationTabs = builder.comment("Show tabs that let you easily swap between Vault Workstations").define("showWorkstationTabs", true);
+//            builder.push("Mining Speedometer");
+//            this.tooltipOutputFormat = builder.comment("The Output Format for the speedometer jade tooltip")
+//                    .defineEnum("Jade Output Format", OutputFormat.NEXT_MINING_SPEED_BREAKPOINT);
+//            this.hideVaultLootInfoTooltip = builder.comment("Hide vault loot info tooltip").define("hideVaultLootInfoTooltip", true);
+//            builder.pop();
+//        }
+//    }
 
-        public final ForgeConfigSpec.ConfigValue<OutputFormat> tooltipOutputFormat;
-        public final ForgeConfigSpec.BooleanValue hideVaultLootInfoTooltip;
-        public final ForgeConfigSpec.BooleanValue serverTransferReloadSkip;
-        public final ForgeConfigSpec.BooleanValue coloredStatisticsScreen;
-        public final ForgeConfigSpec.BooleanValue showWorkstationTabs;
-
-        public Client(ForgeConfigSpec.Builder builder)
-        {
-            this.showVanillaVaultMap = builder.comment("Whether to show the built-in Vault Map in the HUD").define("showVanillaVaultMap", false);
-            this.hideXaerosMinimapInVaults = builder.comment("Whether to hide Xaero's Minimap while in Vaults.").define("hideXaerosMinimapInVaults", false);
-            this.hideJadeInVaults = builder.comment("Whether to hide Jade while in Vaults.").define("hideJadeInVaults", false);
-            this.playVaultMusic = builder.comment("Whether to play special tracks while inside the Vault").define("playVaultMusic", false);
-            this.weaponsShouldntBeBetter = builder.comment("Whether to enable Better Combat or not (default: false)").define("weaponsShouldntBeBetter", false);
-            this.serverTransferReloadSkip = builder.comment("Skip reloading of certain parts of the game when transferring to different server").define("serverTransferReloadSkip", true);
-            this.coloredStatisticsScreen = builder.comment("Display gear attributes in color on the Statistics screen").define("coloredStatisticsScreen", false);
-            this.showWorkstationTabs = builder.comment("Show tabs that let you easily swap between Vault Workstations").define("showWorkstationTabs", true);
-            builder.push("Mining Speedometer");
-            this.tooltipOutputFormat = builder.comment("The Output Format for the speedometer jade tooltip")
-                    .defineEnum("Jade Output Format", OutputFormat.NEXT_MINING_SPEED_BREAKPOINT);
-            this.hideVaultLootInfoTooltip = builder.comment("Hide vault loot info tooltip").define("hideVaultLootInfoTooltip", true);
-            builder.pop();
-        }
-    }
     public static class Common
     {
-        //Objectives
-        //public final ForgeConfigSpec.ConfigValue<Boolean> disableVanillaUnsupportedElixirEvents;
-
         public final ForgeConfigSpec.ConfigValue<Boolean> enableMoteRecipes;
         public final ForgeConfigSpec.ConfigValue<Boolean> enableDebugMode;
-        public final ForgeConfigSpec.ConfigValue<Integer> crystalReinforcementMaxCapacityAdded;
         public final ForgeConfigSpec.ConfigValue<Boolean> disableWanderingWispSpawning;
-        //public final ForgeConfigSpec.ConfigValue<Boolean> weaponsShouldntBeBetter;
-        public final ForgeConfigSpec.ConfigValue<Integer> soulFlameLevelAllowance;
 
         public Common(ForgeConfigSpec.Builder builder)
         {
             builder.push("Gameplay Settings");
             this.enableMoteRecipes= builder.comment("Controls whether Mote of Purity, Sanctity, and Clarity should work in the Crystal Workbench. (default: false)")
                     .define("enableMoteRecipes", false);
-            this.crystalReinforcementMaxCapacityAdded = builder.comment("The max capacity that can be added to a tool with Resonating Reinforcements. (default: 20)").define("resonatingReinforcementMaxCapacityAdded", 20);
             this.disableWanderingWispSpawning = builder.comment("Controls whether or not wandering wisps should spawn (default: true)").define("disableWanderingWispSpawning", true);
-            //this.weaponsShouldntBeBetter = builder.comment("Whether Better Combat should be disabled for weapons or not (note: this is a client-side setting, don't change on servers) (default: false)").define("weaponsShouldntBeBetter", false);
-            this.soulFlameLevelAllowance = builder.comment("How much a difference in levels should be allowed for Soul Flames before not raising stacks (default: 3)").define("soulFlameLevelAllowance", 3);
             builder.pop();
             builder.push("Developer Settings");
             this.enableDebugMode= builder.comment("Don't recommend turning on unless asked, enables debug messages for development. (default: false)")
@@ -79,8 +69,12 @@ public class WoldsVaultsConfig
         public final ForgeConfigSpec.ConfigValue<Boolean> enableNormalGatewayPearls;
         public final ForgeConfigSpec.ConfigValue<Integer> scannableScannerCooldown;
         public final ForgeConfigSpec.ConfigValue<Boolean> enableServerKiller;
+        public final ForgeConfigSpec.ConfigValue<Boolean> disableSeasonalThemes;
 
         public Server(ForgeConfigSpec.Builder builder) {
+            builder.push("Vault Settings");
+            this.disableSeasonalThemes = builder.comment("Disables all seasonal Vault Hunter themes").define("disableSeasonalThemes", true);
+            builder.pop();
             builder.push("Doll Mixer Settings");
             this.dollDismantlerEnergyStorage = builder.comment("Controls how much energy the Doll Dismantler can store inside the block. (default: 1000)").defineInRange("dollDismantlerEnergyStorage", 1000, 0, Integer.MAX_VALUE);
             this.dollDismantlerEnergyConsumption = builder.comment("Controls how much energy the Doll Dismantler uses while blending. (default: 16)").defineInRange("dollDismantlerEnergyConsumption", 16, 0, Integer.MAX_VALUE);
@@ -103,10 +97,10 @@ public class WoldsVaultsConfig
     }
 
     public static final Common COMMON;
-    public static final Client CLIENT;
+    //public static final Client CLIENT;
     public static final Server SERVER;
     public static final ForgeConfigSpec COMMON_SPEC;
-    public static final ForgeConfigSpec CLIENT_SPEC;
+    //public static final ForgeConfigSpec CLIENT_SPEC;
     public static final ForgeConfigSpec SERVER_SPEC;
 
     static //constructor
@@ -115,9 +109,9 @@ public class WoldsVaultsConfig
         COMMON = commonSpecPair.getLeft();
         COMMON_SPEC = commonSpecPair.getRight();
 
-        Pair<Client, ForgeConfigSpec> clientSpecPair = new ForgeConfigSpec.Builder().configure(Client::new);
-        CLIENT = clientSpecPair.getLeft();
-        CLIENT_SPEC = clientSpecPair.getRight();
+//        Pair<Client, ForgeConfigSpec> clientSpecPair = new ForgeConfigSpec.Builder().configure(Client::new);
+//        CLIENT = clientSpecPair.getLeft();
+//        CLIENT_SPEC = clientSpecPair.getRight();
 
         Pair<Server, ForgeConfigSpec> serverSpecPair = new ForgeConfigSpec.Builder().configure(Server::new);
         SERVER = serverSpecPair.getLeft();

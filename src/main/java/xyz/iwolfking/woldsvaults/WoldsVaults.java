@@ -32,6 +32,7 @@ import xyz.iwolfking.vhapi.api.registry.gear.CustomVaultGearRegistryEntry;
 import xyz.iwolfking.vhapi.api.registry.objective.CustomObjectiveRegistryEntry;
 import xyz.iwolfking.vhapi.api.util.ConditionalModUtils;
 import xyz.iwolfking.woldsvaults.api.core.competition.PlayerRewardStorage;
+import xyz.iwolfking.woldsvaults.client.init.ModOptions;
 import xyz.iwolfking.woldsvaults.integration.ftbquests.rewards.UnlockResearchReward;
 import xyz.iwolfking.woldsvaults.integration.ftbquests.rewards.VaultPointsReward;
 import xyz.iwolfking.woldsvaults.api.util.DelayedExecutionHelper;
@@ -69,7 +70,7 @@ public class WoldsVaults {
     public static boolean BETTER_COMBAT_PRESENT = true;
     public WoldsVaults() {
         ModLoadingContext.get().registerConfig(ModConfig.Type.COMMON, WoldsVaultsConfig.COMMON_SPEC, "woldsvaults-common.toml");
-        ModLoadingContext.get().registerConfig(ModConfig.Type.CLIENT, WoldsVaultsConfig.CLIENT_SPEC, "woldsvaults-client.toml");
+        //ModLoadingContext.get().registerConfig(ModConfig.Type.CLIENT, WoldsVaultsConfig.CLIENT_SPEC, "woldsvaults-client.toml");
         ModLoadingContext.get().registerConfig(ModConfig.Type.SERVER, WoldsVaultsConfig.SERVER_SPEC, "woldsvaults-server.toml");
         // Register the setup method for modloading
         FMLJavaModLoadingContext.get().getModEventBus().addListener(this::setup);
@@ -111,6 +112,16 @@ public class WoldsVaults {
         ModInscriptionModels.registerModels();
         ModCrystalObjectives.init();
         ModFTBQuestsTaskTypes.init();
+        ModForgeRecipeTypes.init();
+        ModModifierAffixTagGroups.init();
+        ModVaultGearRarities.init();
+        ModVaultToolMaterials.init();
+        ModVaultGearClassifications.init();
+        ModPlayerStats.init();
+        ModDiscoveredEntriesTypes.init();
+        ModAffixCategories.init();
+        ModConditions.init();
+
         if(LoadingModList.get().getModFileById("computercraft") != null) {
             CCTweakedSetup.init();
         }
@@ -124,7 +135,6 @@ public class WoldsVaults {
     }
 
     private void clientSetup(final FMLClientSetupEvent event) {
-        //MinecraftForge.EVENT_BUS.addListener(this::textureStitch);
         ModOptions.init();
     }
 
@@ -135,7 +145,6 @@ public class WoldsVaults {
         }
         ModNetwork.init();
         LivingEntityEvents.init();
-        event.enqueueWork(RampageListenerFix::init);
         new AdditionalModels();
         ModVaultFilterAttributes.initAttributes();
         ModGameRules.initialize();
@@ -144,6 +153,7 @@ public class WoldsVaults {
         DelayedExecutionHelper.init();
         ModVaultEvents.init();
         ModPetModels.register();
+        ModVaultCrateTypes.init();
         if (LoadingModList.get().getModFileById("ftbquests") != null) {
             event.enqueueWork(VaultPointsReward::register);
             event.enqueueWork(UnlockResearchReward::register);
@@ -170,7 +180,6 @@ public class WoldsVaults {
                 CachedInfuserRecipeData.cacheIngredients((Level) event.getWorld());
             }
         }
-
     }
 
     public void onPlayerLoggedIn(PlayerEvent.PlayerLoggedInEvent event) {

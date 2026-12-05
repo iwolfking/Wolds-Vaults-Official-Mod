@@ -15,7 +15,7 @@ import org.spongepowered.asm.mixin.injection.Inject;
 import org.spongepowered.asm.mixin.injection.callback.CallbackInfo;
 import xyz.iwolfking.woldsvaults.client.invhud.LightmanWalletHudModule;
 import xyz.iwolfking.woldsvaults.client.invhud.MultiItemHudModule;
-import xyz.iwolfking.woldsvaults.init.ModOptions;
+import xyz.iwolfking.woldsvaults.client.init.ModOptions;
 
 import java.util.ArrayList;
 import java.util.List;

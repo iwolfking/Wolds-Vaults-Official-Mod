@@ -30,7 +30,6 @@ public class ModTooltipsProvider extends AbstractTooltipProvider {
             builder
                     .addTooltipEntry(ModBlocks.MOD_BOX_WORKSTATION.getRegistryName(), "Used to create Targeted Mod Boxes that will only give items from a particular mod.")
                     .addTooltipEntry(ModItems.SOUL_ICHOR.getRegistryName(), "Used in the Black Market to reroll the offers.")
-                    .addTooltipEntry(ModItems.AUGMENT_PIECE.getRegistryName(), "Used in the Augment Assembly Pedestal to craft Augments, can be obtained by recycling Augments.")
                     .addTooltipEntry(ModItems.MERCY_ORB.getRegistryName(), "Combine in anvil with a weapon to enchant it with Curse of Mercy, preventing it from killing mobs.")
                     .addTooltipEntry(ModItems.TOME_OF_TENOS.getRegistryName(), "Place on Vault Altar to create a Tenos Zealot Vault.")
                     .addTooltipEntry(ModItems.WENDARR_GEM.getRegistryName(), "Place on Vault Altar to create a Wendarr Zealot Vault.")
@@ -77,6 +76,7 @@ public class ModTooltipsProvider extends AbstractTooltipProvider {
                     .addTooltipEntry(ModItems.WOLD_STAR.getRegistryName(), "Used in crafting Creative items.")
                     .addTooltipEntry(ModItems.SMASHED_VAULT_GEM.getRegistryName(), "Obtained when a vault ore would normally drop nothing.")
                     .addTooltipEntry(ModItems.GREED_TREE_RESET_ITEM.getRegistryName(), "Use to reset your Greed Tree unlocks!")
+                    .addTooltipEntry(ModItems.THE_MEAT_MONOLITH.getRegistryName(), "Consume to gain 180000-360000 XP!")
                     .addTooltipEntry(ModBlocks.OWNED_CRAFTING_TABLE_BLOCK.getRegistryName(), "Use with <aqua>Integrated Dynamics's<yellow> Crafting Interface<white> when you want to utilize research locked recipes!")
                     .addTooltipEntry(ModBlocks.TRINKET_FUSION_BLOCK.getRegistryName(), "Combines <light_purple>Trinkets into <gold>Fusion Trinkets<gray> using the power of <light_purple>Prismatic Glue")
                     .addTooltipEntry(ModItems.CONCEALED_CHAOS.getRegistryName(), "Use in the <aqua>Crystal Workbench<gray> to add random modifiers to your <yellow>Vault Crystal<gray>, has a chance to backfire! Consumes 50 capacity.");

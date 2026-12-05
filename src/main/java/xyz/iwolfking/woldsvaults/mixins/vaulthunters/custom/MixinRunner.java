@@ -12,6 +12,7 @@ import iskallia.vault.core.vault.Vault;
 import iskallia.vault.core.vault.VaultLevel;
 import iskallia.vault.core.vault.VaultRegistry;
 import iskallia.vault.core.vault.VaultUtils;
+import iskallia.vault.core.vault.greed.GreedVaults;
 import iskallia.vault.core.vault.modifier.spi.VaultModifier;
 import iskallia.vault.core.vault.objective.AwardCrateObjective;
 import iskallia.vault.core.vault.player.Listener;
@@ -93,6 +94,10 @@ public abstract class MixinRunner extends Listener {
                 return;
             }
             int greedTier = PlayerGreedTreeData.get(event.getPlayer().getLevel()).getGreedTier(event.getPlayer().getUUID());
+            if(GreedVaults.greedTierOf(vault) < 1) {
+                return;
+            }
+
             if(vault.get(Vault.LEVEL).get(VaultLevel.VALUE) >= 100 && greedTier > 0 && !VaultUtils.isRoyaleVault(vault) && !VaultUtils.isBrazierVault(vault) && !VaultUtils.isCakeVault(vault) && !VaultUtils.isSpecialVault(vault)) {
                 ResourceLocation lootTableKey = WoldsVaults.id("greed_crate_bonus_scavenger");
 

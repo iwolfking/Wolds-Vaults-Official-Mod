@@ -1,0 +1,64 @@
+{
+  "ops": [
+    {
+      "op": "remove",
+      "path": [
+        "values",
+        "xmark",
+        "levels",
+        {
+          "level": 0
+        },
+        "pool",
+        {
+          "value": "crystal_double_blade"
+        }
+      ]
+    },
+    {
+      "op": "remove",
+      "path": [
+        "values",
+        "xmark",
+        "levels",
+        {
+          "level": 50
+        },
+        "pool",
+        {
+          "value": "crystal_double_blade"
+        }
+      ]
+    },
+    {
+      "op": "remove",
+      "path": [
+        "values",
+        "positive",
+        "levels",
+        {
+          "level": 0
+        },
+        "pool",
+        {
+          "value": "double_everything"
+        }
+      ]
+    },
+    {
+      "op": "remove",
+      "path": [
+        "values",
+        "positive",
+        "levels",
+        {
+          "level": 50
+        },
+        "pool",
+        {
+          "value": "double_everything"
+        }
+      ]
+    }
+  ]
+}

@@ -5,22 +5,21 @@
       "the_vault:gear/rod/vanilla"
     ],
     "COMMON": [
-      "the_vault:gear/rod/vanilla"
+      "the_vault:gear/rod/vanilla_common"
     ],
     "RARE": [
-      "the_vault:gear/rod/vanilla"
+      "the_vault:gear/rod/vanilla_rare"
     ],
     "EPIC": [
-      "the_vault:gear/rod/vanilla"
+      "the_vault:gear/rod/vanilla_epic"
     ],
     "OMEGA": [
-      "the_vault:gear/rod/vanilla"
+      "the_vault:gear/rod/vanilla_omega"
     ],
     "MYTHIC": [
-      "the_vault:gear/rod/vanilla"
+      "the_vault:gear/rod/vanilla_mythic"
     ],
     "UNIQUE": [
-      "the_vault:gear/rod/vanilla"
     ]
   }
 }

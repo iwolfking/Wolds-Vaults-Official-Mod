@@ -1,13 +1,12 @@
 package xyz.iwolfking.woldsvaults.init;
 
+import com.radimous.vhatcaniroll.logic.Wolds;
 import iskallia.vault.VaultMod;
-import iskallia.vault.item.BasicItem;
-import iskallia.vault.item.BasicMobEggItem;
-import iskallia.vault.item.BasicScavengerItem;
-import iskallia.vault.item.ItemVaultCrystalSeal;
-import iskallia.vault.item.LootableItem;
-import iskallia.vault.item.VaultBasicFoodItem;
-
+import iskallia.vault.event.ActiveFlags;
+import iskallia.vault.item.*;
+import iskallia.vault.util.MathUtilities;
+import iskallia.vault.world.data.PlayerVaultStatsData;
+import net.minecraft.server.level.ServerPlayer;
 import net.minecraft.world.food.FoodProperties;
 import net.minecraft.world.item.*;
 import net.minecraftforge.event.RegistryEvent;
@@ -33,6 +32,7 @@ import xyz.iwolfking.woldsvaults.items.gear.*;
 import xyz.iwolfking.woldsvaults.items.rings.*;
 
 import java.util.*;
+import java.util.stream.IntStream;
 
 import static iskallia.vault.init.ModItems.GEAR_GROUP;
 import static iskallia.vault.init.ModItems.VAULT_MOD_GROUP;
@@ -65,7 +65,6 @@ public class ModItems {
     public static VaultDaggerMainItem DAGGER_MAIN;
     public static VaultDaggerSubItem DAGGER_SUB;
     public static VaultRodItem VAULT_ROD;
-    //public static VaultBowItem BOW;
 
     public static CombinedTrinketItem COMBINED_TRINKET;
 
@@ -133,7 +132,6 @@ public class ModItems {
     public static final BasicItem BLAZING_FOCUS;
     public static final BasicItem SUSPENSION_FOCUS;
     public static final BasicItem INSCRIBING_FOCUS;
-    //public static final BasicItem WEAPON_TYPE_SETTER;
 
     public static BasicItem FRENZY_CAPSTONE;
     public static BasicItem PROSPEROUS_CAPSTONE;
@@ -183,7 +181,7 @@ public class ModItems {
     public static BasicItem GEM_REAGENT_XENIUM;
     public static BasicItem GEM_REAGENT_SPARKLETINE;
     public static BasicItem GEM_REAGENT_TUBIUM;
-    public static BasicItem AUGMENT_PIECE;
+    //public static BasicItem AUGMENT_PIECE;
     public static BasicItem BLUE_VAULT_ESSENCE;
     public static BasicItem YELLOW_VAULT_ESSENCE;
     public static BasicItem GREEN_VAULT_ESSENCE;
@@ -247,6 +245,8 @@ public class ModItems {
 
     public static ConfigurableFloatingTextBlockItem CONFIGURABLE_FLOATING_TEXT;
     public static TimeTrialTrophyItem TIME_TRIAL_TROPHY;
+
+    public static VaultXPFoodItem THE_MEAT_MONOLITH;
 
     //Buckets
     public static BucketItem PRISMATIC_GLUE_BUCKET = (BucketItem) new BucketItem(ModFluids.PRISMATIC_GLUE, new Item.Properties().craftRemainder(Items.BUCKET).stacksTo(1).tab(ModCreativeTabs.WOLDS_VAULTS)).setRegistryName(WoldsVaults.id("prismatic_glue_bucket"));
@@ -346,7 +346,6 @@ public class ModItems {
         registry.register(GEM_REAGENT_XENIUM);
         registry.register(GEM_REAGENT_SPARKLETINE);
         registry.register(GEM_REAGENT_UPALINE);
-        registry.register(AUGMENT_PIECE);
         registry.register(IDONA_DAGGER);
         registry.register(WENDARR_GEM);
         registry.register(VELARA_APPLE);
@@ -419,6 +418,7 @@ public class ModItems {
         registry.register(CONCENTRATED_VOID);
         registry.register(INFUSED_AUGMENT);
         registry.register(INFUSION_PREVENTION);
+        registry.register(THE_MEAT_MONOLITH);
         COLORED_UNOBTANIUMS.forEach((s, bi) -> {
             registry.register(bi);
         });
@@ -545,7 +545,7 @@ public class ModItems {
         ARCANE_ESSENCE = new BasicItem(WoldsVaults.id("arcane_essence"), new Item.Properties().tab(ModCreativeTabs.WOLDS_VAULTS));
         ARCANE_SHARD = new BasicItem(WoldsVaults.id("arcane_shard"), new Item.Properties().tab(ModCreativeTabs.WOLDS_VAULTS));
         HEART_OF_CHAOS = new BasicItem(WoldsVaults.id("heart_of_chaos"), new Item.Properties().tab(ModCreativeTabs.WOLDS_VAULTS));
-        AUGMENT_PIECE = new BasicItem(WoldsVaults.id("augment_piece"), new Item.Properties().tab(ModCreativeTabs.WOLDS_VAULTS));
+        //AUGMENT_PIECE = new BasicItem(WoldsVaults.id("augment_piece"), new Item.Properties().tab(ModCreativeTabs.WOLDS_VAULTS));
         VAULT_DIAMOND_NUGGET = new BasicItem(WoldsVaults.id("vault_diamond_nugget"), new Item.Properties().tab(ModCreativeTabs.WOLDS_VAULTS));
         CHROMA_CORE = new BasicItem(WoldsVaults.id("chroma_core"), new Item.Properties().tab(ModCreativeTabs.WOLDS_VAULTS));
         YELLOW_VAULT_ESSENCE = new BasicItem(WoldsVaults.id("yellow_vault_essence"), new Item.Properties().tab(ModCreativeTabs.WOLDS_VAULTS));
@@ -627,5 +627,15 @@ public class ModItems {
         GREED_TREE_RESET_ITEM = new GreedTreeResetItem(WoldsVaults.id("greed_neuralizer"));
         CONCEALED_CHAOS = new ConcealedChaosItem(WoldsVaults.id("concealed_chaos"), new Item.Properties().tab(ModCreativeTabs.WOLDS_VAULTS));
         INFUSION_PREVENTION = new InfusionPreventionItem(WoldsVaults.id("crystal_duller"));
+        THE_MEAT_MONOLITH = new VaultXPFoodItem(WoldsVaults.id("the_meat_monolith"), new Item.Properties().tab(ModCreativeTabs.WOLDS_VAULTS)) {
+            @Override
+            public void grantExp(ServerPlayer serverPlayer, int count) {
+                PlayerVaultStatsData statsData = PlayerVaultStatsData.get(serverPlayer.getLevel());
+                int min = iskallia.vault.init.ModConfigs.VAULT_ITEMS.SPICY_HEARTY_BURGER.minExp;
+                int max = iskallia.vault.init.ModConfigs.VAULT_ITEMS.SPICY_HEARTY_BURGER.maxExp;
+                int exp = IntStream.range(0, count).map(i -> MathUtilities.getRandomInt(min * 9, max * 9)).sum();
+                ActiveFlags.IS_BURGER_XP.runIfNotSet(() -> statsData.addVaultExp(serverPlayer, exp));
+            }
+        };
     }
 }

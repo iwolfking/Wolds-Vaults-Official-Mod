@@ -17,18 +17,6 @@ public class BrazierPoolsModifier extends VaultModifier<BrazierPoolsModifier.Pro
         super(id, properties, display);
     }
 
-    @Override
-    public void initServer(VirtualWorld world, Vault vault, ModifierContext context) {
-        CommonEvents.MONOLITH_UPDATE.register(context.getUUID(), (event) -> {
-            if(!event.getEntity().isGenerated()) {
-                if(event.getEntity().getLevel() != null && world.getLevel().dimension().equals(event.getEntity().getLevel().dimension())) {
-                    event.getEntity().removeModifiers();
-                    ModConfigs.VAULT_MODIFIER_POOLS.getRandom(this.properties.getId(), vault.get(Vault.LEVEL).getOr(VaultLevel.VALUE, 0), ChunkRandom.ofNanoTime()).forEach(event.getEntity()::addModifier);
-                }
-            }
-        }, 15000);
-    }
-
     public static class Properties {
         @Expose
         private final ResourceLocation id;

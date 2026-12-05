@@ -4,10 +4,11 @@ import net.minecraft.client.gui.screens.MenuScreens;
 import net.minecraftforge.api.distmarker.Dist;
 import net.minecraftforge.api.distmarker.OnlyIn;
 import xyz.iwolfking.woldsvaults.blocks.containers.*;
+import xyz.iwolfking.woldsvaults.blocks.containers.weaving.WeavingStationScreen;
 import xyz.iwolfking.woldsvaults.client.screens.FilterNecklaceContainerScreen;
 import xyz.iwolfking.woldsvaults.client.screens.PouchScreen;
 import xyz.iwolfking.woldsvaults.client.screens.ScavengerPouchScreen;
-import xyz.iwolfking.woldsvaults.client.screens.SuppressorScreen;
+import xyz.iwolfking.woldsvaults.blocks.containers.SuppressorScreen;
 import xyz.iwolfking.woldsvaults.init.ModContainers;
 
 @OnlyIn(Dist.CLIENT)

@@ -11,6 +11,7 @@ import iskallia.vault.item.crystal.CrystalEntry;
 import iskallia.vault.item.crystal.layout.CrystalLayout;
 import iskallia.vault.item.crystal.model.CrystalModel;
 import iskallia.vault.item.crystal.modifiers.CrystalModifiers;
+import iskallia.vault.item.crystal.properties.CrystalProperties;
 import iskallia.vault.item.crystal.theme.CrystalTheme;
 import net.minecraft.nbt.CompoundTag;
 import org.spongepowered.asm.mixin.Mixin;
@@ -21,6 +22,7 @@ import xyz.iwolfking.woldsvaults.api.core.layout.impl.ClassicTunnelCrystalLayout
 import xyz.iwolfking.woldsvaults.api.core.layout.impl.ClassicWaveCrystalLayout;
 import xyz.iwolfking.woldsvaults.api.core.layout.impl.ClassicWaveLayout;
 import xyz.iwolfking.woldsvaults.api.core.theme.InfusedCrystalTheme;
+import xyz.iwolfking.woldsvaults.api.crystal.properties.WoldCrystalProperties;
 import xyz.iwolfking.woldsvaults.models.crystal.UnhingedCrystalModel;
 import xyz.iwolfking.woldsvaults.modifiers.vault.map.modifiers.ChanceCatalystModifierSettable;
 
@@ -40,12 +42,16 @@ public abstract class MixinCrystalData extends CrystalEntry implements ISerializ
     @Shadow
     public static TypeSupplierAdapter<CrystalTheme> THEME;
 
+    @Shadow
+    public static TypeSupplierAdapter<CrystalProperties> PROPERTIES;
+
     static {
         MODEL.register("unhinged", UnhingedCrystalModel.class, UnhingedCrystalModel::new);
         LAYOUT.register("tunnels", ClassicTunnelCrystalLayout.class, ClassicTunnelCrystalLayout::new);
         LAYOUT.register("rings", ClassicRingsCrystalLayout.class, ClassicRingsCrystalLayout::new);
         LAYOUT.register("wave", ClassicWaveCrystalLayout.class, ClassicWaveCrystalLayout::new);
         THEME.register("infused_theme", InfusedCrystalTheme.class, InfusedCrystalTheme::new);
+        PROPERTIES.register("wold_properties", WoldCrystalProperties.class, WoldCrystalProperties::new);
     }
 
     /**

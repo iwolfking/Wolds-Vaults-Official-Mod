@@ -6,7 +6,6 @@ import com.github.alexthe666.alexsmobs.entity.AMEntityRegistry;
 import com.google.gson.JsonArray;
 import com.google.gson.JsonElement;
 import com.google.gson.JsonObject;
-import com.google.gson.annotations.SerializedName;
 import com.mojang.brigadier.exceptions.CommandSyntaxException;
 import iskallia.vault.VaultMod;
 import iskallia.vault.block.PlaceholderBlock;
@@ -20,22 +19,17 @@ import iskallia.vault.core.vault.modifier.spi.VaultModifier;
 import iskallia.vault.core.vault.stat.VaultChestType;
 import iskallia.vault.core.world.data.entity.*;
 import iskallia.vault.core.world.data.tile.*;
-import iskallia.vault.core.world.processor.tile.TileProcessor;
 import iskallia.vault.init.ModBlocks;
 import iskallia.vault.init.ModEffects;
 import iskallia.vault.init.ModEntities;
 import iskallia.vault.util.calc.PlayerStat;
 import iskallia.vault.world.VaultDifficulty;
 import net.minecraft.data.DataGenerator;
-import net.minecraft.data.loot.ChestLoot;
-import net.minecraft.nbt.CompoundTag;
 import net.minecraft.network.chat.TextColor;
 import net.minecraft.resources.ResourceLocation;
 import net.minecraft.world.effect.MobEffects;
 import xyz.iwolfking.vhapi.api.datagen.AbstractVaultModifierProvider;
 import xyz.iwolfking.vhapi.api.datagen.lib.BasicListBuilder;
-import xyz.iwolfking.vhapi.api.datagen.lib.WeightedLevelEntryListBuilder;
-import xyz.iwolfking.vhapi.api.datagen.lib.WeightedListBuilder;
 import xyz.iwolfking.vhapi.api.datagen.lib.modifiers.ModifierBuilder;
 import xyz.iwolfking.woldsvaults.WoldsVaults;
 import xyz.iwolfking.woldsvaults.api.core.WoldLogger;
@@ -724,6 +718,9 @@ public class ModVaultModifiersProvider extends AbstractVaultModifierProvider {
                 resourceLocationIntegerMap.put(WoldsVaults.id("exposed_mini"), 1);
             },"Scorching Heat", "#c28e27", "Healing is heavily reduced, you get hungry faster, and your armor isn't as effective!", null, WoldsVaults.id("gui/modifiers/impossible"));
 
+
+            maxPlayers(modifierBuilder, WoldsVaults.id("solo"), 1, "Solo", "#EBFF8D", "Only one player may enter this vault", null, VaultMod.id("impossible"));
+
             //1/1% versions of all modifiers, to be used for Vault Maps and replace SettableVaultModifiers
             artifactChance(modifierBuilder, WoldsVaults.id("artifact_chance"), 0.01F, "Artifact Chance", "#EBFF8D", "+1% Artifact Chance", "+%d%% Artifact Chance", VaultMod.id("gui/modifiers/more_artifact1"));
             catalystChance(modifierBuilder, WoldsVaults.id("catalyst_chance"), 0.01F, "Catalyst Fragment Chance", "#FC00E3", "+1% Catalyst Fragment Chance", "+%d%% Catalyst Fragment Chance", VaultMod.id("gui/modifiers/more_catalyst"));
@@ -971,6 +968,21 @@ public class ModVaultModifiersProvider extends AbstractVaultModifierProvider {
         }));
     }
 
+    public static void maxPlayers(
+            ModifierBuilder builder,
+            ResourceLocation modifierId,
+            int maxPlayers,
+            String name,
+            String color,
+            String description,
+            String formattedDescription,
+            ResourceLocation icon
+    ) {
+        builder.type(WoldsVaults.id("modifier_type/max_players").toString(), (typeBuilder) -> typeBuilder.modifier(modifierId.toString(), (modifierEntryBuilder) -> {
+            modifierEntryBuilder.property("maxPlayers", maxPlayers);
+            createModifierDisplay(modifierEntryBuilder, name, color, description, formattedDescription, icon);
+        }));
+    }
 
 
 
