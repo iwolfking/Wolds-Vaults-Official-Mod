@@ -18,6 +18,7 @@ import xyz.iwolfking.vhapi.api.registry.CustomInscriptionModelRegistry;
 import xyz.iwolfking.vhapi.api.util.ResourceLocUtils;
 import xyz.iwolfking.woldsvaults.WoldsVaults;
 import xyz.iwolfking.woldsvaults.api.core.WoldLogger;
+import xyz.iwolfking.woldsvaults.client.init.ModItemProperties;
 import xyz.iwolfking.woldsvaults.init.ModCompressibleBlocks;
 import xyz.iwolfking.woldsvaults.init.ModItems;
 import xyz.iwolfking.woldsvaults.integration.arsnouveau.init.ArsSpawnEggItems;
@@ -26,7 +27,9 @@ import xyz.iwolfking.woldsvaults.items.ToolModifierNullifyingItem;
 
 import javax.annotation.Nullable;
 import java.lang.reflect.Field;
+import java.util.LinkedHashMap;
 import java.util.List;
+import java.util.Map;
 
 
 public class ModItemModelProvider extends ItemModelProvider {
@@ -323,6 +326,7 @@ public class ModItemModelProvider extends ItemModelProvider {
         generateLayoutManipulatorItem();
         generateGodOfferingItem();
         generateChiselingFocusItem();
+        generateWeaponTypeSetterItem();
 
         ModCompressibleBlocks.getRegisteredBlocks().forEach((k, v) -> {
             for (int i = 0; i < v.size(); i ++) {
@@ -620,6 +624,60 @@ public class ModItemModelProvider extends ItemModelProvider {
             builder.override()
                     .predicate(WoldsVaults.id("chiseling_modifier"), value)
                     .model(new ModelFile.UncheckedModelFile(modLoc(itemModelPath)))
+                    .end();
+        }
+    }
+
+    private void generateWeaponTypeSetterItem() {
+        String baseName = ModItems.WEAPON_TYPE_SETTER.getRegistryName().getPath();
+        String texturePrefix = baseName + "/" + baseName + "_";
+
+        ItemModelBuilder builder = getBuilder(baseName)
+                .parent(new ModelFile.UncheckedModelFile("item/generated"))
+                .texture("layer0", modLoc("item/" + texturePrefix + "blank"));
+
+        Map<String, String> variants = new LinkedHashMap<>();
+        variants.put("Anchor", "anchor");
+        variants.put("Axe", "axe");
+        variants.put("Battlestaff", "battlestaff");
+        variants.put("Claw", "claw");
+        variants.put("Claymore", "claymore");
+        variants.put("Cutlass", "cutlass");
+        variants.put("Dagger", "dagger");
+        variants.put("Double-Axe", "double_axe");
+        variants.put("Fist", "fist");
+        variants.put("Hammer", "hammer");
+        variants.put("Katana", "katana");
+        variants.put("Pickaxe", "pickaxe");
+        variants.put("Rapier", "rapier");
+        variants.put("Spear", "spear");
+        variants.put("Staff", "staff");
+        variants.put("Sword", "sword");
+        variants.put("Trident", "trident");
+        variants.put("Twin-Blade", "twin_blade");
+        variants.put("Wand", "wand");
+        variants.put("Halberd", "halberd");
+        variants.put("None", "blank");
+
+        int index = 0;
+        for (Map.Entry<String, String> entry : variants.entrySet()) {
+            String modifierName = entry.getKey();
+            String stem = entry.getValue();
+            Float predicateValue = ModItemProperties.WEAPON_TYPE_TO_INDEX.get(modifierName);
+            if (predicateValue == null) {
+                predicateValue = (float) Math.round((++index) * 1.0) / 100.0F;
+            }
+
+            String subModelName = baseName + "/" + baseName + "_" + stem;
+            String subModelPath = "item/" + subModelName;
+            String texturePath = "item/" + texturePrefix + stem;
+
+            withExistingParent(subModelPath, mcLoc("item/generated"))
+                    .texture("layer0", modLoc(texturePath));
+
+            builder.override()
+                    .predicate(WoldsVaults.id("weapon_type"), predicateValue)
+                    .model(new ModelFile.UncheckedModelFile(modLoc(subModelPath)))
                     .end();
         }
     }

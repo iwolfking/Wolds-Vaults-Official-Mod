@@ -14,9 +14,11 @@ import xyz.iwolfking.woldsvaults.init.ModItems;
 import xyz.iwolfking.woldsvaults.items.GodReputationItem;
 import xyz.iwolfking.woldsvaults.items.LayoutModificationItem;
 import xyz.iwolfking.woldsvaults.items.ToolModifierNullifyingItem;
+import xyz.iwolfking.woldsvaults.items.WeaponTypeSettingItem;
 import xyz.iwolfking.woldsvaults.items.alchemy.DecoPotionItem;
 
 import java.util.HashMap;
+import java.util.LinkedHashMap;
 import java.util.List;
 import java.util.Map;
 
@@ -40,6 +42,37 @@ public class ModItemProperties {
             VaultGod.WENDARR,   0.04F
     );
     public static final Map<String, Float> CHISELING_MODIFIER_TO_INDEX = new HashMap<>();
+
+    public static final Map<String, Float> WEAPON_TYPE_TO_INDEX = new LinkedHashMap<>();
+
+    static {
+        List<String> weaponTypes = List.of(
+                "Anchor",
+                "Axe",
+                "Battlestaff",
+                "Claw",
+                "Claymore",
+                "Cutlass",
+                "Dagger",
+                "Double-Axe",
+                "Fist",
+                "Hammer",
+                "Katana",
+                "Pickaxe",
+                "Rapier",
+                "Spear",
+                "Staff",
+                "Sword",
+                "Trident",
+                "Twin-Blade",
+                "Wand",
+                "Halberd",
+                "None"
+        );
+        for (int i = 0; i < weaponTypes.size(); i++) {
+            WEAPON_TYPE_TO_INDEX.put(weaponTypes.get(i), (float) Math.round((i + 1) * 1.0) / 100.0F);
+        }
+    }
 
 
 
@@ -122,6 +155,17 @@ public class ModItemProperties {
                             case BREWING -> 0.4F;
                             case UNKNOWN -> 0.0F;
                         };
+                    }
+            );
+            ItemProperties.register(
+                    ModItems.WEAPON_TYPE_SETTER,
+                    WoldsVaults.id("weapon_type"),
+                    (stack, level, entity, seed) -> {
+                        if (stack.getItem() instanceof WeaponTypeSettingItem setter) {
+                            String modifier = setter.getModifierTagString(stack);
+                            return WEAPON_TYPE_TO_INDEX.getOrDefault(modifier, 0.0F);
+                        }
+                        return 0.0F;
                     }
             );
         });

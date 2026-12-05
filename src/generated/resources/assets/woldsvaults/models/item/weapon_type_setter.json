@@ -1,6 +1,134 @@
 {
   "parent": "minecraft:item/generated",
   "textures": {
-    "layer0": "woldsvaults:item/weapon_type_setter"
-  }
+    "layer0": "woldsvaults:item/weapon_type_setter/weapon_type_setter_blank"
+  },
+  "overrides": [
+    {
+      "predicate": {
+        "woldsvaults:weapon_type": 0.01
+      },
+      "model": "woldsvaults:item/weapon_type_setter/weapon_type_setter_anchor"
+    },
+    {
+      "predicate": {
+        "woldsvaults:weapon_type": 0.02
+      },
+      "model": "woldsvaults:item/weapon_type_setter/weapon_type_setter_axe"
+    },
+    {
+      "predicate": {
+        "woldsvaults:weapon_type": 0.03
+      },
+      "model": "woldsvaults:item/weapon_type_setter/weapon_type_setter_battlestaff"
+    },
+    {
+      "predicate": {
+        "woldsvaults:weapon_type": 0.04
+      },
+      "model": "woldsvaults:item/weapon_type_setter/weapon_type_setter_claw"
+    },
+    {
+      "predicate": {
+        "woldsvaults:weapon_type": 0.05
+      },
+      "model": "woldsvaults:item/weapon_type_setter/weapon_type_setter_claymore"
+    },
+    {
+      "predicate": {
+        "woldsvaults:weapon_type": 0.06
+      },
+      "model": "woldsvaults:item/weapon_type_setter/weapon_type_setter_cutlass"
+    },
+    {
+      "predicate": {
+        "woldsvaults:weapon_type": 0.07
+      },
+      "model": "woldsvaults:item/weapon_type_setter/weapon_type_setter_dagger"
+    },
+    {
+      "predicate": {
+        "woldsvaults:weapon_type": 0.08
+      },
+      "model": "woldsvaults:item/weapon_type_setter/weapon_type_setter_double_axe"
+    },
+    {
+      "predicate": {
+        "woldsvaults:weapon_type": 0.09
+      },
+      "model": "woldsvaults:item/weapon_type_setter/weapon_type_setter_fist"
+    },
+    {
+      "predicate": {
+        "woldsvaults:weapon_type": 0.1
+      },
+      "model": "woldsvaults:item/weapon_type_setter/weapon_type_setter_hammer"
+    },
+    {
+      "predicate": {
+        "woldsvaults:weapon_type": 0.11
+      },
+      "model": "woldsvaults:item/weapon_type_setter/weapon_type_setter_katana"
+    },
+    {
+      "predicate": {
+        "woldsvaults:weapon_type": 0.12
+      },
+      "model": "woldsvaults:item/weapon_type_setter/weapon_type_setter_pickaxe"
+    },
+    {
+      "predicate": {
+        "woldsvaults:weapon_type": 0.13
+      },
+      "model": "woldsvaults:item/weapon_type_setter/weapon_type_setter_rapier"
+    },
+    {
+      "predicate": {
+        "woldsvaults:weapon_type": 0.14
+      },
+      "model": "woldsvaults:item/weapon_type_setter/weapon_type_setter_spear"
+    },
+    {
+      "predicate": {
+        "woldsvaults:weapon_type": 0.15
+      },
+      "model": "woldsvaults:item/weapon_type_setter/weapon_type_setter_staff"
+    },
+    {
+      "predicate": {
+        "woldsvaults:weapon_type": 0.16
+      },
+      "model": "woldsvaults:item/weapon_type_setter/weapon_type_setter_sword"
+    },
+    {
+      "predicate": {
+        "woldsvaults:weapon_type": 0.17
+      },
+      "model": "woldsvaults:item/weapon_type_setter/weapon_type_setter_trident"
+    },
+    {
+      "predicate": {
+        "woldsvaults:weapon_type": 0.18
+      },
+      "model": "woldsvaults:item/weapon_type_setter/weapon_type_setter_twin_blade"
+    },
+    {
+      "predicate": {
+        "woldsvaults:weapon_type": 0.19
+      },
+      "model": "woldsvaults:item/weapon_type_setter/weapon_type_setter_wand"
+    },
+    {
+      "predicate": {
+        "woldsvaults:weapon_type": 0.2
+      },
+      "model": "woldsvaults:item/weapon_type_setter/weapon_type_setter_halberd"
+    },
+    {
+      "predicate": {
+        "woldsvaults:weapon_type": 0.21
+      },
+      "model": "woldsvaults:item/weapon_type_setter/weapon_type_setter_blank"
+    }
+  ]
 }
