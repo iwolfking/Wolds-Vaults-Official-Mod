@@ -7,6 +7,7 @@ import net.minecraft.world.level.GameRules;
 import net.minecraftforge.api.distmarker.Dist;
 import net.minecraftforge.api.distmarker.OnlyIn;
 import net.minecraftforge.network.NetworkEvent;
+import xyz.iwolfking.woldsvaults.api.util.GameruleHelper;
 import xyz.iwolfking.woldsvaults.init.ModGameRules;
 
 import java.util.Map;
@@ -38,13 +39,11 @@ public class ClientboundSyncGamerulesMessage {
         Minecraft minecraft = Minecraft.getInstance();
         LocalPlayer player = minecraft.player;
         if (player != null) {
-            for(String rule : message.gamerules.keySet()) {
-                switch (rule) {
-                    case "enablePlacingVaultDolls" ->  player.getLevel().getGameRules().getRule(ModGameRules.ENABLE_PLACING_VAULT_DOLLS).set(message.gamerules.get(rule), null);
-                    case "enableVaultDolls" -> player.getLevel().getGameRules().getRule(ModGameRules.ENABLE_VAULT_DOLLS).set(message.gamerules.get(rule), null);
-                    case "vaultAllowMentoring" -> player.getLevel().getGameRules().getRule(iskallia.vault.init.ModGameRules.ALLOW_MENTOR_BREW).set(message.gamerules.get(rule), null);
-                    case "enableSkillAltars" -> player.getLevel().getGameRules().getRule(ModGameRules.ENABLE_SKILL_ALTARS).set(message.gamerules.get(rule), null);
-                    case "enableWaterframes" -> player.getLevel().getGameRules().getRule(ModGameRules.ALLOW_WATERFRAMES).set(message.gamerules.get(rule), null);
+            GameRules gameRules = player.getLevel().getGameRules();
+            for (Map.Entry<String, Boolean> entry : message.gamerules.entrySet()) {
+                GameRules.Key<GameRules.BooleanValue> key = GameruleHelper.getBooleanRule(entry.getKey());
+                if (key != null && entry.getValue() != null) {
+                    gameRules.getRule(key).set(entry.getValue(), null);
                 }
             }
         }
