@@ -110,6 +110,7 @@ public class ModLanguageProvider extends LanguageProvider {
         add("ftbquests.reward.woldsvaults.vault_points.expertise", "Expertise Points");
         add("ftbquests.reward.woldsvaults.vault_points.prestige", "Prestige Points");
         add("ftbquests.reward.woldsvaults.vault_points.regret", "Regret Points");
+        add("ftbquests.reward.woldsvaults.unlock_research", "Unlock Research");
         add(ModBlocks.DECO_IDONA_ALTAR_BLOCK, "God Altar (Idona - Decorative)");
         add(ModBlocks.DECO_VELARA_ALTAR_BLOCK, "God Altar (Velara - Decorative)");
         add(ModBlocks.DECO_WENDARR_ALTAR_BLOCK, "God Altar (Wendarr - Decorative)");

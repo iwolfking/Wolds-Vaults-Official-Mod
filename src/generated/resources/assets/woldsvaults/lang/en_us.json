@@ -514,6 +514,7 @@
   "entity.woldsvaults.yellow_ghost": "Rapid Ghost",
   "fix.woldsvaults.schematic_terminal_no_permission": "You do not have permission to place an Overworld Inscription here!",
   "fluid.woldsvaults.molten_trinket": "Molten Trinket",
+  "ftbquests.reward.woldsvaults.unlock_research": "Unlock Research",
   "ftbquests.reward.woldsvaults.vault_points": "Vault Points",
   "ftbquests.reward.woldsvaults.vault_points.expertise": "Expertise Points",
   "ftbquests.reward.woldsvaults.vault_points.knowledge": "Knowledge Points",
