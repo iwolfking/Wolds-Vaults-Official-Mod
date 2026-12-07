@@ -2,7 +2,6 @@ package xyz.iwolfking.woldsvaults.mixins.vaulthunters.compat.lightmanscurrency;
 
 import com.llamalad7.mixinextras.injector.ModifyReturnValue;
 import com.llamalad7.mixinextras.sugar.Local;
-import iskallia.vault.client.gui.screen.CoinPouchScreen;
 import iskallia.vault.item.CoinPouchItem;
 import net.minecraft.nbt.CompoundTag;
 import net.minecraft.world.item.Item;
@@ -19,14 +18,20 @@ import xyz.iwolfking.woldsvaults.init.ModBlocks;
 @Mixin(value = CoinPouchItem.class, remap = false)
 public class MixinCoinPouchItem {
 
+    @Unique
+    private static final String PALLADIUM_KEY = "PalladiumStackSize";
+    @Unique
+    private static final String IRIDIUM_KEY = "IridiumStackSize";
+    @Unique
+    private static final int MAX_POUCH_STACK = 2147483582;
 
     @Invoker("contentsOf")
     static CompoundTag woldsvaults$contentsOf(ItemStack pouch) {
         throw new AssertionError();
     }
 
-    @Invoker("contentsChanged")
-    static void woldsvaults$contentsChanged(ItemStack pouch) {
+    @Invoker("readInventoryTag")
+    static CompoundTag woldsvaults$readInventoryTag(ItemStack pouch) {
         throw new AssertionError();
     }
 
@@ -40,10 +45,13 @@ public class MixinCoinPouchItem {
     }
 
     @ModifyReturnValue(method = "getContainedStacks", at = @At("RETURN"))
-    private static ItemStack[] woldsvaults$appendExtraContainedStacks(ItemStack[] original, @Local(argsOnly = true) ItemStack pouch) {
-        CompoundTag invTag = woldsvaults$contentsOf(pouch);
-        int palladium = invTag == null ? 0 : invTag.getInt("PalladiumStackSize");
-        int iridium = invTag == null ? 0 : invTag.getInt("IridiumStackSize");
+    private static ItemStack[] woldsvaults$appendExtraContainedStacks(
+            ItemStack[] original,
+            @Local(argsOnly = true) ItemStack pouch
+    ) {
+        CompoundTag invTag = woldsvaults$readInventoryTag(pouch);
+        int palladium = invTag.getInt(PALLADIUM_KEY);
+        int iridium = invTag.getInt(IRIDIUM_KEY);
 
         ItemStack[] expanded = new ItemStack[10];
         System.arraycopy(original, 0, expanded, 0, Math.min(original.length, 8));
@@ -54,48 +62,41 @@ public class MixinCoinPouchItem {
 
     @ModifyReturnValue(method = "slotLimit", at = @At("RETURN"))
     private static int woldsvaults$extraSlotLimit(int original, @Local(argsOnly = true) int slot) {
-        if (slot == 8 || slot == 9) {
-            return 2147483582;
+        if (slot == 8) {
+            return MAX_POUCH_STACK;
+        } else if (slot == 9) {
+            return MAX_POUCH_STACK / 9;
         }
         return original;
     }
 
-    @Inject(method = "writeContainedCount", at = @At("HEAD"), cancellable = true)
-    private static void woldsvaults$writeExtraContainedCount(CompoundTag invTag, int slot, int count, CallbackInfo ci) {
-        if (slot == 8) {
-            invTag.putInt("PalladiumStackSize", count);
-            ci.cancel();
-        } else if (slot == 9) {
-            invTag.putInt("IridiumStackSize", count);
-            ci.cancel();
+    @ModifyReturnValue(method = "isEmptyPouch", at = @At("RETURN"))
+    private static boolean woldsvaults$checkExtraSlotsEmpty(boolean original, @Local(argsOnly = true) ItemStack pouch) {
+        if (!original) {
+            return false;
         }
+        CompoundTag invTag = woldsvaults$readInventoryTag(pouch);
+        return invTag.getInt(PALLADIUM_KEY) == 0 && invTag.getInt(IRIDIUM_KEY) == 0;
     }
 
-    @Unique
-    private static final int PALLADIUM_MULT = 6561;
-    @Unique
-    private static final int IRIDIUM_MULT = 59049;
+    @Inject(method = "writeContainedCount", at = @At("HEAD"), cancellable = true)
+    private static void woldsvaults$writeExtraContainedCount(CompoundTag invTag, int slot, int count, CallbackInfo ci) {
+        if (slot == 8 || slot == 9) {
+            int clampedCount = Math.max(0, Math.min(slot == 8 ? MAX_POUCH_STACK : MAX_POUCH_STACK / 9, count));
+            long currentTotalPalladium = (long) invTag.getInt(PALLADIUM_KEY) + (long) invTag.getInt(IRIDIUM_KEY) * 9L;
+            long newTotalPalladium;
 
-    @Inject(method = "setCompactedCount", at = @At("TAIL"))
-    private static void woldsvaults$recomputeHigherTierCompaction(
-            CompoundTag invTag,
-            String[] countKeys,
-            int[] multipliers,
-            int sizeIndex,
-            int count,
-            CallbackInfo ci
-    ) {
-        long bronze = invTag.getInt("BronzeStackSize");
-        long palladium = invTag.getInt("PalladiumStackSize");
-        long iridium = invTag.getInt("IridiumStackSize");
-
-        if (sizeIndex > 0 && sizeIndex < multipliers.length) {
-            for (int i = 1; i < multipliers.length; i++) {
-                invTag.putInt(countKeys[i], Math.floorDiv((int) bronze, multipliers[i]));
+            if (slot == 8) {
+                newTotalPalladium = clampedCount;
+            } else {
+                long remainderPalladium = currentTotalPalladium % 9L;
+                newTotalPalladium = remainderPalladium + (long) clampedCount * 9L;
             }
-        }
 
-        invTag.putInt("PalladiumStackSize", (int) Math.floorDiv(palladium * PALLADIUM_MULT + iridium * IRIDIUM_MULT, PALLADIUM_MULT));
-        invTag.putInt("IridiumStackSize", (int) Math.floorDiv(iridium * IRIDIUM_MULT, IRIDIUM_MULT));
+            newTotalPalladium = Math.max(0L, Math.min((long) MAX_POUCH_STACK, newTotalPalladium));
+            invTag.putInt(PALLADIUM_KEY, (int) newTotalPalladium);
+            invTag.putInt(IRIDIUM_KEY, (int) (newTotalPalladium / 9L));
+            ci.cancel();
+        }
     }
 }

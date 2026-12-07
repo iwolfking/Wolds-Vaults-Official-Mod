@@ -9,20 +9,27 @@ import net.minecraft.world.inventory.MenuType;
 import net.minecraft.world.inventory.Slot;
 import net.minecraftforge.items.IItemHandler;
 import org.spongepowered.asm.mixin.Mixin;
+import org.spongepowered.asm.mixin.Unique;
 import org.spongepowered.asm.mixin.injection.At;
 import org.spongepowered.asm.mixin.injection.Inject;
 import org.spongepowered.asm.mixin.injection.callback.CallbackInfo;
 import xyz.iwolfking.woldsvaults.init.ModBlocks;
+import xyz.iwolfking.woldsvaults.mixins.accessors.SlotAccessor;
 
 @Mixin(value = CoinPouchContainer.class, remap = false)
 public abstract class MixinCoinPouchContainer extends OverSizedSlotContainer {
+
+    @Unique
+    private static final int SHIFT_X = 24;
+    @Unique
+    private static final int COIN_ROW_Y = 20;
 
     protected MixinCoinPouchContainer(MenuType<?> menuType, int id, Player player) {
         super(menuType, id, player);
     }
 
     @Inject(method = "initSlots", at = @At("RETURN"))
-    private void woldsvaults$addPalladiumAndIridiumSlots(
+    private void woldsvaults$adjustSlotsAndAddPalladiumAndIridium(
             IItemHandler playerInvHandler,
             IItemHandler pouchHandler,
             CallbackInfo ci
@@ -33,30 +40,51 @@ public abstract class MixinCoinPouchContainer extends OverSizedSlotContainer {
 
         CompactingSlot goldSlot = null;
         CompactingSlot platSlot = null;
-        for (Slot s : this.slots) {
-            if (s instanceof CompactingSlot cs) {
-                if (cs.getSlotIndex() == 2) {
-                    goldSlot = cs;
-                } else if (cs.getSlotIndex() == 3) {
-                    platSlot = cs;
+
+        for (Slot slot : this.slots) {
+            if (slot instanceof CompactingSlot cs) {
+                SlotAccessor cSlot = (SlotAccessor) cs;
+                cSlot.setX(cSlot.getX() - SHIFT_X);
+
+                if (cs.y == COIN_ROW_Y) {
+                    if (cs.getSlotIndex() == 2) {
+                        goldSlot = cs;
+                    } else if (cs.getSlotIndex() == 3) {
+                        platSlot = cs;
+                    }
                 }
             }
         }
 
-        int coinRowY = 19;
+        int extraBaseX = 20 + (4 * 24);
         CompactingSlot palladiumSlot = (CompactingSlot) this.addSlot(
-                new CompactingSlot(pouchHandler, 8, 140, coinRowY, (CoinPouchContainer) (Object) this,
-                        ModBlocks.VAULT_PALLADIUM_PILE.asItem(), ModSlotIcons.COINS_NO_ITEM)
+                new CompactingSlot(
+                        pouchHandler,
+                        8,
+                        extraBaseX,
+                        COIN_ROW_Y,
+                        (CoinPouchContainer) (Object) this,
+                        ModBlocks.VAULT_PALLADIUM_PILE.asItem(),
+                        ModSlotIcons.COINS_NO_ITEM
+                )
         );
         CompactingSlot iridiumSlot = (CompactingSlot) this.addSlot(
-                new CompactingSlot(pouchHandler, 9, 164, coinRowY, (CoinPouchContainer) (Object) this,
-                        ModBlocks.VAULT_IRIDIUM_PILE.asItem(), ModSlotIcons.COINS_NO_ITEM)
+                new CompactingSlot(
+                        pouchHandler,
+                        9,
+                        extraBaseX + 24,
+                        COIN_ROW_Y,
+                        (CoinPouchContainer) (Object) this,
+                        ModBlocks.VAULT_IRIDIUM_PILE.asItem(),
+                        ModSlotIcons.COINS_NO_ITEM
+                )
         );
 
-        if (platSlot != null) {
-            platSlot.setupSlots(goldSlot, palladiumSlot);
-        }
         palladiumSlot.setupSlots(platSlot, iridiumSlot);
         iridiumSlot.setupSlots(palladiumSlot, null);
+
+        if (platSlot != null && goldSlot != null) {
+            platSlot.setupSlots(goldSlot, palladiumSlot);
+        }
     }
 }
