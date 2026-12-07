@@ -1,7 +1,6 @@
 {
   "replace": false,
   "values": [
-    "woldsvaults:filter_necklace",
-    "the_vault:coin_pouch"
+    "woldsvaults:filter_necklace"
   ]
 }
