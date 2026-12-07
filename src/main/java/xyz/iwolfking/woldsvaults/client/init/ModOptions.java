@@ -15,7 +15,7 @@ public class ModOptions {
     public static final String WOLDS_OPTION_FILE = "woldsOptions.json";
     public static final VaultOption<InventoryHudElementOptions> GREEN_TRINKET = VaultOptionsRegistry.register(WOLDS_OPTION_FILE, WoldsVaults.id("inv_hud_trinket_green"), InventoryHudElementOptions.createDefault(HudPosition.of(Alignment.Horizontal.CENTER, Alignment.Vertical.BOTTOM, 139.0F, -42.0F)), null, InventoryHudElementOptions.ADAPTER);
     public static final VaultOption<InventoryHudElementOptions> TRINKET_POUCH = VaultOptionsRegistry.register(WOLDS_OPTION_FILE, WoldsVaults.id("inv_hud_trinket_pouch"), InventoryHudElementOptions.createDefault(HudPosition.of(Alignment.Horizontal.CENTER, Alignment.Vertical.BOTTOM, 160.0F, -42.0F)), null, InventoryHudElementOptions.ADAPTER);
-    public static final VaultOption<LightmanWalletHudOptions> LIGHTMAN_WALLET = VaultOptionsRegistry.register(WOLDS_OPTION_FILE, WoldsVaults.id("inv_hud_lightman_wallet"), LightmanWalletHudOptions.createDefault(HudPosition.of(Alignment.Horizontal.CENTER, Alignment.Vertical.BOTTOM, 271.0F, -14.0F)), null, LightmanWalletHudOptions.ADAPTER);
+    //public static final VaultOption<LightmanWalletHudOptions> LIGHTMAN_WALLET = VaultOptionsRegistry.register(WOLDS_OPTION_FILE, WoldsVaults.id("inv_hud_lightman_wallet"), LightmanWalletHudOptions.createDefault(HudPosition.of(Alignment.Horizontal.CENTER, Alignment.Vertical.BOTTOM, 271.0F, -14.0F)), null, LightmanWalletHudOptions.ADAPTER);
 
     //Config options
     public static final VaultOption<Boolean> HIDE_MINIMAP_IN_VAULTS = VaultOptionsRegistry.register(WOLDS_OPTION_FILE, WoldsVaults.id("hide_minimap_in_vaults"), true, Adapters.BOOLEAN);
