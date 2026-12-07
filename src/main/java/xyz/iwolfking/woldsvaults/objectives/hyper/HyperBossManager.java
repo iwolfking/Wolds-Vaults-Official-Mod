@@ -20,6 +20,7 @@ import iskallia.vault.core.world.storage.IZonedWorld;
 import iskallia.vault.core.world.storage.VirtualWorld;
 import iskallia.vault.core.world.storage.WorldZones;
 import iskallia.vault.gear.attribute.type.VaultGearAttributeTypeMerger;
+import iskallia.vault.init.ModConfigs;
 import iskallia.vault.snapshot.AttributeSnapshotHelper;
 import iskallia.vault.world.data.WorldZonesData;
 import net.minecraft.ChatFormatting;
@@ -62,6 +63,8 @@ import xyz.iwolfking.woldsvaults.init.ModGearAttributes;
 import xyz.iwolfking.woldsvaults.init.ModNetwork;
 import xyz.iwolfking.woldsvaults.mixins.vaulthunters.accessors.BossRunePillarAccessor;
 import xyz.iwolfking.woldsvaults.mixins.vaulthunters.accessors.BossRunePillarConfigAccessor;
+import xyz.iwolfking.woldsvaults.mixins.vaulthunters.accessors.BossRunePillarTileEntityAccessor;
+import xyz.iwolfking.woldsvaults.mixins.vaulthunters.accessors.RuneBossFightAccessor;
 import xyz.iwolfking.woldsvaults.modifiers.vault.map.modifiers.MobAttributeModifierSettable;
 import xyz.iwolfking.woldsvaults.network.message.MagicMissileWarningMessage;
 import xyz.iwolfking.woldsvaults.modifiers.vault.map.modifiers.lib.EntityAttributeModifierSettable;
@@ -189,15 +192,17 @@ public class HyperBossManager extends ObjectiveManager<HyperVaultObjective> {
      */
     public void armAndStartFight(BlockPos pillarPos) {
         RuneBossFights fights = objective.get(HyperVaultObjective.FIGHTS);
-//        if (fights.hasPendingFight(pillarPos)) {
-//            WoldLogger.warn("Podium at {} already has a scheduled/active fight; not re-arming.", pillarPos);
-//            return;
-//        }
+        if (fights.getFightAt(pillarPos).isPresent()) {
+            WoldLogger.warn("Podium at {} already has a scheduled/active fight; not re-arming.", pillarPos);
+            return;
+        }
+
         BlockEntity be = world.getBlockEntity(pillarPos);
         if (!(be instanceof BossRunePillarTileEntity pillar)) {
             WoldLogger.error("Hyper podium at {} has no BossRunePillarTileEntity — cannot start the fight (staying armed).", pillarPos);
             return;
         }
+
         rerollBoss(pillar);
         objective.set(HyperVaultObjective.PILLAR_POS, pillarPos);
         objective.set(HyperVaultObjective.PILLAR_NBT, pillar.saveWithoutMetadata());
@@ -215,15 +220,23 @@ public class HyperBossManager extends ObjectiveManager<HyperVaultObjective> {
             WoldLogger.debug("Hyperboss health inherits the vault's mob modifiers: x{}.",
                     Math.round(healthFactor * 100.0) / 100.0);
         }
-//        BossRuneModifiers armed = new BossRuneModifiers(healthPercent, 0.0,
-//                HyperVaultObjective.cfg().getBossAbilityHaste());
-//        pillar.getModifiers().copyFrom(armed);
-//        pillar.setRuneCount(Math.min(HyperVaultObjective.cfg().getBaseRuneTier() + cycle, HyperVaultObjective.cfg().getRuneTierCap()));
-//        pillar.getModifiers().setReviveAbility(null);
+
+        int runeTier = Math.min(
+                HyperVaultObjective.cfg().getBaseRuneTier() + cycle,
+                HyperVaultObjective.cfg().getRuneTierCap()
+        );
+        int furyToFeed = Math.max(pillar.getFuryMinimum(), runeTier * ModConfigs.RUNE_BOSS.getMinimumFury());
+
+        RuneBossFight fight = RuneBossFight.lock(pillar, pillar.getFuryMinimum(), pillar.getFightBossType());
+        RuneBossFightAccessor fightAccessor = (RuneBossFightAccessor) fight;
+        fightAccessor.setFedFury(furyToFeed);
+        fightAccessor.setCrateTier(Math.max(1, runeTier));
+        fightAccessor.setPhase(RuneBossFight.Phase.COUNTDOWN);
+        fightAccessor.setPhaseTicks(0);
+        fights.add(fight);
 
         objective.set(HyperVaultObjective.SCORE, 0);
         objective.set(HyperVaultObjective.BOSS_KILLED, false);
-//        fights.add(pillar.createFight());
         objective.set(HyperVaultObjective.PHASE, Phase.FIGHT);
         objective.set(HyperVaultObjective.WAVE_TICK, HyperVaultObjective.cfg().getWavePeriodTicks());
         this.addTimer = HyperVaultObjective.cfg().getFightAddPeriodTicks();

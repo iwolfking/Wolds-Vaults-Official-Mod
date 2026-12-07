@@ -98,10 +98,22 @@ public class HyperCycleManager extends ObjectiveManager<HyperVaultObjective> {
                     continue;
                 }
                 root.getChild(index).streamSelfAndDescendants(ProgressConfiguredTask.class).forEach(task -> {
-                    //TODO: Fix scaling bingo tasks
-//                    if (task.getCounter() instanceof TargetTaskCounter<?, ?> counter && counter.isPopulated()) {
-//                        ((BingoObjectiveAccessor) bingo).callScaleTargetWithCondition(task, counter, scale - 1.0, 1, context);
-//                    }
+                    if (task.getCounter() instanceof TargetTaskCounter<?, ?> counter && counter.isPopulated()) {
+                        Object baseTarget = counter.getBaseTarget();
+                        if (baseTarget instanceof Integer baseInt) {
+                            int scaledTarget = (int) Math.round(baseInt.doubleValue() * scale);
+                            if (baseInt > 0) {
+                                scaledTarget = Math.max(1, scaledTarget);
+                            }
+                            counter.setTarget(scaledTarget);
+                        } else if (baseTarget instanceof Float baseFloat) {
+                            counter.setTarget((float) (baseFloat.doubleValue() * scale));
+                        }
+
+                        if (task.getCondition() != null) {
+                            task.getCondition().isConditionFulfilled(task, context);
+                        }
+                    }
                 });
             }
         });
