@@ -355,6 +355,7 @@ public class ChestLoot {
             pool
                     .item(100, iskallia.vault.init.ModItems.BURGER_PATTY, 1, 1)
                     .item(100, iskallia.vault.init.ModItems.BURGER_BUN, 1, 2)
+                    .item(100, iskallia.vault.init.ModItems.BURGER_CHEESE, 1,1)
                     .item(100, iskallia.vault.init.ModItems.KNOWLEDGE_STAR_ESSENCE, 1, 2)
                     .item(120, iskallia.vault.init.ModItems.VAULT_MEAT, 1, 4);
             if(level >= 20) {
