@@ -74,6 +74,9 @@ public class ModVaultStashProvider extends AbstractVaultStashProvider {
                 itemBasicListBuilder.add(xyz.iwolfking.woldsvaults.init.ModItems.YELLOW_VAULT_ESSENCE);
                 itemBasicListBuilder.add(xyz.iwolfking.woldsvaults.init.ModItems.GREEN_VAULT_ESSENCE);
                 itemBasicListBuilder.add(ModItems.RED_VAULT_ESSENCE);
+                itemBasicListBuilder.add(ModItems.ETERNAL_SOUL);
+                itemBasicListBuilder.add(ModItems.INFUSED_ETERNAL_SOUL);
+                itemBasicListBuilder.add(xyz.iwolfking.woldsvaults.init.ModItems.INFUSED_DRIFTWOOD);
                 itemBasicListBuilder.add(xyz.iwolfking.woldsvaults.init.ModItems.TOME_OF_TENOS);
                 itemBasicListBuilder.add(xyz.iwolfking.woldsvaults.init.ModItems.VELARA_APPLE);
                 itemBasicListBuilder.add(xyz.iwolfking.woldsvaults.init.ModItems.IDONA_DAGGER);
