@@ -34,7 +34,8 @@ public class MixinForgeStationLayout {
 
         woldsVaults$addGearSpot("scepter", 148, 2);
         woldsVaults$addGearSpot("battlestaff", 8, 2);
-        woldsVaults$addGearSpot("rang", 8, 2);
+        woldsVaults$addGearSpot("rang", 60, 3);
+        woldsVaults$addGearSpot("rod", 90, 3);
         woldsVaults$addGearSpot("plushie", 34, 3);
         woldsVaults$addGearSpot("loot_sack", 122, 3);
         woldsVaults$addGearSpot("trident", 148, 3);
