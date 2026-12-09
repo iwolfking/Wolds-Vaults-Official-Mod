@@ -43,15 +43,28 @@ public class MixinChargedBoltsAbility implements IWoldAbilityEnhancements {
         });
     }
 
-    @WrapOperation(method = "lambda$applyLightningDamage$4", at = @At(value = "INVOKE", target = "Liskallia/vault/gear/etching/EtchingHitShare;hurt(Lnet/minecraft/world/entity/Entity;Lnet/minecraft/world/damagesource/DamageSource;F)Z", remap = true))
-    private static boolean woldsVaults$wrapElementalFlags(EtchingHitShare instance, Entity target, DamageSource source, float unetchedDamage, Operation<Boolean> original) {
+    @WrapOperation(
+            method = "lambda$applyLightningDamage$4",
+            at = @At(
+                    value = "INVOKE",
+                    target = "Liskallia/vault/gear/etching/EtchingHitShare;hurt(Lnet/minecraft/world/entity/Entity;Lnet/minecraft/world/damagesource/DamageSource;F)Z",
+                    remap = true
+            )
+    )
+    private static boolean woldsVaults$wrapElementalFlags(
+            EtchingHitShare instance,
+            Entity target,
+            DamageSource source,
+            float unetchedDamage,
+            Operation<Boolean> original
+    ) {
         Entity attacker = source.getEntity();
         List<ElementalType> types = List.of();
         if (attacker instanceof ServerPlayer player) {
             types = woldsVaults$chargedBoltsElements.getOrDefault(player.getUUID(), List.of());
         }
         boolean[] result = new boolean[]{false};
-        ElementHelper.runWithElements(types, () -> result[0] = original.call(instance, source, unetchedDamage));
+        ElementHelper.runWithElements(types, () -> result[0] = original.call(instance, target, source, unetchedDamage));
         return result[0];
     }
 
