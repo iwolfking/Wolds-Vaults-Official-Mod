@@ -2,7 +2,7 @@
   "type": "classic_vault",
   "starts": "the_vault:vault/starts/barnyard_starts",
   "rooms": "the_vault:vault/rooms/barnyard_rooms",
-  "tunnels": "the_vault:vault/tunnels/barnyard_tunnel",
+  "tunnels": "the_vault:vault/tunnels/barnyard_tunnels",
   "ambient_light": 0.35,
   "fog_color": 15718399,
   "grass_color": 7979098,

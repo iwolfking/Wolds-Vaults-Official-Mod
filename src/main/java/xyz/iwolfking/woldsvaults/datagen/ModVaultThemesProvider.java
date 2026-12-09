@@ -22,7 +22,7 @@ public class ModVaultThemesProvider extends AbstractThemeProvider {
             t.type("classic_vault")
                     .starts(VaultMod.id("vault/starts/barnyard_starts").toString())
                     .rooms(VaultMod.id("vault/rooms/barnyard_rooms").toString())
-                    .tunnels(VaultMod.id("vault/tunnels/barnyard_tunnel").toString())
+                    .tunnels(VaultMod.id("vault/tunnels/barnyard_tunnels").toString())
                     .ambientLight(0.35f)
                     .fogColor(15718399)
                     .grassColor(7979098)

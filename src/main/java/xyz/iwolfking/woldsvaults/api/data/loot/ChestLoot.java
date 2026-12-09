@@ -216,7 +216,7 @@ public class ChestLoot {
                 pool
                         .item(12, iskallia.vault.init.ModItems.MAGIC_SILK, 1, 1)
                         .item(8, iskallia.vault.init.ModItems.VAULT_ESSENCE, 1, 1);
-            } else {
+            } else if(level >= 20){
                 pool
                         .item(16, iskallia.vault.init.ModItems.MAGIC_SILK, 1, 1)
                         .item(10, iskallia.vault.init.ModItems.VAULT_ESSENCE, 1, 1)
@@ -318,6 +318,7 @@ public class ChestLoot {
                 .item(60, iskallia.vault.init.ModItems.JEWEL_POUCH, 1, 1)
                 .item(20, iskallia.vault.init.ModItems.GILDED_CHEST_SCROLL, 1, 1)
                 .item(20, iskallia.vault.init.ModItems.KEY_PIECE, 1, 1)
+                .item(40, ModItems.ALTAR_DECATALYZER, 1, 1)
                 .itemSnbt(90, iskallia.vault.init.ModItems.MAGNET, 1, 1, "{\"the_vault:gear_roll_type_pool\":\"strong_rare\"}")
                 .itemSnbt(70, ModItems.PLUSHIE, 1, 1, "{\"the_vault:gear_roll_type_pool\":\"strong_rare\"}")
                 .itemSnbt(70, ModItems.LOOT_SACK, 1, 1, "{\"the_vault:gear_roll_type_pool\":\"strong_rare\"}")
