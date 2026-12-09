@@ -22,7 +22,7 @@ public class ModLegacyLootTablesProvider extends AbstractLegacyLootTableProvider
             Map<Integer, LegacyLootTablesConfig.Level> levelsByMin = createLevelMap();
 
             addObjective(levelsByMin, "boss", "the_vault:base_crate_0");
-            addObjective(levelsByMin, "scavenger", "the_vault:base_crate_3_0");
+            addObjective(levelsByMin, "scavenger", "the_vault:base_crate_2_0");
             addObjective(levelsByMin, "cake", "the_vault:cake_crate");
             addObjective(levelsByMin, "monolith", "the_vault:base_crate_0");
             addObjective(levelsByMin, "monolith", "the_vault:base_crate_0");
