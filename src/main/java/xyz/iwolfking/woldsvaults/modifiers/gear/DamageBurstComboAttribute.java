@@ -33,6 +33,7 @@ import net.minecraft.resources.ResourceLocation;
 import net.minecraft.server.level.ServerLevel;
 import net.minecraft.world.damagesource.DamageSource;
 import net.minecraft.world.entity.LivingEntity;
+import net.minecraft.world.entity.ai.attributes.Attributes;
 import net.minecraft.world.entity.player.Player;
 import xyz.iwolfking.woldsvaults.api.util.VaultGearAttributeHelper;
 import xyz.iwolfking.woldsvaults.modifiers.gear.lib.ComboAttribute;
@@ -73,7 +74,10 @@ public class DamageBurstComboAttribute extends ComboAttribute {
         AttributeSnapshot snapshot = AttributeSnapshotHelper.getInstance().getSnapshot(attacker);
 
         float statValue = 0.0F;
-        if (this.scaledAttribute.getRegistryName().equals(ModGearAttributes.ABILITY_POWER.getRegistryName())) {
+        if (this.scaledAttribute.getRegistryName().equals(ModGearAttributes.ATTACK_DAMAGE.getRegistryName())) {
+            statValue = (float) player.getAttributeValue(Attributes.ATTACK_DAMAGE);
+        }
+        else if (this.scaledAttribute.getRegistryName().equals(ModGearAttributes.ABILITY_POWER.getRegistryName())) {
             statValue = AbilityPowerHelper.getAbilityPower(player);
         }
         else if (this.scaledAttribute.getRegistryName().equals(ModGearAttributes.THORNS_DAMAGE_FLAT.getRegistryName())) {
