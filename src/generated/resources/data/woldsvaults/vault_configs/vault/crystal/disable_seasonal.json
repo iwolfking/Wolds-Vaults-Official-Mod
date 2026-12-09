@@ -5,6 +5,20 @@
         "level": 0,
         "pool": [],
         "seasonalWeights": {
+          "the_vault:classic_vault_gloom": {
+            "ranges": [
+              {
+                "from": "10-01",
+                "to": "10-31",
+                "weight": 0.0
+              },
+              {
+                "from": "10-30",
+                "to": "10-31",
+                "weight": 0.0
+              }
+            ]
+          },
           "the_vault:classic_vault_thanksgiving": {
             "ranges": [
               {
@@ -32,20 +46,6 @@
                 "weight": 0.0
               }
             ]
-          },
-          "the_vault:classic_vault_gloom": {
-            "ranges": [
-              {
-                "from": "10-01",
-                "to": "10-31",
-                "weight": 0.0
-              },
-              {
-                "from": "10-30",
-                "to": "10-31",
-                "weight": 0.0
-              }
-            ]
           }
         }
       },
@@ -53,29 +53,6 @@
         "level": 20,
         "pool": [],
         "seasonalWeights": {
-          "the_vault:classic_vault_thanksgiving": {
-            "ranges": [
-              {
-                "from": "11-01",
-                "to": "11-30",
-                "weight": 0.0
-              },
-              {
-                "from": "11-22",
-                "to": "11-28",
-                "weight": 0.0
-              }
-            ]
-          },
-          "the_vault:classic_vault_easter_egg": {
-            "ranges": [
-              {
-                "from": "03-22",
-                "to": "04-25",
-                "weight": 0.0
-              }
-            ]
-          },
           "the_vault:classic_vault_gloom": {
             "ranges": [
               {
@@ -105,6 +82,29 @@
             ]
           },
           "the_vault:classic_vault_easter_pastel": {
+            "ranges": [
+              {
+                "from": "03-22",
+                "to": "04-25",
+                "weight": 0.0
+              }
+            ]
+          },
+          "the_vault:classic_vault_thanksgiving": {
+            "ranges": [
+              {
+                "from": "11-01",
+                "to": "11-30",
+                "weight": 0.0
+              },
+              {
+                "from": "11-22",
+                "to": "11-28",
+                "weight": 0.0
+              }
+            ]
+          },
+          "the_vault:classic_vault_easter_egg": {
             "ranges": [
               {
                 "from": "03-22",
@@ -119,29 +119,6 @@
         "level": 30,
         "pool": [],
         "seasonalWeights": {
-          "the_vault:classic_vault_thanksgiving": {
-            "ranges": [
-              {
-                "from": "11-01",
-                "to": "11-30",
-                "weight": 0.0
-              },
-              {
-                "from": "11-22",
-                "to": "11-28",
-                "weight": 0.0
-              }
-            ]
-          },
-          "the_vault:classic_vault_easter_egg": {
-            "ranges": [
-              {
-                "from": "03-22",
-                "to": "04-25",
-                "weight": 0.0
-              }
-            ]
-          },
           "the_vault:classic_vault_gloom": {
             "ranges": [
               {
@@ -171,6 +148,29 @@
             ]
           },
           "the_vault:classic_vault_easter_pastel": {
+            "ranges": [
+              {
+                "from": "03-22",
+                "to": "04-25",
+                "weight": 0.0
+              }
+            ]
+          },
+          "the_vault:classic_vault_thanksgiving": {
+            "ranges": [
+              {
+                "from": "11-01",
+                "to": "11-30",
+                "weight": 0.0
+              },
+              {
+                "from": "11-22",
+                "to": "11-28",
+                "weight": 0.0
+              }
+            ]
+          },
+          "the_vault:classic_vault_easter_egg": {
             "ranges": [
               {
                 "from": "03-22",
@@ -185,29 +185,6 @@
         "level": 50,
         "pool": [],
         "seasonalWeights": {
-          "the_vault:classic_vault_thanksgiving": {
-            "ranges": [
-              {
-                "from": "11-01",
-                "to": "11-30",
-                "weight": 0.0
-              },
-              {
-                "from": "11-22",
-                "to": "11-28",
-                "weight": 0.0
-              }
-            ]
-          },
-          "the_vault:classic_vault_easter_egg": {
-            "ranges": [
-              {
-                "from": "03-22",
-                "to": "04-25",
-                "weight": 0.0
-              }
-            ]
-          },
           "the_vault:classic_vault_gloom": {
             "ranges": [
               {
@@ -237,6 +214,29 @@
             ]
           },
           "the_vault:classic_vault_easter_pastel": {
+            "ranges": [
+              {
+                "from": "03-22",
+                "to": "04-25",
+                "weight": 0.0
+              }
+            ]
+          },
+          "the_vault:classic_vault_thanksgiving": {
+            "ranges": [
+              {
+                "from": "11-01",
+                "to": "11-30",
+                "weight": 0.0
+              },
+              {
+                "from": "11-22",
+                "to": "11-28",
+                "weight": 0.0
+              }
+            ]
+          },
+          "the_vault:classic_vault_easter_egg": {
             "ranges": [
               {
                 "from": "03-22",
