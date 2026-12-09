@@ -146,6 +146,16 @@
         ],
         "ignoreArrow": false
       },
+      "Hexbreaker": {
+        "dependsOn": [
+          {
+            "amount": 15,
+            "type": "talent_points_spent"
+          }
+        ],
+        "lockedBy": [],
+        "ignoreArrow": false
+      },
       "Blood_Chakra": {
         "dependsOn": [
           {

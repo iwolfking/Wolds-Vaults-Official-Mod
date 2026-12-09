@@ -34,6 +34,11 @@ public class ModSkillGatesProvider extends AbstractSkillGatesProvider {
         });
 
         add("wolds_talent_gates", builder -> {
+            builder.add("Hexbreaker", skillGateEntryBuilder -> {
+                skillGateEntryBuilder.dependsOn(entryBuilder -> {
+                    entryBuilder.add(new TalentPointsSpentSkillGate(15));
+                });
+            });
             builder.add("Potent_Elixir", skillGateEntryBuilder -> {
                 skillGateEntryBuilder.dependsOn(entryBuilder -> {
                     entryBuilder.add(new TalentPointsSpentSkillGate(15));
