@@ -33,10 +33,6 @@ public class AirMobilityItem extends BasicItem implements ICurioItem {
             return;
         }
 
-        if(slotContext.identifier() != null && !slotContext.identifier().equals("blue_trinket")) {
-            return;
-        }
-
         slotContext.entity().setSpeed(0.2F);
         slotContext.entity().flyingSpeed = slotContext.entity().getSpeed() * 0.5F;
     }

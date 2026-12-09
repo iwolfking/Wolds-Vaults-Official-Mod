@@ -26,6 +26,7 @@ import net.minecraft.world.entity.player.Player;
 import net.minecraft.world.item.ItemStack;
 import top.theillusivec4.curios.api.SlotContext;
 import top.theillusivec4.curios.api.type.capability.ICurioItem;
+import xyz.iwolfking.woldsvaults.items.AirMobilityItem;
 import xyz.iwolfking.woldsvaults.items.TrinketPouchItem;
 import xyz.iwolfking.woldsvaults.items.trinket_pouch.PouchContents;
 import xyz.iwolfking.woldsvaults.items.trinket_pouch.PouchStartRoom;
@@ -40,18 +41,34 @@ public final class PouchHelper {
     }
 
     public static boolean isStoredItem(ItemStack stack) {
-        return stack.getItem() instanceof TrinketItem;
+        return stack.getItem() instanceof TrinketItem || stack.getItem() instanceof AirMobilityItem;
     }
 
     public static boolean isTrinket(ItemStack stack) {
-        return isStoredItem(stack) && TrinketItem.isIdentified(stack) && COLORS.contains(color(stack));
+        if (!isStoredItem(stack) || !COLORS.contains(color(stack))) {
+            return false;
+        }
+        if (stack.getItem() instanceof AirMobilityItem) {
+            return true;
+        }
+        return TrinketItem.isIdentified(stack);
     }
 
     public static String color(ItemStack stack) {
+        if (stack.getItem() instanceof AirMobilityItem) {
+            return "blue_trinket";
+        }
         return TrinketItem.getSlotIdentifier(stack).orElse("");
     }
 
+    public static boolean hasUnlimitedUses(ItemStack stack) {
+        return stack.getItem() instanceof AirMobilityItem;
+    }
+
     public static int remainingUses(ItemStack stack) {
+        if (hasUnlimitedUses(stack)) {
+            return Integer.MAX_VALUE;
+        }
         return Math.max(0, VaultUsesHelper.getUses(stack) - VaultUsesHelper.getUsedVaults(stack).size());
     }
 
@@ -79,6 +96,9 @@ public final class PouchHelper {
     }
 
     public static boolean isTimeExtension(ItemStack stack) {
+        if (stack.getItem() instanceof AirMobilityItem) {
+            return false;
+        }
         return effects(stack).stream().anyMatch(effect -> effect.trinket() instanceof VaultTimeExtensionTrinket);
     }
 
@@ -91,10 +111,16 @@ public final class PouchHelper {
     }
 
     public static List<TrinketHelper.TrinketStack<TrinketEffect<?>>> effects(ItemStack stack) {
+        if (!(stack.getItem() instanceof TrinketItem)) {
+            return List.of();
+        }
         return TrinketHelper.getTrinkets(Map.of(color(stack), List.of(new Tuple<>(stack, 0))), TrinketEffect.class);
     }
 
     public static String effectKey(ItemStack stack) {
+        if (stack.getItem() instanceof AirMobilityItem) {
+            return String.valueOf(stack.getItem().getRegistryName());
+        }
         return effects(stack).stream().map(entry -> String.valueOf(entry.trinket().getRegistryName())).distinct().sorted()
                 .reduce((first, second) -> first + "+" + second).orElse("");
     }
@@ -132,6 +158,7 @@ public final class PouchHelper {
         private final Map<String, Integer> capacities;
         private final Map<String, Integer> counts = new HashMap<>();
         private final Set<TrinketEffect<?>> effects = new HashSet<>();
+        private final Set<String> effectKeys = new HashSet<>();
 
         private SelectionValidator(ItemStack pouch, PouchContents contents, Player player, boolean checkEquipRules) {
             this.contents = contents;
@@ -146,10 +173,10 @@ public final class PouchHelper {
             }
             ItemStack stack = contents.getStackInSlot(index);
             String color = color(stack);
-            if (!isStoredItem(stack) || !TrinketItem.isIdentified(stack) || !COLORS.contains(color)) {
+            if (!isTrinket(stack)) {
                 return "Only identified colored trinkets can be activated";
             }
-            if (player != null && !contents.isActive(index) && remainingUses(stack) == 0) {
+            if (player != null && !contents.isActive(index) && !hasUnlimitedUses(stack) && remainingUses(stack) == 0) {
                 return "This trinket has no remaining uses";
             }
             int count = counts.getOrDefault(color, 0) + 1;
@@ -162,11 +189,18 @@ public final class PouchHelper {
                     return "This effect is already active";
                 }
             }
+            String key = effectKey(stack);
+            if (!key.isEmpty() && effectKeys.contains(key)) {
+                return "This effect is already active";
+            }
             if (player != null && checkEquipRules && !((ICurioItem) stack.getItem()).canEquip(context(player, stack, index), stack)) {
                 return "This trinket cannot be equipped right now";
             }
             counts.put(color, count);
             effects.addAll(candidateEffects);
+            if (!key.isEmpty()) {
+                effectKeys.add(key);
+            }
             return "";
         }
     }
