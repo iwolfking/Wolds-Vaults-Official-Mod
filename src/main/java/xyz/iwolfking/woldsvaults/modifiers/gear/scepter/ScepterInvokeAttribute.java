@@ -13,6 +13,7 @@ import iskallia.vault.gear.comparator.VaultGearAttributeComparator;
 import iskallia.vault.gear.reader.VaultGearModifierReader;
 import iskallia.vault.init.ModConfigs;
 import iskallia.vault.mana.FullManaPlayer;
+import iskallia.vault.mana.ManaPlayer;
 import iskallia.vault.skill.ability.effect.spi.core.InstantAbility;
 import iskallia.vault.skill.base.Skill;
 import iskallia.vault.skill.base.SkillContext;
@@ -62,14 +63,17 @@ public class ScepterInvokeAttribute {
 
     public void trigger(ServerPlayer player) {
         AbilityHelper.getAbilityRefFromConfig(abilityId, level).ifPresent(instantAbility -> {
-            SkillContext context = SkillContext.of(
-                    player,
-                    SkillSource.of(player)
-                            .setPos(player.position())
-                            .setMana(FullManaPlayer.INSTANCE)
-            );
+            if(player instanceof ManaPlayer manaPlayer) {
+                SkillContext context = SkillContext.of(
+                        player,
+                        SkillSource.of(player)
+                                .setPos(player.position())
+                                .setMana(manaPlayer)
+                );
+                ((InstantAbilityAccessor)instantAbility).callDoAction(context);
+            }
 
-            ((InstantAbilityAccessor)instantAbility).callDoAction(context);
+
         });
     }
 
