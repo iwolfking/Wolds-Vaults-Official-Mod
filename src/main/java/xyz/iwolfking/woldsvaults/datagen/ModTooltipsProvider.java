@@ -3,6 +3,7 @@ package xyz.iwolfking.woldsvaults.datagen;
 import net.minecraft.data.DataGenerator;
 import net.minecraft.resources.ResourceLocation;
 import xyz.iwolfking.vhapi.api.datagen.AbstractTooltipProvider;
+import xyz.iwolfking.vhapi.api.loaders.general.TooltipConfigLoader;
 import xyz.iwolfking.woldsvaults.WoldsVaults;
 import xyz.iwolfking.woldsvaults.init.ModBlocks;
 import xyz.iwolfking.woldsvaults.init.ModItems;
@@ -18,6 +19,7 @@ public class ModTooltipsProvider extends AbstractTooltipProvider {
         add("builtin_overrides", builder -> {
             builder
                     .addTooltipEntry(iskallia.vault.init.ModBlocks.VOID_CRUCIBLE.getRegistryName(), "Use to whitelist items you don't want to void with <light_purple>Void + Pickup<gray> mode on Vault Magnets.")
+                    .addTooltipEntry(iskallia.vault.init.ModItems.VAULT_CATALYST.getRegistryName(), "Used to create Infused Vault Catalysts")
                     .addTooltipEntry(iskallia.vault.init.ModItems.RELIC_BOOSTER_PACK.getRegistryName(), "Legacy Item");
         });
 
