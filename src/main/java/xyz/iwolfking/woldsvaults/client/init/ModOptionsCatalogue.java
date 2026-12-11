@@ -16,7 +16,7 @@ public class ModOptionsCatalogue {
         entries.add(OptionBindings.toggle(ModOptions.SERVER_TRANSFER_RELOAD_SKIP, ModVaultOptionsMenuTab.WOLDS_TAB, "Server", "Server Transfer Reload Skip", "Saves tons of time when transferring between supported servers by not reloading JEI, VHAPI and other pieces of data"));
         entries.add(OptionBindings.toggle(ModOptions.PLAY_VAULT_MUSIC, ModVaultOptionsMenuTab.WOLDS_TAB, "Misc", "Play Vault Music", "Plays the ambient Vault Music from Vault Hunters 2nd Edition"));
         entries.add(OptionBindings.toggle(ModOptions.ENABLE_BETTER_COMBAT_ANIMATIONS, ModVaultOptionsMenuTab.WOLDS_TAB, "Gameplay", "Enable Better Combat", "Toggles whether your weapons use the Better Combat animations or not (recommended to leave on!)"));
-        entries.add(OptionBindings.cycle(ModOptions.MINING_SPEEDOMETER_TOOLTIP_FORMAT, ModVaultOptionsMenuTab.WOLDS_TAB, "Misc", "Play Vault Music", "Controls how the Mining Speed Jade tooltip displays", List.of(
+        entries.add(OptionBindings.cycle(ModOptions.MINING_SPEEDOMETER_TOOLTIP_FORMAT, ModVaultOptionsMenuTab.WOLDS_TAB, "Display", "Mining Speed Tooltip", "Controls how the Mining Speed Jade tooltip displays", List.of(
                 CycleEntry.Choice.of(WoldsVaultsConfig.OutputFormat.NEXT_MINING_SPEED_BREAKPOINT, "Next Mining Speed Breakpoint"),
                 CycleEntry.Choice.of(WoldsVaultsConfig.OutputFormat.ADDITIONAL_MINING_SPEED, "Additional Mining Speed"),
                 CycleEntry.Choice.of(WoldsVaultsConfig.OutputFormat.TOTAL_MINING_SPEED_WITHBASE, "Total Mining Speed (with base)"),
