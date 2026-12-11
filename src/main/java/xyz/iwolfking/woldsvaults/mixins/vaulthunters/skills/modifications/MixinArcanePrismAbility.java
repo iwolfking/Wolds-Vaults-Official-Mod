@@ -28,7 +28,7 @@ public class MixinArcanePrismAbility implements IWoldAbilityEnhancements {
     @WrapOperation(method = "lambda$pulse$5", at = @At(value = "INVOKE", target = "Liskallia/vault/gear/etching/EtchingHitShare;hurt(Lnet/minecraft/world/entity/Entity;Lnet/minecraft/world/damagesource/DamageSource;F)Z", remap = true))
     private static boolean woldsVaults$wrapElementalFlags(EtchingHitShare instance, Entity target, DamageSource source, float unetchedDamage, Operation<Boolean> original) {
         boolean[] result = new boolean[]{false};
-        ElementHelper.runWithElements(woldsVaults$elementalTypes, () -> result[0] = original.call(instance, source, unetchedDamage));
+        ElementHelper.runWithElements(woldsVaults$elementalTypes, () -> result[0] = original.call(instance, target, source, unetchedDamage));
         return result[0];
     }
 
