@@ -5,6 +5,10 @@
       "value": "Use to whitelist items you don't want to void with <light_purple>Void + Pickup<gray> mode on Vault Magnets."
     },
     {
+      "item": "the_vault:vault_catalyst",
+      "value": "Used to create Infused Vault Catalysts"
+    },
+    {
       "item": "the_vault:relic_booster_pack",
       "value": "Legacy Item"
     }
