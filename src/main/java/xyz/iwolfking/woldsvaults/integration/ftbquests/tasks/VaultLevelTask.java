@@ -88,22 +88,26 @@ public class VaultLevelTask extends Task implements ISingleIntValueTask {
 
     @Override
     public boolean consumesResources() {
-        return true;
+        return false;
+    }
+
+    @Override
+    public int autoSubmitOnPlayerTick() {
+        return 100;
     }
 
     @Override
     public void submitTask(TeamData teamData, ServerPlayer player, ItemStack craftedItem) {
-        if(player == null || teamData.isCompleted(this)) {
+        if (player == null || teamData.isCompleted(this)) {
             return;
         }
 
         int currentVaultLevel = PlayerVaultStatsData.get(player.getLevel()).getVaultStats(player).getVaultLevel();
 
         if (currentVaultLevel >= value) {
-            long progressToAdd = value - teamData.getProgress(this);
-            if (progressToAdd > 0) {
-                teamData.addProgress(this, progressToAdd);
-            }
+            teamData.setProgress(this, value);
+        } else if (currentVaultLevel > teamData.getProgress(this)) {
+            teamData.setProgress(this, currentVaultLevel);
         }
     }
 
