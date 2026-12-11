@@ -399,6 +399,7 @@
     "vaulthunters.custom.MixinShadowCloakTrinket",
     "vaulthunters.custom.MixinShellQuillAbility",
     "vaulthunters.custom.MixinShieldBashAbility",
+    "vaulthunters.custom.MixinShopPedestalBlock",
     "vaulthunters.custom.MixinSkillAltarBlock",
     "vaulthunters.custom.MixinSlotSquared",
     "vaulthunters.custom.MixinSpecialAbilityModificationRegistry",
