@@ -1,8 +1,6 @@
 package xyz.iwolfking.woldsvaults.blocks.tiles;
 
-import iskallia.vault.block.entity.AlchemyTableTileEntity;
 import iskallia.vault.core.vault.Vault;
-import iskallia.vault.init.ModNetwork;
 import iskallia.vault.network.message.ClientboundTESyncMessage;
 import iskallia.vault.world.data.ServerVaults;
 import net.minecraft.core.BlockPos;
@@ -31,6 +29,7 @@ import xyz.iwolfking.woldsvaults.events.vault.WoldCommonEvents;
 import xyz.iwolfking.woldsvaults.init.ModBlocks;
 import xyz.iwolfking.woldsvaults.init.ModConfigs;
 import xyz.iwolfking.woldsvaults.init.ModItems;
+import xyz.iwolfking.woldsvaults.init.ModNetwork;
 import xyz.iwolfking.woldsvaults.items.alchemy.AlchemyIngredientItem;
 import xyz.iwolfking.woldsvaults.items.alchemy.CatalystItem;
 import xyz.iwolfking.woldsvaults.network.message.ClientboundAlchemyParticleMessage;
