@@ -158,6 +158,15 @@ public class ModVaultStashProvider extends AbstractVaultStashProvider {
                 forms.add(builder.ladderForm(ModBlocks.OMEGA_POG_BLOCK.asItem(), 9));
             });
 
+            builder.addLadder(forms -> {
+                forms.add(builder.ladderForm(ModItems.VAULT_CATALYST_FRAGMENT, 1));
+                forms.add(builder.ladderForm(ModItems.VAULT_CATALYST, 9));
+            });
+
+            builder.addLadder(forms -> {
+                forms.add(builder.ladderForm(ModItems.VAULT_ESSENCE, 1));
+                forms.add(builder.ladderForm(ModBlocks.VAULT_ESSENCE_BLOCK.asItem(), 9));
+            });
 
         });
     }

@@ -245,6 +245,18 @@
           "factor": 9
         }
       ]
+    },
+    {
+      "forms": [
+        {
+          "item": "the_vault:vault_catalyst_fragment",
+          "factor": 1
+        },
+        {
+          "item": "the_vault:vault_catalyst",
+          "factor": 9
+        }
+      ]
     }
   ],
   "logLines": 0,
