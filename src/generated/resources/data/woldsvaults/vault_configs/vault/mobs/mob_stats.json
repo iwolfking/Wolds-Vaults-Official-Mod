@@ -6329,8 +6329,8 @@
         "LEVELS": [
           {
             "MIN_LEVEL": 0,
-            "MIN": 2.0,
-            "MAX": 2.5,
+            "MIN": 1.5,
+            "MAX": 2.0,
             "OPERATOR": "set",
             "ROLL_CHANCE": 1.0,
             "SCALE_PER_LEVEL": 0.1,
@@ -6338,8 +6338,8 @@
           },
           {
             "MIN_LEVEL": 65,
-            "MIN": 2.5,
-            "MAX": 3.0,
+            "MIN": 1.5,
+            "MAX": 2.0,
             "OPERATOR": "set",
             "ROLL_CHANCE": 1.0,
             "SCALE_PER_LEVEL": 0.1,
@@ -6347,8 +6347,8 @@
           },
           {
             "MIN_LEVEL": 90,
-            "MIN": 3,
-            "MAX": 4.0,
+            "MIN": 2.0,
+            "MAX": 3.0,
             "OPERATOR": "set",
             "ROLL_CHANCE": 1.0,
             "SCALE_PER_LEVEL": 0.1,
@@ -8428,7 +8428,7 @@
           {
             "MIN_LEVEL": 0,
             "MIN": 25.0,
-            "MAX": 35.0,
+            "MAX": 30.0,
             "OPERATOR": "set",
             "ROLL_CHANCE": 1.0,
             "SCALE_PER_LEVEL": 0.07,
@@ -8436,8 +8436,8 @@
           },
           {
             "MIN_LEVEL": 50,
-            "MIN": 35.0,
-            "MAX": 45.0,
+            "MIN": 30.0,
+            "MAX": 40.0,
             "OPERATOR": "set",
             "ROLL_CHANCE": 1.0,
             "SCALE_PER_LEVEL": 0.09,
@@ -8445,8 +8445,8 @@
           },
           {
             "MIN_LEVEL": 80,
-            "MIN": 45.0,
-            "MAX": 55.0,
+            "MIN": 32.0,
+            "MAX": 42.0,
             "OPERATOR": "set",
             "ROLL_CHANCE": 1.0,
             "SCALE_PER_LEVEL": 0.09,
@@ -8459,8 +8459,8 @@
         "LEVELS": [
           {
             "MIN_LEVEL": 0,
-            "MIN": 2.0,
-            "MAX": 3.0,
+            "MIN": 1.0,
+            "MAX": 1.5,
             "OPERATOR": "set",
             "ROLL_CHANCE": 1.0,
             "SCALE_PER_LEVEL": 0.1,
@@ -8468,8 +8468,8 @@
           },
           {
             "MIN_LEVEL": 65,
-            "MIN": 2.2,
-            "MAX": 4.3,
+            "MIN": 1.1,
+            "MAX": 1.8,
             "OPERATOR": "set",
             "ROLL_CHANCE": 1.0,
             "SCALE_PER_LEVEL": 0.1,
@@ -8477,8 +8477,8 @@
           },
           {
             "MIN_LEVEL": 90,
-            "MIN": 2.4,
-            "MAX": 4.6,
+            "MIN": 1.9,
+            "MAX": 2.3,
             "OPERATOR": "set",
             "ROLL_CHANCE": 1.0,
             "SCALE_PER_LEVEL": 0.1,
@@ -9067,8 +9067,8 @@
         "LEVELS": [
           {
             "MIN_LEVEL": 0,
-            "MIN": 30.0,
-            "MAX": 40.0,
+            "MIN": 25.0,
+            "MAX": 30.0,
             "OPERATOR": "set",
             "ROLL_CHANCE": 1.0,
             "SCALE_PER_LEVEL": 0.07,
@@ -9076,8 +9076,8 @@
           },
           {
             "MIN_LEVEL": 50,
-            "MIN": 39.0,
-            "MAX": 58.0,
+            "MIN": 31.0,
+            "MAX": 39.0,
             "OPERATOR": "set",
             "ROLL_CHANCE": 1.0,
             "SCALE_PER_LEVEL": 0.09,
@@ -9086,7 +9086,7 @@
           {
             "MIN_LEVEL": 65,
             "MIN": 40.0,
-            "MAX": 69.0,
+            "MAX": 50.0,
             "OPERATOR": "set",
             "ROLL_CHANCE": 1.0,
             "SCALE_PER_LEVEL": 0.09,
@@ -9094,8 +9094,8 @@
           },
           {
             "MIN_LEVEL": 80,
-            "MIN": 44,
-            "MAX": 75.9,
+            "MIN": 50.0,
+            "MAX": 60.0,
             "OPERATOR": "set",
             "ROLL_CHANCE": 1.0,
             "SCALE_PER_LEVEL": 0.09,
@@ -9103,8 +9103,8 @@
           },
           {
             "MIN_LEVEL": 90,
-            "MIN": 42.0,
-            "MAX": 82.8,
+            "MIN": 61.0,
+            "MAX": 70.0,
             "OPERATOR": "set",
             "ROLL_CHANCE": 1.0,
             "SCALE_PER_LEVEL": 0.09,
@@ -9118,7 +9118,7 @@
           {
             "MIN_LEVEL": 0,
             "MIN": 1.0,
-            "MAX": 3.0,
+            "MAX": 2.0,
             "OPERATOR": "set",
             "ROLL_CHANCE": 1.0,
             "SCALE_PER_LEVEL": 0.1,
@@ -9126,8 +9126,8 @@
           },
           {
             "MIN_LEVEL": 65,
-            "MIN": 2.0,
-            "MAX": 3.0,
+            "MIN": 1.5,
+            "MAX": 2.0,
             "OPERATOR": "set",
             "ROLL_CHANCE": 1.0,
             "SCALE_PER_LEVEL": 0.1,

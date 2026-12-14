@@ -234,9 +234,9 @@ public class ModVaultMobsProvider extends AbstractVaultMobsProvider {
                                 .addLevel(90, 95.0, 100.0, "set", 1.0, 0.07, 107);
                     })
                     .attributeWithLevels("minecraft:generic.attack_damage", levels -> {
-                        levels.addLevel(0, 2.0, 2.5, "set", 1.0, 0.1, 50)
-                                .addLevel(65, 2.5, 3.0, "set", 1.0, 0.1, 107)
-                                .addLevel(90, 3, 4.0, "set", 1.0, 0.1, 107);
+                        levels.addLevel(0, 1.5, 2.0, "set", 1.0, 0.1, 50)
+                                .addLevel(65, 1.5, 2.0, "set", 1.0, 0.1, 107)
+                                .addLevel(90, 2.0, 3.0, "set", 1.0, 0.1, 107);
                     })
                     .attributeWithLevels("the_vault:generic.crit_chance", levels -> {
                         levels.addLevel(0, 0.05, 0.1, "set", 1.0, 0.0, 49)
@@ -429,15 +429,15 @@ public class ModVaultMobsProvider extends AbstractVaultMobsProvider {
             vaultMobBuilder.entityGroup(VaultMod.id("horde"))
                     .xpValue(60)
                     .attributeWithLevels("minecraft:generic.max_health", levels -> {
-                        levels.addLevel(0, 30.0, 40.0, "set", 1.0, 0.07, 49)
-                                .addLevel(50, 39.0, 58.0, "set", 1.0, 0.09, 64)
-                                .addLevel(65, 40.0, 69.0, "set", 1.0, 0.09, 107)
-                                .addLevel(80, 44, 75.9, "set", 1.0, 0.09, 107)
-                                .addLevel(90, 42.0, 82.8, "set", 1.0, 0.09, 107);
+                        levels.addLevel(0, 25.0, 30.0, "set", 1.0, 0.07, 49)
+                                .addLevel(50, 31.0, 39.0, "set", 1.0, 0.09, 64)
+                                .addLevel(65, 40.0, 50.0, "set", 1.0, 0.09, 107)
+                                .addLevel(80, 50.0, 60.0, "set", 1.0, 0.09, 107)
+                                .addLevel(90, 61.0, 70.0, "set", 1.0, 0.09, 107);
                     })
                     .attributeWithLevels("minecraft:generic.attack_damage", levels -> {
-                        levels.addLevel(0, 1.0, 3.0, "set", 1.0, 0.1, 50)
-                                .addLevel(65, 2.0, 3.0, "set", 1.0, 0.1, 107);
+                        levels.addLevel(0, 1.0, 2.0, "set", 1.0, 0.1, 50)
+                                .addLevel(65, 1.5, 2.0, "set", 1.0, 0.1, 107);
                     })
                     .attributeWithLevels("the_vault:generic.crit_chance", levels -> {
                         levels.addLevel(0, 0.05, 0.1, "set", 1.0, 0.0, 49)
@@ -530,14 +530,14 @@ public class ModVaultMobsProvider extends AbstractVaultMobsProvider {
             vaultMobBuilder.entityGroup(VaultMod.id("horde"))
                     .xpValue(65)
                     .attributeWithLevels("minecraft:generic.max_health", levels -> {
-                        levels.addLevel(0, 25.0, 35.0, "set", 1.0, 0.07, 49)
-                                .addLevel(50, 35.0, 45.0, "set", 1.0, 0.09, 64)
-                                .addLevel(80, 45.0, 55.0, "set", 1.0, 0.09, 107);
+                        levels.addLevel(0, 25.0, 30.0, "set", 1.0, 0.07, 49)
+                                .addLevel(50, 30.0, 40.0, "set", 1.0, 0.09, 64)
+                                .addLevel(80, 32.0, 42.0, "set", 1.0, 0.09, 107);
                     })
                     .attributeWithLevels("minecraft:generic.attack_damage", levels -> {
-                        levels.addLevel(0, 2.0, 3.0, "set", 1.0, 0.1, 50)
-                                .addLevel(65, 2.2, 4.3, "set", 1.0, 0.1, 107)
-                                .addLevel(90, 2.4, 4.6, "set", 1.0, 0.1, 107);
+                        levels.addLevel(0, 1.0, 1.5, "set", 1.0, 0.1, 50)
+                                .addLevel(65, 1.1, 1.8, "set", 1.0, 0.1, 107)
+                                .addLevel(90, 1.9, 2.3, "set", 1.0, 0.1, 107);
                     })
                     .attributeWithLevels("the_vault:generic.crit_chance", levels -> {
                         levels.addLevel(0, 0.05, 0.1, "set", 1.0, 0.0, 49)

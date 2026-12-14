@@ -301,7 +301,7 @@ public class BrewingAltarTileEntity extends BlockEntity {
             WoldCommonEvents.BREWING_ALTAR_BREW_EVENT.invoke(level, blockState, blockPos, this, List.copyOf(ingredients));
             brewing = false;
             clearIngredients();
-            ModNetwork.CHANNEL.send(PacketDistributor.TRACKING_CHUNK.with(() -> level.getChunkAt(worldPosition)), new ClientboundTESyncMessage(worldPosition, this.saveWithoutMetadata()));
+            iskallia.vault.init.ModNetwork.CHANNEL.send(PacketDistributor.TRACKING_CHUNK.with(() -> level.getChunkAt(worldPosition)), new ClientboundTESyncMessage(worldPosition, this.saveWithoutMetadata()));
 
 
 

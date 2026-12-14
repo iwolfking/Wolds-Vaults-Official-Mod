@@ -257,6 +257,18 @@
           "factor": 9
         }
       ]
+    },
+    {
+      "forms": [
+        {
+          "item": "the_vault:vault_essence",
+          "factor": 1
+        },
+        {
+          "item": "woldsvaults:vault_essence_block",
+          "factor": 9
+        }
+      ]
     }
   ],
   "logLines": 0,

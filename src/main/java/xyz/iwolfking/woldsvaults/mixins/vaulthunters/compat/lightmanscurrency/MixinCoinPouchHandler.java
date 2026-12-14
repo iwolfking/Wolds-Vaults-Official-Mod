@@ -1,6 +1,7 @@
 package xyz.iwolfking.woldsvaults.mixins.vaulthunters.compat.lightmanscurrency;
 
 import iskallia.vault.item.CoinPouchItem;
+import net.minecraft.core.NonNullList;
 import net.minecraft.world.item.ItemStack;
 import net.minecraftforge.items.ItemStackHandler;
 import org.spongepowered.asm.mixin.Mixin;
@@ -18,11 +19,19 @@ public abstract class MixinCoinPouchHandler extends ItemStackHandler {
     @Inject(method = "<init>", at = @At("RETURN"))
     private void woldsvaults$initExtraSlots(ItemStack delegate, CallbackInfo ci) {
         ItemStack[] contained = CoinPouchItem.getContainedStacks(delegate);
-        if (this.stacks.size() != contained.length) {
-            this.setSize(contained.length);
+        int targetSize = Math.max(this.stacks.size(), contained.length);
+
+        if (this.stacks.size() != targetSize) {
+            NonNullList<ItemStack> resized = NonNullList.withSize(targetSize, ItemStack.EMPTY);
+            for (int i = 0; i < Math.min(this.stacks.size(), targetSize); i++) {
+                resized.set(i, this.stacks.get(i));
+            }
+            this.stacks = resized;
         }
-        for (int i = 8; i < contained.length; i++) {
-            this.stacks.set(i, contained[i] == null ? ItemStack.EMPTY : contained[i].copy());
+
+        for (int i = 8; i < contained.length && i < this.stacks.size(); i++) {
+            ItemStack stack = contained[i];
+            this.stacks.set(i, stack == null ? ItemStack.EMPTY : stack.copy());
         }
     }
 }

@@ -6,6 +6,7 @@ import javax.annotation.ParametersAreNonnullByDefault;
 import com.llamalad7.mixinextras.sugar.Local;
 import iskallia.vault.block.entity.VaultChestTileEntity;
 import iskallia.vault.block.VaultChestBlock;
+import iskallia.vault.block.entity.VaultStorageChestTileEntity;
 import iskallia.vault.gear.attribute.type.VaultGearAttributeTypeMerger;
 import iskallia.vault.gear.data.AttributeGearData;
 import iskallia.vault.gear.data.VaultGearData;
@@ -48,7 +49,7 @@ public class MixinVaultChestBlock extends ChestBlock {
     @Overwrite
     public void playerDestroy(Level world, Player player, BlockPos pos, BlockState state, @Nullable BlockEntity te, ItemStack stack) {
         VaultChestBlock thisInstance = ((VaultChestBlock) (Object) this);
-        if ((te instanceof VaultChestTileEntity chest && !chest.isVaultChest() && !thisInstance.hasStepBreaking(chest))) {
+        if ((te instanceof VaultChestTileEntity chest && !chest.isVaultChest() && !thisInstance.hasStepBreaking(chest)) || te instanceof VaultStorageChestTileEntity) {
             super.playerDestroy(world, player, pos, state, te, stack);
         } else {
             player.awardStat(Stats.BLOCK_MINED.get(thisInstance));
@@ -98,6 +99,6 @@ public class MixinVaultChestBlock extends ChestBlock {
     private boolean fixOnDestroyedByPlayer(VaultChestBlock instance, VaultChestTileEntity tileEntity, @Local BlockEntity te)
     {
         // Only Vault Chests (with loot data) should have step breaking
-        return instance.hasStepBreaking(tileEntity) && te instanceof VaultChestTileEntity chest && chest.isVaultChest();
+        return !(te instanceof VaultStorageChestTileEntity) && (instance.hasStepBreaking(tileEntity) && te instanceof VaultChestTileEntity chest && chest.isVaultChest());
     }
 }
