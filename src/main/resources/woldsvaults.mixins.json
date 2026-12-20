@@ -302,7 +302,7 @@
     "vaulthunters.custom.MixinCompanionEggHunt",
     "vaulthunters.custom.MixinCompanionItem",
     "vaulthunters.custom.MixinCorruptGearModification",
-    "vaulthunters.custom.MixinCorruptGearModificationModification",
+    "vaulthunters.custom.MixinSealGearModification",
     "vaulthunters.custom.MixinCrystalMapTier",
     "vaulthunters.custom.MixinCrystalModifiers",
     "vaulthunters.custom.MixinCustomisationDiscovery",

@@ -2,7 +2,7 @@ package xyz.iwolfking.woldsvaults.events;
 
 import iskallia.vault.init.ModEffects;
 import iskallia.vault.util.PlayerRageHelper;
-import iskallia.vault.util.PlayerRelentlessStrikeHelper;
+//import iskallia.vault.util.PlayerRelentlessStrikeHelper;
 import iskallia.vault.util.calc.FatalStrikeHelper;
 import iskallia.vault.util.damage.AttackScaleHelper;
 import iskallia.vault.util.damage.CritHelper;
@@ -184,8 +184,8 @@ public final class HyperBossDamageInstrumentation {
                     String.format("%.2f", additive - 1.0), String.format("%.2f", stacking), entries,
                     PlayerRageHelper.getCurrentRage(player),
                     String.format("%.3f", PlayerRageHelper.getRageDamagePerPoint(player)),
-                    PlayerRelentlessStrikeHelper.getCurrentRetribution(player),
-                    String.format("%.3f", PlayerRelentlessStrikeHelper.getDamagePerPoint(player)),
+//                    PlayerRelentlessStrikeHelper.getCurrentRetribution(player),
+//                    String.format("%.3f", PlayerRelentlessStrikeHelper.getDamagePerPoint(player)),
                     vulnerable == null ? "none" : vulnerable.getAmplifier());
         } catch (Exception e) {
             WoldLogger.error("Hyperboss hit-detail logging failed", e);

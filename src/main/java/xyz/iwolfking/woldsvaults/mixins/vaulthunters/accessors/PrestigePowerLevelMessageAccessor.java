@@ -4,7 +4,7 @@ import iskallia.vault.network.message.PrestigePowerLevelMessage;
 import org.spongepowered.asm.mixin.Mixin;
 import org.spongepowered.asm.mixin.gen.Accessor;
 
-@Mixin(PrestigePowerLevelMessage.class)
+@Mixin(value = PrestigePowerLevelMessage.class, remap = false)
 public interface PrestigePowerLevelMessageAccessor {
     @Accessor("prestigePowerName")
     String getPrestigePowerName();
