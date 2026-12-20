@@ -19,7 +19,6 @@ public class ModOptions {
     //Config options
     public static final VaultOption<Boolean> HIDE_MINIMAP_IN_VAULTS = VaultOptionsRegistry.register(WOLDS_OPTION_FILE, WoldsVaults.id("hide_minimap_in_vaults"), true, Adapters.BOOLEAN);
     public static final VaultOption<Boolean> HIDE_JADE_IN_VAULTS = VaultOptionsRegistry.register(WOLDS_OPTION_FILE, WoldsVaults.id("hide_jade_in_vaults"), false, Adapters.BOOLEAN);
-    public static final VaultOption<Boolean> HIDE_VAULT_LOOT_INFO = VaultOptionsRegistry.register(WOLDS_OPTION_FILE, WoldsVaults.id("hide_vault_loot_info"), true, Adapters.BOOLEAN);
     public static final VaultOption<Boolean> ENABLE_VANILLA_VAULT_MAP = VaultOptionsRegistry.register(WOLDS_OPTION_FILE, WoldsVaults.id("show_vanilla_vault_map"), false, Adapters.BOOLEAN);
     public static final VaultOption<Boolean> PLAY_VAULT_MUSIC = VaultOptionsRegistry.register(WOLDS_OPTION_FILE, WoldsVaults.id("play_vault_music"), false, Adapters.BOOLEAN);
     public static final VaultOption<Boolean> SERVER_TRANSFER_RELOAD_SKIP = VaultOptionsRegistry.register(WOLDS_OPTION_FILE, WoldsVaults.id("server_transfer_skip"), true, Adapters.BOOLEAN);

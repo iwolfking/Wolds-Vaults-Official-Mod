@@ -11,7 +11,6 @@ public class ModOptionsCatalogue {
     public static void init(List<OptionEntry> entries) {
         entries.add(OptionBindings.toggle(ModOptions.HIDE_MINIMAP_IN_VAULTS, ModVaultOptionsMenuTab.WOLDS_TAB, "Display", "Hide Minimap in Vaults", "Automatically hides Xaero's Minimap while you are in a Vault."));
         entries.add(OptionBindings.toggle(ModOptions.HIDE_JADE_IN_VAULTS, ModVaultOptionsMenuTab.WOLDS_TAB, "Display", "Hide Jade in Vaults", "Automatically hides Jade/Waila while you are in a Vault."));
-        entries.add(OptionBindings.toggle(ModOptions.HIDE_VAULT_LOOT_INFO, ModVaultOptionsMenuTab.WOLDS_TAB, "Display", "Hide Vault Loot Info", "Hides the vanilla vault loot info tooltip as it uselessly clutters up item tooltips"));
         entries.add(OptionBindings.toggle(ModOptions.ENABLE_VANILLA_VAULT_MAP, ModVaultOptionsMenuTab.WOLDS_TAB, "Display", "Enable Vanilla Vault Map", "Displays the vanilla Vault Map in Vaults instead of VaultMapper"));
         entries.add(OptionBindings.toggle(ModOptions.SERVER_TRANSFER_RELOAD_SKIP, ModVaultOptionsMenuTab.WOLDS_TAB, "Server", "Server Transfer Reload Skip", "Saves tons of time when transferring between supported servers by not reloading JEI, VHAPI and other pieces of data"));
         entries.add(OptionBindings.toggle(ModOptions.PLAY_VAULT_MUSIC, ModVaultOptionsMenuTab.WOLDS_TAB, "Misc", "Play Vault Music", "Plays the ambient Vault Music from Vault Hunters 2nd Edition"));
