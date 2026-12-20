@@ -99,6 +99,12 @@ public class BackpackUtils {
         return backpack.getCapability(CapabilityBackpackWrapper.getCapabilityInstance()).map(IBackpackWrapper::getInventoryHandler);
     }
 
+    public static void setBackpackUUID(ItemStack backpack, UUID uuid) {
+        backpack.getCapability(CapabilityBackpackWrapper.getCapabilityInstance()).ifPresent(iBackpackWrapper -> {
+            iBackpackWrapper.setContentsUuid(uuid);
+        });
+    }
+
     public static boolean isNestedContainer(ItemStack stack) {
         if (stack.getItem() instanceof BackpackItem) return true;
         if (stack.getItem() instanceof BlockItem blockItem && blockItem.getBlock() instanceof ShulkerBoxBlock && stack.hasTag()) {
