@@ -2469,8 +2469,4 @@ public class ModVaultMobsProvider extends AbstractVaultMobsProvider {
         });
 
     }
-
-    private static boolean bestiaryContainsEntity(ResourceLocation entityId) {
-        return !ModConfigs.BESTIARY.getEntities().stream().filter(entityEntry -> entityEntry.getEntityId().equals(entityId)).toList().isEmpty();
-    }
 }

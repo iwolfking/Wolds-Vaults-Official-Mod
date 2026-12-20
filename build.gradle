@@ -16,7 +16,7 @@ plugins {
     id 'eclipse'
     id 'idea'
     id 'net.minecraftforge.gradle' version '[6.0.36,6.2)'
-    id 'com.radimous.vh-addon-dev' version '0.3.6'
+    id 'com.radimous.vh-addon-dev' version 'latest.release'
 }
 
 apply plugin: 'org.spongepowered.mixin'
@@ -193,6 +193,7 @@ vhaddon {
     moddedConfigDestinations = ["run-data"]
     zipUrl = "https://github.com/iwolfking/Wolds-Vaults/archive/refs/heads/master.zip"
     overridesDir = "Wolds-Vaults-master"
+    vhVersion = "latest-regular" // for ./gradlew getVersionInfo
 }
 tasks.matching { it.name in ["getVersionInfo", "updateVHJarVersion", "printAvailableVersions"] }.configureEach { group = null }
 
@@ -396,7 +397,7 @@ dependencies {
     implementation fg.deobf('local:black_market_tweaks:1.8')
     implementation fg.deobf('local:vault_hunters_extra_commands:1.9.0')
     implementation fg.deobf('local:vault_hunters_extra_rules:2.2.0')
-    implementation fg.deobf('local:vhapi:6.0.0')
+    implementation fg.deobf('local:vhapi:6.1.0')
     implementation fg.deobf('local:ftb-essentials:1802.2.2-build.83')
     implementation fg.deobf('local:bc_nbt_fix:1.0')
     implementation fg.deobf('local:just_enough_vh:1.11')

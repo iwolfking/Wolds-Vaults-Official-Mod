@@ -27,59 +27,60 @@ import java.util.Random;
 
 @Mixin(value = VaultGearModifierHelper.class, remap = false)
 public class MixinCorruptGearModification {
-    /**
-     * @author iwolfking
-     * @reason Add Divine attribute
-     */
-    @Overwrite
-    public static GearModification.Result setGearCorrupted(ItemStack stack) {
-        VaultGearData data = VaultGearData.read(stack);
-        if (!data.isModifiable()) {
-            return GearModification.Result.errorUnmodifiable();
-        }
-
-        if(stack.getItem() instanceof VaultMapItem) {
-            if(JavaRandom.ofNanoTime().nextFloat() <= 0.25F) {
-                    VaultGearModifier<?> objModifier = null;
-                    VaultGearModifier<?> themeModifier = null;
-                    for(VaultGearModifier<?> mod : data.getModifiers(VaultGearModifier.AffixType.IMPLICIT)) {
-                        if(mod.getAttribute().equals(ModGearAttributes.OBJECTIVE)) {
-                            objModifier = mod;
-                        }
-                        else if(mod.getAttribute().equals(ModGearAttributes.THEME_POOL)) {
-                            themeModifier = mod;
-                        }
-                    }
-
-                    if(objModifier != null) {
-                        data.removeModifier(objModifier);
-                    }
-
-                    if(themeModifier != null) {
-                        data.removeModifier(themeModifier);
-                    }
-                    data.addModifier(VaultGearModifier.AffixType.IMPLICIT, new VaultGearModifier<String>(ModGearAttributes.OBJECTIVE, "corrupted"));
-                    data.addModifier(VaultGearModifier.AffixType.IMPLICIT, new VaultGearModifier<String>(ModGearAttributes.THEME_POOL, "the_vault:corrupted"));
-                    data.createOrReplaceAttributeValue(ModGearAttributes.DIVINE, false);
-                    data.createOrReplaceAttributeValue(iskallia.vault.init.ModGearAttributes.GEAR_MODEL, Maps.CORRUPTED_MAP.getId());
-                    data.createOrReplaceAttributeValue(iskallia.vault.init.ModGearAttributes.IS_CORRUPTED, true);
-                    data.write(stack);
-                    return GearModification.Result.makeSuccess();
-            }
-        }
-
-        if(data.hasAttribute(ModGearAttributes.DIVINE)) {
-            Random random = new Random();
-            if(random.nextFloat() <= 0.75F) {
-                data.createOrReplaceAttributeValue(ModGearAttributes.DIVINE, false);
-                data.write(stack);
-            }
-
-            return GearModification.Result.makeSuccess();
-        }
-
-        data.createOrReplaceAttributeValue(iskallia.vault.init.ModGearAttributes.IS_CORRUPTED, true);
-        data.write(stack);
-        return GearModification.Result.makeSuccess();
-    }
+    //FIXME(403)
+//    /**
+//     * @author iwolfking
+//     * @reason Add Divine attribute
+//     */
+//    @Overwrite
+//    public static GearModification.Result setGearCorrupted(ItemStack stack) {
+//        VaultGearData data = VaultGearData.read(stack);
+//        if (!data.isModifiable()) {
+//            return GearModification.Result.errorUnmodifiable();
+//        }
+//
+//        if(stack.getItem() instanceof VaultMapItem) {
+//            if(JavaRandom.ofNanoTime().nextFloat() <= 0.25F) {
+//                    VaultGearModifier<?> objModifier = null;
+//                    VaultGearModifier<?> themeModifier = null;
+//                    for(VaultGearModifier<?> mod : data.getModifiers(VaultGearModifier.AffixType.IMPLICIT)) {
+//                        if(mod.getAttribute().equals(ModGearAttributes.OBJECTIVE)) {
+//                            objModifier = mod;
+//                        }
+//                        else if(mod.getAttribute().equals(ModGearAttributes.THEME_POOL)) {
+//                            themeModifier = mod;
+//                        }
+//                    }
+//
+//                    if(objModifier != null) {
+//                        data.removeModifier(objModifier);
+//                    }
+//
+//                    if(themeModifier != null) {
+//                        data.removeModifier(themeModifier);
+//                    }
+//                    data.addModifier(VaultGearModifier.AffixType.IMPLICIT, new VaultGearModifier<String>(ModGearAttributes.OBJECTIVE, "corrupted"));
+//                    data.addModifier(VaultGearModifier.AffixType.IMPLICIT, new VaultGearModifier<String>(ModGearAttributes.THEME_POOL, "the_vault:corrupted"));
+//                    data.createOrReplaceAttributeValue(ModGearAttributes.DIVINE, false);
+//                    data.createOrReplaceAttributeValue(iskallia.vault.init.ModGearAttributes.GEAR_MODEL, Maps.CORRUPTED_MAP.getId());
+//                    data.createOrReplaceAttributeValue(iskallia.vault.init.ModGearAttributes.IS_CORRUPTED, true);
+//                    data.write(stack);
+//                    return GearModification.Result.makeSuccess();
+//            }
+//        }
+//
+//        if(data.hasAttribute(ModGearAttributes.DIVINE)) {
+//            Random random = new Random();
+//            if(random.nextFloat() <= 0.75F) {
+//                data.createOrReplaceAttributeValue(ModGearAttributes.DIVINE, false);
+//                data.write(stack);
+//            }
+//
+//            return GearModification.Result.makeSuccess();
+//        }
+//
+//        data.createOrReplaceAttributeValue(iskallia.vault.init.ModGearAttributes.IS_CORRUPTED, true);
+//        data.write(stack);
+//        return GearModification.Result.makeSuccess();
+//    }
 }

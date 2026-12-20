@@ -11,10 +11,12 @@ import org.spongepowered.asm.mixin.injection.callback.CallbackInfoReturnable;
 
 @Mixin(value = SpiritExtractorTileEntity.RecoveryCost.class, remap = false)
 public class MixinSpiritExtractorTileEntity {
-    @Inject(method = "isSoulbound", at = @At("HEAD"), cancellable = true)
-    private void returnSoulboundEnchantAsSoulbound(ItemStack stack, CallbackInfoReturnable<Boolean> cir) {
-        if(EnchantmentHelper.getEnchantments(stack).containsKey(EnsorcEnchantments.SOULBOUND.get())) {
-            cir.setReturnValue(true);
-        }
-    }
+//TODO(403): mixin GearMarks
+
+//    @Inject(method = "isSoulbound", at = @At("HEAD"), cancellable = true)
+//    private void returnSoulboundEnchantAsSoulbound(ItemStack stack, CallbackInfoReturnable<Boolean> cir) {
+//        if(EnchantmentHelper.getEnchantments(stack).containsKey(EnsorcEnchantments.SOULBOUND.get())) {
+//            cir.setReturnValue(true);
+//        }
+//    }
 }

@@ -6,6 +6,7 @@ import iskallia.vault.gear.attribute.VaultGearModifier;
 import iskallia.vault.gear.crafting.recipe.JewelCraftingRecipe;
 import iskallia.vault.util.StringUtils;
 import net.minecraft.resources.ResourceLocation;
+import org.spongepowered.asm.mixin.Final;
 import org.spongepowered.asm.mixin.Mixin;
 import org.spongepowered.asm.mixin.Shadow;
 import org.spongepowered.asm.mixin.injection.At;
@@ -13,10 +14,10 @@ import org.spongepowered.asm.mixin.injection.At;
 @Mixin(targets = "iskallia.vault.client.gui.screen.block.toolstation.ToolStationCraftJewelsTab$JewelRow")
 public abstract class MixinToolStationCraftJewelsTabJewelRow {
 
-    @Shadow
+    @Shadow @Final
     private JewelCraftingRecipe recipe;
 
-    @Shadow
+    @Shadow @Final
     private VaultGearModifier<?> affix;
 
     @WrapOperation(

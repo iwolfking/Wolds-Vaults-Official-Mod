@@ -19,15 +19,6 @@ import java.util.Optional;
 
 @Mixin(value = GiveCommand.class, remap = false)
 public abstract class MixinUniqueGearCommand extends Command {
-    @Inject(method = "findPoolForUniqueItem", at = @At("HEAD"), cancellable = true)
-    private void fixUniqueNameHandling(ResourceLocation uniqueId, CallbackInfoReturnable<ResourceLocation> cir) {
-        Map<ResourceLocation, WeightedList<ResourceLocation>> pools = ModConfigs.UNIQUE_GEAR.getPools();
-        ResourceLocation dedicatedPool = WoldsVaults.id(uniqueId.getPath());
-        if (pools.containsKey(dedicatedPool)) {
-            cir.setReturnValue(dedicatedPool);
-        }
-    }
-
     @Redirect(method = "giveUniqueItemByName", at = @At(value = "INVOKE", target = "Liskallia/vault/config/UniqueGearConfig;getEntry(Lnet/minecraft/resources/ResourceLocation;)Ljava/util/Optional;"))
     private Optional<UniqueGearConfig.Entry> testForWoldsUnique(UniqueGearConfig instance, ResourceLocation id) {
         if(ModConfigs.UNIQUE_GEAR.getEntry(id).isEmpty()) {

@@ -13,7 +13,7 @@ import java.util.List;
 
 @Mixin(value = OptionsCatalogue.class, remap = false)
 public class MixinOptionsCatalogue {
-    @Inject(method = "clientEntries", at = @At(value = "INVOKE", target = "Liskallia/vault/client/gui/screen/options/entry/OptionsCatalogue;addGear(Ljava/util/List;)V"))
+    @Inject(method = "clientEntries", at = @At(value = "RETURN"))
     private static void addWoldsEntries(CallbackInfoReturnable<List<OptionEntry>> cir, @Local(name = "entries") List<OptionEntry> entries) {
         ModOptionsCatalogue.init(entries);
     }

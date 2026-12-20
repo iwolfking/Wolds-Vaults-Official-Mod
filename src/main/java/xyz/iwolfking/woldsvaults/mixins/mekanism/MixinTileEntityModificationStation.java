@@ -3,6 +3,7 @@ package xyz.iwolfking.woldsvaults.mixins.mekanism;
 import com.llamalad7.mixinextras.sugar.Local;
 import com.llamalad7.mixinextras.sugar.ref.LocalBooleanRef;
 import iskallia.vault.gear.data.GearDataCache;
+import iskallia.vault.gear.data.VaultGearData;
 import iskallia.vault.gear.item.VaultGearItem;
 import me.fallenbreath.conditionalmixin.api.annotation.Condition;
 import me.fallenbreath.conditionalmixin.api.annotation.Restriction;
@@ -69,15 +70,15 @@ public abstract class MixinTileEntityModificationStation extends TileEntityMekan
                    return;
                }
 
-               GearDataCache cache = GearDataCache.of(stack);
-               if (cache.isModifiable()) {
+               VaultGearData gearData = VaultGearData.read(stack);
+               if (gearData.isModifiable()) {
                    ModModuleToVaultGearModifications.ModuleModifier<?> modifier = ModModuleToVaultGearModifications.getModification(moduleData.getItemProvider().asItem());
 
                    if (!modifier.itemsSupported().test(stack)) {
                        return;
                    }
 
-                   if (cache.hasAttribute(modifier.attribute())) {
+                   if (gearData.hasAttribute(modifier.attribute())) {
                        return;
                    }
 

@@ -6,7 +6,11 @@ import iskallia.vault.config.gear.VaultGearTierConfig;
 import iskallia.vault.gear.VaultGearModifierHelper;
 import iskallia.vault.gear.VaultGearRarity;
 import iskallia.vault.gear.VaultGearType;
+import iskallia.vault.core.util.WeightedList;
+import iskallia.vault.gear.attribute.VaultGearAttribute;
+import iskallia.vault.gear.attribute.VaultGearAttributeInstance;
 import iskallia.vault.gear.attribute.VaultGearModifier;
+import iskallia.vault.gear.comparator.VaultGearAttributeComparator;
 import iskallia.vault.gear.data.VaultGearData;
 import iskallia.vault.gear.item.VaultGearItem;
 import iskallia.vault.gear.modification.GearModification;
@@ -21,7 +25,6 @@ import net.minecraft.world.item.ItemStack;
 import xyz.iwolfking.woldsvaults.api.data.WoldConstants;
 import xyz.iwolfking.woldsvaults.init.ModAffixCategories;
 import xyz.iwolfking.woldsvaults.items.gear.VaultMapItem;
-import xyz.iwolfking.woldsvaults.mixins.vaulthunters.accessors.VaultGearModifierHelperAccessor;
 
 import java.util.ArrayList;
 import java.util.List;
@@ -266,10 +269,10 @@ public class WoldGearModifierHelper {
                         return GearModification.Result.errorUnmodifiable();
                     }
 
-                    VaultGearModifierHelperAccessor.callReforgeBaseAttributesForNewLevel(data, cfg, newLevel, random);
-                    VaultGearModifierHelperAccessor.callReforgeModifiersOfTypeForNewLevel(data, cfg, VaultGearModifier.AffixType.IMPLICIT, newLevel, random);
-                    VaultGearModifierHelperAccessor.callReforgeModifiersOfTypeForNewLevel(data, cfg, VaultGearModifier.AffixType.PREFIX, newLevel, random);
-                    VaultGearModifierHelperAccessor.callReforgeModifiersOfTypeForNewLevel(data, cfg, VaultGearModifier.AffixType.SUFFIX, newLevel, random);
+                    reforgeBaseAttributesForNewLevel(data, cfg, newLevel, random);
+                    reforgeModifiersOfTypeForNewLevel(data, cfg, VaultGearModifier.AffixType.IMPLICIT, newLevel, random);
+                    reforgeModifiersOfTypeForNewLevel(data, cfg, VaultGearModifier.AffixType.PREFIX, newLevel, random);
+                    reforgeModifiersOfTypeForNewLevel(data, cfg, VaultGearModifier.AffixType.SUFFIX, newLevel, random);
                     data.write(stack);
                     return GearModification.Result.makeSuccess();
                 }
@@ -294,12 +297,113 @@ public class WoldGearModifierHelper {
                     return GearModification.Result.errorUnmodifiable();
                 }
 
-                VaultGearModifierHelperAccessor.callReforgeBaseAttributesForNewLevel(data, cfg, level, random);
-                VaultGearModifierHelperAccessor.callReforgeModifiersOfTypeForNewLevel(data, cfg, VaultGearModifier.AffixType.IMPLICIT, level, random);
-                VaultGearModifierHelperAccessor.callReforgeModifiersOfTypeForNewLevel(data, cfg, VaultGearModifier.AffixType.PREFIX, level, random);
-                VaultGearModifierHelperAccessor.callReforgeModifiersOfTypeForNewLevel(data, cfg, VaultGearModifier.AffixType.SUFFIX, level, random);
+                reforgeBaseAttributesForNewLevel(data, cfg, level, random);
+                reforgeModifiersOfTypeForNewLevel(data, cfg, VaultGearModifier.AffixType.IMPLICIT, level, random);
+                reforgeModifiersOfTypeForNewLevel(data, cfg, VaultGearModifier.AffixType.PREFIX, level, random);
+                reforgeModifiersOfTypeForNewLevel(data, cfg, VaultGearModifier.AffixType.SUFFIX, level, random);
                 data.write(stack);
                 return GearModification.Result.makeSuccess();
+            }
+        }
+    }
+
+    private static void reforgeBaseAttributesForNewLevel(VaultGearData data, VaultGearTierConfig cfg, int newLevel, Random random) {
+        List<VaultGearAttributeInstance<?>> attributeInstances = new ArrayList<>();
+        VaultGearData.Type.ATTRIBUTES.getAttributeSource(data).forEach(attributeInstances::add);
+
+        for (VaultGearAttributeInstance<?> instance : attributeInstances) {
+            VaultGearAttribute<?> attribute = instance.getAttribute();
+            if (attribute != ModGearAttributes.CRAFTING_POTENTIAL
+                    && attribute != ModGearAttributes.MAX_CRAFTING_POTENTIAL
+                    && instance instanceof VaultGearModifier<?> modifier
+                    && !modifier.hasCategory(VaultGearModifier.AffixCategory.FROZEN)
+                    && !modifier.hasCategory(VaultGearModifier.AffixCategory.CRAFTED)) {
+                VaultGearTierConfig.ModifierTierGroup tierGroup = cfg.getTierGroup(modifier.getModifierIdentifier());
+                if (tierGroup != null) {
+                    WeightedList<VaultGearTierConfig.ModifierOutcome<?>> outcomes = new WeightedList<>();
+                    tierGroup.getModifiersForLevel(newLevel)
+                            .forEach(tier -> outcomes.add(new VaultGearTierConfig.ModifierOutcome<>((VaultGearTierConfig.ModifierTier<?>) tier, tierGroup), tier.getWeight()));
+                    if (!outcomes.isEmpty()) {
+                        VaultGearTierConfig.ModifierOutcome<?> outcome = outcomes.getRandom(random).orElse(null);
+                        if (outcome != null) {
+                            VaultGearModifier<?> newModifier = outcome.makeModifier(random);
+                            VaultGearAttributeComparator comparator = attribute.getAttributeComparator();
+                            if (comparator != null && comparator.compare(modifier.getValue(), newModifier.getValue()) <= 0) {
+                                for (VaultGearModifier.AffixCategory category : modifier.getCategories()) {
+                                    newModifier.addCategory(category);
+                                }
+
+                                data.removeAttribute(modifier.getAttribute());
+                                data.addAttribute(newModifier);
+                            }
+                        }
+                    }
+                }
+            }
+        }
+    }
+
+    private static void reforgeModifiersOfTypeForNewLevel(VaultGearData data, VaultGearTierConfig cfg, VaultGearModifier.AffixType type, int newLevel, Random random) {
+        for (VaultGearModifier<?> modifier : new ArrayList<>(data.getModifiers(type))) {
+            if (!modifier.hasCategory(VaultGearModifier.AffixCategory.FROZEN) && !modifier.hasCategory(VaultGearModifier.AffixCategory.CRAFTED)) {
+                if (modifier.hasCategory(VaultGearModifier.AffixCategory.LEGENDARY)) {
+                    reforgeLegendaryModifierForNewLevel(data, cfg, modifier, type, newLevel, random);
+                } else {
+                    reforgeModifierForNewLevel(data, cfg, modifier, type, newLevel, random);
+                }
+            }
+        }
+    }
+
+    private static void reforgeModifierForNewLevel(VaultGearData data, VaultGearTierConfig cfg, VaultGearModifier<?> modifier, VaultGearModifier.AffixType type, int newLevel, Random random) {
+        VaultGearTierConfig.ModifierTierGroup tierGroup = cfg.getTierGroup(modifier.getModifierIdentifier());
+        if (tierGroup != null) {
+            WeightedList<VaultGearTierConfig.ModifierOutcome<?>> outcomes = new WeightedList<>();
+            tierGroup.getModifiersForLevel(newLevel)
+                    .forEach(tier -> outcomes.add(new VaultGearTierConfig.ModifierOutcome<>((VaultGearTierConfig.ModifierTier<?>) tier, tierGroup), tier.getWeight()));
+            if (!outcomes.isEmpty()) {
+                VaultGearTierConfig.ModifierOutcome<?> outcome = outcomes.getRandom(random).orElse(null);
+                if (outcome != null) {
+                    VaultGearModifier<?> newModifier = outcome.makeModifier(random);
+                    VaultGearAttributeComparator comparator = modifier.getAttribute().getAttributeComparator();
+                    if (comparator != null && comparator.compare(modifier.getValue(), newModifier.getValue()) <= 0) {
+                        for (VaultGearModifier.AffixCategory category : modifier.getCategories()) {
+                            newModifier.addCategory(category);
+                        }
+
+                        newModifier.setModifierGroup(modifier.getModifierGroup());
+                        newModifier.setModifierIdentifier(modifier.getModifierIdentifier());
+                        data.removeModifier(modifier);
+                        data.addModifier(type, newModifier);
+                    }
+                }
+            }
+        }
+    }
+
+    private static void reforgeLegendaryModifierForNewLevel(VaultGearData data, VaultGearTierConfig cfg, VaultGearModifier<?> legendary, VaultGearModifier.AffixType type, int newLevel, Random random) {
+        VaultGearTierConfig.ModifierTierGroup tierGroup = cfg.getTierGroup(legendary.getModifierIdentifier());
+        if (tierGroup != null) {
+            VaultGearTierConfig.ModifierTier<?> maxTier = tierGroup.getHighestForLevel(newLevel);
+            if (maxTier != null) {
+                int targetTier = Math.min(maxTier.getModifierTier() + 2, tierGroup.size() - 1);
+                VaultGearTierConfig.ModifierTier<?> targetTierModifier = tierGroup.getModifierForTier(targetTier);
+                if (targetTierModifier == null) {
+                    targetTierModifier = maxTier;
+                }
+
+                VaultGearModifier<?> newModifier = targetTierModifier.makeModifier(tierGroup, random);
+                VaultGearAttributeComparator comparator = legendary.getAttribute().getAttributeComparator();
+                if (comparator != null && comparator.compare(legendary.getValue(), newModifier.getValue()) <= 0) {
+                    for (VaultGearModifier.AffixCategory category : legendary.getCategories()) {
+                        newModifier.addCategory(category);
+                    }
+
+                    newModifier.setModifierGroup(legendary.getModifierGroup());
+                    newModifier.setModifierIdentifier(legendary.getModifierIdentifier());
+                    data.removeModifier(legendary);
+                    data.addModifier(type, newModifier);
+                }
             }
         }
     }
