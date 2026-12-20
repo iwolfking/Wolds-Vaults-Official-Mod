@@ -3,6 +3,7 @@ package xyz.iwolfking.woldsvaults.datagen;
 import iskallia.vault.VaultMod;
 import iskallia.vault.init.ModItems;
 import net.minecraft.data.DataGenerator;
+import net.minecraft.world.item.Items;
 import xyz.iwolfking.vhapi.api.datagen.AbstractVaultStashProvider;
 import xyz.iwolfking.woldsvaults.WoldsVaults;
 import xyz.iwolfking.woldsvaults.init.ModBlocks;
@@ -20,11 +21,17 @@ public class ModVaultStashProvider extends AbstractVaultStashProvider {
                 itemBasicListBuilder.add(xyz.iwolfking.woldsvaults.init.ModItems.EXTRAORDINARY_POG_PRISM);
                 itemBasicListBuilder.add(xyz.iwolfking.woldsvaults.init.ModItems.SMASHED_VAULT_GEM);
                 itemBasicListBuilder.add(xyz.iwolfking.woldsvaults.init.ModItems.GEM_BOX);
+                itemBasicListBuilder.add(xyz.iwolfking.woldsvaults.init.ModItems.OMEGA_BOX);
+                itemBasicListBuilder.add(xyz.iwolfking.woldsvaults.init.ModItems.EXQUISITE_BOX);
                 itemBasicListBuilder.add(ModItems.WUTODIE_GEM);
+                itemBasicListBuilder.add(ModItems.ARTIFACT_FRAGMENT);
+                itemBasicListBuilder.add(ModItems.SOUL_VORTEX);
                 itemBasicListBuilder.add(xyz.iwolfking.woldsvaults.init.ModItems.VAULT_DIAMOND_NUGGET);
                 itemBasicListBuilder.add(xyz.iwolfking.woldsvaults.init.ModItems.GODS_MASTERY);
                 itemBasicListBuilder.add(xyz.iwolfking.woldsvaults.init.ModItems.EXPERTISE_ORB_ITEM);
                 itemBasicListBuilder.add(xyz.iwolfking.woldsvaults.init.ModItems.SKILL_ORB_ITEM);
+                itemBasicListBuilder.add(xyz.iwolfking.woldsvaults.init.ModItems.NULLITE_CRYSTAL);
+                itemBasicListBuilder.add(xyz.iwolfking.woldsvaults.init.ModItems.NULLITE_FRAGMENT);
             }, resourceLocationBasicListBuilder -> {
                 resourceLocationBasicListBuilder.add(VaultMod.id("keys"));
             });
@@ -73,9 +80,12 @@ public class ModVaultStashProvider extends AbstractVaultStashProvider {
                 itemBasicListBuilder.add(xyz.iwolfking.woldsvaults.init.ModItems.BLUE_VAULT_ESSENCE);
                 itemBasicListBuilder.add(xyz.iwolfking.woldsvaults.init.ModItems.YELLOW_VAULT_ESSENCE);
                 itemBasicListBuilder.add(xyz.iwolfking.woldsvaults.init.ModItems.GREEN_VAULT_ESSENCE);
+                itemBasicListBuilder.add(xyz.iwolfking.woldsvaults.init.ModItems.SUPPLY_BOX);
                 itemBasicListBuilder.add(ModItems.RED_VAULT_ESSENCE);
                 itemBasicListBuilder.add(ModItems.ETERNAL_SOUL);
                 itemBasicListBuilder.add(ModItems.INFUSED_ETERNAL_SOUL);
+                itemBasicListBuilder.add(ModItems.MOD_BOX);
+                itemBasicListBuilder.add(ModItems.MYSTICAL_POWDER);
                 itemBasicListBuilder.add(xyz.iwolfking.woldsvaults.init.ModItems.INFUSED_DRIFTWOOD);
                 itemBasicListBuilder.add(xyz.iwolfking.woldsvaults.init.ModItems.TOME_OF_TENOS);
                 itemBasicListBuilder.add(xyz.iwolfking.woldsvaults.init.ModItems.VELARA_APPLE);
@@ -86,6 +96,22 @@ public class ModVaultStashProvider extends AbstractVaultStashProvider {
                 itemBasicListBuilder.add(xyz.iwolfking.woldsvaults.init.ModItems.PRISMATIC_FIBER);
                 itemBasicListBuilder.add(xyz.iwolfking.woldsvaults.init.ModItems.DUST_OF_POWER);
                 itemBasicListBuilder.add(xyz.iwolfking.woldsvaults.init.ModItems.CHROMA_CORE);
+                itemBasicListBuilder.add(xyz.iwolfking.woldsvaults.init.ModItems.VAULTAR_BOX);
+                itemBasicListBuilder.add(xyz.iwolfking.woldsvaults.init.ModItems.THE_MEAT_MONOLITH);
+                itemBasicListBuilder.add(xyz.iwolfking.woldsvaults.init.ModItems.ENIGMA_EGG);
+                itemBasicListBuilder.add(Items.EXPERIENCE_BOTTLE);
+                itemBasicListBuilder.add(Items.SHULKER_SHELL);
+                itemBasicListBuilder.add(Items.NETHERITE_SCRAP);
+                itemBasicListBuilder.add(iskallia.vault.init.ModBlocks.VAULT_COBBLESTONE.asItem());
+                itemBasicListBuilder.add(iskallia.vault.init.ModBlocks.VAULT_STONE.asItem());
+                itemBasicListBuilder.add(ModItems.PHOENIX_DUST);
+                itemBasicListBuilder.add(ModItems.WUTODIC_MASS);
+                itemBasicListBuilder.add(ModItems.KEY_MOULD);
+                itemBasicListBuilder.add(ModItems.NETHERITE_CLUSTER);
+                itemBasicListBuilder.add(ModItems.MYSTERY_EGG);
+                itemBasicListBuilder.add(ModItems.MYSTERY_HOSTILE_EGG);
+                itemBasicListBuilder.add(ModItems.COMPANION_EGG);
+                itemBasicListBuilder.add(ModItems.VAULT_HOSTILE_EGG);
             }, resourceLocationBasicListBuilder -> {
                 resourceLocationBasicListBuilder.add(VaultMod.id("burgers"));
                 resourceLocationBasicListBuilder.add(VaultMod.id("burger_parts"));
@@ -94,13 +120,30 @@ public class ModVaultStashProvider extends AbstractVaultStashProvider {
             });
 
             builder.addCategory("crystal_modifiers", "Vault Crystal Modifiers", ModItems.CRYSTAL_SEAL_SAGE, itemBasicListBuilder -> {
+                itemBasicListBuilder.add(xyz.iwolfking.woldsvaults.init.ModItems.AUGMENT_BOX);
+                itemBasicListBuilder.add(xyz.iwolfking.woldsvaults.init.ModItems.CATALYST_BOX);
+                itemBasicListBuilder.add(xyz.iwolfking.woldsvaults.init.ModItems.INSCRIPTION_BOX);
+                itemBasicListBuilder.add(xyz.iwolfking.woldsvaults.init.ModItems.UBER_CHAOS_CATALYST);
+                itemBasicListBuilder.add(xyz.iwolfking.woldsvaults.init.ModItems.CONCEALED_CHAOS);
+                itemBasicListBuilder.add(ModItems.CRYSTAL_SEAL_RAID);
+                itemBasicListBuilder.add(ModItems.CRYSTAL_SEAL_RAID_INFINITE);
+                itemBasicListBuilder.add(ModItems.CRYSTAL_SEAL_TIME_TRIAL);
+                itemBasicListBuilder.add(ModItems.CRYSTAL_SEAL_VAULT_ROYALE);
+                itemBasicListBuilder.add(ModItems.CRYSTAL_SEAL_PVP);
+                itemBasicListBuilder.add(xyz.iwolfking.woldsvaults.init.ModItems.CRYSTAL_SEAL_RAID_ROCK_INFINITE_HARD);
             }, resourceLocationBasicListBuilder -> {
                 resourceLocationBasicListBuilder.add(VaultMod.id("seals"));
+                resourceLocationBasicListBuilder.add(VaultMod.id("crystal_seals"));
                 resourceLocationBasicListBuilder.add(VaultMod.id("capstones"));
+                resourceLocationBasicListBuilder.add(VaultMod.id("crystal_capstones"));
                 resourceLocationBasicListBuilder.add(VaultMod.id("vault_rocks"));
             });
 
             builder.addCategory("fruit", "Vault Powerups", ModItems.BITTER_LEMON, itemBasicListBuilder -> {
+                itemBasicListBuilder.add(ModItems.REPAIR_CORE);
+                itemBasicListBuilder.add(ModItems.RECHARGE_CORE);
+                itemBasicListBuilder.add(ModItems.RAW_VAULT_STEAK);
+                itemBasicListBuilder.add(ModItems.COOKED_VAULT_STEAK);
             }, resourceLocationBasicListBuilder -> {
                 resourceLocationBasicListBuilder.add(VaultMod.id("fruits"));
             });

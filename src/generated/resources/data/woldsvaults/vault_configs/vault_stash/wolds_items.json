@@ -9,11 +9,17 @@
         "woldsvaults:extraordinary_pog_prism",
         "woldsvaults:smashed_vault_gem",
         "woldsvaults:gem_box",
+        "woldsvaults:omega_box",
+        "woldsvaults:exquisite_box",
         "the_vault:gem_wutodie",
+        "the_vault:artifact_fragment",
+        "the_vault:soul_vortex",
         "woldsvaults:vault_diamond_nugget",
         "woldsvaults:gods_mastery",
         "woldsvaults:expertise_orb",
-        "woldsvaults:skill_orb"
+        "woldsvaults:skill_orb",
+        "woldsvaults:nullite_crystal",
+        "woldsvaults:nullite_fragment"
       ],
       "itemTags": [
         "the_vault:keys"
@@ -72,9 +78,12 @@
         "woldsvaults:blue_vault_essence",
         "woldsvaults:yellow_vault_essence",
         "woldsvaults:green_vault_essence",
+        "woldsvaults:supply_box",
         "the_vault:red_vault_essence",
         "the_vault:eternal_soul",
         "the_vault:infused_eternal_soul",
+        "the_vault:mod_box",
+        "the_vault:mystical_powder",
         "woldsvaults:infused_driftwood",
         "woldsvaults:tome_of_tenos",
         "woldsvaults:velara_apple",
@@ -84,7 +93,23 @@
         "woldsvaults:infused_driftwood",
         "woldsvaults:prismatic_fiber",
         "woldsvaults:dust_of_power",
-        "woldsvaults:chroma_core"
+        "woldsvaults:chroma_core",
+        "woldsvaults:vaultar_box",
+        null,
+        "woldsvaults:enigma_egg",
+        "minecraft:experience_bottle",
+        "minecraft:shulker_shell",
+        "minecraft:netherite_scrap",
+        "the_vault:vault_cobblestone",
+        "the_vault:vault_stone",
+        "the_vault:phoenix_dust",
+        "the_vault:wutodic_mass",
+        "the_vault:key_mould",
+        "the_vault:cluster_netherite",
+        "the_vault:mystery_egg",
+        "the_vault:mystery_hostile_egg",
+        "the_vault:companion_egg",
+        "the_vault:vault_hostile_egg"
       ],
       "itemTags": [
         "the_vault:burgers",
@@ -96,10 +121,24 @@
       "id": "crystal_modifiers",
       "name": "Vault Crystal Modifiers",
       "icon": "the_vault:crystal_seal_sage",
-      "items": [],
+      "items": [
+        "woldsvaults:augment_box",
+        "woldsvaults:catalyst_box",
+        "woldsvaults:inscription_box",
+        "woldsvaults:uber_chaos_catalyst",
+        "woldsvaults:concealed_chaos",
+        "the_vault:crystal_seal_raid",
+        "the_vault:crystal_seal_raid_infinite",
+        "the_vault:crystal_seal_time_trial",
+        "the_vault:crystal_seal_vault_royale",
+        "the_vault:crystal_seal_pvp",
+        "woldsvaults:crystal_seal_raid_rock_infinite_hard"
+      ],
       "itemTags": [
         "the_vault:seals",
+        "the_vault:crystal_seals",
         "the_vault:capstones",
+        "the_vault:crystal_capstones",
         "the_vault:vault_rocks"
       ]
     },
@@ -107,7 +146,12 @@
       "id": "fruit",
       "name": "Vault Powerups",
       "icon": "the_vault:bitter_lemon",
-      "items": [],
+      "items": [
+        "the_vault:repair_core",
+        "the_vault:recharge_core",
+        "the_vault:raw_vault_steak",
+        "the_vault:cooked_vault_steak"
+      ],
       "itemTags": [
         "the_vault:fruits"
       ]
