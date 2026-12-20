@@ -2,7 +2,7 @@ package xyz.iwolfking.woldsvaults.client.events;
 
 import com.mojang.blaze3d.platform.InputConstants;
 import com.mrcrayfish.configured.api.util.ConfigScreenHelper;
-import iskallia.vault.client.gui.screen.accessibility.InventoryHudEditScreen;
+import iskallia.vault.client.gui.screen.hud.HudEditorScreen;
 import iskallia.vault.item.gear.TrinketItem;
 import iskallia.vault.research.StageManager;
 import net.minecraft.ChatFormatting;
@@ -73,7 +73,7 @@ public class KeyInputEvents {
         }
 
         if(ModKeybinds.openInventoryHUD.consumeClick()) {
-            Minecraft.getInstance().setScreen(new InventoryHudEditScreen(Minecraft.getInstance().screen));
+            Minecraft.getInstance().setScreen(new HudEditorScreen(Minecraft.getInstance().screen));
         }
 
         if (ModKeybinds.openTrinketPouch.consumeClick()) {
