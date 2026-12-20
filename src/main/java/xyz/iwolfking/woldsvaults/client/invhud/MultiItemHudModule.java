@@ -262,7 +262,7 @@ public class MultiItemHudModule extends AbstractHudModule<ModuleRenderContext> {
                 "display_mode",
                 new TextComponent("Display Mode"),
                 new TextComponent("Controls the display mode of the item. E.g. Always on, based on durability, or never."),
-                () -> MultiItemHudModule.this.getDisplayModeName(opts.getDisplayMode()),
+                () -> opts.getDisplayMode().serializedName(),
                 () -> MultiItemHudModule.this.option.setValue(opts.setDisplayMode(opts.getDisplayMode().next()))
             )
         );

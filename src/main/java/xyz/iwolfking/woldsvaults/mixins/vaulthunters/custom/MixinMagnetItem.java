@@ -34,32 +34,6 @@ public abstract class MixinMagnetItem extends Item implements VaultGearItem, Cur
         super(pProperties);
     }
 
-    @Shadow
-    public static void teleportToPlayer(Player player, List<? extends Entity> entities) {
-    }
-
-
-    @Inject(
-            method = "lambda$onPlayerTick$4",
-            at = @At(
-                    value = "INVOKE",
-                    target = "Liskallia/vault/item/MagnetItem;moveToPlayer(Lnet/minecraft/world/entity/player/Player;Ljava/util/List;F)V",
-                    ordinal = 0
-            )
-    )
-    private static void teleportIfEndergized(
-            CallbackInfo ci,
-            @Local(argsOnly = true) ServerPlayer player,
-            @Local(argsOnly = true) ItemStack stack,
-            @Local(name = "items") List<ItemEntity> items,
-            @Local(name = "orbs") List<ExperienceOrb> orbs
-    ) {
-        if (GearDataCache.read(stack).get(ModGearAttributes.MAGNET_ENDERGIZED, VaultGearAttributeTypeMerger.anyTrue())) {
-            teleportToPlayer(player, items);
-            teleportToPlayer(player, orbs);
-        }
-    }
-
     @Unique
     private static final TagKey<Item> woldsvaults$DECOR_ITEMS = ItemTags.create(VaultMod.id("decor"));
 

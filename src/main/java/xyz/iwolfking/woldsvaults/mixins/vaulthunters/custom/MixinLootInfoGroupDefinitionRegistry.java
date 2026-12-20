@@ -54,6 +54,6 @@ public abstract class MixinLootInfoGroupDefinitionRegistry {
     }
 
     @Shadow
-    protected static void register(String path, Supplier<ItemStack> catalystItemStackSupplier) {
+    private static void register(String path, Supplier<ItemStack> catalystItemStackSupplier) {
     }
 }

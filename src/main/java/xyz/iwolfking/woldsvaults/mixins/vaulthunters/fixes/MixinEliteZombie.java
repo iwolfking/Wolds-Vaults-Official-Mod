@@ -12,16 +12,18 @@ import org.spongepowered.asm.mixin.injection.callback.CallbackInfo;
 
 @Mixin(value = EliteZombieEntity.class, remap = false)
 public class MixinEliteZombie {
-    @Shadow @Final private static int NUMBER_OF_SPAWN_TRIES;
-    @Unique
-    private int woldsVaults$minionSpawnCounter = 0;
+    //TODO(403): check if needed
 
-    @Inject(method = "spawnMinions", at = @At("HEAD"), cancellable = true)
-    private void cancelSpawnAtMaxSpawnCount(ServerLevel serverLevel, CallbackInfo ci) {
-        woldsVaults$minionSpawnCounter++;
-
-        if(woldsVaults$minionSpawnCounter > NUMBER_OF_SPAWN_TRIES) {
-            ci.cancel();
-        }
-    }
+//    @Shadow @Final private static int NUMBER_OF_SPAWN_TRIES;
+//    @Unique
+//    private int woldsVaults$minionSpawnCounter = 0;
+//
+//    @Inject(method = "spawnMinions", at = @At("HEAD"), cancellable = true)
+//    private void cancelSpawnAtMaxSpawnCount(ServerLevel serverLevel, CallbackInfo ci) {
+//        woldsVaults$minionSpawnCounter++;
+//
+//        if(woldsVaults$minionSpawnCounter > NUMBER_OF_SPAWN_TRIES) {
+//            ci.cancel();
+//        }
+//    }
 }

@@ -6,7 +6,6 @@ import com.llamalad7.mixinextras.injector.wrapoperation.WrapOperation;
 import iskallia.vault.core.card.*;
 import iskallia.vault.core.card.modifier.deck.DeckModifier;
 import iskallia.vault.core.data.serializable.ISerializable;
-import iskallia.vault.gear.attribute.VaultGearAttributeInstance;
 import net.minecraft.nbt.CompoundTag;
 import net.minecraft.network.chat.Component;
 import net.minecraft.world.item.TooltipFlag;
@@ -29,13 +28,7 @@ public abstract class MixinCardDeck implements ICardDeckCache, ISerializable<Com
 
     @Shadow
     @Final
-    private List<DeckModifier<?>> modifiers;
-
-    @Shadow
-    @Final
     private Map<CardPos, Card> cards;
-    @Shadow
-    private int socketCount;
     @Unique private int wv$emptySlots = -1;
     @Unique private int wv$filledSlots = -1;
     @Unique private String wv$dominantGroup = null;
@@ -81,13 +74,13 @@ public abstract class MixinCardDeck implements ICardDeckCache, ISerializable<Com
         wv$invalidateCaches();
     }
 
-    @Inject(method = "readNbt", at = @At("TAIL"))
+    @Inject(method = "readNbt(Lnet/minecraft/nbt/CompoundTag;)V", at = @At("TAIL"))
     private void wv$onReadNbt(CompoundTag nbt, CallbackInfo ci) {
         wv$invalidateCaches();
     }
 
     @Inject(method = "addText", at = @At("HEAD"))
-    private void wv$onAddText(List<Component> tooltip, int minIndex, TooltipFlag flag, float time, CallbackInfo ci) {
+    private void wv$onAddText(List<Component> tooltip, int minIndex, TooltipFlag flag, float time, int level, CallbackInfo ci) {
         if (wv$emptySlots < 0) {
             wv$recomputeSlotCache();
         }
@@ -139,61 +132,5 @@ public abstract class MixinCardDeck implements ICardDeckCache, ISerializable<Com
                     .map(Map.Entry::getKey)
                     .orElse(null);
         }
-    }
-
-    @Inject(method = "removeModifiersMatching", at = @At("HEAD"))
-    private void callRemovalMethod(Predicate<DeckModifier<?>> predicate, CallbackInfo ci) {
-        this.modifiers.forEach(deckModifier -> {
-            if(predicate.test(deckModifier)) {
-                if(deckModifier instanceof IRemovableSlotModifier removableSlotModifier) {
-                    removableSlotModifier.onRemove((CardDeck)(Object)this);
-                }
-            }
-        });
-    }
-
-
-    /**
-     * @author iwolfking
-     * @reason Make Deck Modifiers additive instead of multiplicative
-     */
-    @Overwrite
-    public float getModifierValue(Card card, CardPos pos) {
-        if (wv$emptySlots < 0) {
-            wv$recomputeSlotCache();
-        }
-        if(wv$dominantGroup == null) {
-            wv$recomputeGroupCache();
-        }
-
-        float value = 1.0F;
-        float mult = 1.0F;
-
-        for (DeckModifier<?> modifier : this.modifiers) {
-            DeckModifier<?> modToProcess = modifier instanceof ImplicitDeckModifier implicitDeckModifier ? implicitDeckModifier.getModifier() : modifier;
-            if(modToProcess instanceof EmptySlotDeckModifier emptySlotDeckModifier) {
-                wv$recomputeSlotCache();
-                value += (emptySlotDeckModifier.getModifierValue(card, pos, (CardDeck)(Object)this) - 1.0F);
-            }
-            else if(modToProcess instanceof IMultiplicativeDeckModifier multiplicativeDeckModifier) {
-                mult *= multiplicativeDeckModifier.getMultiplierValue(card, pos, (CardDeck)(Object)this);
-            }
-            else {
-                float modValue = modToProcess.getModifierValue(card, pos, (CardDeck)(Object)this);
-                value += (modValue - 1.0F);
-            }
-        }
-
-        return value * mult;
-    }
-
-    @WrapOperation(method = "addText(Ljava/util/List;ILnet/minecraft/world/item/TooltipFlag;FZ)V", at = @At(value = "INVOKE", target = "Ljava/util/List;size()I"))
-    public int modifyImplicitModifierSocketCount(List<DeckModifier<?>> instance, Operation<Integer> original) {
-        int implicitCount = Math.toIntExact(instance.stream().filter(deckModifier -> deckModifier instanceof ImplicitDeckModifier).count());
-        if(implicitCount > 0) {
-            return original.call(instance) - implicitCount;
-        }
-
-        return original.call(instance);
     }
 }

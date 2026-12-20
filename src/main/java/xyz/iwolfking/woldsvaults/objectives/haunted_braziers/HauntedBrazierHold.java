@@ -64,7 +64,7 @@ public final class HauntedBrazierHold {
         MonolithConfig.LevelEntry levelEntry = config.forLevel(levelOf(vault));
         tile.startHold(levelEntry.holdSecondsAt(objective.getHeat()));
         int fullWave = levelEntry.mobsPerWave(objective.getHeat(), MonolithObjective.runnerCount(vault));
-        spawnGhostWave(world, vault, objective, pos, Math.max(0, fullWave - leftoverWaveMobs(world, pos)), config);
+        spawnGhostWave(world, vault, tile, objective, pos, Math.max(0, fullWave - leftoverWaveMobs(world, pos)), config);
         tile.markWaveSpawned();
         world.playSound(null, pos, SoundEvents.BLAZE_SHOOT, SoundSource.BLOCKS, 1.0F, 0.7F);
         world.playSound(null, pos, SoundEvents.RAID_HORN, SoundSource.HOSTILE, 1.2F, 1.4F);
@@ -111,18 +111,18 @@ public final class HauntedBrazierHold {
     private static void spawnWave(VirtualWorld world, Vault vault, MonolithObjective objective, MonolithTileEntity tile, BlockPos pos, HauntedBraziersConfig config) {
         MonolithConfig.LevelEntry levelEntry = config.forLevel(levelOf(vault));
         int count = levelEntry.mobsPerWave(objective.getHeat(), MonolithObjective.runnerCount(vault));
-        spawnGhostWave(world, vault, objective, pos, count, config);
+        spawnGhostWave(world, vault, tile, objective, pos, count, config);
         tile.markWaveSpawned();
     }
 
-    private static void spawnGhostWave(VirtualWorld world, Vault vault, MonolithObjective objective, BlockPos pos, int count, HauntedBraziersConfig config) {
+    private static void spawnGhostWave(VirtualWorld world, Vault vault, MonolithTileEntity tile, MonolithObjective objective, BlockPos pos, int count, HauntedBraziersConfig config) {
         if (count <= 0) {
             return;
         }
 
         List<EntityType<?>> candidates = getGhostPool();
         if (candidates.isEmpty()) {
-            BrazierWaves.spawnWave(world, vault, pos, count);
+            BrazierWaves.spawnWave(world, vault, tile, pos, count, null /* TODO(403): get host from somewhere for host::markWaveMob*/);
             return;
         }
 
@@ -223,7 +223,7 @@ public final class HauntedBrazierHold {
             vault.get(Vault.MODIFIERS).addModifier(modifier, blessing.stacks(), true, random,
                     context -> context.setGroup(MonolithObjective.BRAZIER_MODIFIER_GROUP));
             if (modifier instanceof DecoratorCascadeModifier chestCascade) {
-                chestCascade.cascadeUnopenedChestsAround(vault, world, blessing.stacks());
+                DecoratorCascadeModifier.cascadeUnopenedChestsForGrant(chestCascade, blessing.stacks(), vault, world);
             }
         }));
         ModNetwork.send(new MonolithIgniteMessage(pos), PacketDistributor.TRACKING_CHUNK.with(() -> world.getChunkAt(pos)));

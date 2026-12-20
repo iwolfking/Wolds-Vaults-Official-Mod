@@ -12,7 +12,6 @@ import iskallia.vault.config.ShopPedestalConfig;
 import iskallia.vault.config.VaultModifierPoolsConfig;
 import iskallia.vault.config.entry.IntRangeEntry;
 import iskallia.vault.config.entry.LevelEntryList;
-import iskallia.vault.config.entry.SingleItemEntry;
 import iskallia.vault.config.entry.recipe.ConfigForgeRecipe;
 import iskallia.vault.core.card.CardEntry;
 import iskallia.vault.core.card.modifier.card.TaskLootCardModifier;
@@ -26,7 +25,6 @@ import iskallia.vault.gear.data.VaultGearData;
 import iskallia.vault.gear.item.VaultGearItem;
 import iskallia.vault.gear.trinket.TrinketEffect;
 import iskallia.vault.gear.trinket.TrinketEffectRegistry;
-import iskallia.vault.item.AugmentItem;
 import iskallia.vault.item.gear.TrinketItem;
 import iskallia.vault.util.StringUtils;
 import iskallia.vault.world.VaultDifficulty;
@@ -82,7 +80,6 @@ import xyz.iwolfking.woldsvaults.integration.jei.category.lib.ShopTierCategory;
 import xyz.iwolfking.woldsvaults.integration.jei.compat.CageriumJEIProvider;
 import xyz.iwolfking.woldsvaults.integration.mekanism.recipe.jei.MekanismJEIProvider;
 import xyz.iwolfking.woldsvaults.items.CombinedTrinketItem;
-import xyz.iwolfking.woldsvaults.items.InfusedAugmentItem;
 import xyz.iwolfking.woldsvaults.items.LayoutModificationItem;
 import xyz.iwolfking.woldsvaults.mixins.vaulthunters.accessors.TaskLootCardModifierConfigAccessor;
 import xyz.iwolfking.woldsvaults.recipes.lib.TrinketFusionRecipe;
@@ -460,7 +457,7 @@ public class WoldsVaultsJeiPlugin implements IModPlugin {
         lootInfo.add(LabeledLootInfo.of(rarityGearPieces, new TextComponent("Filter - Rarity"), null));
 
         specialGearPieces.add(gearWithLegendary(iskallia.vault.init.ModItems.CHESTPLATE, VaultGearRarity.SCRAPPY, 100));
-        specialGearPieces.add(corruptedGear(iskallia.vault.init.ModItems.CHESTPLATE, VaultGearRarity.SCRAPPY, 100));
+        specialGearPieces.add(sealedGear(iskallia.vault.init.ModItems.CHESTPLATE, VaultGearRarity.SCRAPPY, 100));
         specialGearPieces.add(imbuedGear(iskallia.vault.init.ModItems.CHESTPLATE, VaultGearRarity.SCRAPPY, 100));
 
         lootInfo.add(LabeledLootInfo.of(specialGearPieces, new TextComponent("Filter - Special Gear States"), null));
@@ -719,12 +716,13 @@ public class WoldsVaultsJeiPlugin implements IModPlugin {
         return generateVaultGear(item, rarity, iskallia.vault.init.ModGearAttributes.IS_LEGENDARY, true, level);
     }
 
-    public static ItemStack corruptedGear(VaultGearItem item, VaultGearRarity rarity, int level) {
-        return generateVaultGear(item, rarity, iskallia.vault.init.ModGearAttributes.IS_CORRUPTED, true, level);
+    public static ItemStack sealedGear(VaultGearItem item, VaultGearRarity rarity, int level) {
+        return generateVaultGear(item, rarity, iskallia.vault.init.ModGearAttributes.IS_SEALED, true, level);
     }
 
     public static ItemStack imbuedGear(VaultGearItem item, VaultGearRarity rarity, int level) {
-        return generateVaultGear(item, rarity, iskallia.vault.init.ModGearAttributes.IS_DUNGEONED, true, level);
+        //TODO(403): what is the imbued modifier
+        return generateVaultGear(item, rarity, iskallia.vault.init.ModGearAttributes.IS_BRICKED, true, level);
     }
 
 

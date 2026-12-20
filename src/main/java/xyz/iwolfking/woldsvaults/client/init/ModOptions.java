@@ -8,7 +8,6 @@ import iskallia.vault.options.VaultOptionsRegistry;
 import iskallia.vault.options.types.InventoryHudElementOptions;
 import iskallia.vault.util.Alignment;
 import xyz.iwolfking.woldsvaults.WoldsVaults;
-import xyz.iwolfking.woldsvaults.client.invhud.LightmanWalletHudOptions;
 import xyz.iwolfking.woldsvaults.config.forge.WoldsVaultsConfig;
 
 public class ModOptions {
