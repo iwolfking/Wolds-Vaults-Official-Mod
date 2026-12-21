@@ -721,8 +721,7 @@ public class WoldsVaultsJeiPlugin implements IModPlugin {
     }
 
     public static ItemStack imbuedGear(VaultGearItem item, VaultGearRarity rarity, int level) {
-        //TODO(403): what is the imbued modifier
-        return generateVaultGear(item, rarity, iskallia.vault.init.ModGearAttributes.IS_BRICKED, true, level);
+        return generateVaultGear(item, rarity, iskallia.vault.init.ModGearAttributes.IMBUED, true, level);
     }
 
 
