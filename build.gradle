@@ -306,6 +306,7 @@ dependencies {
     compileOnly fg.deobf("curse.maven:easy-piglins-419372:3751378")
     compileOnly fg.deobf("curse.maven:balm-531761:4442615")
     compileOnly fg.deobf("curse.maven:trashslot-235577:4412854")
+    implementation fg.deobf("curse.maven:vault-hunters-item-sorting-1341046:10376760")
 
     // deps needed for runtime debug
     runtimeOnly fg.deobf("curse.maven:autoreglib-250363:3642382") // quark
@@ -401,7 +402,6 @@ dependencies {
     implementation fg.deobf('local:ftb-essentials:1802.2.2-build.83')
     implementation fg.deobf('local:bc_nbt_fix:1.0')
 //    implementation fg.deobf('local:just_enough_vh:1.11')
-    implementation fg.deobf('local:vault_hunters_item_sorting:3.4.0')
 
     jarJar(group: 'eu.pb4', name: 'forgified-sgui', version: '[1.0.2,)') {
         jarJar.pin(it, '1.0.2')
@@ -424,9 +424,6 @@ dependencies {
     jarJar(group: 'lv.id.bonne', name: 'vault_hunters_extra_rules', version: '[2.2.0,)') {
         jarJar.pin(it, '2.2.0')
     }
-//    jarJar(group: 'lv.id.bonne', name: 'vault_hunters_item_sorting', version: '[3.4.0,)') {
-//        jarJar.pin(it, '3.4.0')
-//    }
 
 
     // mixins
