@@ -105,7 +105,6 @@ public class MindMeldTalent extends LearnableSkill {
    }
 
    static {
-      //TODO(403): what? why cdr when applyBonus only touches mana??
       CommonEvents.PLAYER_STAT.of(PlayerStat.COOLDOWN_SPEED).register(MindMeldTalent.class, MindMeldTalent::applyBonus);
    }
 }
