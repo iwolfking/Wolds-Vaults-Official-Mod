@@ -4,7 +4,7 @@
   "activation_item": {
     "item": "minecraft:stone_bricks"
   },
-  "pentacle_id": "occultism:tenos",
+  "pentacle_id": "occultism:wendarr",
   "duration": 5,
   "ritual_dummy": {
     "item": "woldsvaults:ritual_dummy/craft_wendarr_bricks"
