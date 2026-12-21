@@ -1,16 +1,12 @@
-package xyz.iwolfking.woldsvaults.client.init;
+package xyz.iwolfking.woldsvaults.init;
 
 import iskallia.vault.VaultMod;
 import iskallia.vault.client.gui.screen.canvas.CanvasBigSlot;
 import iskallia.vault.client.gui.screen.canvas.CanvasIconStrip;
 import iskallia.vault.container.VaultForgeContainer;
-import net.minecraftforge.api.distmarker.Dist;
-import net.minecraftforge.api.distmarker.OnlyIn;
 import xyz.iwolfking.vhapi.api.extensions.client.VaultForgeTabFactory;
 import xyz.iwolfking.woldsvaults.WoldsVaults;
-import xyz.iwolfking.woldsvaults.init.ModForgeRecipeTypes;
 
-@OnlyIn(Dist.CLIENT)
 public class ModVaultForgeTabs {
     private static final CanvasBigSlot.EmptyIcon EMPTY_FOCUS_ICON = new CanvasIconStrip(VaultMod.id("textures/gui/station/focus_outline.png"), 2000L);
     public static VaultForgeContainer.Tab WEAVING;

@@ -8,7 +8,7 @@ import net.minecraft.client.Minecraft;
 import net.minecraft.world.item.ItemStack;
 import xyz.iwolfking.vhapi.api.events.vault.ClientVaultEvents;
 import xyz.iwolfking.woldsvaults.api.crystal.properties.WoldCrystalProperties;
-import xyz.iwolfking.woldsvaults.client.init.ModVaultForgeTabs;
+import xyz.iwolfking.woldsvaults.init.ModVaultForgeTabs;
 
 import java.util.UUID;
 

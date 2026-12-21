@@ -30,6 +30,7 @@ import net.minecraftforge.common.ForgeHooks;
 import net.minecraftforge.event.ForgeEventFactory;
 import net.minecraftforge.network.NetworkDirection;
 import net.minecraftforge.network.PacketDistributor;
+import xyz.iwolfking.woldsvaults.init.ModBlocks;
 
 public abstract class ChainBreakHandler extends BlockBreakHandler {
     private static final List<IItemDamageHandler> DAMAGE_HANDLER_LIST = new ArrayList<IItemDamageHandler>() {};
@@ -47,7 +48,7 @@ public abstract class ChainBreakHandler extends BlockBreakHandler {
     protected abstract int getRange();
 
     public boolean areaDig(ServerLevel level, ServerPlayer player, BlockPos pos, Block targetBlock) {
-        if (targetBlock == Blocks.AIR) {
+        if (targetBlock == Blocks.AIR || targetBlock == ModBlocks.LOCKED_TREASURE_CONTAINER_BLOCK) {
             return false;
         } else if (!level.getBlockState(pos).canHarvestBlock(level, pos, player)) {
             return false;

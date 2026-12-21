@@ -14,6 +14,7 @@ import xyz.iwolfking.woldsvaults.api.core.layout.tooltip.component.LayoutTooltip
 import xyz.iwolfking.woldsvaults.api.core.layout.tooltip.component.LayoutTooltipComponent;
 import xyz.iwolfking.woldsvaults.api.data.WoldConstants;
 import xyz.iwolfking.woldsvaults.client.init.*;
+import xyz.iwolfking.woldsvaults.init.ModVaultForgeTabs;
 import xyz.iwolfking.woldsvaults.init.ModVaultarHudScreenRegistry;
 
 import java.util.List;
@@ -33,7 +34,6 @@ public class ClientSetupEvents {
         ModPlayerStatEntries.init();
         ModVaultOptionsMenuTab.init();
         ModWorldRulesTab.init();
-        ModVaultForgeTabs.init();
         VaultScreenEvents.init();
         ModWorldRules.init();
         registerClientTooltips();

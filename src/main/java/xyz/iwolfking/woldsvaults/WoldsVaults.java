@@ -121,6 +121,7 @@ public class WoldsVaults {
         ModDiscoveredEntriesTypes.init();
         ModAffixCategories.init();
         ModConditions.init();
+        ModVaultForgeTabs.init();
 
         if(LoadingModList.get().getModFileById("computercraft") != null) {
             CCTweakedSetup.init();
