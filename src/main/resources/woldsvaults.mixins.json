@@ -98,6 +98,7 @@
     "everycompat.UtilsMixin",
     "fruitbag.MixinFruitBagHandler",
     "fruitbag.MixinFruitSlot",
+    "fruitbag.MixinRecoveryCost",
     "ftbessentials.MixinFTBBackCommand",
     "ftbquests.MixinFTBQuestsClient",
     "ftbquests.MixinItemReward",
