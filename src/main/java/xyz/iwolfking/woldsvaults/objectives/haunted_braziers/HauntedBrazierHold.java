@@ -122,7 +122,7 @@ public final class HauntedBrazierHold {
 
         List<EntityType<?>> candidates = getGhostPool();
         if (candidates.isEmpty()) {
-            BrazierWaves.spawnWave(world, vault, tile, pos, count, null /* TODO(403): get host from somewhere for host::markWaveMob*/);
+            BrazierWaves.spawnWave(world, vault, tile, pos, count, mob -> {});
             return;
         }
 
