@@ -90,24 +90,22 @@ public abstract class MixinTransmogTableScreen extends AbstractElementContainerS
     }
 
 
-//FIXME(403)
-
-//    @Inject(method = "lambda$new$6", at = @At("HEAD"), cancellable = true)
-//    private static void addMythicTabTooltip(@Coerce Object active, Item item, ResourceLocation rl, CallbackInfoReturnable<Boolean> cir) {
-//        boolean mythicSelected = active == null; // is null
-//        if (mythicSelected) {
-//            if (ModConfigs.GEAR_MODEL_ROLL_RARITIES.getRarityOf(item, rl) != VaultGearRarity.valueOf("MYTHIC")) {
-//                cir.setReturnValue(false);
-//                return;
-//            }
-//            if (lastSearch.isEmpty()) {
-//                cir.setReturnValue(true);
-//                return;
-//            }
-//            cir.setReturnValue(ModDynamicModels.REGISTRIES.getAssociatedRegistry(item).map((reg) -> reg.get(rl).map((model) -> {
-//                String modelName = model.getDisplayName().toLowerCase();
-//                return modelName.contains(lastSearch.toLowerCase());
-//            }).orElse(false)).orElse(false));
-//        }
-//    }
+    @Inject(method = "lambda$new$5", at = @At("HEAD"), cancellable = true)
+    private static void addMythicTabTooltip(@Coerce Object active, Item item, ResourceLocation rl, CallbackInfoReturnable<Boolean> cir) {
+        boolean mythicSelected = active == null; // is null
+        if (mythicSelected) {
+            if (ModConfigs.GEAR_MODEL_ROLL_RARITIES.getRarityOf(item, rl) != VaultGearRarity.valueOf("MYTHIC")) {
+                cir.setReturnValue(false);
+                return;
+            }
+            if (lastSearch.isEmpty()) {
+                cir.setReturnValue(true);
+                return;
+            }
+            cir.setReturnValue(ModDynamicModels.REGISTRIES.getAssociatedRegistry(item).map((reg) -> reg.get(rl).map((model) -> {
+                String modelName = model.getDisplayName().toLowerCase();
+                return modelName.contains(lastSearch.toLowerCase());
+            }).orElse(false)).orElse(false));
+        }
+    }
 }
