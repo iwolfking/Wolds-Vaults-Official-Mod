@@ -578,6 +578,7 @@
     "vaulthunters.custom.MixinAugmentItem",
     "vaulthunters.custom.MixinGearDataCache",
     "vaulthunters.custom.MixinGearOverlayIcons",
+    "vaulthunters.custom.MixinIdentifyRevealEffects",
     "vaulthunters.custom.MixinItemVaultFruitClient",
     "vaulthunters.custom.MixinLooksCatalog",
     "vaulthunters.custom.MixinLooksScreen",
