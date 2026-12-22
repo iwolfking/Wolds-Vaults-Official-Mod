@@ -20,20 +20,15 @@ import java.util.List;
 
 @Mixin(value = InventoryHudRenderer.class, remap = false)
 public abstract class MixinInventoryHudRenderer {
-
-
-    @Shadow
-    @Final
-    public static List<String> HUD_KEYS;
-
+//TODO(403): this stuff has to be reworked
     @Shadow
     @Final
     private static List<InventoryHudModule<?>> MODULES;
 
-    @Shadow
-    private static ItemStack getCurioSlotByName(Player player, String identifier) {
-        return null;
-    }
+//    @Shadow
+//    private static ItemStack getCurioSlotByName(Player player, String identifier) {
+//        return null;
+//    }
 
     @Inject(method = "initModules", at = @At("TAIL"))
     private static void registerWoldsModules(CallbackInfo ci) {
@@ -43,13 +38,13 @@ public abstract class MixinInventoryHudRenderer {
         MODULES.add(new MultiItemHudModule("trinket_1", () -> MultiItemHudModule.getCurioSlotsByName(Minecraft.getInstance().player, "blue_trinket"), iskallia.vault.init.ModOptions.BLUE_TRINKET));
         MODULES.add(new MultiItemHudModule("trinket_2", () -> MultiItemHudModule.getCurioSlotsByName(Minecraft.getInstance().player, "red_trinket"), iskallia.vault.init.ModOptions.RED_TRINKET));
         MODULES.add(new MultiItemHudModule("trinket_3", () -> MultiItemHudModule.getCurioSlotsByName(Minecraft.getInstance().player, "green_trinket"), ModOptions.GREEN_TRINKET));
-        MODULES.add(new ItemHudModule("trinket_pouch", () -> getCurioSlotByName(Minecraft.getInstance().player, "trinket_pouch"), ModOptions.TRINKET_POUCH));
+//        MODULES.add(new ItemHudModule("trinket_pouch", () -> getCurioSlotByName(Minecraft.getInstance().player, "trinket_pouch"), ModOptions.TRINKET_POUCH));
     }
 
     static {
-        List<String> hudKeys = new ArrayList<>(HUD_KEYS);
-        hudKeys.add("trinket_3");
-        hudKeys.add("trinket_pouch");
-        HUD_KEYS = hudKeys;
+//        List<String> hudKeys = new ArrayList<>(HUD_KEYS);
+//        hudKeys.add("trinket_3");
+//        hudKeys.add("trinket_pouch");
+//        HUD_KEYS = hudKeys;
     }
 }

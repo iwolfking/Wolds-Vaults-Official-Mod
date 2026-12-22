@@ -14,7 +14,7 @@ import xyz.iwolfking.woldsvaults.modifiers.gear.special.GlacialBlastModification
 public abstract class MixinSpecialAbilityModificationRegistry {
 
     @Shadow
-    protected static void register(SpecialAbilityModification<?, ?> modification) {
+    private static void register(SpecialAbilityModification<?, ?> modification) {
     }
 
     @Inject(method = "init", at = @At("TAIL"))

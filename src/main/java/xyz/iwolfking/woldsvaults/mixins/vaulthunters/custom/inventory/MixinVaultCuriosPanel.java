@@ -32,7 +32,6 @@ public abstract class MixinVaultCuriosPanel {
                 "vault_charm",
                 "deck",
                 "vault_pendant",
-                "compass",
                 "vault_pouch",
                 "vault_magnet",
                 "vault_pet",

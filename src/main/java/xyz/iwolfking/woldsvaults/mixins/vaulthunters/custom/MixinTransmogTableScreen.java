@@ -90,8 +90,7 @@ public abstract class MixinTransmogTableScreen extends AbstractElementContainerS
     }
 
 
-
-    @Inject(method = "lambda$new$6", at = @At("HEAD"), cancellable = true)
+    @Inject(method = "lambda$new$5", at = @At("HEAD"), cancellable = true)
     private static void addMythicTabTooltip(@Coerce Object active, Item item, ResourceLocation rl, CallbackInfoReturnable<Boolean> cir) {
         boolean mythicSelected = active == null; // is null
         if (mythicSelected) {

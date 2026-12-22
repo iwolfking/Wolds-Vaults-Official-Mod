@@ -49,24 +49,9 @@ public abstract class MixinJewelItem extends Item implements VaultGearItem, Data
         return Jewels.REGISTRY.get(key);
     }
 
-    /**
-     * @author iwolfking
-     * @reason Try stuff
-     */
-    @Overwrite
-    public void initialize(ItemStack stack, RandomSource random) {
-        if(player != null) {
-            this.instantIdentify(player, stack);
-        }
-        else {
-            this.instantIdentify(null, stack);
-        }
-
-    }
-
-    @Inject(method = "getColor", at = @At("HEAD"), cancellable = true)
-    private static void noColorIfModel(ItemStack stack, CallbackInfoReturnable<Integer> cir){
-        ((DynamicModelItem) stack.getItem()).getDynamicModelId(stack).ifPresent(modelId -> cir.setReturnValue(0xFFFFFF));
+    @Inject(method = "getColor(Liskallia/vault/gear/data/GearDataCache;)I", at = @At("HEAD"), cancellable = true)
+    private static void noColorIfModel(GearDataCache clientCache, CallbackInfoReturnable<Integer> cir){
+        clientCache.getGearModel().ifPresent(modelId -> cir.setReturnValue(0xFFFFFF));
     }
 
     @Redirect(method = "getName", at = @At(value = "INVOKE", target = "Liskallia/vault/item/tool/JewelItem;getColor(Lnet/minecraft/world/item/ItemStack;)I", remap = false), remap = true)
