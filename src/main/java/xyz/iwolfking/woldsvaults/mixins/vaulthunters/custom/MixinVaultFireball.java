@@ -112,7 +112,7 @@ public abstract class MixinVaultFireball extends AbstractArrow implements IWoldA
         return original.call(instance);
     }
 
-    @Inject(method = "lambda$onHit$7", at = @At(value = "INVOKE", target = "Liskallia/vault/gear/etching/EtchingHitShare;hurt(Lnet/minecraft/world/entity/Entity;Lnet/minecraft/world/damagesource/DamageSource;F)Z", remap = true))
+    @Inject(method = "lambda$onHit$7", at = @At(value = "INVOKE", target = "Liskallia/vault/gear/etching/EtchingHitShare;hurt(Lnet/minecraft/world/entity/Entity;Lnet/minecraft/world/damagesource/DamageSource;F)Z"))
     private static void applyBurnEffectToFireshot(EtchingHitShare hitShare, DamageSource damageSource, float unetchedDamage, LivingEntity target, CallbackInfo ci) {
         if(damageSource.getEntity() instanceof LivingEntity attacker) {
             PercentBurnEffect.applyPercentBurn(target, attacker,220, unetchedDamage);

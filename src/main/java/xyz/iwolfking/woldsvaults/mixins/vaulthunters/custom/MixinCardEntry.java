@@ -28,7 +28,7 @@ public abstract class MixinCardEntry {
     private Set<String> groups;
     @Shadow
     private CardModifier<?> modifier;
-//FIXME(403)
+//FIXME(403): cards
 
 //    @WrapOperation(method = "getSnapshotShare", at = @At(value = "INVOKE", target = "Liskallia/vault/core/card/modifier/card/CardModifier;getSnapshotAttributes(I)Ljava/util/List;"))
 //    private List<VaultGearAttributeInstance<?>> handleSpecialScalingModifiers(CardModifier<?> instance, int i, Operation<List<VaultGearAttributeInstance<?>>> original, @Local(argsOnly = true) CardDeck deck) {

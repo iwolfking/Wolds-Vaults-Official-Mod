@@ -11,9 +11,6 @@
           "level": 20
         },
         "the_vault:base_crate_3_50": {
-          "level": 50
-        },
-        "the_vault:base_crate_3_100": {
           "level": 100
         }
       }
@@ -28,9 +25,6 @@
           "level": 20
         },
         "the_vault:base_crate_50": {
-          "level": 50
-        },
-        "the_vault:base_crate_100": {
           "level": 100
         }
       }
@@ -45,9 +39,6 @@
           "level": 20
         },
         "the_vault:base_crate_50": {
-          "level": 50
-        },
-        "the_vault:base_crate_100": {
           "level": 100
         }
       }
@@ -56,13 +47,10 @@
       "display": "Completion Crate Rune Boss",
       "lootTableKeys": {
         "the_vault:base_crate_0": {
-          "level": 50
+          "level": 100
         },
         "the_vault:base_crate_20": {
           "level": 20
-        },
-        "the_vault:base_crate_100": {
-          "level": 100
         }
       }
     },
@@ -106,9 +94,6 @@
           "level": 20
         },
         "the_vault:base_crate_50": {
-          "level": 50
-        },
-        "the_vault:base_crate_100": {
           "level": 100
         }
       }
@@ -123,9 +108,6 @@
           "level": 20
         },
         "the_vault:base_crate_50": {
-          "level": 50
-        },
-        "the_vault:base_crate_100": {
           "level": 100
         }
       }

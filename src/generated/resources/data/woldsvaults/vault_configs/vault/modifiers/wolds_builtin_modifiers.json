@@ -1657,27 +1657,27 @@
       },
       "the_vault:rending": {
         "properties": {
-          "stat": "cooldown_reduction",
-          "addend": -0.25
+          "stat": "cooldown_speed",
+          "addend": -1.0
         },
         "display": {
           "name": "Rending",
           "color": "#6DACB5",
-          "description": "-25% Cooldown Reduction",
-          "descriptionFormatted": "-%d%% Cooldown Reduction",
+          "description": "-100% Cooldown Speed",
+          "descriptionFormatted": "-%d%% Cooldown Speed",
           "icon": "the_vault:gui/modifiers/inert"
         }
       },
       "the_vault:nullifying": {
         "properties": {
-          "stat": "cooldown_reduction",
-          "addend": -0.5
+          "stat": "cooldown_speed",
+          "addend": -3.0
         },
         "display": {
           "name": "Nullifying",
           "color": "#6DACB5",
-          "description": "-50% Cooldown Reduction",
-          "descriptionFormatted": "-%d%% Cooldown Reduction",
+          "description": "-300% Cooldown Speed",
+          "descriptionFormatted": "-%d%% Cooldown Speed",
           "icon": "the_vault:gui/modifiers/inert"
         }
       },

@@ -796,35 +796,6 @@ public class ModVaultGearTiersProvider extends AbstractWoldsVaultGearConfigProvi
         });
 
         addToAllStandardGearConfigs(VaultGearTierConfig.ModifierAffixTagGroup.CORRUPTED_IMPLICIT, vaultGearAttributeGroupBuilder -> {
-            //"update 4" additions
-            vaultGearAttributeGroupBuilder.addModifier(iskallia.vault.init.ModGearAttributes.CLOUD_MANA, "ModCloudMana", "u_cloud_mana", List.of(), tiers -> {
-                tiers.add(0, -1, 250, 1, 4, 1);
-            });
-            vaultGearAttributeGroupBuilder.addModifier(iskallia.vault.init.ModGearAttributes.CRYSTAL_EDGE, "ModCrystalEdge", "u_crystal_edge", List.of(), tiers -> {
-                tiers.add(0, -1, 250, 0.1, 0.2, 0.01);
-            });
-            vaultGearAttributeGroupBuilder.addModifier(iskallia.vault.init.ModGearAttributes.OVERFLOWING_HEART, "ModOverflowingHeart", "u_overflowing_heart", List.of(), tiers -> {
-                tiers.add(0, -1, 250, 0.15, 0.25, 0.01);
-            });
-            vaultGearAttributeGroupBuilder.addModifier(iskallia.vault.init.ModGearAttributes.CLOUD_MANA, "ModShackles", "u_shackles", List.of(), tiers -> {
-                tiers.add(0, -1, 250, 1, 4, 1);
-            });
-            vaultGearAttributeGroupBuilder.addModifier(iskallia.vault.init.ModGearAttributes.WAR_MARK, "ModWarMark", "u_war_mark", List.of(), tiers -> {
-                tiers.add(0, -1, 250, 1, 3, 1);
-            });
-            vaultGearAttributeGroupBuilder.addModifier(iskallia.vault.init.ModGearAttributes.STICKY_HONEY, "ModStickyHoney", "u_sticky_honey", List.of(), tiers -> {
-                tiers.add(0, -1, 250, true);
-            });
-            vaultGearAttributeGroupBuilder.addModifier(iskallia.vault.init.ModGearAttributes.PACIFIST, "ModPacifist", "u_pacifist", List.of(), tiers -> {
-                tiers.add(0, -1, 250, 0.15, 0.3, 0.01);
-            });
-            vaultGearAttributeGroupBuilder.addModifier(iskallia.vault.init.ModGearAttributes.POX, "ModPox", "u_pox", List.of(), tiers -> {
-                tiers.add(0, -1, 250, 4, 8, 1);
-            });
-            //U22 Additions
-            vaultGearAttributeGroupBuilder.addModifier(iskallia.vault.init.ModGearAttributes.PHOENIX, "ModPhoenix", "u_phoenix", List.of(), vaultGearModifierTiersBuilder -> {
-                vaultGearModifierTiersBuilder.add(0, -1, 500, 1, 3, 1);
-            });
             vaultGearAttributeGroupBuilder
                     .addModifier(iskallia.vault.init.ModGearAttributes.ABILITY_LEVEL, "ModAbility", "mod_jav_scatter_level", List.of(), vaultGearModifierTiersBuilder -> {
                         vaultGearModifierTiersBuilder.add(0, -1, 166, new AbilityLevelAttribute.Config("Javelin_Scatter", 1));

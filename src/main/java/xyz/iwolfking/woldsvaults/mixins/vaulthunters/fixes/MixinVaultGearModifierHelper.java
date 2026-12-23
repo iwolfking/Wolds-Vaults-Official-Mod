@@ -1,86 +1,32 @@
 package xyz.iwolfking.woldsvaults.mixins.vaulthunters.fixes;
 
-import iskallia.vault.block.PlaceholderBlock;
+import com.llamalad7.mixinextras.sugar.Local;
 import iskallia.vault.config.gear.VaultGearTierConfig;
-import iskallia.vault.core.random.RandomSource;
 import iskallia.vault.core.util.WeightedList;
 import iskallia.vault.gear.VaultGearModifierHelper;
 import iskallia.vault.gear.attribute.VaultGearModifier;
-import iskallia.vault.gear.attribute.config.ConfigurableAttributeGenerator;
-import iskallia.vault.gear.attribute.talent.TalentLevelAttribute;
-import iskallia.vault.gear.comparator.VaultGearAttributeComparator;
 import iskallia.vault.gear.data.VaultGearData;
-import iskallia.vault.gear.modification.GearModification;
-import iskallia.vault.init.ModGearAttributes;
-import iskallia.vault.util.MiscUtils;
 import net.minecraft.util.Tuple;
 import net.minecraft.world.item.ItemStack;
 import org.spongepowered.asm.mixin.Mixin;
-import org.spongepowered.asm.mixin.Overwrite;
-import org.spongepowered.asm.mixin.Shadow;
-import org.spongepowered.asm.mixin.Unique;
+import org.spongepowered.asm.mixin.injection.At;
+import org.spongepowered.asm.mixin.injection.Inject;
+import org.spongepowered.asm.mixin.injection.callback.CallbackInfoReturnable;
 import xyz.iwolfking.woldsvaults.init.ModAffixCategories;
 
 import java.util.List;
-import java.util.Optional;
-import java.util.Random;
-import java.util.Set;
-import java.util.function.Predicate;
 
 @Mixin(value = VaultGearModifierHelper.class, remap = false, priority = 1500)
 public abstract class MixinVaultGearModifierHelper {
-//FIXME(403)
 
-//    /**
-//     * @author iwolfking
-//     * @reason Don't allow chaotic on Unusual modifiers.
-//     */
-//    @Overwrite
-//    public static GearModification.Result reForgeOutcomeOfRandomModifier(ItemStack stack, long worldGameTime, Random random) {
-//        VaultGearData data = VaultGearData.read(stack);
-//        if (!data.isModifiable()) {
-//            return GearModification.Result.errorUnmodifiable();
-//        } else {
-//            List<Tuple<VaultGearModifier<?>, WeightedList<VaultGearTierConfig.ModifierOutcome<?>>>> modifierReplacements = getAvailableModifierConfigurationOutcomes(data, stack, true);
-//            if (modifierReplacements == null) {
-//                return GearModification.Result.errorInternal();
-//            }
-//            modifierReplacements.removeIf(tpl -> {
-//                if(tpl.getA().hasCategory(ModAffixCategories.UNUSUAL)){
-//                    return true;
-//                }
-//                return (tpl.getB()).size() <= 1;
-//            });
-//            if (modifierReplacements.isEmpty()) {
-//                return GearModification.Result.makeActionError("no_modifiers");
-//            } else {
-//                Tuple<VaultGearModifier<?>, WeightedList<VaultGearTierConfig.ModifierOutcome<?>>> potentialReplacements = MiscUtils.getRandomEntry(modifierReplacements);
-//                if (potentialReplacements == null) {
-//                    return GearModification.Result.errorInternal();
-//                } else {
-//                    VaultGearTierConfig.ModifierOutcome<?> replacement = potentialReplacements.getB().getRandom(random).orElse(null);
-//                    if (replacement == null) {
-//                        return GearModification.Result.errorInternal();
-//                    } else {
-//                        VaultGearModifier existing = potentialReplacements.getA();
-//                        VaultGearModifier newModifier = replacement.makeModifier(random);
-//                        VaultGearAttributeComparator comparator = existing.getAttribute().getAttributeComparator();
-//                        if (comparator != null && comparator.compare(existing.getValue(), newModifier.getValue()) == 0) {
-//                            return reForgeOutcomeOfRandomModifier(stack, worldGameTime, random);
-//                        } else {
-//                            data.getAllModifierAffixes().forEach(VaultGearModifier::resetGameTimeAdded);
-//                            existing.setValue(newModifier.getValue());
-//                            existing.setRolledTier(newModifier.getRolledTier());
-//                            existing.setGameTimeAdded(worldGameTime);
-//                            existing.clearCategories();
-//                            data.write(stack);
-//                            return GearModification.Result.makeSuccess();
-//                        }
-//                    }
-//                }
-//            }
-//        }
-//    }
+    // don't allow chaotic on unusuals
+    @Inject(method = "rerollableOutcomes", at = @At(value = "INVOKE", target = "Ljava/util/List;removeIf(Ljava/util/function/Predicate;)Z", ordinal = 0))
+    private static void removeUnusualFromRerollable(VaultGearData data, ItemStack stack, CallbackInfoReturnable<List<Tuple<VaultGearModifier<?>, WeightedList<VaultGearTierConfig.ModifierOutcome<?>>>>> cir,
+                                                    @Local(name = "outcomes") List<Tuple<VaultGearModifier<?>, WeightedList<VaultGearTierConfig.ModifierOutcome<?>>>> outcomes) {
+        outcomes.removeIf((outcome) -> outcome.getA().hasCategory(ModAffixCategories.UNUSUAL));
+    }
+
+//TODO(403): read what it actually does :D, there are no logs :DD
 //
 //    /**
 //     * @author iwolfking

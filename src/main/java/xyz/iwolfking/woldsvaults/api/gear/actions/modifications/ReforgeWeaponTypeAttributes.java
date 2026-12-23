@@ -22,6 +22,6 @@ public class ReforgeWeaponTypeAttributes extends GearModification {
 
     @Override
     public Result doModification(ItemStack itemStack, ItemStack itemStack1, Player player, Random random) {
-        return VaultGearModifierHelper.reForgeAllWithTag(ModConfigs.VAULT_GEAR_TAG_CONFIG.getGroupTag("weaponType"), itemStack, random);
+        return VaultGearModifierHelper.reForgeAllWithTag(ModConfigs.VAULT_GEAR_TAG_CONFIG.getGroupTag("BaseWeaponType"), itemStack, random);
     }
 }
