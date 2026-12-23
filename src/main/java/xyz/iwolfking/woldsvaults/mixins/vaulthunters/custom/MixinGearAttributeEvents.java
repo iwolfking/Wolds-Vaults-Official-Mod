@@ -156,27 +156,6 @@ public class MixinGearAttributeEvents {
         }
     }
 
-    //FIXME(403): might not be needed
-
-//    /**
-//     * @author aida
-//     * @reason add activeflag checks to cleave
-//     */
-//    @Inject(method = "triggerAoEAttack", at = @At(value = "INVOKE", target = "Lnet/minecraft/world/damagesource/DamageSource;getEntity()Lnet/minecraft/world/entity/Entity;", shift = At.Shift.AFTER), cancellable = true, remap = true)
-//    private static void triggerAoEAttack(LivingHurtEvent event, CallbackInfo ci) {
-//        if(ActiveFlags.IS_AOE_ATTACKING.isSet()
-//        || ActiveFlags.IS_SMITE_ATTACKING.isSet()
-//        || ActiveFlags.IS_THORNS_REFLECTING.isSet()
-//        || ActiveFlags.IS_EFFECT_ATTACKING.isSet()
-//        || ActiveFlags.IS_REFLECT_ATTACKING.isSet()
-//        || ActiveFlags.IS_DOT_ATTACKING.isSet()
-//        || ActiveFlags.IS_TOTEM_ATTACKING.isSet()
-//        || WoldActiveFlags.IS_AOE2_ATTACK.isSet()
-//        ) {
-//            ci.cancel();
-//        }
-//    }
-
     /**
      * @author aida
      * @reason block echoing from re-activating chaining
