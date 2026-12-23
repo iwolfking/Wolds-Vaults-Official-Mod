@@ -48,13 +48,6 @@
       "frameType": "RECTANGULAR",
       "icon": "the_vault:gui/prestige/prism_possessor",
       "inactiveIcon": "the_vault:gui/prestige/prism_possessor_inactive"
-    },
-    "WeaverOfTime": {
-      "x": 0,
-      "y": 0,
-      "frameType": "RECTANGULAR",
-      "icon": "the_vault:gui/prestige/weaver_of_time",
-      "inactiveIcon": "the_vault:gui/prestige/weaver_of_time_inactive"
     }
   }
 }

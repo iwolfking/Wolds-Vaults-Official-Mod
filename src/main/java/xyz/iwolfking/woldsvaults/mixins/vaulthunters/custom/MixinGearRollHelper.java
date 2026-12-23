@@ -124,9 +124,8 @@ public class MixinGearRollHelper {
         //Randomly add a corrupted implicit
         if(!(stack.getItem() instanceof JewelItem) && itemLevel >= 65 && rand.nextFloat() <= 0.02F + increasedSpecialRollsChance) {
             GearModification.Result result;
-            if (rand.nextBoolean() && false) {
-                //FIXME(403)
-                //result = VaultGearModifierHelper.generateCorruptedImplicit(stack, rand);
+            if (rand.nextBoolean()) {
+                result = WoldGearModifierHelper.addSealedModifier(stack, rand, 0.1F);
             } else {
                 result = VaultGearLegendaryHelper.improveExistingModifier(stack, 1, rand, List.of(VaultGearModifier.AffixCategory.CORRUPTED));
             }

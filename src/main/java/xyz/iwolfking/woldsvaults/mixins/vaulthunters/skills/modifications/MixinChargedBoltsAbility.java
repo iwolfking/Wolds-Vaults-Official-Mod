@@ -47,8 +47,7 @@ public class MixinChargedBoltsAbility implements IWoldAbilityEnhancements {
             method = "lambda$applyLightningDamage$4",
             at = @At(
                     value = "INVOKE",
-                    target = "Liskallia/vault/gear/etching/EtchingHitShare;hurt(Lnet/minecraft/world/entity/Entity;Lnet/minecraft/world/damagesource/DamageSource;F)Z",
-                    remap = true
+                    target = "Liskallia/vault/gear/etching/EtchingHitShare;hurt(Lnet/minecraft/world/entity/Entity;Lnet/minecraft/world/damagesource/DamageSource;F)Z"
             )
     )
     private static boolean woldsVaults$wrapElementalFlags(

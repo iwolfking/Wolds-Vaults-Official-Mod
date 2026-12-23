@@ -156,7 +156,7 @@ public class MixinGearAttributeEvents {
         }
     }
 
-    //FIXME(403)
+    //FIXME(403): might not be needed
 
 //    /**
 //     * @author aida

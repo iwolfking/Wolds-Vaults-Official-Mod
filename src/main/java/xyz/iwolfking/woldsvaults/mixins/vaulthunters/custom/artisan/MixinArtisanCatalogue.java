@@ -19,7 +19,7 @@ import org.spongepowered.asm.mixin.injection.callback.CallbackInfo;
 import xyz.iwolfking.woldsvaults.init.ModGearModifications;
 import xyz.iwolfking.woldsvaults.init.ModItems;
 
-@Mixin(targets = "iskallia.vault.gear.modification.ArtisanActions$Catalogue")
+@Mixin(targets = "iskallia.vault.gear.modification.ArtisanActions$Catalogue", remap = false)
 public abstract class MixinArtisanCatalogue {
 
    @Shadow

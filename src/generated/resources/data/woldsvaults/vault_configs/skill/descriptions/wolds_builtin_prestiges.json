@@ -167,30 +167,6 @@
         "text": "+5.0%\n",
         "color": "#FFD700"
       }
-    ],
-    "WeaverOfTime": [
-      {
-        "text": "Increases the "
-      },
-      {
-        "text": "Cooldown Reduction ",
-        "color": "#F2CC8C"
-      },
-      {
-        "text": "Cap."
-      },
-      {
-        "text": "\n\n",
-        "color": "$text"
-      },
-      {
-        "text": "1 ",
-        "color": "$text"
-      },
-      {
-        "text": "+5.0%\n",
-        "color": "#FFD700"
-      }
     ]
   }
 }

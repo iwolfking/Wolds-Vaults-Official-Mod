@@ -14,6 +14,7 @@ import iskallia.vault.gear.comparator.VaultGearAttributeComparator;
 import iskallia.vault.gear.data.VaultGearData;
 import iskallia.vault.gear.item.VaultGearItem;
 import iskallia.vault.gear.modification.GearModification;
+import net.minecraft.util.Tuple;
 import iskallia.vault.init.ModConfigs;
 import iskallia.vault.init.ModGearAttributes;
 import iskallia.vault.item.gear.EtchingItem;
@@ -25,6 +26,7 @@ import net.minecraft.world.item.ItemStack;
 import xyz.iwolfking.woldsvaults.api.data.WoldConstants;
 import xyz.iwolfking.woldsvaults.init.ModAffixCategories;
 import xyz.iwolfking.woldsvaults.items.gear.VaultMapItem;
+import xyz.iwolfking.woldsvaults.mixins.accessors.SealGearModificationAccessor;
 
 import java.util.ArrayList;
 import java.util.List;
@@ -431,6 +433,35 @@ public class WoldGearModifierHelper {
         data.write(stack);
         reforgeAllModifiers(stack, random, 100,false);
         return GearModification.Result.makeSuccess();
+    }
+
+    public static GearModification.Result addSealedModifier(ItemStack stack, Random random, float addChance) {
+        VaultGearData data = VaultGearData.read(stack);
+        if (!data.isModifiable()) {
+            return GearModification.Result.errorUnmodifiable();
+        }
+
+        VaultGearTierConfig cfg = VaultGearTierConfig.getConfig(stack).orElse(null);
+        if (cfg == null || cfg.getSealOutcomes().isEmpty()) {
+            return GearModification.Result.errorUnmodifiable();
+        }
+
+        Tuple<VaultGearModifier.AffixType, VaultGearModifier<?>> toReplace = random.nextFloat() < addChance
+            ? null
+            : SealGearModificationAccessor.callPickRandomExplicit(stack, data, random).orElse(null);
+
+        var affixType = toReplace == null ? null : toReplace.getA();
+        return SealGearModificationAccessor.callRollSealOutcome(stack, data, cfg, affixType, null, random).map(rolled -> {
+            VaultGearModifier<?> modifier = rolled.getB();
+            modifier.addCategory(VaultGearModifier.AffixCategory.CORRUPTED);
+            if (toReplace == null) {
+                data.addModifier(rolled.getA(), modifier);
+            } else if (!data.replaceModifierInPlace(toReplace.getB(), modifier)) {
+                return GearModification.Result.makeActionError("no_modifiers");
+            }
+            data.write(stack);
+            return GearModification.Result.makeSuccess();
+        }).orElse(GearModification.Result.makeActionError("no_modifiers"));
     }
 
 }

@@ -20,7 +20,6 @@ public class ModPrestigePowerStylesProvider extends AbstractPrestigePowerStylePr
         add("wolds_prestiges", builder -> {
                 builder.addStyle("BarrierOfResilience", new SkillStyle(0, 0, VaultMod.id("gui/prestige/barrier_of_resilience"), SkillFrame.RECTANGULAR, VaultMod.id("gui/prestige/barrier_of_resilience_inactive")));
                 builder.addStyle("ShieldOfLastingGuard", new SkillStyle(0, 0, VaultMod.id("gui/prestige/shield_of_lasting_guard"), SkillFrame.RECTANGULAR, VaultMod.id("gui/prestige/shield_of_lasting_guard_inactive")));
-                builder.addStyle("WeaverOfTime", new SkillStyle(0, 0, VaultMod.id("gui/prestige/weaver_of_time"), SkillFrame.RECTANGULAR, VaultMod.id("gui/prestige/weaver_of_time_inactive")));
                 builder.addStyle("PrismaticPouch", new SkillStyle(0, 0, VaultMod.id("gui/prestige/prism_possessor"), SkillFrame.RECTANGULAR, VaultMod.id("gui/prestige/prism_possessor_inactive")));
                 builder.addStyle("Artificer", new SkillStyle(0, 0, VaultMod.id("gui/prestige/artificer"), SkillFrame.RECTANGULAR, VaultMod.id("gui/prestige/artificer_inactive")));
                 builder.addStyle("HealthIncrease", new SkillStyle(0, 0, VaultMod.id("gui/prestige/dryad"), SkillFrame.RECTANGULAR, VaultMod.id("gui/prestige/dryad_inactive")));

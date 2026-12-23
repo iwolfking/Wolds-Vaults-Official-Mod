@@ -688,5 +688,6 @@
       "affixType": "IMPLICIT"
     }
   },
-  "groups": {}
+  "groups": {},
+  "legacyRanges": {}
 }

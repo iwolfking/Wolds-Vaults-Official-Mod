@@ -22,21 +22,26 @@ public class MixinCrystalWorkbenchWorkspace$Socket {
 
     @Final
     @Shadow
+    @SuppressWarnings("target")
     public static CrystalWorkbenchWorkspace.Socket SEAL;
     @Final
     @Shadow
+    @SuppressWarnings("target")
     public static CrystalWorkbenchWorkspace.Socket AUGMENT;
 
     @Final
     @Shadow
+    @SuppressWarnings("target")
     public static CrystalWorkbenchWorkspace.Socket OBJECTIVE_MODIFIER;
 
     @Final
     @Shadow
+    @SuppressWarnings("target")
     public static CrystalWorkbenchWorkspace.Socket CAPSTONE;
 
     @Final
     @Shadow
+    @SuppressWarnings("target")
     public static CrystalWorkbenchWorkspace.Socket SIGIL;
 
     @Unique
