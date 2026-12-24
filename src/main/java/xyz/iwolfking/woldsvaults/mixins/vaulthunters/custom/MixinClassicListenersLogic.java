@@ -83,8 +83,7 @@ public class MixinClassicListenersLogic {
     private void addCustomObjectiveNames(String key, CallbackInfoReturnable<String> cir) {
         if(key.equals("scaling_ballistic_bingo")) {
             cir.setReturnValue("Ballistic Bingo");
-        }
-        if(key.equals("scaling_scavenger_bingo")) {
+        } else if(key.equals("scaling_scavenger_bingo")) {
             cir.setReturnValue("Collector");
         }
     }
