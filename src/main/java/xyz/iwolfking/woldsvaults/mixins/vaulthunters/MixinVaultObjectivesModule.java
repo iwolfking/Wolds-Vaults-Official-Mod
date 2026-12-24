@@ -77,9 +77,11 @@ public abstract class MixinVaultObjectivesModule {
                 if (obj != null) {
                     if (obj instanceof ZealotObjective || obj instanceof AlchemyObjective || obj instanceof BrutalBossesObjective || obj instanceof HauntedBraziersObjective || obj instanceof EnchantedElixirObjective || obj instanceof SurvivalObjective || obj instanceof CorruptedObjective) {
                         cir.setReturnValue(Pair.of(155, 25));
+                        return;
                     }
                     if (obj instanceof HyperVaultObjective) {
                         cir.setReturnValue(Pair.of(200, 90));
+                        return;
                     }
                 }
 
@@ -97,6 +99,7 @@ public abstract class MixinVaultObjectivesModule {
                             int width = (int) (gridWidth * scale) + 4;
                             int height = (int) (gridHeight * scale) + 10;
                             cir.setReturnValue(Pair.of(width, height));
+                            return;
                         }
 
                         int lineSize = Math.max(bingoTask.getWidth(), bingoTask.getHeight());
@@ -106,6 +109,7 @@ public abstract class MixinVaultObjectivesModule {
                         int width = (int) (itemsWidth + 14 + miniGridWidth);
                         int height = 55;
                         cir.setReturnValue(Pair.of(width, height));
+                        return;
                     }
                 }
 
@@ -121,6 +125,7 @@ public abstract class MixinVaultObjectivesModule {
                     int width = (int) (gridWidth * scale) + 4;
                     int height = (int) (gridHeight * scale) + 10;
                     cir.setReturnValue(Pair.of(width, height));
+                    return;
                 }
 
                 int lineSize = Math.max(bingo.getWidth(), bingo.getHeight());
@@ -130,6 +135,7 @@ public abstract class MixinVaultObjectivesModule {
                 int width = (int) (itemsWidth + 14 + miniGridWidth);
                 int height = 55;
                 cir.setReturnValue(Pair.of(width, height));
+                return;
             }
         }
 

@@ -74,27 +74,28 @@ public abstract class MixinToolItem extends TieredItem implements VaultGearItem,
         ToolMaterial material = getMaterial(stack);
         ExtendedToolType extendedToolType = ExtendedToolType.of(stack);
 
-        if(type == null && extendedToolType != null && material != null) {
+        if (type == null && extendedToolType != null && material != null) {
             cir.setReturnValue((new TranslatableComponent(material.getDescription())).append(" ").append(new TranslatableComponent(extendedToolType.getDescription())));
         }
     }
 
     @Inject(method = "hasAffinity", at = @At("TAIL"), cancellable = true)
     public void hasAffinity(ItemStack stack, BlockState state, CallbackInfoReturnable<Boolean> cir, @Local(name = "data") ReadOnlyGearData data) {
-        if(data.get(ModGearAttributes.TREASURE_AFFINITY, VaultGearAttributeTypeMerger.anyTrue()) && state.is(ModBlocks.TREASURE_CHEST)) {
-            cir.setReturnValue(true);
+        if (state.is(ModBlocks.TREASURE_CHEST)
+                || state.is(ModBlocks.TREASURE_CONTAINER)
+                || state.is(xyz.iwolfking.woldsvaults.init.ModBlocks.LOCKED_TREASURE_CONTAINER_BLOCK)
+        ) {
+            if (data.get(ModGearAttributes.TREASURE_AFFINITY, VaultGearAttributeTypeMerger.anyTrue())) {
+                cir.setReturnValue(true);
+                return;
+            }
         }
 
-        if(data.get(ModGearAttributes.TREASURE_AFFINITY, VaultGearAttributeTypeMerger.anyTrue()) && state.is(ModBlocks.TREASURE_CONTAINER)) {
-            cir.setReturnValue(true);
-        }
-
-        if(data.get(ModGearAttributes.TREASURE_AFFINITY, VaultGearAttributeTypeMerger.anyTrue()) && state.is(xyz.iwolfking.woldsvaults.init.ModBlocks.LOCKED_TREASURE_CONTAINER_BLOCK)) {
-            cir.setReturnValue(true);
-        }
-
-        if(data.get(iskallia.vault.init.ModGearAttributes.REAPING, VaultGearAttributeTypeMerger.anyTrue()) && state.is(ModTags.MINEABLE_WITH_SHEARS)) {
-            cir.setReturnValue(true);
+        if (state.is(ModTags.MINEABLE_WITH_SHEARS)) {
+            if (data.get(iskallia.vault.init.ModGearAttributes.REAPING, VaultGearAttributeTypeMerger.anyTrue())) {
+                cir.setReturnValue(true);
+                return;
+            }
         }
     }
 }

@@ -33,10 +33,12 @@ public abstract class MixinAbstractFireballAbility {
             }
 
             cir.setReturnValue((cir.getReturnValue()) + bonusDamage);
+            return;
         }
 
         if(BouncingFireballAbility.class.isAssignableFrom(this.getClass()) && WoldEtchingHelper.hasEtching(player, ModEtchingGearAttributes.FIREBALL_VOLLEY_MITOSIS)) {
             cir.setReturnValue(cir.getReturnValue() * 0.5F);
+            return;
         }
     }
 }

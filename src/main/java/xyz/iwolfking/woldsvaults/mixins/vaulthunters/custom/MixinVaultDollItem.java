@@ -52,6 +52,7 @@ public class MixinVaultDollItem
             {
                 if(!GameruleHelper.isEnabled(ModGameRules.ENABLE_VAULT_DOLLS, player.getLevel())) {
                     cir.setReturnValue(InteractionResult.FAIL);
+                    return;
                 }
 
                 ItemStack clone = stack.copy();

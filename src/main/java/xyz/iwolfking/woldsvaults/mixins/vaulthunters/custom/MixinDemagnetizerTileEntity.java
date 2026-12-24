@@ -14,10 +14,12 @@ public class MixinDemagnetizerTileEntity {
     private static void checkUniversalSuppressor(Entity entity, CallbackInfoReturnable<Boolean> cir) {
         if(entity.getLevel().dimension().getRegistryName().getNamespace().equals("the_vault")) {
             cir.setReturnValue(false);
+            return;
         }
 
         if(SuppressorTileEntity.isSuppressionActiveAround(entity, SuppressorTileEntity.SuppressorType.MAGNET)) {
             cir.setReturnValue(true);
+            return;
         }
     }
 }
