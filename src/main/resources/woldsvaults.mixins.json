@@ -470,6 +470,7 @@
     "vaulthunters.fixes.MixinBailObjective",
     "vaulthunters.fixes.MixinBingoObjective",
     "vaulthunters.fixes.MixinChaosTask",
+    "vaulthunters.fixes.MixinClientEvents",
     "vaulthunters.fixes.MixinCoinPouchItem",
     "vaulthunters.fixes.MixinCurioContainerHandler",
     "vaulthunters.fixes.MixinDeathObjective",
