@@ -147,14 +147,8 @@ public class WoldsVaultsJeiPlugin implements IModPlugin {
 
         private NameSubtypeInterpreter() {}
 
-        public @NotNull String apply(ItemStack itemStack, @NotNull UidContext context) {
-            try {
-                return itemStack.getItem().getName(itemStack).getString();
-            } catch (Exception e) {
-                // fallback if trinket config is broken
-                return itemStack.getDescriptionId();
-            }
-
+        public @NotNull String apply(@NotNull ItemStack itemStack, @NotNull UidContext context) {
+            return itemStack.getItem().getName(itemStack).getString();
         }
     }
 
