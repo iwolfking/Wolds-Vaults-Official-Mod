@@ -102,7 +102,7 @@ public class VaultPlushieItem extends BasicItem implements VaultGearItem {
 
     @Override
     public boolean isDamageable(ItemStack stack) {
-        return GearDataCache.of(stack).getState() == VaultGearState.IDENTIFIED;
+        return GearDataCache.readVaultGear(stack).getState() == VaultGearState.IDENTIFIED;
     }
 
     @Override
