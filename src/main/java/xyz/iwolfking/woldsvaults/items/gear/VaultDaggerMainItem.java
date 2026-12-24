@@ -8,6 +8,7 @@ import iskallia.vault.gear.VaultGearState;
 import iskallia.vault.gear.VaultGearType;
 import iskallia.vault.gear.attribute.type.VaultGearAttributeTypeMerger;
 import iskallia.vault.gear.crafting.ProficiencyType;
+import iskallia.vault.gear.data.GearDataCache;
 import iskallia.vault.gear.data.VaultGearData;
 import iskallia.vault.gear.item.VaultGearItem;
 import iskallia.vault.gear.item.VaultGearToolTier;
@@ -112,7 +113,7 @@ public class VaultDaggerMainItem extends SwordItem implements VaultGearItem, Dye
     }
 
     public boolean isDamageable(ItemStack stack) {
-        return (VaultGearData.read(stack).getState() == VaultGearState.IDENTIFIED);
+        return GearDataCache.readVaultGear(stack).getState() == VaultGearState.IDENTIFIED;
     }
 
     public int getMaxDamage(ItemStack stack) {

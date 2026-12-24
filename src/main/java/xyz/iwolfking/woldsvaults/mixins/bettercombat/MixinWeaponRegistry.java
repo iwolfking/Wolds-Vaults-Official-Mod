@@ -31,21 +31,25 @@ public class MixinWeaponRegistry {
     private static void ignoreFallbackForWeaponTypeAttribute(ItemStack itemStack, CallbackInfoReturnable<WeaponAttributes> cir) {
         if(!ModOptions.ENABLE_BETTER_COMBAT_ANIMATIONS.getValue()) {
             cir.setReturnValue(null);
+            return;
         }
 
         if(Minecraft.getInstance().player != null) {
             LocalPlayer player = Minecraft.getInstance().player;
             if(player.getCooldowns().isOnCooldown(itemStack.getItem())) {
                 cir.setReturnValue(null);
+                return;
             }
 
             if(itemStack.getItem() instanceof VaultGearItem vaultGearItem)  {
                 if(vaultGearItem.isBroken(itemStack)) {
                     cir.setReturnValue(null);
+                    return;
                 }
 
                 if(GearDataCache.of(itemStack).getState() != null && GearDataCache.of(itemStack).getState().equals(VaultGearState.UNIDENTIFIED)) {
                     cir.setReturnValue(null);
+                    return;
                 }
             }
 
