@@ -33,7 +33,7 @@ public class MixinBoosterPackItem {
             @Local(argsOnly = true) Entity holder
     ) {
         if (holder instanceof Player player && instance instanceof IPlayerOutcomeHandler handler) {
-            return handler.woldsVaults$getOutcomes(player);
+            return handler.woldsVaults$getOutcomes(player, id, random);
         }
 
         return original.call(instance, id, random);
