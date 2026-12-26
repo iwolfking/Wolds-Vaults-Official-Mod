@@ -39,6 +39,8 @@ public class DataGenerators {
             gen.addProvider(new ModVaultThemesProvider(gen));
             gen.addProvider(new ModVaultTemplatePoolsProvider(gen));
             gen.addProvider(new ModVaultGearTiersProvider(gen));
+            gen.addProvider(new ModGearAffixProvider(gen));
+            gen.addProvider(new ModGearSlotProvider(gen));
             gen.addProvider(new ModVaultModifierPoolsProvider(gen));
             gen.addProvider(new ModVaultModifiersProvider(gen));
             gen.addProvider(new ModPlayerTitlesProvider(gen));

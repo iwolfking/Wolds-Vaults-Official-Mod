@@ -1,0 +1,2295 @@
+{
+  "slots": {
+    "helmet": {
+      "UNUSUAL_PREFIX": [
+        {
+          "affix": "mod_movement_speed_unusual",
+          "group": "ModMovementSpeed",
+          "weight": 10
+        },
+        {
+          "affix": "mod_copiously_unusual",
+          "group": "ModCopiously",
+          "weight": 10
+        }
+      ],
+      "UNUSUAL_SUFFIX": [
+        {
+          "affix": "mod_kinetic_immunity_unusual",
+          "group": "UniqueKineticImmunity",
+          "weight": 1
+        },
+        {
+          "affix": "mod_dura_reduction_unusual",
+          "group": "ModDuraReduction",
+          "weight": 10
+        },
+        {
+          "affix": "mod_lucky_hit_unusual",
+          "group": "ModOnHit",
+          "weight": 8
+        }
+      ]
+    },
+    "chestplate": {
+      "UNUSUAL_PREFIX": [
+        {
+          "affix": "mod_movement_speed_unusual",
+          "group": "ModMovementSpeed",
+          "weight": 10
+        },
+        {
+          "affix": "mod_copiously_unusual",
+          "group": "ModCopiously",
+          "weight": 10
+        }
+      ],
+      "UNUSUAL_SUFFIX": [
+        {
+          "affix": "mod_kinetic_immunity_unusual",
+          "group": "UniqueKineticImmunity",
+          "weight": 1
+        },
+        {
+          "affix": "mod_dura_reduction_unusual",
+          "group": "ModDuraReduction",
+          "weight": 10
+        },
+        {
+          "affix": "mod_lucky_hit_unusual",
+          "group": "ModOnHit",
+          "weight": 8
+        }
+      ]
+    },
+    "leggings": {
+      "UNUSUAL_PREFIX": [
+        {
+          "affix": "mod_movement_speed_unusual",
+          "group": "ModMovementSpeed",
+          "weight": 10
+        },
+        {
+          "affix": "mod_copiously_unusual",
+          "group": "ModCopiously",
+          "weight": 10
+        }
+      ],
+      "UNUSUAL_SUFFIX": [
+        {
+          "affix": "mod_kinetic_immunity_unusual",
+          "group": "UniqueKineticImmunity",
+          "weight": 1
+        },
+        {
+          "affix": "mod_dura_reduction_unusual",
+          "group": "ModDuraReduction",
+          "weight": 10
+        },
+        {
+          "affix": "mod_lucky_hit_unusual",
+          "group": "ModOnHit",
+          "weight": 8
+        }
+      ]
+    },
+    "boots": {
+      "UNUSUAL_PREFIX": [
+        {
+          "affix": "mod_movement_speed_unusual",
+          "group": "ModMovementSpeed",
+          "weight": 10
+        },
+        {
+          "affix": "mod_copiously_unusual",
+          "group": "ModCopiously",
+          "weight": 10
+        }
+      ],
+      "UNUSUAL_SUFFIX": [
+        {
+          "affix": "mod_kinetic_immunity_unusual",
+          "group": "UniqueKineticImmunity",
+          "weight": 1
+        },
+        {
+          "affix": "mod_dura_reduction_unusual",
+          "group": "ModDuraReduction",
+          "weight": 10
+        },
+        {
+          "affix": "mod_lucky_hit_unusual",
+          "group": "ModOnHit",
+          "weight": 8
+        }
+      ]
+    },
+    "sword": {
+      "BASE_ATTRIBUTES": [
+        {
+          "affix": "base_weapon_type_cutlass",
+          "group": "BaseWeaponType",
+          "weight": 15
+        },
+        {
+          "affix": "base_weapon_type_rapier",
+          "group": "BaseWeaponType",
+          "weight": 15
+        },
+        {
+          "affix": "base_weapon_type_sword",
+          "group": "BaseWeaponType",
+          "weight": 70
+        }
+      ],
+      "UNUSUAL_PREFIX": [
+        {
+          "affix": "mod_reaving_damage_unusual",
+          "group": "ModOnHitType",
+          "weight": 5
+        },
+        {
+          "affix": "mod_on_hit_aoe_unusual",
+          "group": "ModOnHitType",
+          "weight": 6
+        },
+        {
+          "affix": "mod_movement_speed_unusual",
+          "group": "ModMovementSpeed",
+          "weight": 10
+        },
+        {
+          "affix": "mod_resistance_unusual",
+          "group": "ModResistance",
+          "weight": 10
+        },
+        {
+          "affix": "mod_damage_increase_unusual",
+          "group": "ModResistance",
+          "weight": 10
+        },
+        {
+          "affix": "mod_leech_unusual",
+          "group": "ModLeech",
+          "weight": 1
+        },
+        {
+          "affix": "mod_crit_mit_unusual",
+          "group": "ModCriticalHitMitigation",
+          "weight": 10
+        },
+        {
+          "affix": "mod_mana_additive_unusual",
+          "group": "ModHealthMana",
+          "weight": 10
+        },
+        {
+          "affix": "mod_mana_regen_unusual",
+          "group": "ModManaRegen",
+          "weight": 10
+        },
+        {
+          "affix": "mod_cooldown_unusual",
+          "group": "ModCooldownReduction",
+          "weight": 10
+        },
+        {
+          "affix": "mod_effect_cloud_chance",
+          "group": "ModBonus",
+          "weight": 5
+        }
+      ],
+      "UNUSUAL_SUFFIX": [
+        {
+          "affix": "mod_effect_duration_unusual",
+          "group": "ModCooldownReduction",
+          "weight": 10
+        },
+        {
+          "affix": "mod_effect_radius_unusual",
+          "group": "ModEffectRadius",
+          "weight": 10
+        },
+        {
+          "affix": "mod_kinetic_immunity_unusual",
+          "group": "UniqueKineticImmunity",
+          "weight": 1
+        },
+        {
+          "affix": "mod_knockback_resistance_unusual",
+          "group": "ModKnockbackResistance",
+          "weight": 10
+        },
+        {
+          "affix": "mod_dura_reduction_unusual",
+          "group": "ModDuraReduction",
+          "weight": 10
+        },
+        {
+          "affix": "mod_ability_increase_unusual",
+          "group": "ModResistance",
+          "weight": 10
+        },
+        {
+          "affix": "mod_health_eff_unusual",
+          "group": "ModHealthEff",
+          "weight": 10
+        },
+        {
+          "affix": "mod_hexing_chance_unusual",
+          "group": "ModOnHitType",
+          "weight": 4
+        }
+      ]
+    },
+    "axe": {
+      "BASE_ATTRIBUTES": [
+        {
+          "affix": "base_weapon_type_anchor",
+          "group": "BaseWeaponType",
+          "weight": 5
+        },
+        {
+          "affix": "base_weapon_type_hammer",
+          "group": "BaseWeaponType",
+          "weight": 5
+        },
+        {
+          "affix": "base_weapon_type_mace",
+          "group": "BaseWeaponType",
+          "weight": 5
+        },
+        {
+          "affix": "base_weapon_type_pickaxe",
+          "group": "BaseWeaponType",
+          "weight": 5
+        },
+        {
+          "affix": "base_weapon_type_axe",
+          "group": "BaseWeaponType",
+          "weight": 80
+        }
+      ],
+      "UNUSUAL_PREFIX": [
+        {
+          "affix": "mod_movement_speed_unusual",
+          "group": "ModMovementSpeed",
+          "weight": 10
+        },
+        {
+          "affix": "mod_resistance_unusual",
+          "group": "ModResistance",
+          "weight": 10
+        },
+        {
+          "affix": "mod_damage_increase_unusual",
+          "group": "ModResistance",
+          "weight": 10
+        },
+        {
+          "affix": "mod_leech_unusual",
+          "group": "ModLeech",
+          "weight": 1
+        },
+        {
+          "affix": "mod_crit_mit_unusual",
+          "group": "ModCriticalHitMitigation",
+          "weight": 10
+        },
+        {
+          "affix": "mod_mana_additive_unusual",
+          "group": "ModHealthMana",
+          "weight": 10
+        },
+        {
+          "affix": "mod_mana_regen_unusual",
+          "group": "ModManaRegen",
+          "weight": 10
+        },
+        {
+          "affix": "mod_cooldown_unusual",
+          "group": "ModCooldownReduction",
+          "weight": 10
+        },
+        {
+          "affix": "mod_effect_cloud_chance",
+          "group": "ModBonus",
+          "weight": 5
+        }
+      ],
+      "UNUSUAL_SUFFIX": [
+        {
+          "affix": "mod_effect_duration_unusual",
+          "group": "ModCooldownReduction",
+          "weight": 10
+        },
+        {
+          "affix": "mod_effect_radius_unusual",
+          "group": "ModEffectRadius",
+          "weight": 10
+        },
+        {
+          "affix": "mod_kinetic_immunity_unusual",
+          "group": "UniqueKineticImmunity",
+          "weight": 1
+        },
+        {
+          "affix": "mod_knockback_resistance_unusual",
+          "group": "ModKnockbackResistance",
+          "weight": 10
+        },
+        {
+          "affix": "mod_dura_reduction_unusual",
+          "group": "ModDuraReduction",
+          "weight": 10
+        },
+        {
+          "affix": "mod_ability_increase_unusual",
+          "group": "ModResistance",
+          "weight": 10
+        },
+        {
+          "affix": "mod_health_eff_unusual",
+          "group": "ModHealthEff",
+          "weight": 10
+        },
+        {
+          "affix": "mod_hexing_chance_unusual",
+          "group": "ModOnHitType",
+          "weight": 4
+        }
+      ]
+    },
+    "shield": {
+      "UNUSUAL_PREFIX": [
+        {
+          "affix": "mod_leech_unusual",
+          "group": "ModLeech",
+          "weight": 1
+        },
+        {
+          "affix": "mod_mana_additive_unusual",
+          "group": "ModHealthMana",
+          "weight": 10
+        },
+        {
+          "affix": "mod_mana_regen_unusual",
+          "group": "ModManaRegen",
+          "weight": 10
+        },
+        {
+          "affix": "mod_cooldown_unusual",
+          "group": "ModCooldownReduction",
+          "weight": 10
+        },
+        {
+          "affix": "mod_on_hit_aoe_unusual",
+          "group": "ModOnHitType",
+          "weight": 6
+        },
+        {
+          "affix": "mod_effect_cloud_chance",
+          "group": "ModBonus",
+          "weight": 5
+        },
+        {
+          "affix": "mod_ability_increase_unusual",
+          "group": "ModResistance",
+          "weight": 10
+        },
+        {
+          "affix": "mod_damage_increase_unusual",
+          "group": "ModResistance",
+          "weight": 10
+        },
+        {
+          "affix": "mod_movement_speed_unusual",
+          "group": "ModMovementSpeed",
+          "weight": 10
+        },
+        {
+          "affix": "mod_ability_power_unusual",
+          "group": "ModAbilityPower",
+          "weight": 10
+        },
+        {
+          "affix": "mod_chaining_unusual",
+          "group": "ModOnHitType",
+          "weight": 6
+        },
+        {
+          "affix": "mod_crit_mit_unusual",
+          "group": "ModCriticalHitMitigation",
+          "weight": 10
+        }
+      ],
+      "UNUSUAL_SUFFIX": [
+        {
+          "affix": "mod_effect_duration_unusual",
+          "group": "ModCooldownReduction",
+          "weight": 10
+        },
+        {
+          "affix": "mod_effect_radius_unusual",
+          "group": "ModEffectRadius",
+          "weight": 10
+        },
+        {
+          "affix": "mod_kinetic_immunity_unusual",
+          "group": "UniqueKineticImmunity",
+          "weight": 1
+        },
+        {
+          "affix": "mod_knockback_resistance_unusual",
+          "group": "ModKnockbackResistance",
+          "weight": 10
+        },
+        {
+          "affix": "mod_dura_reduction_unusual",
+          "group": "ModDuraReduction",
+          "weight": 10
+        },
+        {
+          "affix": "mod_health_eff_unusual",
+          "group": "ModHealthEff",
+          "weight": 10
+        },
+        {
+          "affix": "mod_dodge_chance_unusual",
+          "group": "ModResistance",
+          "weight": 2
+        },
+        {
+          "affix": "mod_item_quantity_unusual",
+          "group": "ModItemQuantity",
+          "weight": 10
+        },
+        {
+          "affix": "mod_item_rarity_unusual",
+          "group": "ModItemRarity",
+          "weight": 10
+        },
+        {
+          "affix": "mod_copiously_unusual",
+          "group": "ModCopiously",
+          "weight": 10
+        },
+        {
+          "affix": "mod_trap_disarming_unusual",
+          "group": "ModTrapDisarming",
+          "weight": 10
+        },
+        {
+          "affix": "mod_reach_unusual",
+          "group": "ModReach",
+          "weight": 10
+        }
+      ]
+    },
+    "wand": {
+      "UNUSUAL_PREFIX": [
+        {
+          "affix": "mod_leech_unusual",
+          "group": "ModLeech",
+          "weight": 1
+        },
+        {
+          "affix": "mod_mana_additive_unusual",
+          "group": "ModHealthMana",
+          "weight": 10
+        },
+        {
+          "affix": "mod_mana_regen_unusual",
+          "group": "ModManaRegen",
+          "weight": 10
+        },
+        {
+          "affix": "mod_cooldown_unusual",
+          "group": "ModCooldownReduction",
+          "weight": 10
+        },
+        {
+          "affix": "mod_on_hit_aoe_unusual",
+          "group": "ModOnHitType",
+          "weight": 6
+        },
+        {
+          "affix": "mod_effect_cloud_chance",
+          "group": "ModBonus",
+          "weight": 5
+        },
+        {
+          "affix": "mod_resistance_unusual",
+          "group": "ModResistance",
+          "weight": 10
+        },
+        {
+          "affix": "mod_damage_increase_unusual",
+          "group": "ModResistance",
+          "weight": 10
+        },
+        {
+          "affix": "mod_movement_speed_unusual",
+          "group": "ModMovementSpeed",
+          "weight": 10
+        },
+        {
+          "affix": "mod_ability_power_unusual",
+          "group": "ModAbilityPower",
+          "weight": 10
+        },
+        {
+          "affix": "mod_chaining_unusual",
+          "group": "ModOnHitType",
+          "weight": 6
+        },
+        {
+          "affix": "mod_crit_mit_unusual",
+          "group": "ModCriticalHitMitigation",
+          "weight": 10
+        }
+      ],
+      "UNUSUAL_SUFFIX": [
+        {
+          "affix": "mod_effect_duration_unusual",
+          "group": "ModCooldownReduction",
+          "weight": 10
+        },
+        {
+          "affix": "mod_effect_radius_unusual",
+          "group": "ModEffectRadius",
+          "weight": 10
+        },
+        {
+          "affix": "mod_kinetic_immunity_unusual",
+          "group": "UniqueKineticImmunity",
+          "weight": 1
+        },
+        {
+          "affix": "mod_knockback_resistance_unusual",
+          "group": "ModKnockbackResistance",
+          "weight": 10
+        },
+        {
+          "affix": "mod_dura_reduction_unusual",
+          "group": "ModDuraReduction",
+          "weight": 10
+        },
+        {
+          "affix": "mod_health_eff_unusual",
+          "group": "ModHealthEff",
+          "weight": 10
+        },
+        {
+          "affix": "mod_dodge_chance_unusual",
+          "group": "ModResistance",
+          "weight": 2
+        },
+        {
+          "affix": "mod_item_quantity_unusual",
+          "group": "ModItemQuantity",
+          "weight": 10
+        },
+        {
+          "affix": "mod_item_rarity_unusual",
+          "group": "ModItemRarity",
+          "weight": 10
+        },
+        {
+          "affix": "mod_copiously_unusual",
+          "group": "ModCopiously",
+          "weight": 10
+        },
+        {
+          "affix": "mod_trap_disarming_unusual",
+          "group": "ModTrapDisarming",
+          "weight": 10
+        },
+        {
+          "affix": "mod_reach_unusual",
+          "group": "ModReach",
+          "weight": 10
+        }
+      ]
+    },
+    "focus": {
+      "UNUSUAL_PREFIX": [
+        {
+          "affix": "mod_leech_unusual",
+          "group": "ModLeech",
+          "weight": 1
+        },
+        {
+          "affix": "mod_mana_additive_unusual",
+          "group": "ModHealthMana",
+          "weight": 10
+        },
+        {
+          "affix": "mod_mana_regen_unusual",
+          "group": "ModManaRegen",
+          "weight": 10
+        },
+        {
+          "affix": "mod_cooldown_unusual",
+          "group": "ModCooldownReduction",
+          "weight": 10
+        },
+        {
+          "affix": "mod_on_hit_aoe_unusual",
+          "group": "ModOnHitType",
+          "weight": 6
+        },
+        {
+          "affix": "mod_effect_cloud_chance",
+          "group": "ModBonus",
+          "weight": 5
+        },
+        {
+          "affix": "mod_ability_increase_unusual",
+          "group": "ModResistance",
+          "weight": 10
+        },
+        {
+          "affix": "mod_resistance_unusual",
+          "group": "ModResistance",
+          "weight": 10
+        },
+        {
+          "affix": "mod_damage_increase_unusual",
+          "group": "ModResistance",
+          "weight": 10
+        },
+        {
+          "affix": "mod_movement_speed_unusual",
+          "group": "ModMovementSpeed",
+          "weight": 10
+        },
+        {
+          "affix": "mod_ability_power_unusual",
+          "group": "ModAbilityPower",
+          "weight": 10
+        },
+        {
+          "affix": "mod_chaining_unusual",
+          "group": "ModOnHitType",
+          "weight": 6
+        },
+        {
+          "affix": "mod_crit_mit_unusual",
+          "group": "ModCriticalHitMitigation",
+          "weight": 10
+        }
+      ],
+      "UNUSUAL_SUFFIX": [
+        {
+          "affix": "mod_effect_duration_unusual",
+          "group": "ModCooldownReduction",
+          "weight": 10
+        },
+        {
+          "affix": "mod_effect_radius_unusual",
+          "group": "ModEffectRadius",
+          "weight": 10
+        },
+        {
+          "affix": "mod_kinetic_immunity_unusual",
+          "group": "UniqueKineticImmunity",
+          "weight": 1
+        },
+        {
+          "affix": "mod_knockback_resistance_unusual",
+          "group": "ModKnockbackResistance",
+          "weight": 10
+        },
+        {
+          "affix": "mod_dura_reduction_unusual",
+          "group": "ModDuraReduction",
+          "weight": 10
+        },
+        {
+          "affix": "mod_health_eff_unusual",
+          "group": "ModHealthEff",
+          "weight": 10
+        },
+        {
+          "affix": "mod_dodge_chance_unusual",
+          "group": "ModResistance",
+          "weight": 2
+        },
+        {
+          "affix": "mod_item_quantity_unusual",
+          "group": "ModItemQuantity",
+          "weight": 10
+        },
+        {
+          "affix": "mod_item_rarity_unusual",
+          "group": "ModItemRarity",
+          "weight": 10
+        },
+        {
+          "affix": "mod_copiously_unusual",
+          "group": "ModCopiously",
+          "weight": 10
+        },
+        {
+          "affix": "mod_trap_disarming_unusual",
+          "group": "ModTrapDisarming",
+          "weight": 10
+        },
+        {
+          "affix": "mod_reach_unusual",
+          "group": "ModReach",
+          "weight": 10
+        }
+      ]
+    },
+    "magnet": {
+      "UNUSUAL_PREFIX": [
+        {
+          "affix": "mod_leech_unusual",
+          "group": "ModLeech",
+          "weight": 1
+        },
+        {
+          "affix": "mod_mana_additive_unusual",
+          "group": "ModHealthMana",
+          "weight": 10
+        },
+        {
+          "affix": "mod_mana_regen_unusual",
+          "group": "ModManaRegen",
+          "weight": 10
+        },
+        {
+          "affix": "mod_cooldown_unusual",
+          "group": "ModCooldownReduction",
+          "weight": 10
+        },
+        {
+          "affix": "mod_on_hit_aoe_unusual",
+          "group": "ModOnHitType",
+          "weight": 6
+        },
+        {
+          "affix": "mod_effect_cloud_chance",
+          "group": "ModBonus",
+          "weight": 5
+        },
+        {
+          "affix": "mod_ability_increase_unusual",
+          "group": "ModResistance",
+          "weight": 10
+        },
+        {
+          "affix": "mod_resistance_unusual",
+          "group": "ModResistance",
+          "weight": 10
+        },
+        {
+          "affix": "mod_damage_increase_unusual",
+          "group": "ModResistance",
+          "weight": 10
+        },
+        {
+          "affix": "mod_movement_speed_unusual",
+          "group": "ModMovementSpeed",
+          "weight": 10
+        },
+        {
+          "affix": "mod_ability_power_unusual",
+          "group": "ModAbilityPower",
+          "weight": 10
+        },
+        {
+          "affix": "mod_chaining_unusual",
+          "group": "ModOnHitType",
+          "weight": 6
+        },
+        {
+          "affix": "mod_crit_mit_unusual",
+          "group": "ModCriticalHitMitigation",
+          "weight": 10
+        }
+      ],
+      "UNUSUAL_SUFFIX": [
+        {
+          "affix": "mod_effect_duration_unusual",
+          "group": "ModCooldownReduction",
+          "weight": 10
+        },
+        {
+          "affix": "mod_effect_radius_unusual",
+          "group": "ModEffectRadius",
+          "weight": 10
+        },
+        {
+          "affix": "mod_kinetic_immunity_unusual",
+          "group": "UniqueKineticImmunity",
+          "weight": 1
+        },
+        {
+          "affix": "mod_knockback_resistance_unusual",
+          "group": "ModKnockbackResistance",
+          "weight": 10
+        },
+        {
+          "affix": "mod_dura_reduction_unusual",
+          "group": "ModDuraReduction",
+          "weight": 10
+        },
+        {
+          "affix": "mod_health_eff_unusual",
+          "group": "ModHealthEff",
+          "weight": 10
+        },
+        {
+          "affix": "mod_dodge_chance_unusual",
+          "group": "ModResistance",
+          "weight": 2
+        }
+      ]
+    },
+    "unique": {
+      "BASE_ATTRIBUTES": [
+        {
+          "affix": "weapon_type_spear",
+          "group": "ModWeaponType",
+          "weight": 20
+        }
+      ],
+      "IMPLICIT": [
+        {
+          "affix": "trident_damage_low",
+          "group": "BaseDamage",
+          "weight": 10
+        },
+        {
+          "affix": "trident_damage",
+          "group": "BaseDamage",
+          "weight": 10
+        },
+        {
+          "affix": "trident_loyalty_zeus",
+          "group": "BaseLoyalty",
+          "weight": 10
+        },
+        {
+          "affix": "wolds_trident_loyalty",
+          "group": "BaseLoyalty",
+          "identifier": "the_vault:trident_loyalty",
+          "weight": 10
+        },
+        {
+          "affix": "base_channeling",
+          "group": "BaseChanneling",
+          "identifier": "the_vault:trident_channeling",
+          "weight": 10
+        }
+      ],
+      "PREFIX": [
+        {
+          "affix": "u_lucky_lucky_tm",
+          "group": "ModEffect",
+          "weight": 10
+        },
+        {
+          "affix": "u_cursed_unlucky",
+          "group": "ModEffect",
+          "weight": 10
+        },
+        {
+          "affix": "mod_prime_amp_level",
+          "group": "ModPrimeAmpLevel",
+          "weight": 10
+        },
+        {
+          "affix": "mod_empower_level",
+          "group": "ModEmpowerLevel",
+          "weight": 10
+        },
+        {
+          "affix": "mod_nova_level",
+          "group": "ModNovaLevel",
+          "weight": 10
+        },
+        {
+          "affix": "mod_javelin_base_level",
+          "group": "ModJavelinLevel",
+          "weight": 10
+        },
+        {
+          "affix": "mod_implode_level",
+          "group": "ModImplodeLevel",
+          "weight": 10
+        },
+        {
+          "affix": "mod_imploding_javelin",
+          "group": "ModImplodingJavelin",
+          "weight": 10
+        },
+        {
+          "affix": "mod_dripping_lava",
+          "group": "ModDrippingLava",
+          "weight": 10
+        },
+        {
+          "affix": "javelin_cooldown_increase",
+          "group": "ModJavelinCooldownIncrease",
+          "weight": 10
+        },
+        {
+          "affix": "javelin_mana_cost",
+          "group": "ModJavelinManaIncrease",
+          "weight": 10
+        },
+        {
+          "affix": "mod_hit_hearts_fork",
+          "group": "ModHitHearts",
+          "weight": 10
+        },
+        {
+          "affix": "mod_tank_damage_fork",
+          "group": "ModTankDamage",
+          "weight": 10
+        },
+        {
+          "affix": "mod_soul_quantity_fork",
+          "group": "ModSoulQuantity",
+          "weight": 10
+        },
+        {
+          "affix": "windup_time_zeus",
+          "group": "ModTridentWindup",
+          "weight": 10
+        },
+        {
+          "affix": "second_judgement_zeus",
+          "group": "ModSecondJudgement",
+          "weight": 10
+        },
+        {
+          "affix": "mod_burning_hit_lava_chicken",
+          "group": "ModBurningHit",
+          "weight": 10
+        },
+        {
+          "affix": "channeling_chance_zeus",
+          "group": "ModChannelingChance",
+          "weight": 10
+        },
+        {
+          "affix": "mod_poison_nova_level",
+          "group": "ModPoisonNovaLevel",
+          "weight": 10
+        }
+      ],
+      "SUFFIX": [
+        {
+          "affix": "shocking_hit_zeus",
+          "group": "ModShockingHit",
+          "weight": 10
+        },
+        {
+          "affix": "mod_effect_cloud_chance_unique",
+          "group": "ModEffectCloudChance",
+          "identifier": "the_vault:mod_effect_cloud_chance",
+          "weight": 10
+        },
+        {
+          "affix": "mod_diffuse_level",
+          "group": "ModDiffuseLevel",
+          "weight": 10
+        },
+        {
+          "affix": "mod_poison_trail",
+          "group": "ModEffectTrail",
+          "weight": 10
+        }
+      ]
+    },
+    "trident": {
+      "BASE_ATTRIBUTES": [
+        {
+          "affix": "base_weapon_type_anchor_trident",
+          "group": "BaseWeaponType",
+          "identifier": "the_vault:base_weapon_type_anchor",
+          "weight": 80
+        },
+        {
+          "affix": "base_weapon_type_hammer_trident",
+          "group": "BaseWeaponType",
+          "identifier": "the_vault:base_weapon_type_hammer",
+          "weight": 20
+        }
+      ],
+      "UNUSUAL_PREFIX": [
+        {
+          "affix": "mod_reaving_damage_unusual",
+          "group": "ModOnHitType",
+          "weight": 5
+        },
+        {
+          "affix": "mod_on_hit_aoe_unusual",
+          "group": "ModOnHitType",
+          "weight": 6
+        },
+        {
+          "affix": "mod_movement_speed_unusual",
+          "group": "ModMovementSpeed",
+          "weight": 10
+        },
+        {
+          "affix": "mod_resistance_unusual",
+          "group": "ModResistance",
+          "weight": 10
+        },
+        {
+          "affix": "mod_damage_increase_unusual",
+          "group": "ModResistance",
+          "weight": 10
+        },
+        {
+          "affix": "mod_leech_unusual",
+          "group": "ModLeech",
+          "weight": 1
+        },
+        {
+          "affix": "mod_crit_mit_unusual",
+          "group": "ModCriticalHitMitigation",
+          "weight": 10
+        },
+        {
+          "affix": "mod_mana_additive_unusual",
+          "group": "ModHealthMana",
+          "weight": 10
+        },
+        {
+          "affix": "mod_mana_regen_unusual",
+          "group": "ModManaRegen",
+          "weight": 10
+        },
+        {
+          "affix": "mod_cooldown_unusual",
+          "group": "ModCooldownReduction",
+          "weight": 10
+        },
+        {
+          "affix": "mod_effect_cloud_chance",
+          "group": "ModBonus",
+          "weight": 5
+        }
+      ],
+      "UNUSUAL_SUFFIX": [
+        {
+          "affix": "mod_effect_duration_unusual",
+          "group": "ModCooldownReduction",
+          "weight": 10
+        },
+        {
+          "affix": "mod_effect_radius_unusual",
+          "group": "ModEffectRadius",
+          "weight": 10
+        },
+        {
+          "affix": "mod_kinetic_immunity_unusual",
+          "group": "UniqueKineticImmunity",
+          "weight": 1
+        },
+        {
+          "affix": "mod_knockback_resistance_unusual",
+          "group": "ModKnockbackResistance",
+          "weight": 10
+        },
+        {
+          "affix": "mod_dura_reduction_unusual",
+          "group": "ModDuraReduction",
+          "weight": 10
+        },
+        {
+          "affix": "mod_ability_increase_unusual",
+          "group": "ModResistance",
+          "weight": 10
+        },
+        {
+          "affix": "mod_health_eff_unusual",
+          "group": "ModHealthEff",
+          "weight": 10
+        },
+        {
+          "affix": "mod_hexing_chance_unusual",
+          "group": "ModOnHitType",
+          "weight": 4
+        }
+      ]
+    },
+    "battlestaff": {
+      "BASE_ATTRIBUTES": [
+        {
+          "affix": "base_weapon_type_staff",
+          "group": "BaseWeaponType",
+          "weight": 10
+        },
+        {
+          "affix": "base_weapon_type_halberd",
+          "group": "BaseWeaponType",
+          "weight": 5
+        },
+        {
+          "affix": "base_weapon_type_battlestaff",
+          "group": "BaseWeaponType",
+          "weight": 85
+        }
+      ],
+      "IMPLICIT": [
+        {
+          "affix": "base_magic_burst_combo",
+          "group": "BaseCombo"
+        },
+        {
+          "affix": "base_physical_burst_combo",
+          "group": "BaseCombo"
+        },
+        {
+          "affix": "base_mana_burst_combo",
+          "group": "BaseCombo",
+          "weight": 40
+        },
+        {
+          "affix": "base_current_health_burst_combo",
+          "group": "BaseCombo",
+          "weight": 40
+        },
+        {
+          "affix": "base_max_health_burst_combo",
+          "group": "BaseCombo",
+          "weight": 40
+        },
+        {
+          "affix": "base_bleed_effect_combo",
+          "group": "BaseCombo",
+          "weight": 40
+        },
+        {
+          "affix": "base_poison_effect_combo",
+          "group": "BaseCombo",
+          "weight": 40
+        },
+        {
+          "affix": "base_wither_effect_combo",
+          "group": "BaseCombo",
+          "weight": 40
+        },
+        {
+          "affix": "base_invoke_frost_nova",
+          "group": "BaseCombo",
+          "weight": 40
+        },
+        {
+          "affix": "base_invoke_expunge",
+          "group": "BaseCombo",
+          "weight": 40
+        }
+      ],
+      "UNUSUAL_PREFIX": [
+        {
+          "affix": "mod_reaving_damage_unusual",
+          "group": "ModOnHitType",
+          "weight": 5
+        },
+        {
+          "affix": "mod_on_hit_aoe_unusual",
+          "group": "ModOnHitType",
+          "weight": 6
+        },
+        {
+          "affix": "mod_movement_speed_unusual",
+          "group": "ModMovementSpeed",
+          "weight": 10
+        },
+        {
+          "affix": "mod_resistance_unusual",
+          "group": "ModResistance",
+          "weight": 10
+        },
+        {
+          "affix": "mod_damage_increase_unusual",
+          "group": "ModResistance",
+          "weight": 10
+        },
+        {
+          "affix": "mod_leech_unusual",
+          "group": "ModLeech",
+          "weight": 1
+        },
+        {
+          "affix": "mod_crit_mit_unusual",
+          "group": "ModCriticalHitMitigation",
+          "weight": 10
+        },
+        {
+          "affix": "mod_mana_additive_unusual",
+          "group": "ModHealthMana",
+          "weight": 10
+        },
+        {
+          "affix": "mod_mana_regen_unusual",
+          "group": "ModManaRegen",
+          "weight": 10
+        },
+        {
+          "affix": "mod_cooldown_unusual",
+          "group": "ModCooldownReduction",
+          "weight": 10
+        },
+        {
+          "affix": "mod_effect_cloud_chance",
+          "group": "ModBonus",
+          "weight": 5
+        }
+      ],
+      "UNUSUAL_SUFFIX": [
+        {
+          "affix": "mod_effect_duration_unusual",
+          "group": "ModCooldownReduction",
+          "weight": 10
+        },
+        {
+          "affix": "mod_effect_radius_unusual",
+          "group": "ModEffectRadius",
+          "weight": 10
+        },
+        {
+          "affix": "mod_kinetic_immunity_unusual",
+          "group": "UniqueKineticImmunity",
+          "weight": 1
+        },
+        {
+          "affix": "mod_knockback_resistance_unusual",
+          "group": "ModKnockbackResistance",
+          "weight": 10
+        },
+        {
+          "affix": "mod_dura_reduction_unusual",
+          "group": "ModDuraReduction",
+          "weight": 10
+        },
+        {
+          "affix": "mod_ability_increase_unusual",
+          "group": "ModResistance",
+          "weight": 10
+        },
+        {
+          "affix": "mod_health_eff_unusual",
+          "group": "ModHealthEff",
+          "weight": 10
+        },
+        {
+          "affix": "mod_hexing_chance_unusual",
+          "group": "ModOnHitType",
+          "weight": 4
+        }
+      ]
+    },
+    "loot_sack": {
+      "UNUSUAL_PREFIX": [
+        {
+          "affix": "mod_leech_unusual",
+          "group": "ModLeech",
+          "weight": 1
+        },
+        {
+          "affix": "mod_mana_additive_unusual",
+          "group": "ModHealthMana",
+          "weight": 10
+        },
+        {
+          "affix": "mod_mana_regen_unusual",
+          "group": "ModManaRegen",
+          "weight": 10
+        },
+        {
+          "affix": "mod_cooldown_unusual",
+          "group": "ModCooldownReduction",
+          "weight": 10
+        },
+        {
+          "affix": "mod_on_hit_aoe_unusual",
+          "group": "ModOnHitType",
+          "weight": 6
+        },
+        {
+          "affix": "mod_effect_cloud_chance",
+          "group": "ModBonus",
+          "weight": 5
+        },
+        {
+          "affix": "mod_ability_increase_unusual",
+          "group": "ModResistance",
+          "weight": 10
+        },
+        {
+          "affix": "mod_resistance_unusual",
+          "group": "ModResistance",
+          "weight": 10
+        },
+        {
+          "affix": "mod_damage_increase_unusual",
+          "group": "ModResistance",
+          "weight": 10
+        },
+        {
+          "affix": "mod_movement_speed_unusual",
+          "group": "ModMovementSpeed",
+          "weight": 10
+        },
+        {
+          "affix": "mod_ability_power_unusual",
+          "group": "ModAbilityPower",
+          "weight": 10
+        },
+        {
+          "affix": "mod_chaining_unusual",
+          "group": "ModOnHitType",
+          "weight": 6
+        },
+        {
+          "affix": "mod_crit_mit_unusual",
+          "group": "ModCriticalHitMitigation",
+          "weight": 10
+        }
+      ],
+      "UNUSUAL_SUFFIX": [
+        {
+          "affix": "mod_effect_duration_unusual",
+          "group": "ModCooldownReduction",
+          "weight": 10
+        },
+        {
+          "affix": "mod_effect_radius_unusual",
+          "group": "ModEffectRadius",
+          "weight": 10
+        },
+        {
+          "affix": "mod_kinetic_immunity_unusual",
+          "group": "UniqueKineticImmunity",
+          "weight": 1
+        },
+        {
+          "affix": "mod_knockback_resistance_unusual",
+          "group": "ModKnockbackResistance",
+          "weight": 10
+        },
+        {
+          "affix": "mod_dura_reduction_unusual",
+          "group": "ModDuraReduction",
+          "weight": 10
+        },
+        {
+          "affix": "mod_health_eff_unusual",
+          "group": "ModHealthEff",
+          "weight": 10
+        },
+        {
+          "affix": "mod_dodge_chance_unusual",
+          "group": "ModResistance",
+          "weight": 2
+        }
+      ]
+    },
+    "plushie": {
+      "UNUSUAL_PREFIX": [
+        {
+          "affix": "mod_leech_unusual",
+          "group": "ModLeech",
+          "weight": 1
+        },
+        {
+          "affix": "mod_mana_additive_unusual",
+          "group": "ModHealthMana",
+          "weight": 10
+        },
+        {
+          "affix": "mod_mana_regen_unusual",
+          "group": "ModManaRegen",
+          "weight": 10
+        },
+        {
+          "affix": "mod_cooldown_unusual",
+          "group": "ModCooldownReduction",
+          "weight": 10
+        },
+        {
+          "affix": "mod_on_hit_aoe_unusual",
+          "group": "ModOnHitType",
+          "weight": 6
+        },
+        {
+          "affix": "mod_effect_cloud_chance",
+          "group": "ModBonus",
+          "weight": 5
+        },
+        {
+          "affix": "mod_ability_increase_unusual",
+          "group": "ModResistance",
+          "weight": 10
+        }
+      ],
+      "UNUSUAL_SUFFIX": [
+        {
+          "affix": "mod_effect_duration_unusual",
+          "group": "ModCooldownReduction",
+          "weight": 10
+        },
+        {
+          "affix": "mod_effect_radius_unusual",
+          "group": "ModEffectRadius",
+          "weight": 10
+        },
+        {
+          "affix": "mod_kinetic_immunity_unusual",
+          "group": "UniqueKineticImmunity",
+          "weight": 1
+        },
+        {
+          "affix": "mod_knockback_resistance_unusual",
+          "group": "ModKnockbackResistance",
+          "weight": 10
+        },
+        {
+          "affix": "mod_dura_reduction_unusual",
+          "group": "ModDuraReduction",
+          "weight": 10
+        },
+        {
+          "affix": "mod_health_eff_unusual",
+          "group": "ModHealthEff",
+          "weight": 10
+        },
+        {
+          "affix": "mod_dodge_chance_unusual",
+          "group": "ModResistance",
+          "weight": 2
+        },
+        {
+          "affix": "mod_item_quantity_unusual",
+          "group": "ModItemQuantity",
+          "weight": 10
+        },
+        {
+          "affix": "mod_item_rarity_unusual",
+          "group": "ModItemRarity",
+          "weight": 10
+        },
+        {
+          "affix": "mod_copiously_unusual",
+          "group": "ModCopiously",
+          "weight": 10
+        },
+        {
+          "affix": "mod_trap_disarming_unusual",
+          "group": "ModTrapDisarming",
+          "weight": 10
+        },
+        {
+          "affix": "mod_reach_unusual",
+          "group": "ModReach",
+          "weight": 10
+        }
+      ]
+    },
+    "rang": {
+      "UNUSUAL_PREFIX": [
+        {
+          "affix": "mod_reaving_damage_unusual",
+          "group": "ModOnHitType",
+          "weight": 5
+        },
+        {
+          "affix": "mod_on_hit_aoe_unusual",
+          "group": "ModOnHitType",
+          "weight": 6
+        },
+        {
+          "affix": "mod_movement_speed_unusual",
+          "group": "ModMovementSpeed",
+          "weight": 10
+        },
+        {
+          "affix": "mod_resistance_unusual",
+          "group": "ModResistance",
+          "weight": 10
+        },
+        {
+          "affix": "mod_damage_increase_unusual",
+          "group": "ModResistance",
+          "weight": 10
+        },
+        {
+          "affix": "mod_leech_unusual",
+          "group": "ModLeech",
+          "weight": 1
+        },
+        {
+          "affix": "mod_crit_mit_unusual",
+          "group": "ModCriticalHitMitigation",
+          "weight": 10
+        },
+        {
+          "affix": "mod_mana_additive_unusual",
+          "group": "ModHealthMana",
+          "weight": 10
+        },
+        {
+          "affix": "mod_mana_regen_unusual",
+          "group": "ModManaRegen",
+          "weight": 10
+        },
+        {
+          "affix": "mod_cooldown_unusual",
+          "group": "ModCooldownReduction",
+          "weight": 10
+        },
+        {
+          "affix": "mod_effect_cloud_chance",
+          "group": "ModBonus",
+          "weight": 5
+        }
+      ],
+      "UNUSUAL_SUFFIX": [
+        {
+          "affix": "mod_effect_duration_unusual",
+          "group": "ModCooldownReduction",
+          "weight": 10
+        },
+        {
+          "affix": "mod_effect_radius_unusual",
+          "group": "ModEffectRadius",
+          "weight": 10
+        },
+        {
+          "affix": "mod_kinetic_immunity_unusual",
+          "group": "UniqueKineticImmunity",
+          "weight": 1
+        },
+        {
+          "affix": "mod_knockback_resistance_unusual",
+          "group": "ModKnockbackResistance",
+          "weight": 10
+        },
+        {
+          "affix": "mod_dura_reduction_unusual",
+          "group": "ModDuraReduction",
+          "weight": 10
+        },
+        {
+          "affix": "mod_ability_increase_unusual",
+          "group": "ModResistance",
+          "weight": 10
+        },
+        {
+          "affix": "mod_health_eff_unusual",
+          "group": "ModHealthEff",
+          "weight": 10
+        },
+        {
+          "affix": "mod_hexing_chance_unusual",
+          "group": "ModOnHitType",
+          "weight": 4
+        }
+      ]
+    },
+    "rod": {
+      "BASE_ATTRIBUTES": [
+        {
+          "affix": "wolds_base_durability",
+          "group": "BaseDurability",
+          "identifier": "the_vault:base_durability",
+          "weight": 10
+        },
+        {
+          "affix": "base_soulbound",
+          "group": "BaseSoulbound",
+          "weight": 20
+        },
+        {
+          "affix": "base_no_soulbound",
+          "group": "BaseSoulbound",
+          "weight": 80
+        },
+        {
+          "affix": "base_living",
+          "group": "BaseLiving",
+          "weight": 2
+        },
+        {
+          "affix": "base_no_living",
+          "group": "BaseLiving",
+          "weight": 98
+        }
+      ],
+      "IMPLICIT": [
+        {
+          "affix": "wolds_base_attack_damage",
+          "group": "BaseAttackDamage",
+          "identifier": "the_vault:base_attack_damage",
+          "weight": 10
+        },
+        {
+          "affix": "base_attack_speed",
+          "group": "BaseAttackSpeed",
+          "weight": 10
+        }
+      ],
+      "PREFIX": [
+        {
+          "affix": "wolds_mod_soul_chance",
+          "group": "ModSoulChance",
+          "identifier": "the_vault:mod_soul_chance",
+          "weight": 10
+        },
+        {
+          "affix": "mod_double_hit_chance",
+          "group": "ModOnHitType",
+          "weight": 10
+        },
+        {
+          "affix": "mod_lucky_hit",
+          "group": "ModLuckyHit",
+          "weight": 10
+        },
+        {
+          "affix": "mod_on_hit_aoe",
+          "group": "ModOnHitType",
+          "weight": 10
+        },
+        {
+          "affix": "wolds_mod_on_hit_chain",
+          "group": "ModOnHitType",
+          "identifier": "the_vault:mod_on_hit_chain",
+          "weight": 10
+        },
+        {
+          "affix": "mod_damage_champion",
+          "group": "ModChampionDamage",
+          "identifier": "the_vault:mod_champion_damage",
+          "weight": 10
+        },
+        {
+          "affix": "mod_damage_dungeon",
+          "group": "ModDungeonDamage",
+          "identifier": "the_vault:mod_dungeon_damage",
+          "weight": 10
+        },
+        {
+          "affix": "mod_damage_tank",
+          "group": "ModTankDamage",
+          "identifier": "the_vault:mod_tank_damage",
+          "weight": 10
+        },
+        {
+          "affix": "mod_damage_dweller",
+          "group": "ModDwellerDamage",
+          "identifier": "the_vault:mod_dweller_damage",
+          "weight": 10
+        },
+        {
+          "affix": "mod_damage_assassin",
+          "group": "ModAssassinDamage",
+          "identifier": "the_vault:mod_assassin_damage",
+          "weight": 10
+        },
+        {
+          "affix": "mod_damage_horde",
+          "group": "ModHordeDamage",
+          "identifier": "the_vault:mod_horde_damage",
+          "weight": 10
+        }
+      ],
+      "SUFFIX": [
+        {
+          "affix": "wolds_mod_durability",
+          "group": "ModDurability",
+          "identifier": "the_vault:mod_durability",
+          "weight": 10
+        },
+        {
+          "affix": "wolds_mod_attack_damage",
+          "group": "ModAttackEcho",
+          "identifier": "the_vault:mod_attack_damage",
+          "weight": 10
+        },
+        {
+          "affix": "mod_hit_hearts",
+          "group": "ModDurability",
+          "weight": 10
+        },
+        {
+          "affix": "wolds_mod_echoing_chance",
+          "group": "ModAttackEcho",
+          "identifier": "the_vault:mod_echoing_chance",
+          "weight": 10
+        }
+      ]
+    },
+    "scepter": {
+      "BASE_ATTRIBUTES": [
+        {
+          "affix": "base_durability",
+          "group": "BaseDurability",
+          "weight": 10,
+          "tags": [
+            "resilientFocusTarget"
+          ]
+        },
+        {
+          "affix": "base_soulbound",
+          "group": "BaseSoulbound",
+          "weight": 20
+        },
+        {
+          "affix": "base_no_soulbound",
+          "group": "BaseSoulbound",
+          "weight": 80
+        },
+        {
+          "affix": "base_no_living",
+          "group": "BaseLiving",
+          "weight": 98
+        },
+        {
+          "affix": "base_living",
+          "group": "BaseLiving",
+          "weight": 2
+        },
+        {
+          "affix": "base_weapon_type",
+          "group": "BaseWeaponType"
+        }
+      ],
+      "IMPLICIT": [
+        {
+          "affix": "base_ability_power",
+          "group": "BaseAbilityPower",
+          "weight": 10
+        },
+        {
+          "affix": "base_attack_speed",
+          "group": "BaseAttackSpeed",
+          "weight": 10
+        },
+        {
+          "affix": "base_sparkles_type",
+          "group": "ModScepterType",
+          "weight": 20
+        },
+        {
+          "affix": "base_beam_type",
+          "group": "ModScepterType",
+          "weight": 20
+        },
+        {
+          "affix": "base_invoke_type_fireball",
+          "group": "ModScepterType",
+          "weight": 4
+        },
+        {
+          "affix": "base_invoke_type_nova",
+          "group": "ModScepterType",
+          "weight": 4
+        },
+        {
+          "affix": "base_invoke_type_implode",
+          "group": "ModScepterType",
+          "weight": 4
+        },
+        {
+          "affix": "base_invoke_type_arcane_prism",
+          "group": "ModScepterType",
+          "weight": 4
+        },
+        {
+          "affix": "base_invoke_type_lightning_ball",
+          "group": "ModScepterType",
+          "weight": 4
+        },
+        {
+          "affix": "base_invoke_type_charged_bolts",
+          "group": "ModScepterType",
+          "weight": 4
+        },
+        {
+          "affix": "base_invoke_type_necromancy",
+          "group": "ModScepterType",
+          "weight": 4
+        },
+        {
+          "affix": "base_magibash_type",
+          "group": "ModScepterType",
+          "weight": 20
+        }
+      ],
+      "PREFIX": [
+        {
+          "affix": "wolds_mod_ability_power",
+          "group": "ModOnHitAddition",
+          "identifier": "the_vault:mod_ability_power",
+          "weight": 10
+        },
+        {
+          "affix": "mod_ability_increase",
+          "group": "ModOnHitAddition",
+          "identifier": "the_vault:mod_ability_power_percent",
+          "weight": 10
+        },
+        {
+          "affix": "mod_soul_chance",
+          "group": "ModSoulChance",
+          "weight": 10,
+          "tags": [
+            "focusSoulQuantity"
+          ]
+        },
+        {
+          "affix": "mod_effect_radius",
+          "group": "ModEffectRadius",
+          "weight": 10
+        },
+        {
+          "affix": "mod_healing_effect",
+          "group": "ModHealth",
+          "weight": 10
+        },
+        {
+          "affix": "mod_cooldown_speed",
+          "group": "ModCooldownReduction",
+          "weight": 10
+        },
+        {
+          "affix": "mod_damage_champion",
+          "group": "ModDamageChampion",
+          "weight": 10
+        },
+        {
+          "affix": "mod_damage_dungeon",
+          "group": "ModDamageDungeon",
+          "weight": 10
+        },
+        {
+          "affix": "mod_damage_horde",
+          "group": "ModDamageHorde",
+          "weight": 10
+        },
+        {
+          "affix": "mod_damage_assassin",
+          "group": "ModDamageAssassin",
+          "weight": 10
+        },
+        {
+          "affix": "mod_damage_tank",
+          "group": "ModDamageTank",
+          "weight": 10
+        }
+      ],
+      "SUFFIX": [
+        {
+          "affix": "mod_attack_speed_percent",
+          "group": "ModAttackType",
+          "weight": 10,
+          "tags": [
+            "focusAttackSpeed"
+          ]
+        },
+        {
+          "affix": "mod_attack_range",
+          "group": "ModAttackType",
+          "weight": 10
+        },
+        {
+          "affix": "mod_mana_regen",
+          "group": "ModManaRegen",
+          "weight": 10
+        },
+        {
+          "affix": "mod_echoing_chance",
+          "group": "ModElementType",
+          "weight": 10
+        },
+        {
+          "affix": "mod_stun_chance",
+          "group": "ModElementType",
+          "weight": 10
+        },
+        {
+          "affix": "wolds_mod_effect_duration",
+          "group": "ModEffectDuration",
+          "identifier": "the_vault:mod_effect_duration",
+          "weight": 10
+        },
+        {
+          "affix": "mod_ability_cooldown_skip",
+          "group": "ModAttackType",
+          "weight": 10
+        },
+        {
+          "affix": "mod_hexing_chance",
+          "group": "ModAttackType",
+          "weight": 10
+        },
+        {
+          "affix": "mod_fire_element",
+          "group": "ModElementType",
+          "weight": 10
+        },
+        {
+          "affix": "mod_ice_element",
+          "group": "ModElementType",
+          "weight": 10
+        },
+        {
+          "affix": "mod_poison_element",
+          "group": "ModElementType",
+          "weight": 10
+        },
+        {
+          "affix": "mod_lightning_element",
+          "group": "ModElementType",
+          "weight": 10
+        }
+      ],
+      "UNUSUAL_PREFIX": [
+        {
+          "affix": "mod_reaving_damage_unusual",
+          "group": "ModOnHitType",
+          "weight": 5
+        },
+        {
+          "affix": "mod_on_hit_aoe_unusual",
+          "group": "ModOnHitType",
+          "weight": 6
+        },
+        {
+          "affix": "mod_movement_speed_unusual",
+          "group": "ModMovementSpeed",
+          "weight": 10
+        },
+        {
+          "affix": "mod_resistance_unusual",
+          "group": "ModResistance",
+          "weight": 10
+        },
+        {
+          "affix": "mod_damage_increase_unusual",
+          "group": "ModResistance",
+          "weight": 10
+        },
+        {
+          "affix": "mod_leech_unusual",
+          "group": "ModLeech",
+          "weight": 1
+        },
+        {
+          "affix": "mod_crit_mit_unusual",
+          "group": "ModCriticalHitMitigation",
+          "weight": 10
+        },
+        {
+          "affix": "mod_mana_additive_unusual",
+          "group": "ModHealthMana",
+          "weight": 10
+        },
+        {
+          "affix": "mod_mana_regen_unusual",
+          "group": "ModManaRegen",
+          "weight": 10
+        },
+        {
+          "affix": "mod_cooldown_unusual",
+          "group": "ModCooldownReduction",
+          "weight": 10
+        },
+        {
+          "affix": "mod_effect_cloud_chance",
+          "group": "ModBonus",
+          "weight": 5
+        }
+      ],
+      "UNUSUAL_SUFFIX": [
+        {
+          "affix": "mod_effect_duration_unusual",
+          "group": "ModCooldownReduction",
+          "weight": 10
+        },
+        {
+          "affix": "mod_effect_radius_unusual",
+          "group": "ModEffectRadius",
+          "weight": 10
+        },
+        {
+          "affix": "mod_kinetic_immunity_unusual",
+          "group": "UniqueKineticImmunity",
+          "weight": 1
+        },
+        {
+          "affix": "mod_knockback_resistance_unusual",
+          "group": "ModKnockbackResistance",
+          "weight": 10
+        },
+        {
+          "affix": "mod_dura_reduction_unusual",
+          "group": "ModDuraReduction",
+          "weight": 10
+        },
+        {
+          "affix": "mod_ability_increase_unusual",
+          "group": "ModResistance",
+          "weight": 10
+        },
+        {
+          "affix": "mod_health_eff_unusual",
+          "group": "ModHealthEff",
+          "weight": 10
+        },
+        {
+          "affix": "mod_hexing_chance_unusual",
+          "group": "ModOnHitType",
+          "weight": 4
+        }
+      ]
+    },
+    "dagger": {
+      "BASE_ATTRIBUTES": [
+        {
+          "affix": "wolds_base_durability",
+          "group": "BaseDurability",
+          "identifier": "the_vault:base_durability",
+          "weight": 10
+        },
+        {
+          "affix": "base_soulbound",
+          "group": "BaseSoulbound",
+          "weight": 20
+        },
+        {
+          "affix": "base_no_soulbound",
+          "group": "BaseSoulbound",
+          "weight": 80
+        },
+        {
+          "affix": "base_living",
+          "group": "BaseLiving",
+          "weight": 2
+        },
+        {
+          "affix": "base_no_living",
+          "group": "BaseLiving",
+          "weight": 98
+        },
+        {
+          "affix": "base_weapon_type_dagger",
+          "group": "BaseWeaponType",
+          "weight": 10
+        }
+      ],
+      "IMPLICIT": [
+        {
+          "affix": "wolds_base_attack_damage_dagger",
+          "group": "BaseAttackDamage",
+          "identifier": "the_vault:base_attack_damage",
+          "weight": 10
+        },
+        {
+          "affix": "wolds_base_attack_speed",
+          "group": "BaseAttackSpeed",
+          "identifier": "the_vault:base_attack_speed",
+          "weight": 10
+        }
+      ],
+      "PREFIX": [
+        {
+          "affix": "wolds_mod_soul_chance",
+          "group": "ModSoulChance",
+          "identifier": "the_vault:mod_soul_chance",
+          "weight": 10
+        },
+        {
+          "affix": "mod_damage_champion",
+          "group": "ModChampionDamage",
+          "identifier": "the_vault:mod_champion_damage",
+          "weight": 10
+        },
+        {
+          "affix": "mod_damage_dungeon",
+          "group": "ModDungeonDamage",
+          "identifier": "the_vault:mod_dungeon_damage",
+          "weight": 10
+        },
+        {
+          "affix": "mod_damage_tank",
+          "group": "ModTankDamage",
+          "identifier": "the_vault:mod_tank_damage",
+          "weight": 10
+        },
+        {
+          "affix": "mod_damage_dweller",
+          "group": "ModDwellerDamage",
+          "identifier": "the_vault:mod_dweller_damage",
+          "weight": 10
+        },
+        {
+          "affix": "mod_damage_assassin",
+          "group": "ModAssassinDamage",
+          "identifier": "the_vault:mod_assassin_damage",
+          "weight": 10
+        },
+        {
+          "affix": "mod_damage_horde",
+          "group": "ModHordeDamage",
+          "identifier": "the_vault:mod_horde_damage",
+          "weight": 10
+        },
+        {
+          "affix": "mod_lucky_hit_dagger",
+          "group": "ModLuckyHit",
+          "identifier": "the_vault:mod_lucky_hit",
+          "weight": 10
+        },
+        {
+          "affix": "mod_double_hit_chance_dagger",
+          "group": "ModOnHitType",
+          "identifier": "the_vault:mod_double_hit_chance",
+          "weight": 10
+        }
+      ],
+      "SUFFIX": [
+        {
+          "affix": "wolds_mod_durability",
+          "group": "ModDurability",
+          "identifier": "the_vault:mod_durability",
+          "weight": 10
+        },
+        {
+          "affix": "wolds_mod_attack_damage",
+          "group": "ModAttackEcho",
+          "identifier": "the_vault:mod_attack_damage",
+          "weight": 10
+        },
+        {
+          "affix": "wolds_mod_echoing_chance",
+          "group": "ModAttackEcho",
+          "identifier": "the_vault:mod_echoing_chance",
+          "weight": 10
+        },
+        {
+          "affix": "mod_attack_range",
+          "group": "ModRangeSpeed",
+          "weight": 10
+        },
+        {
+          "affix": "mod_attack_speed_percent",
+          "group": "ModRangeSpeed",
+          "identifier": "the_vault:mod_attack_speed",
+          "weight": 10
+        }
+      ],
+      "UNUSUAL_PREFIX": [
+        {
+          "affix": "mod_reaving_damage_unusual",
+          "group": "ModOnHitType",
+          "weight": 5
+        },
+        {
+          "affix": "mod_on_hit_aoe_unusual",
+          "group": "ModOnHitType",
+          "weight": 6
+        },
+        {
+          "affix": "mod_movement_speed_unusual",
+          "group": "ModMovementSpeed",
+          "weight": 10
+        },
+        {
+          "affix": "mod_resistance_unusual",
+          "group": "ModResistance",
+          "weight": 10
+        },
+        {
+          "affix": "mod_damage_increase_unusual",
+          "group": "ModResistance",
+          "weight": 10
+        },
+        {
+          "affix": "mod_leech_unusual",
+          "group": "ModLeech",
+          "weight": 1
+        },
+        {
+          "affix": "mod_crit_mit_unusual",
+          "group": "ModCriticalHitMitigation",
+          "weight": 10
+        },
+        {
+          "affix": "mod_mana_additive_unusual",
+          "group": "ModHealthMana",
+          "weight": 10
+        },
+        {
+          "affix": "mod_mana_regen_unusual",
+          "group": "ModManaRegen",
+          "weight": 10
+        },
+        {
+          "affix": "mod_cooldown_unusual",
+          "group": "ModCooldownReduction",
+          "weight": 10
+        },
+        {
+          "affix": "mod_effect_cloud_chance",
+          "group": "ModBonus",
+          "weight": 5
+        }
+      ],
+      "UNUSUAL_SUFFIX": [
+        {
+          "affix": "mod_effect_duration_unusual",
+          "group": "ModCooldownReduction",
+          "weight": 10
+        },
+        {
+          "affix": "mod_effect_radius_unusual",
+          "group": "ModEffectRadius",
+          "weight": 10
+        },
+        {
+          "affix": "mod_kinetic_immunity_unusual",
+          "group": "UniqueKineticImmunity",
+          "weight": 1
+        },
+        {
+          "affix": "mod_knockback_resistance_unusual",
+          "group": "ModKnockbackResistance",
+          "weight": 10
+        },
+        {
+          "affix": "mod_dura_reduction_unusual",
+          "group": "ModDuraReduction",
+          "weight": 10
+        },
+        {
+          "affix": "mod_ability_increase_unusual",
+          "group": "ModResistance",
+          "weight": 10
+        },
+        {
+          "affix": "mod_health_eff_unusual",
+          "group": "ModHealthEff",
+          "weight": 10
+        },
+        {
+          "affix": "mod_hexing_chance_unusual",
+          "group": "ModOnHitType",
+          "weight": 4
+        }
+      ]
+    }
+  }
+}
