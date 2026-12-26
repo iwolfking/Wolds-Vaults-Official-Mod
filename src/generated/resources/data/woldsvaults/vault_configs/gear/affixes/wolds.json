@@ -1,0 +1,2350 @@
+{
+  "spread": 0.0,
+  "levelCap": 0,
+  "magicResistanceK": 0.0,
+  "greaterLevelsAhead": 0,
+  "legendaryLevelsAhead": 0,
+  "affixes": {
+    "base_weapon_type_cutlass": {
+      "attribute": "the_vault:weapon_type",
+      "value": {
+        "value": "Cutlass"
+      },
+      "tags": [
+        "weaponType"
+      ]
+    },
+    "base_weapon_type_rapier": {
+      "attribute": "the_vault:weapon_type",
+      "value": {
+        "value": "Rapier"
+      },
+      "tags": [
+        "weaponType"
+      ]
+    },
+    "base_weapon_type_sword": {
+      "attribute": "the_vault:weapon_type",
+      "value": {
+        "value": "Sword"
+      },
+      "tags": [
+        "weaponType"
+      ]
+    },
+    "base_weapon_type_anchor": {
+      "attribute": "the_vault:weapon_type",
+      "value": {
+        "value": "Anchor"
+      },
+      "tags": [
+        "weaponType"
+      ]
+    },
+    "base_weapon_type_hammer": {
+      "attribute": "the_vault:weapon_type",
+      "value": {
+        "value": "Hammer"
+      },
+      "tags": [
+        "weaponType"
+      ]
+    },
+    "base_weapon_type_mace": {
+      "attribute": "the_vault:weapon_type",
+      "value": {
+        "value": "Mace"
+      },
+      "tags": [
+        "weaponType"
+      ]
+    },
+    "base_weapon_type_pickaxe": {
+      "attribute": "the_vault:weapon_type",
+      "value": {
+        "value": "Pickaxe"
+      },
+      "tags": [
+        "weaponType"
+      ]
+    },
+    "base_weapon_type_axe": {
+      "attribute": "the_vault:weapon_type",
+      "value": {
+        "value": "Axe"
+      },
+      "tags": [
+        "weaponType"
+      ]
+    },
+    "weapon_type_spear": {
+      "attribute": "the_vault:weapon_type",
+      "value": {
+        "value": "Spear"
+      },
+      "tags": [
+        "weaponType"
+      ]
+    },
+    "trident_damage_low": {
+      "attribute": "the_vault:attack_damage",
+      "value": {
+        "step": 1.0
+      },
+      "numbers": [
+        {
+          "kind": "curve",
+          "low": "min",
+          "high": "max",
+          "at0": 52.4837,
+          "at100": 414.8218,
+          "shape": 1.85,
+          "step": 1.0
+        }
+      ]
+    },
+    "trident_damage": {
+      "attribute": "the_vault:attack_damage",
+      "value": {
+        "step": 1.0
+      },
+      "numbers": [
+        {
+          "kind": "curve",
+          "low": "min",
+          "high": "max",
+          "at0": 73.4771,
+          "at100": 580.7505,
+          "shape": 1.85,
+          "step": 1.0
+        }
+      ]
+    },
+    "trident_loyalty_zeus": {
+      "attribute": "the_vault:trident_loyalty",
+      "value": {
+        "step": 1.0
+      },
+      "numbers": [
+        {
+          "kind": "curve",
+          "low": "min",
+          "high": "max",
+          "at0": 1.5,
+          "at100": 5.0,
+          "shape": 0.65,
+          "step": 1.0,
+          "spread": 0.289
+        }
+      ]
+    },
+    "wolds_trident_loyalty": {
+      "attribute": "the_vault:trident_loyalty",
+      "value": {
+        "step": 1.0
+      },
+      "numbers": [
+        {
+          "kind": "curve",
+          "low": "min",
+          "high": "max",
+          "at0": 1.5,
+          "at100": 3.5,
+          "shape": 0.55,
+          "step": 1.0,
+          "spread": 0.225
+        }
+      ]
+    },
+    "u_lucky_lucky_tm": {
+      "attribute": "the_vault:effect",
+      "value": {
+        "effectKey": "minecraft:luck",
+        "amplifier": 1
+      }
+    },
+    "u_cursed_unlucky": {
+      "attribute": "the_vault:effect",
+      "value": {
+        "effectKey": "minecraft:unluck",
+        "amplifier": 1
+      }
+    },
+    "mod_prime_amp_level": {
+      "attribute": "the_vault:added_talent_level",
+      "value": {
+        "talentKey": "Prime_Amplification"
+      },
+      "steps": {
+        "key": "levelChange",
+        "greaterBonus": 0,
+        "legendaryBonus": 0,
+        "bands": [
+          {
+            "fromLevel": 0,
+            "min": 1,
+            "max": 2
+          }
+        ]
+      }
+    },
+    "mod_empower_level": {
+      "attribute": "the_vault:added_ability_level",
+      "value": {
+        "abilityKey": "Empower"
+      },
+      "steps": {
+        "key": "levelChange",
+        "greaterBonus": 0,
+        "legendaryBonus": 0,
+        "bands": [
+          {
+            "fromLevel": 0,
+            "min": 1,
+            "max": 2
+          }
+        ]
+      }
+    },
+    "mod_nova_level": {
+      "attribute": "the_vault:added_ability_level",
+      "value": {
+        "abilityKey": "Nova"
+      },
+      "steps": {
+        "key": "levelChange",
+        "greaterBonus": 0,
+        "legendaryBonus": 0,
+        "bands": [
+          {
+            "fromLevel": 0,
+            "min": 1,
+            "max": 2
+          }
+        ]
+      }
+    },
+    "mod_javelin_base_level": {
+      "attribute": "the_vault:added_ability_level",
+      "value": {
+        "abilityKey": "Javelin_Base"
+      },
+      "steps": {
+        "key": "levelChange",
+        "greaterBonus": 0,
+        "legendaryBonus": 0,
+        "bands": [
+          {
+            "fromLevel": 0,
+            "min": 1,
+            "max": 2
+          }
+        ]
+      }
+    },
+    "mod_implode_level": {
+      "attribute": "the_vault:added_ability_level",
+      "value": {
+        "abilityKey": "Implode"
+      },
+      "steps": {
+        "key": "levelChange",
+        "greaterBonus": 0,
+        "legendaryBonus": 0,
+        "bands": [
+          {
+            "fromLevel": 0,
+            "min": 1,
+            "max": 2
+          }
+        ]
+      }
+    },
+    "mod_imploding_javelin": {
+      "attribute": "the_vault:javelin_implode",
+      "value": {
+        "flag": true
+      }
+    },
+    "mod_dripping_lava": {
+      "attribute": "the_vault:dripping_lava",
+      "value": {
+        "flag": true
+      }
+    },
+    "javelin_cooldown_increase": {
+      "attribute": "the_vault:ability_cooldown_percent",
+      "value": {
+        "abilityKey": "Javelin_Base",
+        "step": 0.5
+      },
+      "numbers": [
+        {
+          "kind": "static",
+          "low": "min",
+          "high": "max",
+          "min": 12.0,
+          "max": 16.0,
+          "step": 0.5
+        }
+      ]
+    },
+    "javelin_mana_cost": {
+      "attribute": "the_vault:ability_mana_cost_percent",
+      "value": {
+        "abilityKey": "Javelin_Base",
+        "step": 0.01
+      },
+      "numbers": [
+        {
+          "kind": "static",
+          "low": "min",
+          "high": "max",
+          "min": 1.5,
+          "max": 3.0,
+          "step": 0.01
+        }
+      ]
+    },
+    "mod_hit_hearts_fork": {
+      "attribute": "the_vault:hit_hearts",
+      "value": {
+        "step": 0.01
+      },
+      "numbers": [
+        {
+          "kind": "curve",
+          "low": "min",
+          "high": "max",
+          "at0": 0.175,
+          "at100": 0.625,
+          "shape": 0.85,
+          "step": 0.01,
+          "spread": 0.252
+        }
+      ]
+    },
+    "mod_tank_damage_fork": {
+      "attribute": "the_vault:damage_tank",
+      "value": {
+        "step": 0.01
+      },
+      "numbers": [
+        {
+          "kind": "static",
+          "low": "min",
+          "high": "max",
+          "min": 0.5,
+          "max": 1.0,
+          "step": 0.01
+        }
+      ]
+    },
+    "mod_soul_quantity_fork": {
+      "attribute": "the_vault:soul_chance_percentile",
+      "value": {
+        "step": 0.0
+      },
+      "numbers": [
+        {
+          "kind": "static",
+          "low": "min",
+          "high": "max",
+          "min": 0.25,
+          "max": 0.25,
+          "step": 0.0
+        }
+      ]
+    },
+    "windup_time_zeus": {
+      "attribute": "the_vault:trident_wind_up_percent",
+      "value": {
+        "step": 0.01
+      },
+      "numbers": [
+        {
+          "kind": "curve",
+          "low": "min",
+          "high": "max",
+          "at0": 0.5,
+          "at100": 0.625,
+          "shape": 0.2,
+          "step": 0.01,
+          "spread": 0.1
+        }
+      ]
+    },
+    "second_judgement_zeus": {
+      "attribute": "the_vault:second_judgement",
+      "value": {
+        "step": 0.01
+      },
+      "numbers": [
+        {
+          "kind": "curve",
+          "low": "min",
+          "high": "max",
+          "at0": 0.375,
+          "at100": 0.625,
+          "shape": 0.2,
+          "step": 0.01,
+          "spread": 0.267
+        }
+      ]
+    },
+    "mod_burning_hit_lava_chicken": {
+      "attribute": "the_vault:burning_hit_chance",
+      "value": {
+        "step": 0.01
+      },
+      "numbers": [
+        {
+          "kind": "curve",
+          "low": "min",
+          "high": "max",
+          "at0": 0.09,
+          "at100": 0.18,
+          "shape": 0.55,
+          "step": 0.01
+        }
+      ]
+    },
+    "channeling_chance_zeus": {
+      "attribute": "the_vault:trident_channeling_chance",
+      "value": {
+        "step": 0.01
+      },
+      "numbers": [
+        {
+          "kind": "curve",
+          "low": "min",
+          "high": "max",
+          "at0": 0.375,
+          "at100": 0.875,
+          "shape": 1.4,
+          "step": 0.01,
+          "spread": 0.225
+        }
+      ]
+    },
+    "mod_poison_nova_level": {
+      "attribute": "the_vault:added_ability_level",
+      "value": {
+        "abilityKey": "Nova_Dot"
+      },
+      "steps": {
+        "key": "levelChange",
+        "greaterBonus": 0,
+        "legendaryBonus": 0,
+        "bands": [
+          {
+            "fromLevel": 0,
+            "min": 1,
+            "max": 2
+          },
+          {
+            "fromLevel": 50,
+            "min": 3,
+            "max": 3
+          },
+          {
+            "fromLevel": 75,
+            "min": 4,
+            "max": 4
+          }
+        ]
+      }
+    },
+    "shocking_hit_zeus": {
+      "attribute": "the_vault:shocking_hit_chance",
+      "value": {
+        "step": 0.0
+      },
+      "numbers": [
+        {
+          "kind": "static",
+          "low": "min",
+          "high": "max",
+          "min": 0.25,
+          "max": 0.25,
+          "step": 0.0
+        }
+      ]
+    },
+    "mod_effect_cloud_chance_unique": {
+      "attribute": "the_vault:effect_cloud_chance_additive",
+      "value": {
+        "step": 0.01
+      },
+      "numbers": [
+        {
+          "kind": "curve",
+          "low": "min",
+          "high": "max",
+          "at0": 0.015,
+          "at100": 0.105,
+          "shape": 1.25,
+          "step": 0.01,
+          "spread": 0.221
+        }
+      ]
+    },
+    "mod_diffuse_level": {
+      "attribute": "the_vault:added_ability_level",
+      "value": {
+        "abilityKey": "Expunge_Base"
+      },
+      "steps": {
+        "key": "levelChange",
+        "greaterBonus": 0,
+        "legendaryBonus": 0,
+        "bands": [
+          {
+            "fromLevel": 0,
+            "min": 1,
+            "max": 2
+          },
+          {
+            "fromLevel": 50,
+            "min": 3,
+            "max": 3
+          },
+          {
+            "fromLevel": 75,
+            "min": 4,
+            "max": 4
+          }
+        ]
+      }
+    },
+    "mod_poison_trail": {
+      "attribute": "the_vault:effect_trail",
+      "value": {
+        "effectId": "minecraft:poison",
+        "durationTicks": {
+          "step": 20.0
+        }
+      },
+      "numbers": [
+        {
+          "kind": "curve",
+          "low": "min",
+          "high": "max",
+          "at0": 170.0,
+          "at100": 270.0,
+          "shape": 1.4,
+          "step": 20.0,
+          "container": "durationTicks",
+          "spread": 0.126
+        }
+      ]
+    },
+    "base_weapon_type_anchor_trident": {
+      "attribute": "the_vault:weapon_type",
+      "value": {
+        "value": "Trident"
+      },
+      "tags": [
+        "weaponType"
+      ]
+    },
+    "base_weapon_type_hammer_trident": {
+      "attribute": "the_vault:weapon_type",
+      "value": {
+        "value": "Spear"
+      },
+      "tags": [
+        "weaponType"
+      ]
+    },
+    "base_weapon_type_staff": {
+      "attribute": "the_vault:weapon_type",
+      "value": {
+        "value": "Staff"
+      },
+      "tags": [
+        "weaponType"
+      ]
+    },
+    "base_weapon_type_halberd": {
+      "attribute": "the_vault:weapon_type",
+      "value": {
+        "value": "Halberd"
+      },
+      "tags": [
+        "weaponType"
+      ]
+    },
+    "base_weapon_type_battlestaff": {
+      "attribute": "the_vault:weapon_type",
+      "value": {
+        "value": "Battlestaff"
+      },
+      "tags": [
+        "weaponType"
+      ]
+    },
+    "base_magic_burst_combo": {
+      "attribute": "woldsvaults:magic_burst_combo",
+      "value": {
+        "scaledAttribute": "the_vault:ability_power",
+        "associatedEffect": "woldsvaults:magic_burst_combo",
+        "effectDuration": 80,
+        "damageMultiplier": {
+          "step": 0.01
+        },
+        "requiredHits": {
+          "step": 1.0
+        }
+      },
+      "numbers": [
+        {
+          "kind": "curve",
+          "low": "min",
+          "high": "max",
+          "at0": 0.375,
+          "at100": 0.825,
+          "shape": 0.9,
+          "step": 0.01,
+          "container": "damageMultiplier",
+          "spread": 0.222
+        },
+        {
+          "kind": "static",
+          "low": "min",
+          "high": "max",
+          "min": 4.0,
+          "max": 6.0,
+          "step": 1.0,
+          "container": "requiredHits"
+        }
+      ]
+    },
+    "base_physical_burst_combo": {
+      "attribute": "woldsvaults:magic_burst_combo",
+      "value": {
+        "scaledAttribute": "the_vault:attack_damage",
+        "associatedEffect": "woldsvaults:damage_burst_combo",
+        "effectDuration": 80,
+        "damageMultiplier": {
+          "step": 0.01
+        },
+        "requiredHits": {
+          "step": 1.0
+        }
+      },
+      "numbers": [
+        {
+          "kind": "curve",
+          "low": "min",
+          "high": "max",
+          "at0": 0.275,
+          "at100": 0.63,
+          "shape": 0.9,
+          "step": 0.01,
+          "container": "damageMultiplier",
+          "spread": 0.209
+        },
+        {
+          "kind": "static",
+          "low": "min",
+          "high": "max",
+          "min": 4.0,
+          "max": 6.0,
+          "step": 1.0,
+          "container": "requiredHits"
+        }
+      ]
+    },
+    "base_mana_burst_combo": {
+      "attribute": "woldsvaults:magic_burst_combo",
+      "value": {
+        "scaledAttribute": "the_vault:mana_additive",
+        "associatedEffect": "woldsvaults:mana_burst_combo",
+        "effectDuration": 80,
+        "damageMultiplier": {
+          "step": 0.01
+        },
+        "requiredHits": {
+          "step": 1.0
+        }
+      },
+      "numbers": [
+        {
+          "kind": "curve",
+          "low": "min",
+          "high": "max",
+          "at0": 0.375,
+          "at100": 1.25,
+          "shape": 0.9,
+          "step": 0.01,
+          "container": "damageMultiplier",
+          "spread": 0.286
+        },
+        {
+          "kind": "static",
+          "low": "min",
+          "high": "max",
+          "min": 4.0,
+          "max": 6.0,
+          "step": 1.0,
+          "container": "requiredHits"
+        }
+      ]
+    },
+    "base_current_health_burst_combo": {
+      "attribute": "woldsvaults:health_scaling_combo",
+      "value": {
+        "scalingType": "CURRENT_HEALTH",
+        "associatedEffect": "woldsvaults:health_burst_combo",
+        "effectDuration": 80,
+        "healthMultiplier": {
+          "step": 0.01
+        },
+        "requiredHits": {
+          "step": 1.0
+        }
+      },
+      "numbers": [
+        {
+          "kind": "curve",
+          "low": "min",
+          "high": "max",
+          "at0": 0.06,
+          "at100": 0.13,
+          "shape": 0.95,
+          "step": 0.01,
+          "container": "healthMultiplier"
+        },
+        {
+          "kind": "static",
+          "low": "min",
+          "high": "max",
+          "min": 4.0,
+          "max": 6.0,
+          "step": 1.0,
+          "container": "requiredHits"
+        }
+      ]
+    },
+    "base_max_health_burst_combo": {
+      "attribute": "woldsvaults:health_scaling_combo",
+      "value": {
+        "scalingType": "MAX_HEALTH",
+        "associatedEffect": "woldsvaults:health_burst_combo",
+        "effectDuration": 80,
+        "healthMultiplier": {
+          "step": 0.01
+        },
+        "requiredHits": {
+          "step": 1.0
+        }
+      },
+      "numbers": [
+        {
+          "kind": "curve",
+          "low": "min",
+          "high": "max",
+          "at0": 0.04,
+          "at100": 0.085,
+          "shape": 0.7,
+          "step": 0.01,
+          "container": "healthMultiplier",
+          "spread": 0.129
+        },
+        {
+          "kind": "static",
+          "low": "min",
+          "high": "max",
+          "min": 4.0,
+          "max": 6.0,
+          "step": 1.0,
+          "container": "requiredHits"
+        }
+      ]
+    },
+    "base_bleed_effect_combo": {
+      "attribute": "woldsvaults:effect_combo",
+      "value": {
+        "effectId": "the_vault:bleed",
+        "associatedEffect": "woldsvaults:bleed_effect_combo",
+        "effectDuration": 80,
+        "amplifier": {
+          "step": 1.0
+        },
+        "duration": {
+          "step": 10.0
+        },
+        "requiredHits": {
+          "step": 1.0
+        }
+      },
+      "numbers": [
+        {
+          "kind": "curve",
+          "low": "min",
+          "high": "max",
+          "at0": 1.0,
+          "at100": 3.0,
+          "shape": 0.8,
+          "step": 1.0,
+          "container": "amplifier",
+          "spread": 0.0
+        },
+        {
+          "kind": "curve",
+          "low": "min",
+          "high": "max",
+          "at0": 80.0,
+          "at100": 120.0,
+          "shape": 0.8,
+          "step": 10.0,
+          "container": "duration",
+          "spread": 0.0
+        },
+        {
+          "kind": "static",
+          "low": "min",
+          "high": "max",
+          "min": 4.0,
+          "max": 6.0,
+          "step": 1.0,
+          "container": "requiredHits"
+        }
+      ]
+    },
+    "base_poison_effect_combo": {
+      "attribute": "woldsvaults:effect_combo",
+      "value": {
+        "effectId": "minecraft:poison",
+        "associatedEffect": "woldsvaults:poison_effect_combo",
+        "effectDuration": 80,
+        "amplifier": {
+          "step": 1.0
+        },
+        "duration": {
+          "step": 10.0
+        },
+        "requiredHits": {
+          "step": 1.0
+        }
+      },
+      "numbers": [
+        {
+          "kind": "curve",
+          "low": "min",
+          "high": "max",
+          "at0": 2.0,
+          "at100": 6.5,
+          "shape": 0.9,
+          "step": 1.0,
+          "container": "amplifier",
+          "spread": 0.327
+        },
+        {
+          "kind": "curve",
+          "low": "min",
+          "high": "max",
+          "at0": 90.0,
+          "at100": 140.0,
+          "shape": 1.0,
+          "step": 10.0,
+          "container": "duration",
+          "spread": 0.115
+        },
+        {
+          "kind": "static",
+          "low": "min",
+          "high": "max",
+          "min": 4.0,
+          "max": 6.0,
+          "step": 1.0,
+          "container": "requiredHits"
+        }
+      ]
+    },
+    "base_wither_effect_combo": {
+      "attribute": "woldsvaults:effect_combo",
+      "value": {
+        "effectId": "minecraft:wither",
+        "associatedEffect": "woldsvaults:wither_effect_combo",
+        "effectDuration": 80,
+        "amplifier": {
+          "step": 1.0
+        },
+        "duration": {
+          "step": 10.0
+        },
+        "requiredHits": {
+          "step": 1.0
+        }
+      },
+      "numbers": [
+        {
+          "kind": "curve",
+          "low": "min",
+          "high": "max",
+          "at0": 1.5,
+          "at100": 3.5,
+          "shape": 0.8,
+          "step": 1.0,
+          "container": "amplifier",
+          "spread": 0.225
+        },
+        {
+          "kind": "curve",
+          "low": "min",
+          "high": "max",
+          "at0": 90.0,
+          "at100": 140.0,
+          "shape": 1.0,
+          "step": 10.0,
+          "container": "duration",
+          "spread": 0.115
+        },
+        {
+          "kind": "static",
+          "low": "min",
+          "high": "max",
+          "min": 4.0,
+          "max": 6.0,
+          "step": 1.0,
+          "container": "requiredHits"
+        }
+      ]
+    },
+    "base_invoke_frost_nova": {
+      "attribute": "woldsvaults:ability_invoke_combo",
+      "value": {
+        "abilityId": "Nova_Slow",
+        "associatedEffect": "woldsvaults:chilling_combo",
+        "effectDuration": 80,
+        "level": {
+          "step": 1.0
+        },
+        "requiredHits": {
+          "step": 1.0
+        }
+      },
+      "numbers": [
+        {
+          "kind": "curve",
+          "low": "min",
+          "high": "max",
+          "at0": 2.0,
+          "at100": 4.5,
+          "shape": 0.6,
+          "step": 1.0,
+          "container": "level",
+          "spread": 0.251
+        },
+        {
+          "kind": "static",
+          "low": "min",
+          "high": "max",
+          "min": 4.0,
+          "max": 6.0,
+          "step": 1.0,
+          "container": "requiredHits"
+        }
+      ]
+    },
+    "base_invoke_expunge": {
+      "attribute": "woldsvaults:ability_invoke_combo",
+      "value": {
+        "abilityId": "Expunge_Base",
+        "associatedEffect": "woldsvaults:diffuse_combo",
+        "effectDuration": 80,
+        "level": {
+          "step": 1.0
+        },
+        "requiredHits": {
+          "step": 1.0
+        }
+      },
+      "numbers": [
+        {
+          "kind": "curve",
+          "low": "min",
+          "high": "max",
+          "at0": 1.5,
+          "at100": 4.0,
+          "shape": 1.0,
+          "step": 1.0,
+          "container": "level",
+          "spread": 0.178
+        },
+        {
+          "kind": "static",
+          "low": "min",
+          "high": "max",
+          "min": 4.0,
+          "max": 6.0,
+          "step": 1.0,
+          "container": "requiredHits"
+        }
+      ]
+    },
+    "wolds_base_durability": {
+      "attribute": "the_vault:durability",
+      "value": {
+        "step": 1.0
+      },
+      "numbers": [
+        {
+          "kind": "curve",
+          "low": "min",
+          "high": "max",
+          "at0": 1146.511,
+          "at100": 10070.1883,
+          "shape": 2.1,
+          "step": 1.0
+        }
+      ]
+    },
+    "wolds_base_attack_damage": {
+      "attribute": "the_vault:attack_damage",
+      "value": {
+        "step": 1.0
+      },
+      "numbers": [
+        {
+          "kind": "curve",
+          "low": "min",
+          "high": "max",
+          "at0": 45.7123,
+          "at100": 361.3025,
+          "shape": 1.85,
+          "step": 1.0
+        }
+      ]
+    },
+    "wolds_mod_soul_chance": {
+      "attribute": "the_vault:soul_chance",
+      "value": {
+        "step": 0.01
+      },
+      "numbers": [
+        {
+          "kind": "curve",
+          "low": "min",
+          "high": "max",
+          "at0": 0.1336,
+          "at100": 0.9379,
+          "shape": 0.45,
+          "step": 0.01,
+          "greater": 1.769,
+          "legendary": 2.506
+        }
+      ],
+      "tags": [
+        "focusSoulChance"
+      ]
+    },
+    "mod_double_hit_chance": {
+      "attribute": "the_vault:double_hit_chance",
+      "value": {
+        "step": 0.05
+      },
+      "numbers": [
+        {
+          "kind": "curve",
+          "low": "min",
+          "high": "max",
+          "at0": 0.12,
+          "at100": 0.304,
+          "shape": 0.95,
+          "step": 0.05
+        }
+      ]
+    },
+    "mod_lucky_hit": {
+      "attribute": "the_vault:lucky_hit_chance",
+      "value": {
+        "step": 0.01
+      },
+      "numbers": [
+        {
+          "kind": "static",
+          "low": "min",
+          "high": "max",
+          "min": 0.0347,
+          "max": 0.1737,
+          "step": 0.01,
+          "greater": 2.087,
+          "legendary": 2.824
+        }
+      ],
+      "tags": [
+        "focusLuckyHitChance"
+      ]
+    },
+    "mod_on_hit_aoe": {
+      "attribute": "the_vault:on_hit_aoe",
+      "value": {
+        "step": 1.0
+      },
+      "numbers": [
+        {
+          "kind": "curve",
+          "low": "min",
+          "high": "max",
+          "at0": 1.0,
+          "at100": 3.0,
+          "shape": 0.35,
+          "step": 1.0,
+          "spread": 0.0,
+          "greater": 1.333,
+          "legendary": 1.667
+        }
+      ]
+    },
+    "wolds_mod_on_hit_chain": {
+      "attribute": "the_vault:on_hit_chain",
+      "value": {
+        "step": 1.0
+      },
+      "numbers": [
+        {
+          "kind": "curve",
+          "low": "min",
+          "high": "max",
+          "at0": 1.2273,
+          "at100": 6.1364,
+          "shape": 1.35,
+          "step": 1.0,
+          "greater": 1.267,
+          "legendary": 1.667
+        }
+      ],
+      "tags": [
+        "focusChaining"
+      ]
+    },
+    "wolds_mod_durability": {
+      "attribute": "the_vault:durability",
+      "value": {
+        "step": 1.0
+      },
+      "numbers": [
+        {
+          "kind": "curve",
+          "low": "min",
+          "high": "max",
+          "at0": 1092.5281,
+          "at100": 3641.8817,
+          "shape": 1.1,
+          "step": 1.0,
+          "greater": 1.4,
+          "legendary": 1.8
+        }
+      ],
+      "tags": [
+        "focusDurability"
+      ]
+    },
+    "wolds_mod_attack_damage": {
+      "attribute": "the_vault:attack_damage",
+      "value": {
+        "step": 0.5
+      },
+      "numbers": [
+        {
+          "kind": "curve",
+          "low": "min",
+          "high": "max",
+          "at0": 12.3916,
+          "at100": 89.1999,
+          "shape": 1.55,
+          "step": 0.5,
+          "greater": 1.495,
+          "legendary": 2.491
+        }
+      ],
+      "tags": [
+        "focusAttackDamage"
+      ]
+    },
+    "mod_hit_hearts": {
+      "attribute": "the_vault:hit_hearts",
+      "value": {
+        "step": 0.01
+      },
+      "numbers": [
+        {
+          "kind": "curve",
+          "low": "min",
+          "high": "max",
+          "at0": 0.0747,
+          "at100": 0.28,
+          "shape": 1.45,
+          "step": 0.01,
+          "greater": 1.333,
+          "legendary": 1.911
+        }
+      ],
+      "tags": [
+        "focusHitHearts"
+      ]
+    },
+    "wolds_mod_echoing_chance": {
+      "attribute": "the_vault:echoing_chance",
+      "value": {
+        "step": 0.01
+      },
+      "numbers": [
+        {
+          "kind": "curve",
+          "low": "min",
+          "high": "max",
+          "at0": 0.0559,
+          "at100": 0.1988,
+          "shape": 2.1,
+          "step": 0.01,
+          "greater": 1.125,
+          "legendary": 1.281
+        }
+      ],
+      "tags": [
+        "focusEchoingChance"
+      ]
+    },
+    "base_weapon_type": {
+      "attribute": "the_vault:weapon_type",
+      "value": {
+        "value": "Wand"
+      },
+      "tags": [
+        "weaponType"
+      ]
+    },
+    "base_ability_power": {
+      "attribute": "the_vault:ability_power",
+      "value": {
+        "step": 0.5
+      },
+      "numbers": [
+        {
+          "kind": "curve",
+          "low": "min",
+          "high": "max",
+          "at0": 400.3764,
+          "at100": 2936.779,
+          "shape": 0.95,
+          "step": 0.5
+        }
+      ]
+    },
+    "base_sparkles_type": {
+      "attribute": "woldsvaults:scepter_sparkles",
+      "value": {
+        "flag": true
+      }
+    },
+    "base_beam_type": {
+      "attribute": "woldsvaults:scepter_beam",
+      "value": {
+        "flag": true
+      }
+    },
+    "base_invoke_type_fireball": {
+      "attribute": "woldsvaults:scepter_invoke",
+      "value": {
+        "abilityId": "Fireball_Base",
+        "level": {
+          "step": 1.0
+        },
+        "chargeTicks": {
+          "step": 10.0
+        }
+      },
+      "numbers": [
+        {
+          "kind": "curve",
+          "low": "min",
+          "high": "max",
+          "at0": 2.5,
+          "at100": 9.0,
+          "shape": 0.6,
+          "step": 1.0,
+          "container": "level",
+          "spread": 0.405
+        },
+        {
+          "kind": "curve",
+          "low": "min",
+          "high": "max",
+          "at0": 80.0,
+          "at100": 65.0,
+          "shape": 0.7,
+          "step": 10.0,
+          "container": "chargeTicks",
+          "spread": 0.278
+        }
+      ]
+    },
+    "base_invoke_type_nova": {
+      "attribute": "woldsvaults:scepter_invoke",
+      "value": {
+        "abilityId": "Nova_Base",
+        "level": {
+          "step": 1.0
+        },
+        "chargeTicks": {
+          "step": 10.0
+        }
+      },
+      "numbers": [
+        {
+          "kind": "curve",
+          "low": "min",
+          "high": "max",
+          "at0": 2.5,
+          "at100": 9.0,
+          "shape": 0.6,
+          "step": 1.0,
+          "container": "level",
+          "spread": 0.405
+        },
+        {
+          "kind": "curve",
+          "low": "min",
+          "high": "max",
+          "at0": 60.0,
+          "at100": 55.0,
+          "shape": 0.75,
+          "step": 10.0,
+          "container": "chargeTicks",
+          "spread": 0.348
+        }
+      ]
+    },
+    "base_invoke_type_implode": {
+      "attribute": "woldsvaults:scepter_invoke",
+      "value": {
+        "abilityId": "Mana_Shield_Implode",
+        "level": {
+          "step": 1.0
+        },
+        "chargeTicks": {
+          "step": 10.0
+        }
+      },
+      "numbers": [
+        {
+          "kind": "curve",
+          "low": "min",
+          "high": "max",
+          "at0": 2.5,
+          "at100": 12.5,
+          "shape": 0.6,
+          "step": 1.0,
+          "container": "level",
+          "spread": 0.317
+        },
+        {
+          "kind": "static",
+          "low": "min",
+          "high": "max",
+          "min": 50.0,
+          "max": 80.0,
+          "step": 10.0,
+          "container": "chargeTicks"
+        }
+      ]
+    },
+    "base_invoke_type_arcane_prism": {
+      "attribute": "woldsvaults:scepter_invoke",
+      "value": {
+        "abilityId": "Arcane_Prism",
+        "level": {
+          "step": 1.0
+        },
+        "chargeTicks": {
+          "step": 10.0
+        }
+      },
+      "numbers": [
+        {
+          "kind": "curve",
+          "low": "min",
+          "high": "max",
+          "at0": 2.5,
+          "at100": 9.0,
+          "shape": 0.6,
+          "step": 1.0,
+          "container": "level",
+          "spread": 0.405
+        },
+        {
+          "kind": "curve",
+          "low": "min",
+          "high": "max",
+          "at0": 80.0,
+          "at100": 65.0,
+          "shape": 0.7,
+          "step": 10.0,
+          "container": "chargeTicks",
+          "spread": 0.278
+        }
+      ]
+    },
+    "base_invoke_type_lightning_ball": {
+      "attribute": "woldsvaults:scepter_invoke",
+      "value": {
+        "abilityId": "Chain_Lightning_Orbs",
+        "level": {
+          "step": 1.0
+        },
+        "chargeTicks": {
+          "step": 10.0
+        }
+      },
+      "numbers": [
+        {
+          "kind": "curve",
+          "low": "min",
+          "high": "max",
+          "at0": 2.5,
+          "at100": 12.5,
+          "shape": 0.6,
+          "step": 1.0,
+          "container": "level",
+          "spread": 0.317
+        },
+        {
+          "kind": "static",
+          "low": "min",
+          "high": "max",
+          "min": 50.0,
+          "max": 80.0,
+          "step": 10.0,
+          "container": "chargeTicks"
+        }
+      ]
+    },
+    "base_invoke_type_charged_bolts": {
+      "attribute": "woldsvaults:scepter_invoke",
+      "value": {
+        "abilityId": "Chain_Lightning_Charged_Bolts",
+        "level": {
+          "step": 1.0
+        },
+        "chargeTicks": {
+          "step": 10.0
+        }
+      },
+      "numbers": [
+        {
+          "kind": "curve",
+          "low": "min",
+          "high": "max",
+          "at0": 2.5,
+          "at100": 12.5,
+          "shape": 0.6,
+          "step": 1.0,
+          "container": "level",
+          "spread": 0.317
+        },
+        {
+          "kind": "curve",
+          "low": "min",
+          "high": "max",
+          "at0": 55.0,
+          "at100": 47.5,
+          "shape": 0.7,
+          "step": 10.0,
+          "container": "chargeTicks",
+          "spread": 0.344
+        }
+      ]
+    },
+    "base_invoke_type_necromancy": {
+      "attribute": "woldsvaults:scepter_invoke",
+      "value": {
+        "abilityId": "Necromancy_Base",
+        "level": {
+          "step": 1.0
+        },
+        "chargeTicks": {
+          "step": 10.0
+        }
+      },
+      "numbers": [
+        {
+          "kind": "curve",
+          "low": "min",
+          "high": "max",
+          "at0": 2.5,
+          "at100": 12.5,
+          "shape": 0.6,
+          "step": 1.0,
+          "container": "level",
+          "spread": 0.317
+        },
+        {
+          "kind": "curve",
+          "low": "min",
+          "high": "max",
+          "at0": 55.0,
+          "at100": 47.5,
+          "shape": 0.7,
+          "step": 10.0,
+          "container": "chargeTicks",
+          "spread": 0.344
+        }
+      ]
+    },
+    "base_magibash_type": {
+      "attribute": "woldsvaults:scepter_magibash",
+      "value": {
+        "flag": true
+      }
+    },
+    "wolds_mod_ability_power": {
+      "attribute": "the_vault:ability_power",
+      "value": {
+        "step": 0.5
+      },
+      "numbers": [
+        {
+          "kind": "curve",
+          "low": "min",
+          "high": "max",
+          "at0": 95.5821,
+          "at100": 688.038,
+          "shape": 1.55,
+          "step": 0.5,
+          "greater": 1.495,
+          "legendary": 2.491
+        }
+      ],
+      "tags": [
+        "focusAP",
+        "focusAbilityDamage"
+      ]
+    },
+    "mod_effect_radius": {
+      "attribute": "the_vault:area_of_effect",
+      "value": {
+        "step": 0.01
+      },
+      "numbers": [
+        {
+          "kind": "curve",
+          "low": "min",
+          "high": "max",
+          "at0": 0.087,
+          "at100": 0.143,
+          "shape": 1.25,
+          "step": 0.01,
+          "spread": 0.3,
+          "greater": 2.043,
+          "legendary": 2.565
+        }
+      ],
+      "tags": [
+        "focusEffectRadius"
+      ]
+    },
+    "mod_healing_effect": {
+      "attribute": "the_vault:healing_effectiveness",
+      "value": {
+        "step": 0.01
+      },
+      "numbers": [
+        {
+          "kind": "curve",
+          "low": "min",
+          "high": "max",
+          "at0": 0.1201,
+          "at100": 0.1821,
+          "shape": 1.2,
+          "step": 0.01,
+          "spread": 0.3,
+          "greater": 2.191,
+          "legendary": 3.0
+        }
+      ],
+      "tags": [
+        "focusHealingEff"
+      ]
+    },
+    "mod_stun_chance": {
+      "attribute": "the_vault:on_hit_stun",
+      "value": {
+        "step": 0.01
+      },
+      "numbers": [
+        {
+          "kind": "curve",
+          "low": "min",
+          "high": "max",
+          "at0": 0.0316,
+          "at100": 0.1152,
+          "shape": 0.85,
+          "step": 0.01,
+          "greater": 1.927,
+          "legendary": 2.762
+        }
+      ],
+      "tags": [
+        "focusStun",
+        "focusStunChance"
+      ]
+    },
+    "wolds_mod_effect_duration": {
+      "attribute": "the_vault:effect_duration",
+      "value": {
+        "step": 0.01
+      },
+      "numbers": [
+        {
+          "kind": "static",
+          "low": "min",
+          "high": "max",
+          "min": 0.0418,
+          "max": 0.2789,
+          "step": 0.01,
+          "greater": 2.217,
+          "legendary": 3.087
+        }
+      ],
+      "tags": [
+        "focusDuration",
+        "focusEffectDuration"
+      ]
+    },
+    "mod_ability_cooldown_skip": {
+      "attribute": "the_vault:ability_cooldown_skip",
+      "value": {
+        "step": 0.01
+      },
+      "numbers": [
+        {
+          "kind": "curve",
+          "low": "min",
+          "high": "max",
+          "at0": 0.045,
+          "at100": 0.18,
+          "shape": 1.4,
+          "step": 0.01,
+          "spread": 0.199,
+          "greater": 1.278,
+          "legendary": 1.556
+        }
+      ],
+      "tags": [
+        "focusAbilitySkip"
+      ]
+    },
+    "mod_hexing_chance": {
+      "attribute": "the_vault:hexing_chance",
+      "value": {
+        "step": 0.01
+      },
+      "numbers": [
+        {
+          "kind": "curve",
+          "low": "min",
+          "high": "max",
+          "at0": 0.045,
+          "at100": 0.18,
+          "shape": 1.4,
+          "step": 0.01,
+          "spread": 0.199,
+          "greater": 1.278,
+          "legendary": 1.556
+        }
+      ],
+      "tags": [
+        "focusHexingChance"
+      ]
+    },
+    "mod_fire_element": {
+      "attribute": "woldsvaults:fire_element",
+      "value": {
+        "flag": true
+      },
+      "tags": [
+        "focusElement"
+      ]
+    },
+    "mod_ice_element": {
+      "attribute": "woldsvaults:ice_element",
+      "value": {
+        "flag": true
+      },
+      "tags": [
+        "focusElement"
+      ]
+    },
+    "mod_poison_element": {
+      "attribute": "woldsvaults:poison_element",
+      "value": {
+        "flag": true
+      },
+      "tags": [
+        "focusElement"
+      ]
+    },
+    "mod_lightning_element": {
+      "attribute": "woldsvaults:lightning_element",
+      "value": {
+        "flag": true
+      },
+      "tags": [
+        "focusElement"
+      ]
+    },
+    "base_weapon_type_dagger": {
+      "attribute": "the_vault:weapon_type",
+      "value": {
+        "value": "Dagger"
+      },
+      "tags": [
+        "weaponType"
+      ]
+    },
+    "wolds_base_attack_damage_dagger": {
+      "attribute": "the_vault:attack_damage",
+      "value": {
+        "step": 1.0
+      },
+      "numbers": [
+        {
+          "kind": "curve",
+          "low": "min",
+          "high": "max",
+          "at0": 48.3752,
+          "at100": 382.3492,
+          "shape": 1.85,
+          "step": 1.0
+        }
+      ]
+    },
+    "wolds_base_attack_speed": {
+      "attribute": "the_vault:attack_speed",
+      "value": {
+        "step": 0.01
+      },
+      "numbers": [
+        {
+          "kind": "curve",
+          "low": "min",
+          "high": "max",
+          "at0": -2.05,
+          "at100": -1.945,
+          "shape": 0.2,
+          "step": 0.01,
+          "spread": 0.024
+        }
+      ]
+    },
+    "mod_lucky_hit_dagger": {
+      "attribute": "the_vault:lucky_hit_chance",
+      "value": {
+        "step": 0.01
+      },
+      "numbers": [
+        {
+          "kind": "static",
+          "low": "min",
+          "high": "max",
+          "min": 0.0284,
+          "max": 0.1421,
+          "step": 0.01,
+          "greater": 2.087,
+          "legendary": 2.824
+        }
+      ],
+      "tags": [
+        "focusLuckyHitChance"
+      ]
+    },
+    "mod_double_hit_chance_dagger": {
+      "attribute": "the_vault:double_hit_chance",
+      "value": {
+        "step": 0.05
+      },
+      "numbers": [
+        {
+          "kind": "curve",
+          "low": "min",
+          "high": "max",
+          "at0": 0.0814,
+          "at100": 0.2063,
+          "shape": 0.95,
+          "step": 0.05
+        }
+      ]
+    },
+    "mod_movement_speed_unusual": {
+      "attribute": "the_vault:movement_speed",
+      "value": {
+        "step": 0.01
+      },
+      "numbers": [
+        {
+          "kind": "curve",
+          "low": "min",
+          "high": "max",
+          "at0": 0.04,
+          "at100": 0.18,
+          "shape": 1.05,
+          "step": 0.01,
+          "spread": 0.235
+        }
+      ],
+      "tags": [
+        "noLegendary"
+      ]
+    },
+    "mod_copiously_unusual": {
+      "attribute": "the_vault:copiously",
+      "value": {
+        "step": 0.01
+      },
+      "numbers": [
+        {
+          "kind": "curve",
+          "low": "min",
+          "high": "max",
+          "at0": 0.06,
+          "at100": 0.18,
+          "shape": 0.8,
+          "step": 0.01
+        }
+      ],
+      "tags": [
+        "noLegendary"
+      ]
+    },
+    "mod_kinetic_immunity_unusual": {
+      "attribute": "the_vault:kinetic_immunity",
+      "value": {
+        "flag": true
+      },
+      "tags": [
+        "noLegendary"
+      ]
+    },
+    "mod_dura_reduction_unusual": {
+      "attribute": "the_vault:durability_wear_reduction",
+      "value": {
+        "step": 0.01
+      },
+      "numbers": [
+        {
+          "kind": "curve",
+          "low": "min",
+          "high": "max",
+          "at0": 0.075,
+          "at100": 0.455,
+          "shape": 0.95,
+          "step": 0.01,
+          "spread": 0.205
+        }
+      ],
+      "tags": [
+        "noLegendary"
+      ]
+    },
+    "mod_lucky_hit_unusual": {
+      "attribute": "the_vault:lucky_hit_chance",
+      "value": {
+        "step": 0.01
+      },
+      "numbers": [
+        {
+          "kind": "curve",
+          "low": "min",
+          "high": "max",
+          "at0": 0.025,
+          "at100": 0.08,
+          "shape": 1.15,
+          "step": 0.01,
+          "spread": 0.308
+        }
+      ],
+      "tags": [
+        "noLegendary"
+      ]
+    },
+    "mod_reaving_damage_unusual": {
+      "attribute": "the_vault:reaving_damage",
+      "value": {
+        "step": 0.01
+      },
+      "numbers": [
+        {
+          "kind": "curve",
+          "low": "min",
+          "high": "max",
+          "at0": 0.065,
+          "at100": 0.21,
+          "shape": 0.55,
+          "step": 0.01,
+          "spread": 0.184
+        }
+      ],
+      "tags": [
+        "noLegendary"
+      ]
+    },
+    "mod_on_hit_aoe_unusual": {
+      "attribute": "the_vault:on_hit_aoe",
+      "value": {
+        "step": 1.0
+      },
+      "numbers": [
+        {
+          "kind": "curve",
+          "low": "min",
+          "high": "max",
+          "at0": 2.0,
+          "at100": 4.0,
+          "shape": 0.95,
+          "step": 1.0,
+          "spread": 0.0
+        }
+      ],
+      "tags": [
+        "noLegendary"
+      ]
+    },
+    "mod_resistance_unusual": {
+      "attribute": "the_vault:resistance",
+      "value": {
+        "step": 0.01
+      },
+      "numbers": [
+        {
+          "kind": "curve",
+          "low": "min",
+          "high": "max",
+          "at0": 0.03,
+          "at100": 0.095,
+          "shape": 0.75,
+          "step": 0.01
+        }
+      ],
+      "tags": [
+        "noLegendary"
+      ]
+    },
+    "mod_damage_increase_unusual": {
+      "attribute": "the_vault:damage_increase",
+      "value": {
+        "step": 0.01
+      },
+      "numbers": [
+        {
+          "kind": "curve",
+          "low": "min",
+          "high": "max",
+          "at0": 0.06,
+          "at100": 0.28,
+          "shape": 0.9,
+          "step": 0.01,
+          "spread": 0.17
+        }
+      ],
+      "tags": [
+        "noLegendary"
+      ]
+    },
+    "mod_leech_unusual": {
+      "attribute": "the_vault:leech",
+      "value": {
+        "step": 0.01
+      },
+      "numbers": [
+        {
+          "kind": "curve",
+          "low": "min",
+          "high": "max",
+          "at0": 0.015,
+          "at100": 0.0325,
+          "shape": 2.35,
+          "step": 0.01,
+          "spread": 0.203
+        }
+      ],
+      "tags": [
+        "noLegendary"
+      ]
+    },
+    "mod_crit_mit_unusual": {
+      "attribute": "the_vault:critical_hit_mitigation",
+      "value": {
+        "step": 0.01
+      },
+      "numbers": [
+        {
+          "kind": "curve",
+          "low": "min",
+          "high": "max",
+          "at0": 0.075,
+          "at100": 0.23,
+          "shape": 0.45,
+          "step": 0.01,
+          "spread": 0.237
+        }
+      ],
+      "tags": [
+        "noLegendary"
+      ]
+    },
+    "mod_mana_additive_unusual": {
+      "attribute": "the_vault:mana_additive",
+      "value": {
+        "step": 1.0
+      },
+      "numbers": [
+        {
+          "kind": "curve",
+          "low": "min",
+          "high": "max",
+          "at0": 15.0,
+          "at100": 55.5,
+          "shape": 1.0,
+          "step": 1.0
+        }
+      ],
+      "tags": [
+        "noLegendary"
+      ]
+    },
+    "mod_mana_regen_unusual": {
+      "attribute": "the_vault:mana_regen",
+      "value": {
+        "step": 0.01
+      },
+      "numbers": [
+        {
+          "kind": "curve",
+          "low": "min",
+          "high": "max",
+          "at0": 0.075,
+          "at100": 0.45,
+          "shape": 0.95,
+          "step": 0.01
+        }
+      ],
+      "tags": [
+        "noLegendary"
+      ]
+    },
+    "mod_cooldown_unusual": {
+      "attribute": "the_vault:cooldown_reduction",
+      "value": {
+        "step": 0.01
+      },
+      "numbers": [
+        {
+          "kind": "curve",
+          "low": "min",
+          "high": "max",
+          "at0": 0.045,
+          "at100": 0.19,
+          "shape": 0.75,
+          "step": 0.01
+        }
+      ],
+      "tags": [
+        "noLegendary"
+      ]
+    },
+    "mod_effect_cloud_chance": {
+      "attribute": "the_vault:effect_cloud_chance_additive",
+      "value": {
+        "step": 0.01
+      },
+      "numbers": [
+        {
+          "kind": "curve",
+          "low": "min",
+          "high": "max",
+          "at0": 0.015,
+          "at100": 0.035,
+          "shape": 1.3,
+          "step": 0.01,
+          "spread": 0.225
+        }
+      ],
+      "tags": [
+        "noLegendary"
+      ]
+    },
+    "mod_effect_duration_unusual": {
+      "attribute": "the_vault:effect_duration",
+      "value": {
+        "step": 0.01
+      },
+      "numbers": [
+        {
+          "kind": "curve",
+          "low": "min",
+          "high": "max",
+          "at0": 0.04,
+          "at100": 0.19,
+          "shape": 1.35,
+          "step": 0.01,
+          "spread": 0.114
+        }
+      ],
+      "tags": [
+        "noLegendary"
+      ]
+    },
+    "mod_effect_radius_unusual": {
+      "attribute": "the_vault:area_of_effect",
+      "value": {
+        "step": 0.01
+      },
+      "numbers": [
+        {
+          "kind": "curve",
+          "low": "min",
+          "high": "max",
+          "at0": 0.05,
+          "at100": 0.185,
+          "shape": 1.05,
+          "step": 0.01,
+          "spread": 0.195
+        }
+      ],
+      "tags": [
+        "noLegendary"
+      ]
+    },
+    "mod_knockback_resistance_unusual": {
+      "attribute": "the_vault:knockback_resistance",
+      "value": {
+        "step": 0.01
+      },
+      "numbers": [
+        {
+          "kind": "curve",
+          "low": "min",
+          "high": "max",
+          "at0": 0.075,
+          "at100": 0.275,
+          "shape": 0.65,
+          "step": 0.01
+        }
+      ],
+      "tags": [
+        "noLegendary"
+      ]
+    },
+    "mod_ability_increase_unusual": {
+      "attribute": "the_vault:ability_power_percent",
+      "value": {
+        "step": 0.01
+      },
+      "numbers": [
+        {
+          "kind": "curve",
+          "low": "min",
+          "high": "max",
+          "at0": 0.04,
+          "at100": 0.125,
+          "shape": 0.55,
+          "step": 0.01,
+          "spread": 0.217
+        }
+      ],
+      "tags": [
+        "noLegendary"
+      ]
+    },
+    "mod_health_eff_unusual": {
+      "attribute": "the_vault:healing_effectiveness",
+      "value": {
+        "step": 0.01
+      },
+      "numbers": [
+        {
+          "kind": "curve",
+          "low": "min",
+          "high": "max",
+          "at0": 0.06,
+          "at100": 0.185,
+          "shape": 0.55,
+          "step": 0.01
+        }
+      ],
+      "tags": [
+        "noLegendary"
+      ]
+    },
+    "mod_hexing_chance_unusual": {
+      "attribute": "the_vault:hexing_chance",
+      "value": {
+        "step": 0.01
+      },
+      "numbers": [
+        {
+          "kind": "curve",
+          "low": "min",
+          "high": "max",
+          "at0": 0.03,
+          "at100": 0.115,
+          "shape": 1.35,
+          "step": 0.01
+        }
+      ],
+      "tags": [
+        "noLegendary"
+      ]
+    },
+    "mod_ability_power_unusual": {
+      "attribute": "the_vault:ability_power",
+      "value": {
+        "step": 1.0
+      },
+      "numbers": [
+        {
+          "kind": "curve",
+          "low": "min",
+          "high": "max",
+          "at0": 75.1,
+          "at100": 1113.4,
+          "shape": 1.15,
+          "step": 1.0,
+          "spread": 0.124
+        }
+      ],
+      "tags": [
+        "noLegendary"
+      ]
+    },
+    "mod_chaining_unusual": {
+      "attribute": "the_vault:on_hit_chain",
+      "value": {
+        "step": 1.0
+      },
+      "numbers": [
+        {
+          "kind": "curve",
+          "low": "min",
+          "high": "max",
+          "at0": 1.5,
+          "at100": 3.5,
+          "shape": 0.95,
+          "step": 1.0,
+          "spread": 0.225
+        }
+      ],
+      "tags": [
+        "noLegendary"
+      ]
+    },
+    "mod_dodge_chance_unusual": {
+      "attribute": "the_vault:dodge_percent",
+      "value": {
+        "step": 0.01
+      },
+      "numbers": [
+        {
+          "kind": "curve",
+          "low": "min",
+          "high": "max",
+          "at0": 0.03,
+          "at100": 0.075,
+          "shape": 4.0,
+          "step": 0.01,
+          "spread": 0.5
+        }
+      ],
+      "tags": [
+        "noLegendary"
+      ]
+    },
+    "mod_item_quantity_unusual": {
+      "attribute": "the_vault:item_quantity",
+      "value": {
+        "step": 0.01
+      },
+      "numbers": [
+        {
+          "kind": "curve",
+          "low": "min",
+          "high": "max",
+          "at0": 0.045,
+          "at100": 0.22,
+          "shape": 0.65,
+          "step": 0.01,
+          "spread": 0.224
+        }
+      ],
+      "tags": [
+        "noLegendary"
+      ]
+    },
+    "mod_item_rarity_unusual": {
+      "attribute": "the_vault:item_rarity",
+      "value": {
+        "step": 0.01
+      },
+      "numbers": [
+        {
+          "kind": "curve",
+          "low": "min",
+          "high": "max",
+          "at0": 0.045,
+          "at100": 0.22,
+          "shape": 0.65,
+          "step": 0.01,
+          "spread": 0.224
+        }
+      ],
+      "tags": [
+        "noLegendary"
+      ]
+    },
+    "mod_trap_disarming_unusual": {
+      "attribute": "the_vault:trap_disarming",
+      "value": {
+        "step": 0.01
+      },
+      "numbers": [
+        {
+          "kind": "curve",
+          "low": "min",
+          "high": "max",
+          "at0": 0.06,
+          "at100": 0.18,
+          "shape": 0.8,
+          "step": 0.01
+        }
+      ],
+      "tags": [
+        "noLegendary"
+      ]
+    },
+    "mod_reach_unusual": {
+      "attribute": "the_vault:reach",
+      "value": {
+        "step": 0.01
+      },
+      "numbers": [
+        {
+          "kind": "curve",
+          "low": "min",
+          "high": "max",
+          "at0": 0.2,
+          "at100": 1.23,
+          "shape": 0.75,
+          "step": 0.01,
+          "spread": 0.24
+        }
+      ],
+      "tags": [
+        "noLegendary"
+      ]
+    }
+  }
+}
