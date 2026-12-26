@@ -163,6 +163,9 @@ repositories {
     flatDir {
         dir 'libs'
     }
+    flatDir {
+        dir '../VHAPI/build/libs'
+    }
     maven { url = "https://jitpack.io" }
     maven {
             url "https://cursemaven.com"
