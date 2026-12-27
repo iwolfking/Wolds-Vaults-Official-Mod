@@ -507,7 +507,6 @@
     "vaulthunters.fixes.MixinVaultChestTileEntity",
     "vaulthunters.fixes.MixinVaultGearModifierHelper",
     "vaulthunters.fixes.MixinVaultGearRarity",
-    "vaulthunters.fixes.MixinVaultGearTierConfig",
     "vaulthunters.fixes.MixinVaultModifierItemFix",
     "vaulthunters.fixes.MixinVaultModifierRegistry",
     "vaulthunters.fixes.MixinVaultRecyclerTileEntity",
