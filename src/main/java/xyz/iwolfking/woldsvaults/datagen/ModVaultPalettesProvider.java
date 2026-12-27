@@ -1877,22 +1877,22 @@ public class ModVaultPalettesProvider extends AbstractPaletteProvider {
         add(WoldsVaults.id("generic/spawners/thermal_theme_mobs"), new PaletteBuilder(), p -> {
 
             p.leveled(leveledBuilder -> {
-                leveledBuilder.list(0, "weighted_target", "ispawner:spawner", entries -> {
-                    entries.put("ispawner:spawner{group: horde}", 45);
-                    entries.put("ispawner:spawner{group: assassin}", 20);
-                    entries.put("ispawner:spawner{group: tank}", 20);
-                    entries.put("ispawner:spawner{group: dwellers}", 15);
+                leveledBuilder.list(0, "weighted_target", "the_vault:vault_spawner", entries -> {
+                    entries.put("the_vault:vault_spawner{group: horde}", 45);
+                    entries.put("the_vault:vault_spawner{group: assassin}", 20);
+                    entries.put("the_vault:vault_spawner{group: tank}", 20);
+                    entries.put("the_vault:vault_spawner{group: dwellers}", 15);
                 });
             });
 
             p.leveled(leveledBuilder -> {
-                leveledBuilder.weighted(0, "spawner", "ispawner:spawner{group:tank}", 1, entries -> {
+                leveledBuilder.weighted(0, "spawner", "the_vault:vault_spawner{group:tank}", 1, entries -> {
                     entries.put("thermal:basalz", 2);
                 });
             });
 
             p.leveled(leveledBuilder -> {
-                leveledBuilder.weighted(0, "spawner", "ispawner:spawner{group:horde}", 1, entries -> {
+                leveledBuilder.weighted(0, "spawner", "the_vault:vault_spawner{group:horde}", 1, entries -> {
                     entries.put("the_vault:miner_zombie_t3", 4);
                     entries.put("the_vault:miner_zombie_t4", 4);
                     entries.put("the_vault:miner_zombie_t5", 1);
@@ -1900,7 +1900,7 @@ public class ModVaultPalettesProvider extends AbstractPaletteProvider {
             });
 
             p.leveled(leveledBuilder -> {
-                leveledBuilder.weighted(0, "spawner", "ispawner:spawner{group:assassin}", 1, entries -> {
+                leveledBuilder.weighted(0, "spawner", "the_vault:vault_spawner{group:assassin}", 1, entries -> {
                     entries.put("thermal:blizz", 4);
                     entries.put("thermal:blitz", 8);
                 });
@@ -1909,26 +1909,26 @@ public class ModVaultPalettesProvider extends AbstractPaletteProvider {
 
 
             p.leveled(leveledBuilder -> {
-                leveledBuilder.weighted(0, "spawner", "ispawner:spawner{group:dwellers}", 1, entries -> {
+                leveledBuilder.weighted(0, "spawner", "the_vault:vault_spawner{group:dwellers}", 1, entries -> {
                     entries.put("the_vault:vault_fighter", 15);
                 });
-                leveledBuilder.weighted(20, "spawner", "ispawner:spawner{group:dwellers}", 1, entries -> {
+                leveledBuilder.weighted(20, "spawner", "the_vault:vault_spawner{group:dwellers}", 1, entries -> {
                     entries.put("the_vault:vault_fighter", 15);
                     entries.put("the_vault:vault_fighter_2", 15);
                 });
-                leveledBuilder.weighted(40, "spawner", "ispawner:spawner{group:dwellers}", 1, entries -> {
+                leveledBuilder.weighted(40, "spawner", "the_vault:vault_spawner{group:dwellers}", 1, entries -> {
                     entries.put("the_vault:vault_fighter_1", 15);
                     entries.put("the_vault:vault_fighter_2", 15);
                 });
-                leveledBuilder.weighted(60, "spawner", "ispawner:spawner{group:dwellers}", 1, entries -> {
+                leveledBuilder.weighted(60, "spawner", "the_vault:vault_spawner{group:dwellers}", 1, entries -> {
                     entries.put("the_vault:vault_fighter_2", 15);
                     entries.put("the_vault:vault_fighter_3", 15);
                 });
-                leveledBuilder.weighted(80, "spawner", "ispawner:spawner{group:dwellers}", 1, entries -> {
+                leveledBuilder.weighted(80, "spawner", "the_vault:vault_spawner{group:dwellers}", 1, entries -> {
                     entries.put("the_vault:vault_fighter_3", 15);
                     entries.put("the_vault:vault_fighter_4", 15);
                 });
-                leveledBuilder.weighted(100, "spawner", "ispawner:spawner{group:dwellers}", 1, entries -> {
+                leveledBuilder.weighted(100, "spawner", "the_vault:vault_spawner{group:dwellers}", 1, entries -> {
                     entries.put("the_vault:vault_fighter_4", 15);
                 });
             });
@@ -1939,28 +1939,28 @@ public class ModVaultPalettesProvider extends AbstractPaletteProvider {
         add(WoldsVaults.id("generic/spawners/occult_mobs"), new PaletteBuilder(), p -> {
 
             p.leveled(leveledBuilder -> {
-                leveledBuilder.list(0, "weighted_target", "ispawner:spawner", entries -> {
-                    entries.put("ispawner:spawner{group: horde}", 50);
-                    entries.put("ispawner:spawner{group: assassin}", 20);
-                    entries.put("ispawner:spawner{group: tank}", 20);
-                    entries.put("ispawner:spawner{group: dwellers}", 10);
+                leveledBuilder.list(0, "weighted_target", "the_vault:vault_spawner", entries -> {
+                    entries.put("the_vault:vault_spawner{group: horde}", 50);
+                    entries.put("the_vault:vault_spawner{group: assassin}", 20);
+                    entries.put("the_vault:vault_spawner{group: tank}", 20);
+                    entries.put("the_vault:vault_spawner{group: dwellers}", 10);
                 });
             });
 
             p.leveled(leveledBuilder -> {
-                leveledBuilder.weighted(0, "spawner", "ispawner:spawner{group:tank}", 1, entries -> {
+                leveledBuilder.weighted(0, "spawner", "the_vault:vault_spawner{group:tank}", 1, entries -> {
                     entries.put("minecraft:piglin_brute", 2);
                 });
             });
 
             p.leveled(leveledBuilder -> {
-                leveledBuilder.weighted(0, "spawner", "ispawner:spawner{group:horde}", 1, entries -> {
+                leveledBuilder.weighted(0, "spawner", "the_vault:vault_spawner{group:horde}", 1, entries -> {
                     entries.put("occultism:afrit_wild", 30);
                 });
             });
 
             p.leveled(leveledBuilder -> {
-                leveledBuilder.weighted(0, "spawner", "ispawner:spawner{group:assassin}", 1, entries -> {
+                leveledBuilder.weighted(0, "spawner", "the_vault:vault_spawner{group:assassin}", 1, entries -> {
                     entries.put("the_vault:t1_wither_skeleton", 4);
                     entries.put("the_vault:t2_wither_skeleton", 8);
                     entries.put("the_vault:t3_wither_skeleton", 2);
@@ -1971,26 +1971,26 @@ public class ModVaultPalettesProvider extends AbstractPaletteProvider {
 
 
             p.leveled(leveledBuilder -> {
-                leveledBuilder.weighted(0, "spawner", "ispawner:spawner{group:dwellers}", 1, entries -> {
+                leveledBuilder.weighted(0, "spawner", "the_vault:vault_spawner{group:dwellers}", 1, entries -> {
                     entries.put("the_vault:vault_fighter", 15);
                 });
-                leveledBuilder.weighted(20, "spawner", "ispawner:spawner{group:dwellers}", 1, entries -> {
+                leveledBuilder.weighted(20, "spawner", "the_vault:vault_spawner{group:dwellers}", 1, entries -> {
                     entries.put("the_vault:vault_fighter", 15);
                     entries.put("the_vault:vault_fighter_2", 15);
                 });
-                leveledBuilder.weighted(40, "spawner", "ispawner:spawner{group:dwellers}", 1, entries -> {
+                leveledBuilder.weighted(40, "spawner", "the_vault:vault_spawner{group:dwellers}", 1, entries -> {
                     entries.put("the_vault:vault_fighter_1", 15);
                     entries.put("the_vault:vault_fighter_2", 15);
                 });
-                leveledBuilder.weighted(60, "spawner", "ispawner:spawner{group:dwellers}", 1, entries -> {
+                leveledBuilder.weighted(60, "spawner", "the_vault:vault_spawner{group:dwellers}", 1, entries -> {
                     entries.put("the_vault:vault_fighter_2", 15);
                     entries.put("the_vault:vault_fighter_3", 15);
                 });
-                leveledBuilder.weighted(80, "spawner", "ispawner:spawner{group:dwellers}", 1, entries -> {
+                leveledBuilder.weighted(80, "spawner", "the_vault:vault_spawner{group:dwellers}", 1, entries -> {
                     entries.put("the_vault:vault_fighter_3", 15);
                     entries.put("the_vault:vault_fighter_4", 15);
                 });
-                leveledBuilder.weighted(100, "spawner", "ispawner:spawner{group:dwellers}", 1, entries -> {
+                leveledBuilder.weighted(100, "spawner", "the_vault:vault_spawner{group:dwellers}", 1, entries -> {
                     entries.put("the_vault:vault_fighter_4", 15);
                 });
             });
@@ -2001,16 +2001,16 @@ public class ModVaultPalettesProvider extends AbstractPaletteProvider {
         add(WoldsVaults.id("generic/spawners/ars_mobs"), new PaletteBuilder(), p -> {
 
             p.leveled(leveledBuilder -> {
-                leveledBuilder.list(0, "weighted_target", "ispawner:spawner", entries -> {
-                    entries.put("ispawner:spawner{group: horde}", 50);
-                    entries.put("ispawner:spawner{group: assassin}", 40);
-                    entries.put("ispawner:spawner{group: tank}", 10);
-                    entries.put("ispawner:spawner{group: dwellers}", 5);
+                leveledBuilder.list(0, "weighted_target", "the_vault:vault_spawner", entries -> {
+                    entries.put("the_vault:vault_spawner{group: horde}", 50);
+                    entries.put("the_vault:vault_spawner{group: assassin}", 40);
+                    entries.put("the_vault:vault_spawner{group: tank}", 10);
+                    entries.put("the_vault:vault_spawner{group: dwellers}", 5);
                 });
             });
 
             p.leveled(leveledBuilder -> {
-                leveledBuilder.weighted(0, "spawner", "ispawner:spawner{group:tank}", 1, entries -> {
+                leveledBuilder.weighted(0, "spawner", "the_vault:vault_spawner{group:tank}", 1, entries -> {
                     entries.put("ars_nouveau:vexing_weald_walker", 2);
                     entries.put("ars_nouveau:cascading_weald_walker", 2);
                     entries.put("ars_nouveau:flourishing_weald_walker", 2);
@@ -2019,13 +2019,13 @@ public class ModVaultPalettesProvider extends AbstractPaletteProvider {
             });
 
             p.leveled(leveledBuilder -> {
-                leveledBuilder.weighted(0, "spawner", "ispawner:spawner{group:horde}", 1, entries -> {
+                leveledBuilder.weighted(0, "spawner", "the_vault:vault_spawner{group:horde}", 1, entries -> {
                     entries.put("ars_nouveau:wilden_stalker", 30);
                 });
             });
 
             p.leveled(leveledBuilder -> {
-                leveledBuilder.weighted(0, "spawner", "ispawner:spawner{group:assassin}", 1, entries -> {
+                leveledBuilder.weighted(0, "spawner", "the_vault:vault_spawner{group:assassin}", 1, entries -> {
                     entries.put("ars_nouveau:wilden_hunter", 30);
                 });
             });
@@ -2033,26 +2033,26 @@ public class ModVaultPalettesProvider extends AbstractPaletteProvider {
 
 
             p.leveled(leveledBuilder -> {
-                leveledBuilder.weighted(0, "spawner", "ispawner:spawner{group:dwellers}", 1, entries -> {
+                leveledBuilder.weighted(0, "spawner", "the_vault:vault_spawner{group:dwellers}", 1, entries -> {
                     entries.put("the_vault:vault_fighter", 15);
                 });
-                leveledBuilder.weighted(20, "spawner", "ispawner:spawner{group:dwellers}", 1, entries -> {
+                leveledBuilder.weighted(20, "spawner", "the_vault:vault_spawner{group:dwellers}", 1, entries -> {
                     entries.put("the_vault:vault_fighter", 15);
                     entries.put("the_vault:vault_fighter_2", 15);
                 });
-                leveledBuilder.weighted(40, "spawner", "ispawner:spawner{group:dwellers}", 1, entries -> {
+                leveledBuilder.weighted(40, "spawner", "the_vault:vault_spawner{group:dwellers}", 1, entries -> {
                     entries.put("the_vault:vault_fighter_1", 15);
                     entries.put("the_vault:vault_fighter_2", 15);
                 });
-                leveledBuilder.weighted(60, "spawner", "ispawner:spawner{group:dwellers}", 1, entries -> {
+                leveledBuilder.weighted(60, "spawner", "the_vault:vault_spawner{group:dwellers}", 1, entries -> {
                     entries.put("the_vault:vault_fighter_2", 15);
                     entries.put("the_vault:vault_fighter_3", 15);
                 });
-                leveledBuilder.weighted(80, "spawner", "ispawner:spawner{group:dwellers}", 1, entries -> {
+                leveledBuilder.weighted(80, "spawner", "the_vault:vault_spawner{group:dwellers}", 1, entries -> {
                     entries.put("the_vault:vault_fighter_3", 15);
                     entries.put("the_vault:vault_fighter_4", 15);
                 });
-                leveledBuilder.weighted(100, "spawner", "ispawner:spawner{group:dwellers}", 1, entries -> {
+                leveledBuilder.weighted(100, "spawner", "the_vault:vault_spawner{group:dwellers}", 1, entries -> {
                     entries.put("the_vault:vault_fighter_4", 15);
                 });
             });
@@ -2064,29 +2064,29 @@ public class ModVaultPalettesProvider extends AbstractPaletteProvider {
         add(WoldsVaults.id("generic/spawners/astral_mobs"), new PaletteBuilder(), p -> {
 
             p.leveled(leveledBuilder -> {
-                leveledBuilder.list(0, "weighted_target", "ispawner:spawner", entries -> {
-                    entries.put("ispawner:spawner{group: horde}", 50);
-                    entries.put("ispawner:spawner{group: assassin}", 30);
-                    entries.put("ispawner:spawner{group: tank}", 15);
-                    entries.put("ispawner:spawner{group: dwellers}", 5);
+                leveledBuilder.list(0, "weighted_target", "the_vault:vault_spawner", entries -> {
+                    entries.put("the_vault:vault_spawner{group: horde}", 50);
+                    entries.put("the_vault:vault_spawner{group: assassin}", 30);
+                    entries.put("the_vault:vault_spawner{group: tank}", 15);
+                    entries.put("the_vault:vault_spawner{group: dwellers}", 5);
                 });
             });
 
             p.leveled(leveledBuilder -> {
-                leveledBuilder.weighted(0, "spawner", "ispawner:spawner{group:tank}", 1, entries -> {
+                leveledBuilder.weighted(0, "spawner", "the_vault:vault_spawner{group:tank}", 1, entries -> {
                    entries.put("woldsvaults:star_devourer", 0);
                    entries.put("woldsvaults:nebula_sentinel", 2);
                 });
             });
 
             p.leveled(leveledBuilder -> {
-                leveledBuilder.weighted(0, "spawner", "ispawner:spawner{group:horde}", 1, entries -> {
+                leveledBuilder.weighted(0, "spawner", "the_vault:vault_spawner{group:horde}", 1, entries -> {
                     entries.put("woldsvaults:loginar", 30);
                 });
             });
 
             p.leveled(leveledBuilder -> {
-                leveledBuilder.weighted(0, "spawner", "ispawner:spawner{group:assassin}", 1, entries -> {
+                leveledBuilder.weighted(0, "spawner", "the_vault:vault_spawner{group:assassin}", 1, entries -> {
                     entries.put("woldsvaults:singularity_creeper", 10);
                     entries.put("woldsvaults:astral_stalker", 15);
                     entries.put("alexsmobs:cosmaw", 5);
@@ -2096,26 +2096,26 @@ public class ModVaultPalettesProvider extends AbstractPaletteProvider {
 
 
             p.leveled(leveledBuilder -> {
-                leveledBuilder.weighted(0, "spawner", "ispawner:spawner{group:dwellers}", 1, entries -> {
+                leveledBuilder.weighted(0, "spawner", "the_vault:vault_spawner{group:dwellers}", 1, entries -> {
                     entries.put("the_vault:vault_fighter", 15);
                 });
-                leveledBuilder.weighted(20, "spawner", "ispawner:spawner{group:dwellers}", 1, entries -> {
+                leveledBuilder.weighted(20, "spawner", "the_vault:vault_spawner{group:dwellers}", 1, entries -> {
                     entries.put("the_vault:vault_fighter", 15);
                     entries.put("the_vault:vault_fighter_2", 15);
                 });
-                leveledBuilder.weighted(40, "spawner", "ispawner:spawner{group:dwellers}", 1, entries -> {
+                leveledBuilder.weighted(40, "spawner", "the_vault:vault_spawner{group:dwellers}", 1, entries -> {
                     entries.put("the_vault:vault_fighter_1", 15);
                     entries.put("the_vault:vault_fighter_2", 15);
                 });
-                leveledBuilder.weighted(60, "spawner", "ispawner:spawner{group:dwellers}", 1, entries -> {
+                leveledBuilder.weighted(60, "spawner", "the_vault:vault_spawner{group:dwellers}", 1, entries -> {
                     entries.put("the_vault:vault_fighter_2", 15);
                     entries.put("the_vault:vault_fighter_3", 15);
                 });
-                leveledBuilder.weighted(80, "spawner", "ispawner:spawner{group:dwellers}", 1, entries -> {
+                leveledBuilder.weighted(80, "spawner", "the_vault:vault_spawner{group:dwellers}", 1, entries -> {
                     entries.put("the_vault:vault_fighter_3", 15);
                     entries.put("the_vault:vault_fighter_4", 15);
                 });
-                leveledBuilder.weighted(100, "spawner", "ispawner:spawner{group:dwellers}", 1, entries -> {
+                leveledBuilder.weighted(100, "spawner", "the_vault:vault_spawner{group:dwellers}", 1, entries -> {
                     entries.put("the_vault:vault_fighter_4", 15);
                 });
             });

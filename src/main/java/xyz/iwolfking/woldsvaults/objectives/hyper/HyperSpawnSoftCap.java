@@ -10,15 +10,11 @@ import net.minecraft.world.phys.AABB;
 import xyz.iwolfking.woldsvaults.objectives.HyperVaultObjective;
 
 /**
- * Soft-caps the summed "+% Mob Spawns" a hyper vault feeds into an ispawner spawner.
+ * Soft-caps the summed "+% Mob Spawns" a hyper vault feeds into a vault spawner.
  *
- * <p>Every spawner_mobs modifier writes its own entry into the spawner's AttemptModifiers map,
- * and iSpawner's SpawnerManager#spawn turns the sum into one burst:
- * {@code attempts = Attempts x (1 + sum)}. Nothing else bounds it — vault spawners are placed
- * with the MONSTER cap disabled (generic_settings palette, {@code Limit: -1}), and the
- * per-category gate is evaluated once before the burst rather than during it. A deep hyper
- * vault reaches a summed +4500% or more, which is a single spawner dropping hundreds of mobs
- * in one tick.
+ * <p>VH sums every spawner modifier into one attempt bonus, and each wave queues
+ * {@code attempts x (1 + sum)} mobs. Nothing else bounds it. A deep hyper vault reaches a summed
+ * +4500% or more, which is a single spawner queueing hundreds of mobs in one wave.
  *
  * <p>The curve is piecewise in PERCENT space: identity below the threshold, then
  * {@code c * sqrt(x - p) + q}. Both offsets are derived from the threshold T and coefficient c
@@ -29,11 +25,10 @@ import xyz.iwolfking.woldsvaults.objectives.HyperVaultObjective;
  * is no step or kink where the cap engages. Configuring the offsets independently would let a
  * threshold change silently introduce a discontinuity.
  *
- * <p>The curve alone still lets a deep vault fire about 33x a spawner's base burst in one tick,
+ * <p>The curve alone still lets a deep vault queue about 33x a spawner's base wave,
  * and vault mobs never despawn, so on top of it every burst is clamped to the headroom left
  * under a living-monster ceiling around the spawner ({@code spawnDensityCap} within
- * {@code spawnDensityRadius} blocks). A full area spawns nothing; the burst still spends one
- * of the spawner's uses.
+ * {@code spawnDensityRadius} blocks). A full area spawns nothing; the wave is still spent.
  */
 public final class HyperSpawnSoftCap {
     private HyperSpawnSoftCap() {
@@ -41,7 +36,7 @@ public final class HyperSpawnSoftCap {
 
     /**
      * True when this world is a vault running the hyper objective. Non-hyper vaults and the
-     * overworld keep iSpawner's stock additive behaviour.
+     * overworld keep VH's stock additive behaviour.
      */
     public static boolean appliesTo(Level world) {
         if (world == null) {

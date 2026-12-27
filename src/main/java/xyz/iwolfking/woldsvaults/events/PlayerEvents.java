@@ -1,5 +1,7 @@
 package xyz.iwolfking.woldsvaults.events;
 
+import iskallia.vault.block.VaultSpawnerBlock;
+import iskallia.vault.block.entity.VaultSpawnerTileEntity;
 import iskallia.vault.block.SkillAltarBlock;
 import iskallia.vault.config.customisation.CustomisationDiscoveryConfig;
 import iskallia.vault.config.customisation.PatronAurasConfig;
@@ -135,14 +137,17 @@ public class PlayerEvents {
         }
     }
 
-    private static final ResourceLocation SPAWNER = ResourceLocation.fromNamespaceAndPath("ispawner", "spawner");
-
     @SubscribeEvent(priority = EventPriority.LOWEST)
     public static void onBreakSpawnerInVault(BlockEvent.BreakEvent event) {
-        if(event.getState().getBlock().getRegistryName().equals(SPAWNER) && VaultUtils.getVault(event.getPlayer().getLevel()).isPresent() && !GameruleHelper.isEnabled(ModGameRules.ALLOW_BREAKING_SPAWNERS_IN_VAULT, event.getPlayer().getLevel())) {
+        if(event.getState().getBlock() instanceof VaultSpawnerBlock && !isMustBreakSpawner(event) && VaultUtils.getVault(event.getPlayer().getLevel()).isPresent() && !GameruleHelper.isEnabled(ModGameRules.ALLOW_BREAKING_SPAWNERS_IN_VAULT, event.getPlayer().getLevel())) {
             event.getPlayer().displayClientMessage(new TextComponent("Breaking Spawners in Vaults is ").withStyle(ChatFormatting.WHITE).append(new TextComponent("Disabled").withStyle(ChatFormatting.RED)).append(" in this world!").withStyle(ChatFormatting.WHITE), true);
             event.setCanceled(true);
         }
+    }
+
+    /** Some spawner rooms can only be cleared by breaking the spawner. */
+    private static boolean isMustBreakSpawner(BlockEvent.BreakEvent event) {
+        return event.getWorld().getBlockEntity(event.getPos()) instanceof VaultSpawnerTileEntity spawner && spawner.isMustBreak();
     }
 
     //TODO: Refactor this into something more dynamic

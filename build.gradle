@@ -261,7 +261,6 @@ dependencies {
     implementation fg.deobf('curse.maven:applied-energistics-2-223794:4136407') // vaultfilters
     implementation fg.deobf("curse.maven:ftb-library-forge-404465:4396792") // ftb quests
     implementation fg.deobf("curse.maven:ftb-teams-forge-404468:4579981") // ftb quests
-    implementation fg.deobf("curse.maven:ispawner-533792:5925639")
     compileOnly fg.deobf("curse.maven:crafting-tweaks-233071:4939214")
     implementation fg.deobf("curse.maven:vault-integrations-867003:6802791")
 
