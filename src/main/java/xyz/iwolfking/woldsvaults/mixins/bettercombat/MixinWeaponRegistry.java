@@ -46,11 +46,6 @@ public class MixinWeaponRegistry {
                     cir.setReturnValue(null);
                     return;
                 }
-
-                if(GearDataCache.of(itemStack).getState() != null && GearDataCache.of(itemStack).getState().equals(VaultGearState.UNIDENTIFIED)) {
-                    cir.setReturnValue(null);
-                    return;
-                }
             }
 
         }
