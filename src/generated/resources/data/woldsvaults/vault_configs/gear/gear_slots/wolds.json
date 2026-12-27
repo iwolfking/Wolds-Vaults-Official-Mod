@@ -11,6 +11,198 @@
           "affix": "mod_copiously_unusual",
           "group": "ModCopiously",
           "weight": 10
+        },
+        {
+          "raw": {
+            "attribute": "the_vault:effect_cloud_when_hit",
+            "group": "ModEffectCloud",
+            "identifier": "the_vault:mod_poison_cloud_unusual",
+            "tags": [
+              "noLegendary"
+            ],
+            "tiers": [
+              {
+                "minLevel": 0,
+                "maxLevel": -1,
+                "weight": 10,
+                "value": {
+                  "tooltipDisplayName": "Poison",
+                  "potion": "minecraft:empty",
+                  "additionalEffects": [
+                    {
+                      "effect": "minecraft:poison",
+                      "duration": 140,
+                      "amplifier": 1
+                    }
+                  ],
+                  "duration": 120,
+                  "radius": 4.0,
+                  "color": 4236591,
+                  "affectsOwner": false,
+                  "triggerChance": 0.03
+                }
+              },
+              {
+                "minLevel": 25,
+                "maxLevel": -1,
+                "weight": 10,
+                "value": {
+                  "tooltipDisplayName": "Poison",
+                  "potion": "minecraft:empty",
+                  "additionalEffects": [
+                    {
+                      "effect": "minecraft:poison",
+                      "duration": 140,
+                      "amplifier": 3
+                    }
+                  ],
+                  "duration": 160,
+                  "radius": 4.0,
+                  "color": 4236591,
+                  "affectsOwner": false,
+                  "triggerChance": 0.03
+                }
+              },
+              {
+                "minLevel": 45,
+                "maxLevel": -1,
+                "weight": 10,
+                "value": {
+                  "tooltipDisplayName": "Poison",
+                  "potion": "minecraft:empty",
+                  "additionalEffects": [
+                    {
+                      "effect": "minecraft:poison",
+                      "duration": 140,
+                      "amplifier": 5
+                    }
+                  ],
+                  "duration": 200,
+                  "radius": 4.0,
+                  "color": 4236591,
+                  "affectsOwner": false,
+                  "triggerChance": 0.03
+                }
+              },
+              {
+                "minLevel": 60,
+                "maxLevel": -1,
+                "weight": 10,
+                "value": {
+                  "tooltipDisplayName": "Poison",
+                  "potion": "minecraft:empty",
+                  "additionalEffects": [
+                    {
+                      "effect": "minecraft:poison",
+                      "duration": 140,
+                      "amplifier": 6
+                    }
+                  ],
+                  "duration": 240,
+                  "radius": 4.0,
+                  "color": 4236591,
+                  "affectsOwner": false,
+                  "triggerChance": 0.03
+                }
+              }
+            ]
+          }
+        },
+        {
+          "raw": {
+            "attribute": "the_vault:effect_cloud_when_hit",
+            "group": "ModEffectCloud",
+            "identifier": "the_vault:mod_vulnerable_cloud_unusual",
+            "tags": [
+              "noLegendary"
+            ],
+            "tiers": [
+              {
+                "minLevel": 0,
+                "maxLevel": -1,
+                "weight": 10,
+                "value": {
+                  "tooltipDisplayName": "Vulnerability",
+                  "potion": "minecraft:empty",
+                  "additionalEffects": [
+                    {
+                      "effect": "the_vault:vulnerable",
+                      "duration": 140,
+                      "amplifier": 0
+                    }
+                  ],
+                  "duration": 120,
+                  "radius": 4.0,
+                  "color": 12809569,
+                  "affectsOwner": false,
+                  "triggerChance": 0.05
+                }
+              },
+              {
+                "minLevel": 25,
+                "maxLevel": -1,
+                "weight": 10,
+                "value": {
+                  "tooltipDisplayName": "Vulnerability",
+                  "potion": "minecraft:empty",
+                  "additionalEffects": [
+                    {
+                      "effect": "the_vault:vulnerable",
+                      "duration": 140,
+                      "amplifier": 1
+                    }
+                  ],
+                  "duration": 160,
+                  "radius": 4.0,
+                  "color": 12809569,
+                  "affectsOwner": false,
+                  "triggerChance": 0.05
+                }
+              },
+              {
+                "minLevel": 45,
+                "maxLevel": -1,
+                "weight": 10,
+                "value": {
+                  "tooltipDisplayName": "Vulnerability",
+                  "potion": "minecraft:empty",
+                  "additionalEffects": [
+                    {
+                      "effect": "the_vault:vulnerable",
+                      "duration": 140,
+                      "amplifier": 2
+                    }
+                  ],
+                  "duration": 200,
+                  "radius": 4.0,
+                  "color": 12809569,
+                  "affectsOwner": false,
+                  "triggerChance": 0.05
+                }
+              },
+              {
+                "minLevel": 60,
+                "maxLevel": -1,
+                "weight": 10,
+                "value": {
+                  "tooltipDisplayName": "Vulnerability",
+                  "potion": "minecraft:empty",
+                  "additionalEffects": [
+                    {
+                      "effect": "the_vault:vulnerable",
+                      "duration": 140,
+                      "amplifier": 3
+                    }
+                  ],
+                  "duration": 240,
+                  "radius": 4.0,
+                  "color": 12809569,
+                  "affectsOwner": false,
+                  "triggerChance": 0.05
+                }
+              }
+            ]
+          }
         }
       ],
       "UNUSUAL_SUFFIX": [
@@ -28,6 +220,294 @@
           "affix": "mod_lucky_hit_unusual",
           "group": "ModOnHit",
           "weight": 8
+        },
+        {
+          "raw": {
+            "attribute": "the_vault:effect_cloud_when_hit",
+            "group": "ModEffectCloud",
+            "identifier": "the_vault:mod_healing_cloud_unusual",
+            "tags": [
+              "noLegendary"
+            ],
+            "tiers": [
+              {
+                "minLevel": 0,
+                "maxLevel": -1,
+                "weight": 10,
+                "value": {
+                  "tooltipDisplayName": "Healing",
+                  "potion": "minecraft:empty",
+                  "additionalEffects": [
+                    {
+                      "effect": "minecraft:instant_health",
+                      "duration": 20,
+                      "amplifier": 0
+                    }
+                  ],
+                  "duration": 80,
+                  "radius": 4.0,
+                  "color": 16150747,
+                  "affectsOwner": true,
+                  "triggerChance": 0.05
+                }
+              },
+              {
+                "minLevel": 25,
+                "maxLevel": -1,
+                "weight": 10,
+                "value": {
+                  "tooltipDisplayName": "Healing",
+                  "potion": "minecraft:empty",
+                  "additionalEffects": [
+                    {
+                      "effect": "minecraft:instant_health",
+                      "duration": 20,
+                      "amplifier": 0
+                    }
+                  ],
+                  "duration": 120,
+                  "radius": 4.0,
+                  "color": 16150747,
+                  "affectsOwner": true,
+                  "triggerChance": 0.05
+                }
+              },
+              {
+                "minLevel": 45,
+                "maxLevel": -1,
+                "weight": 10,
+                "value": {
+                  "tooltipDisplayName": "Healing",
+                  "potion": "minecraft:empty",
+                  "additionalEffects": [
+                    {
+                      "effect": "minecraft:instant_health",
+                      "duration": 20,
+                      "amplifier": 0
+                    }
+                  ],
+                  "duration": 160,
+                  "radius": 4.0,
+                  "color": 16150747,
+                  "affectsOwner": true,
+                  "triggerChance": 0.05
+                }
+              },
+              {
+                "minLevel": 60,
+                "maxLevel": -1,
+                "weight": 10,
+                "value": {
+                  "tooltipDisplayName": "Healing",
+                  "potion": "minecraft:empty",
+                  "additionalEffects": [
+                    {
+                      "effect": "minecraft:instant_health",
+                      "duration": 20,
+                      "amplifier": 0
+                    }
+                  ],
+                  "duration": 200,
+                  "radius": 4.0,
+                  "color": 16150747,
+                  "affectsOwner": true,
+                  "triggerChance": 0.05
+                }
+              }
+            ]
+          }
+        },
+        {
+          "raw": {
+            "attribute": "the_vault:effect_cloud_when_hit",
+            "group": "ModEffectCloud",
+            "identifier": "the_vault:mod_weakness_cloud_unusual",
+            "tags": [
+              "noLegendary"
+            ],
+            "tiers": [
+              {
+                "minLevel": 0,
+                "maxLevel": -1,
+                "weight": 10,
+                "value": {
+                  "tooltipDisplayName": "Weakness",
+                  "potion": "minecraft:empty",
+                  "additionalEffects": [
+                    {
+                      "effect": "minecraft:weakness",
+                      "duration": 140,
+                      "amplifier": 0
+                    }
+                  ],
+                  "duration": 120,
+                  "radius": 4.0,
+                  "color": 10906908,
+                  "affectsOwner": false,
+                  "triggerChance": 0.05
+                }
+              },
+              {
+                "minLevel": 25,
+                "maxLevel": -1,
+                "weight": 10,
+                "value": {
+                  "tooltipDisplayName": "Weakness",
+                  "potion": "minecraft:empty",
+                  "additionalEffects": [
+                    {
+                      "effect": "minecraft:weakness",
+                      "duration": 140,
+                      "amplifier": 1
+                    }
+                  ],
+                  "duration": 160,
+                  "radius": 4.0,
+                  "color": 10906908,
+                  "affectsOwner": false,
+                  "triggerChance": 0.05
+                }
+              },
+              {
+                "minLevel": 45,
+                "maxLevel": -1,
+                "weight": 10,
+                "value": {
+                  "tooltipDisplayName": "Weakness",
+                  "potion": "minecraft:empty",
+                  "additionalEffects": [
+                    {
+                      "effect": "minecraft:weakness",
+                      "duration": 140,
+                      "amplifier": 2
+                    }
+                  ],
+                  "duration": 200,
+                  "radius": 4.0,
+                  "color": 10906908,
+                  "affectsOwner": false,
+                  "triggerChance": 0.05
+                }
+              },
+              {
+                "minLevel": 60,
+                "maxLevel": -1,
+                "weight": 10,
+                "value": {
+                  "tooltipDisplayName": "Weakness",
+                  "potion": "minecraft:empty",
+                  "additionalEffects": [
+                    {
+                      "effect": "minecraft:weakness",
+                      "duration": 140,
+                      "amplifier": 3
+                    }
+                  ],
+                  "duration": 240,
+                  "radius": 4.0,
+                  "color": 10906908,
+                  "affectsOwner": false,
+                  "triggerChance": 0.05
+                }
+              }
+            ]
+          }
+        },
+        {
+          "raw": {
+            "attribute": "the_vault:effect_cloud_when_hit",
+            "group": "ModEffectCloud",
+            "identifier": "the_vault:mod_slowness_cloud_unusual",
+            "tags": [
+              "noLegendary"
+            ],
+            "tiers": [
+              {
+                "minLevel": 0,
+                "maxLevel": -1,
+                "weight": 10,
+                "value": {
+                  "tooltipDisplayName": "Slowness",
+                  "potion": "minecraft:empty",
+                  "additionalEffects": [
+                    {
+                      "effect": "minecraft:slowness",
+                      "duration": 140,
+                      "amplifier": 0
+                    }
+                  ],
+                  "duration": 120,
+                  "radius": 4.0,
+                  "color": 7400423,
+                  "affectsOwner": false,
+                  "triggerChance": 0.05
+                }
+              },
+              {
+                "minLevel": 25,
+                "maxLevel": -1,
+                "weight": 10,
+                "value": {
+                  "tooltipDisplayName": "Slowness",
+                  "potion": "minecraft:empty",
+                  "additionalEffects": [
+                    {
+                      "effect": "minecraft:slowness",
+                      "duration": 140,
+                      "amplifier": 1
+                    }
+                  ],
+                  "duration": 160,
+                  "radius": 4.0,
+                  "color": 7400423,
+                  "affectsOwner": false,
+                  "triggerChance": 0.05
+                }
+              },
+              {
+                "minLevel": 45,
+                "maxLevel": -1,
+                "weight": 10,
+                "value": {
+                  "tooltipDisplayName": "Slowness",
+                  "potion": "minecraft:empty",
+                  "additionalEffects": [
+                    {
+                      "effect": "minecraft:slowness",
+                      "duration": 140,
+                      "amplifier": 2
+                    }
+                  ],
+                  "duration": 200,
+                  "radius": 4.0,
+                  "color": 7400423,
+                  "affectsOwner": false,
+                  "triggerChance": 0.05
+                }
+              },
+              {
+                "minLevel": 60,
+                "maxLevel": -1,
+                "weight": 10,
+                "value": {
+                  "tooltipDisplayName": "Slowness",
+                  "potion": "minecraft:empty",
+                  "additionalEffects": [
+                    {
+                      "effect": "minecraft:slowness",
+                      "duration": 140,
+                      "amplifier": 3
+                    }
+                  ],
+                  "duration": 240,
+                  "radius": 4.0,
+                  "color": 7400423,
+                  "affectsOwner": false,
+                  "triggerChance": 0.05
+                }
+              }
+            ]
+          }
         }
       ]
     },
@@ -42,6 +522,198 @@
           "affix": "mod_copiously_unusual",
           "group": "ModCopiously",
           "weight": 10
+        },
+        {
+          "raw": {
+            "attribute": "the_vault:effect_cloud_when_hit",
+            "group": "ModEffectCloud",
+            "identifier": "the_vault:mod_poison_cloud_unusual",
+            "tags": [
+              "noLegendary"
+            ],
+            "tiers": [
+              {
+                "minLevel": 0,
+                "maxLevel": -1,
+                "weight": 10,
+                "value": {
+                  "tooltipDisplayName": "Poison",
+                  "potion": "minecraft:empty",
+                  "additionalEffects": [
+                    {
+                      "effect": "minecraft:poison",
+                      "duration": 140,
+                      "amplifier": 1
+                    }
+                  ],
+                  "duration": 120,
+                  "radius": 4.0,
+                  "color": 4236591,
+                  "affectsOwner": false,
+                  "triggerChance": 0.03
+                }
+              },
+              {
+                "minLevel": 25,
+                "maxLevel": -1,
+                "weight": 10,
+                "value": {
+                  "tooltipDisplayName": "Poison",
+                  "potion": "minecraft:empty",
+                  "additionalEffects": [
+                    {
+                      "effect": "minecraft:poison",
+                      "duration": 140,
+                      "amplifier": 3
+                    }
+                  ],
+                  "duration": 160,
+                  "radius": 4.0,
+                  "color": 4236591,
+                  "affectsOwner": false,
+                  "triggerChance": 0.03
+                }
+              },
+              {
+                "minLevel": 45,
+                "maxLevel": -1,
+                "weight": 10,
+                "value": {
+                  "tooltipDisplayName": "Poison",
+                  "potion": "minecraft:empty",
+                  "additionalEffects": [
+                    {
+                      "effect": "minecraft:poison",
+                      "duration": 140,
+                      "amplifier": 5
+                    }
+                  ],
+                  "duration": 200,
+                  "radius": 4.0,
+                  "color": 4236591,
+                  "affectsOwner": false,
+                  "triggerChance": 0.03
+                }
+              },
+              {
+                "minLevel": 60,
+                "maxLevel": -1,
+                "weight": 10,
+                "value": {
+                  "tooltipDisplayName": "Poison",
+                  "potion": "minecraft:empty",
+                  "additionalEffects": [
+                    {
+                      "effect": "minecraft:poison",
+                      "duration": 140,
+                      "amplifier": 6
+                    }
+                  ],
+                  "duration": 240,
+                  "radius": 4.0,
+                  "color": 4236591,
+                  "affectsOwner": false,
+                  "triggerChance": 0.03
+                }
+              }
+            ]
+          }
+        },
+        {
+          "raw": {
+            "attribute": "the_vault:effect_cloud_when_hit",
+            "group": "ModEffectCloud",
+            "identifier": "the_vault:mod_vulnerable_cloud_unusual",
+            "tags": [
+              "noLegendary"
+            ],
+            "tiers": [
+              {
+                "minLevel": 0,
+                "maxLevel": -1,
+                "weight": 10,
+                "value": {
+                  "tooltipDisplayName": "Vulnerability",
+                  "potion": "minecraft:empty",
+                  "additionalEffects": [
+                    {
+                      "effect": "the_vault:vulnerable",
+                      "duration": 140,
+                      "amplifier": 0
+                    }
+                  ],
+                  "duration": 120,
+                  "radius": 4.0,
+                  "color": 12809569,
+                  "affectsOwner": false,
+                  "triggerChance": 0.05
+                }
+              },
+              {
+                "minLevel": 25,
+                "maxLevel": -1,
+                "weight": 10,
+                "value": {
+                  "tooltipDisplayName": "Vulnerability",
+                  "potion": "minecraft:empty",
+                  "additionalEffects": [
+                    {
+                      "effect": "the_vault:vulnerable",
+                      "duration": 140,
+                      "amplifier": 1
+                    }
+                  ],
+                  "duration": 160,
+                  "radius": 4.0,
+                  "color": 12809569,
+                  "affectsOwner": false,
+                  "triggerChance": 0.05
+                }
+              },
+              {
+                "minLevel": 45,
+                "maxLevel": -1,
+                "weight": 10,
+                "value": {
+                  "tooltipDisplayName": "Vulnerability",
+                  "potion": "minecraft:empty",
+                  "additionalEffects": [
+                    {
+                      "effect": "the_vault:vulnerable",
+                      "duration": 140,
+                      "amplifier": 2
+                    }
+                  ],
+                  "duration": 200,
+                  "radius": 4.0,
+                  "color": 12809569,
+                  "affectsOwner": false,
+                  "triggerChance": 0.05
+                }
+              },
+              {
+                "minLevel": 60,
+                "maxLevel": -1,
+                "weight": 10,
+                "value": {
+                  "tooltipDisplayName": "Vulnerability",
+                  "potion": "minecraft:empty",
+                  "additionalEffects": [
+                    {
+                      "effect": "the_vault:vulnerable",
+                      "duration": 140,
+                      "amplifier": 3
+                    }
+                  ],
+                  "duration": 240,
+                  "radius": 4.0,
+                  "color": 12809569,
+                  "affectsOwner": false,
+                  "triggerChance": 0.05
+                }
+              }
+            ]
+          }
         }
       ],
       "UNUSUAL_SUFFIX": [
@@ -59,6 +731,294 @@
           "affix": "mod_lucky_hit_unusual",
           "group": "ModOnHit",
           "weight": 8
+        },
+        {
+          "raw": {
+            "attribute": "the_vault:effect_cloud_when_hit",
+            "group": "ModEffectCloud",
+            "identifier": "the_vault:mod_healing_cloud_unusual",
+            "tags": [
+              "noLegendary"
+            ],
+            "tiers": [
+              {
+                "minLevel": 0,
+                "maxLevel": -1,
+                "weight": 10,
+                "value": {
+                  "tooltipDisplayName": "Healing",
+                  "potion": "minecraft:empty",
+                  "additionalEffects": [
+                    {
+                      "effect": "minecraft:instant_health",
+                      "duration": 20,
+                      "amplifier": 0
+                    }
+                  ],
+                  "duration": 80,
+                  "radius": 4.0,
+                  "color": 16150747,
+                  "affectsOwner": true,
+                  "triggerChance": 0.05
+                }
+              },
+              {
+                "minLevel": 25,
+                "maxLevel": -1,
+                "weight": 10,
+                "value": {
+                  "tooltipDisplayName": "Healing",
+                  "potion": "minecraft:empty",
+                  "additionalEffects": [
+                    {
+                      "effect": "minecraft:instant_health",
+                      "duration": 20,
+                      "amplifier": 0
+                    }
+                  ],
+                  "duration": 120,
+                  "radius": 4.0,
+                  "color": 16150747,
+                  "affectsOwner": true,
+                  "triggerChance": 0.05
+                }
+              },
+              {
+                "minLevel": 45,
+                "maxLevel": -1,
+                "weight": 10,
+                "value": {
+                  "tooltipDisplayName": "Healing",
+                  "potion": "minecraft:empty",
+                  "additionalEffects": [
+                    {
+                      "effect": "minecraft:instant_health",
+                      "duration": 20,
+                      "amplifier": 0
+                    }
+                  ],
+                  "duration": 160,
+                  "radius": 4.0,
+                  "color": 16150747,
+                  "affectsOwner": true,
+                  "triggerChance": 0.05
+                }
+              },
+              {
+                "minLevel": 60,
+                "maxLevel": -1,
+                "weight": 10,
+                "value": {
+                  "tooltipDisplayName": "Healing",
+                  "potion": "minecraft:empty",
+                  "additionalEffects": [
+                    {
+                      "effect": "minecraft:instant_health",
+                      "duration": 20,
+                      "amplifier": 0
+                    }
+                  ],
+                  "duration": 200,
+                  "radius": 4.0,
+                  "color": 16150747,
+                  "affectsOwner": true,
+                  "triggerChance": 0.05
+                }
+              }
+            ]
+          }
+        },
+        {
+          "raw": {
+            "attribute": "the_vault:effect_cloud_when_hit",
+            "group": "ModEffectCloud",
+            "identifier": "the_vault:mod_weakness_cloud_unusual",
+            "tags": [
+              "noLegendary"
+            ],
+            "tiers": [
+              {
+                "minLevel": 0,
+                "maxLevel": -1,
+                "weight": 10,
+                "value": {
+                  "tooltipDisplayName": "Weakness",
+                  "potion": "minecraft:empty",
+                  "additionalEffects": [
+                    {
+                      "effect": "minecraft:weakness",
+                      "duration": 140,
+                      "amplifier": 0
+                    }
+                  ],
+                  "duration": 120,
+                  "radius": 4.0,
+                  "color": 10906908,
+                  "affectsOwner": false,
+                  "triggerChance": 0.05
+                }
+              },
+              {
+                "minLevel": 25,
+                "maxLevel": -1,
+                "weight": 10,
+                "value": {
+                  "tooltipDisplayName": "Weakness",
+                  "potion": "minecraft:empty",
+                  "additionalEffects": [
+                    {
+                      "effect": "minecraft:weakness",
+                      "duration": 140,
+                      "amplifier": 1
+                    }
+                  ],
+                  "duration": 160,
+                  "radius": 4.0,
+                  "color": 10906908,
+                  "affectsOwner": false,
+                  "triggerChance": 0.05
+                }
+              },
+              {
+                "minLevel": 45,
+                "maxLevel": -1,
+                "weight": 10,
+                "value": {
+                  "tooltipDisplayName": "Weakness",
+                  "potion": "minecraft:empty",
+                  "additionalEffects": [
+                    {
+                      "effect": "minecraft:weakness",
+                      "duration": 140,
+                      "amplifier": 2
+                    }
+                  ],
+                  "duration": 200,
+                  "radius": 4.0,
+                  "color": 10906908,
+                  "affectsOwner": false,
+                  "triggerChance": 0.05
+                }
+              },
+              {
+                "minLevel": 60,
+                "maxLevel": -1,
+                "weight": 10,
+                "value": {
+                  "tooltipDisplayName": "Weakness",
+                  "potion": "minecraft:empty",
+                  "additionalEffects": [
+                    {
+                      "effect": "minecraft:weakness",
+                      "duration": 140,
+                      "amplifier": 3
+                    }
+                  ],
+                  "duration": 240,
+                  "radius": 4.0,
+                  "color": 10906908,
+                  "affectsOwner": false,
+                  "triggerChance": 0.05
+                }
+              }
+            ]
+          }
+        },
+        {
+          "raw": {
+            "attribute": "the_vault:effect_cloud_when_hit",
+            "group": "ModEffectCloud",
+            "identifier": "the_vault:mod_slowness_cloud_unusual",
+            "tags": [
+              "noLegendary"
+            ],
+            "tiers": [
+              {
+                "minLevel": 0,
+                "maxLevel": -1,
+                "weight": 10,
+                "value": {
+                  "tooltipDisplayName": "Slowness",
+                  "potion": "minecraft:empty",
+                  "additionalEffects": [
+                    {
+                      "effect": "minecraft:slowness",
+                      "duration": 140,
+                      "amplifier": 0
+                    }
+                  ],
+                  "duration": 120,
+                  "radius": 4.0,
+                  "color": 7400423,
+                  "affectsOwner": false,
+                  "triggerChance": 0.05
+                }
+              },
+              {
+                "minLevel": 25,
+                "maxLevel": -1,
+                "weight": 10,
+                "value": {
+                  "tooltipDisplayName": "Slowness",
+                  "potion": "minecraft:empty",
+                  "additionalEffects": [
+                    {
+                      "effect": "minecraft:slowness",
+                      "duration": 140,
+                      "amplifier": 1
+                    }
+                  ],
+                  "duration": 160,
+                  "radius": 4.0,
+                  "color": 7400423,
+                  "affectsOwner": false,
+                  "triggerChance": 0.05
+                }
+              },
+              {
+                "minLevel": 45,
+                "maxLevel": -1,
+                "weight": 10,
+                "value": {
+                  "tooltipDisplayName": "Slowness",
+                  "potion": "minecraft:empty",
+                  "additionalEffects": [
+                    {
+                      "effect": "minecraft:slowness",
+                      "duration": 140,
+                      "amplifier": 2
+                    }
+                  ],
+                  "duration": 200,
+                  "radius": 4.0,
+                  "color": 7400423,
+                  "affectsOwner": false,
+                  "triggerChance": 0.05
+                }
+              },
+              {
+                "minLevel": 60,
+                "maxLevel": -1,
+                "weight": 10,
+                "value": {
+                  "tooltipDisplayName": "Slowness",
+                  "potion": "minecraft:empty",
+                  "additionalEffects": [
+                    {
+                      "effect": "minecraft:slowness",
+                      "duration": 140,
+                      "amplifier": 3
+                    }
+                  ],
+                  "duration": 240,
+                  "radius": 4.0,
+                  "color": 7400423,
+                  "affectsOwner": false,
+                  "triggerChance": 0.05
+                }
+              }
+            ]
+          }
         }
       ]
     },
@@ -73,6 +1033,198 @@
           "affix": "mod_copiously_unusual",
           "group": "ModCopiously",
           "weight": 10
+        },
+        {
+          "raw": {
+            "attribute": "the_vault:effect_cloud_when_hit",
+            "group": "ModEffectCloud",
+            "identifier": "the_vault:mod_poison_cloud_unusual",
+            "tags": [
+              "noLegendary"
+            ],
+            "tiers": [
+              {
+                "minLevel": 0,
+                "maxLevel": -1,
+                "weight": 10,
+                "value": {
+                  "tooltipDisplayName": "Poison",
+                  "potion": "minecraft:empty",
+                  "additionalEffects": [
+                    {
+                      "effect": "minecraft:poison",
+                      "duration": 140,
+                      "amplifier": 1
+                    }
+                  ],
+                  "duration": 120,
+                  "radius": 4.0,
+                  "color": 4236591,
+                  "affectsOwner": false,
+                  "triggerChance": 0.03
+                }
+              },
+              {
+                "minLevel": 25,
+                "maxLevel": -1,
+                "weight": 10,
+                "value": {
+                  "tooltipDisplayName": "Poison",
+                  "potion": "minecraft:empty",
+                  "additionalEffects": [
+                    {
+                      "effect": "minecraft:poison",
+                      "duration": 140,
+                      "amplifier": 3
+                    }
+                  ],
+                  "duration": 160,
+                  "radius": 4.0,
+                  "color": 4236591,
+                  "affectsOwner": false,
+                  "triggerChance": 0.03
+                }
+              },
+              {
+                "minLevel": 45,
+                "maxLevel": -1,
+                "weight": 10,
+                "value": {
+                  "tooltipDisplayName": "Poison",
+                  "potion": "minecraft:empty",
+                  "additionalEffects": [
+                    {
+                      "effect": "minecraft:poison",
+                      "duration": 140,
+                      "amplifier": 5
+                    }
+                  ],
+                  "duration": 200,
+                  "radius": 4.0,
+                  "color": 4236591,
+                  "affectsOwner": false,
+                  "triggerChance": 0.03
+                }
+              },
+              {
+                "minLevel": 60,
+                "maxLevel": -1,
+                "weight": 10,
+                "value": {
+                  "tooltipDisplayName": "Poison",
+                  "potion": "minecraft:empty",
+                  "additionalEffects": [
+                    {
+                      "effect": "minecraft:poison",
+                      "duration": 140,
+                      "amplifier": 6
+                    }
+                  ],
+                  "duration": 240,
+                  "radius": 4.0,
+                  "color": 4236591,
+                  "affectsOwner": false,
+                  "triggerChance": 0.03
+                }
+              }
+            ]
+          }
+        },
+        {
+          "raw": {
+            "attribute": "the_vault:effect_cloud_when_hit",
+            "group": "ModEffectCloud",
+            "identifier": "the_vault:mod_vulnerable_cloud_unusual",
+            "tags": [
+              "noLegendary"
+            ],
+            "tiers": [
+              {
+                "minLevel": 0,
+                "maxLevel": -1,
+                "weight": 10,
+                "value": {
+                  "tooltipDisplayName": "Vulnerability",
+                  "potion": "minecraft:empty",
+                  "additionalEffects": [
+                    {
+                      "effect": "the_vault:vulnerable",
+                      "duration": 140,
+                      "amplifier": 0
+                    }
+                  ],
+                  "duration": 120,
+                  "radius": 4.0,
+                  "color": 12809569,
+                  "affectsOwner": false,
+                  "triggerChance": 0.05
+                }
+              },
+              {
+                "minLevel": 25,
+                "maxLevel": -1,
+                "weight": 10,
+                "value": {
+                  "tooltipDisplayName": "Vulnerability",
+                  "potion": "minecraft:empty",
+                  "additionalEffects": [
+                    {
+                      "effect": "the_vault:vulnerable",
+                      "duration": 140,
+                      "amplifier": 1
+                    }
+                  ],
+                  "duration": 160,
+                  "radius": 4.0,
+                  "color": 12809569,
+                  "affectsOwner": false,
+                  "triggerChance": 0.05
+                }
+              },
+              {
+                "minLevel": 45,
+                "maxLevel": -1,
+                "weight": 10,
+                "value": {
+                  "tooltipDisplayName": "Vulnerability",
+                  "potion": "minecraft:empty",
+                  "additionalEffects": [
+                    {
+                      "effect": "the_vault:vulnerable",
+                      "duration": 140,
+                      "amplifier": 2
+                    }
+                  ],
+                  "duration": 200,
+                  "radius": 4.0,
+                  "color": 12809569,
+                  "affectsOwner": false,
+                  "triggerChance": 0.05
+                }
+              },
+              {
+                "minLevel": 60,
+                "maxLevel": -1,
+                "weight": 10,
+                "value": {
+                  "tooltipDisplayName": "Vulnerability",
+                  "potion": "minecraft:empty",
+                  "additionalEffects": [
+                    {
+                      "effect": "the_vault:vulnerable",
+                      "duration": 140,
+                      "amplifier": 3
+                    }
+                  ],
+                  "duration": 240,
+                  "radius": 4.0,
+                  "color": 12809569,
+                  "affectsOwner": false,
+                  "triggerChance": 0.05
+                }
+              }
+            ]
+          }
         }
       ],
       "UNUSUAL_SUFFIX": [
@@ -90,6 +1242,294 @@
           "affix": "mod_lucky_hit_unusual",
           "group": "ModOnHit",
           "weight": 8
+        },
+        {
+          "raw": {
+            "attribute": "the_vault:effect_cloud_when_hit",
+            "group": "ModEffectCloud",
+            "identifier": "the_vault:mod_healing_cloud_unusual",
+            "tags": [
+              "noLegendary"
+            ],
+            "tiers": [
+              {
+                "minLevel": 0,
+                "maxLevel": -1,
+                "weight": 10,
+                "value": {
+                  "tooltipDisplayName": "Healing",
+                  "potion": "minecraft:empty",
+                  "additionalEffects": [
+                    {
+                      "effect": "minecraft:instant_health",
+                      "duration": 20,
+                      "amplifier": 0
+                    }
+                  ],
+                  "duration": 80,
+                  "radius": 4.0,
+                  "color": 16150747,
+                  "affectsOwner": true,
+                  "triggerChance": 0.05
+                }
+              },
+              {
+                "minLevel": 25,
+                "maxLevel": -1,
+                "weight": 10,
+                "value": {
+                  "tooltipDisplayName": "Healing",
+                  "potion": "minecraft:empty",
+                  "additionalEffects": [
+                    {
+                      "effect": "minecraft:instant_health",
+                      "duration": 20,
+                      "amplifier": 0
+                    }
+                  ],
+                  "duration": 120,
+                  "radius": 4.0,
+                  "color": 16150747,
+                  "affectsOwner": true,
+                  "triggerChance": 0.05
+                }
+              },
+              {
+                "minLevel": 45,
+                "maxLevel": -1,
+                "weight": 10,
+                "value": {
+                  "tooltipDisplayName": "Healing",
+                  "potion": "minecraft:empty",
+                  "additionalEffects": [
+                    {
+                      "effect": "minecraft:instant_health",
+                      "duration": 20,
+                      "amplifier": 0
+                    }
+                  ],
+                  "duration": 160,
+                  "radius": 4.0,
+                  "color": 16150747,
+                  "affectsOwner": true,
+                  "triggerChance": 0.05
+                }
+              },
+              {
+                "minLevel": 60,
+                "maxLevel": -1,
+                "weight": 10,
+                "value": {
+                  "tooltipDisplayName": "Healing",
+                  "potion": "minecraft:empty",
+                  "additionalEffects": [
+                    {
+                      "effect": "minecraft:instant_health",
+                      "duration": 20,
+                      "amplifier": 0
+                    }
+                  ],
+                  "duration": 200,
+                  "radius": 4.0,
+                  "color": 16150747,
+                  "affectsOwner": true,
+                  "triggerChance": 0.05
+                }
+              }
+            ]
+          }
+        },
+        {
+          "raw": {
+            "attribute": "the_vault:effect_cloud_when_hit",
+            "group": "ModEffectCloud",
+            "identifier": "the_vault:mod_weakness_cloud_unusual",
+            "tags": [
+              "noLegendary"
+            ],
+            "tiers": [
+              {
+                "minLevel": 0,
+                "maxLevel": -1,
+                "weight": 10,
+                "value": {
+                  "tooltipDisplayName": "Weakness",
+                  "potion": "minecraft:empty",
+                  "additionalEffects": [
+                    {
+                      "effect": "minecraft:weakness",
+                      "duration": 140,
+                      "amplifier": 0
+                    }
+                  ],
+                  "duration": 120,
+                  "radius": 4.0,
+                  "color": 10906908,
+                  "affectsOwner": false,
+                  "triggerChance": 0.05
+                }
+              },
+              {
+                "minLevel": 25,
+                "maxLevel": -1,
+                "weight": 10,
+                "value": {
+                  "tooltipDisplayName": "Weakness",
+                  "potion": "minecraft:empty",
+                  "additionalEffects": [
+                    {
+                      "effect": "minecraft:weakness",
+                      "duration": 140,
+                      "amplifier": 1
+                    }
+                  ],
+                  "duration": 160,
+                  "radius": 4.0,
+                  "color": 10906908,
+                  "affectsOwner": false,
+                  "triggerChance": 0.05
+                }
+              },
+              {
+                "minLevel": 45,
+                "maxLevel": -1,
+                "weight": 10,
+                "value": {
+                  "tooltipDisplayName": "Weakness",
+                  "potion": "minecraft:empty",
+                  "additionalEffects": [
+                    {
+                      "effect": "minecraft:weakness",
+                      "duration": 140,
+                      "amplifier": 2
+                    }
+                  ],
+                  "duration": 200,
+                  "radius": 4.0,
+                  "color": 10906908,
+                  "affectsOwner": false,
+                  "triggerChance": 0.05
+                }
+              },
+              {
+                "minLevel": 60,
+                "maxLevel": -1,
+                "weight": 10,
+                "value": {
+                  "tooltipDisplayName": "Weakness",
+                  "potion": "minecraft:empty",
+                  "additionalEffects": [
+                    {
+                      "effect": "minecraft:weakness",
+                      "duration": 140,
+                      "amplifier": 3
+                    }
+                  ],
+                  "duration": 240,
+                  "radius": 4.0,
+                  "color": 10906908,
+                  "affectsOwner": false,
+                  "triggerChance": 0.05
+                }
+              }
+            ]
+          }
+        },
+        {
+          "raw": {
+            "attribute": "the_vault:effect_cloud_when_hit",
+            "group": "ModEffectCloud",
+            "identifier": "the_vault:mod_slowness_cloud_unusual",
+            "tags": [
+              "noLegendary"
+            ],
+            "tiers": [
+              {
+                "minLevel": 0,
+                "maxLevel": -1,
+                "weight": 10,
+                "value": {
+                  "tooltipDisplayName": "Slowness",
+                  "potion": "minecraft:empty",
+                  "additionalEffects": [
+                    {
+                      "effect": "minecraft:slowness",
+                      "duration": 140,
+                      "amplifier": 0
+                    }
+                  ],
+                  "duration": 120,
+                  "radius": 4.0,
+                  "color": 7400423,
+                  "affectsOwner": false,
+                  "triggerChance": 0.05
+                }
+              },
+              {
+                "minLevel": 25,
+                "maxLevel": -1,
+                "weight": 10,
+                "value": {
+                  "tooltipDisplayName": "Slowness",
+                  "potion": "minecraft:empty",
+                  "additionalEffects": [
+                    {
+                      "effect": "minecraft:slowness",
+                      "duration": 140,
+                      "amplifier": 1
+                    }
+                  ],
+                  "duration": 160,
+                  "radius": 4.0,
+                  "color": 7400423,
+                  "affectsOwner": false,
+                  "triggerChance": 0.05
+                }
+              },
+              {
+                "minLevel": 45,
+                "maxLevel": -1,
+                "weight": 10,
+                "value": {
+                  "tooltipDisplayName": "Slowness",
+                  "potion": "minecraft:empty",
+                  "additionalEffects": [
+                    {
+                      "effect": "minecraft:slowness",
+                      "duration": 140,
+                      "amplifier": 2
+                    }
+                  ],
+                  "duration": 200,
+                  "radius": 4.0,
+                  "color": 7400423,
+                  "affectsOwner": false,
+                  "triggerChance": 0.05
+                }
+              },
+              {
+                "minLevel": 60,
+                "maxLevel": -1,
+                "weight": 10,
+                "value": {
+                  "tooltipDisplayName": "Slowness",
+                  "potion": "minecraft:empty",
+                  "additionalEffects": [
+                    {
+                      "effect": "minecraft:slowness",
+                      "duration": 140,
+                      "amplifier": 3
+                    }
+                  ],
+                  "duration": 240,
+                  "radius": 4.0,
+                  "color": 7400423,
+                  "affectsOwner": false,
+                  "triggerChance": 0.05
+                }
+              }
+            ]
+          }
         }
       ]
     },
@@ -104,6 +1544,198 @@
           "affix": "mod_copiously_unusual",
           "group": "ModCopiously",
           "weight": 10
+        },
+        {
+          "raw": {
+            "attribute": "the_vault:effect_cloud_when_hit",
+            "group": "ModEffectCloud",
+            "identifier": "the_vault:mod_poison_cloud_unusual",
+            "tags": [
+              "noLegendary"
+            ],
+            "tiers": [
+              {
+                "minLevel": 0,
+                "maxLevel": -1,
+                "weight": 10,
+                "value": {
+                  "tooltipDisplayName": "Poison",
+                  "potion": "minecraft:empty",
+                  "additionalEffects": [
+                    {
+                      "effect": "minecraft:poison",
+                      "duration": 140,
+                      "amplifier": 1
+                    }
+                  ],
+                  "duration": 120,
+                  "radius": 4.0,
+                  "color": 4236591,
+                  "affectsOwner": false,
+                  "triggerChance": 0.03
+                }
+              },
+              {
+                "minLevel": 25,
+                "maxLevel": -1,
+                "weight": 10,
+                "value": {
+                  "tooltipDisplayName": "Poison",
+                  "potion": "minecraft:empty",
+                  "additionalEffects": [
+                    {
+                      "effect": "minecraft:poison",
+                      "duration": 140,
+                      "amplifier": 3
+                    }
+                  ],
+                  "duration": 160,
+                  "radius": 4.0,
+                  "color": 4236591,
+                  "affectsOwner": false,
+                  "triggerChance": 0.03
+                }
+              },
+              {
+                "minLevel": 45,
+                "maxLevel": -1,
+                "weight": 10,
+                "value": {
+                  "tooltipDisplayName": "Poison",
+                  "potion": "minecraft:empty",
+                  "additionalEffects": [
+                    {
+                      "effect": "minecraft:poison",
+                      "duration": 140,
+                      "amplifier": 5
+                    }
+                  ],
+                  "duration": 200,
+                  "radius": 4.0,
+                  "color": 4236591,
+                  "affectsOwner": false,
+                  "triggerChance": 0.03
+                }
+              },
+              {
+                "minLevel": 60,
+                "maxLevel": -1,
+                "weight": 10,
+                "value": {
+                  "tooltipDisplayName": "Poison",
+                  "potion": "minecraft:empty",
+                  "additionalEffects": [
+                    {
+                      "effect": "minecraft:poison",
+                      "duration": 140,
+                      "amplifier": 6
+                    }
+                  ],
+                  "duration": 240,
+                  "radius": 4.0,
+                  "color": 4236591,
+                  "affectsOwner": false,
+                  "triggerChance": 0.03
+                }
+              }
+            ]
+          }
+        },
+        {
+          "raw": {
+            "attribute": "the_vault:effect_cloud_when_hit",
+            "group": "ModEffectCloud",
+            "identifier": "the_vault:mod_vulnerable_cloud_unusual",
+            "tags": [
+              "noLegendary"
+            ],
+            "tiers": [
+              {
+                "minLevel": 0,
+                "maxLevel": -1,
+                "weight": 10,
+                "value": {
+                  "tooltipDisplayName": "Vulnerability",
+                  "potion": "minecraft:empty",
+                  "additionalEffects": [
+                    {
+                      "effect": "the_vault:vulnerable",
+                      "duration": 140,
+                      "amplifier": 0
+                    }
+                  ],
+                  "duration": 120,
+                  "radius": 4.0,
+                  "color": 12809569,
+                  "affectsOwner": false,
+                  "triggerChance": 0.05
+                }
+              },
+              {
+                "minLevel": 25,
+                "maxLevel": -1,
+                "weight": 10,
+                "value": {
+                  "tooltipDisplayName": "Vulnerability",
+                  "potion": "minecraft:empty",
+                  "additionalEffects": [
+                    {
+                      "effect": "the_vault:vulnerable",
+                      "duration": 140,
+                      "amplifier": 1
+                    }
+                  ],
+                  "duration": 160,
+                  "radius": 4.0,
+                  "color": 12809569,
+                  "affectsOwner": false,
+                  "triggerChance": 0.05
+                }
+              },
+              {
+                "minLevel": 45,
+                "maxLevel": -1,
+                "weight": 10,
+                "value": {
+                  "tooltipDisplayName": "Vulnerability",
+                  "potion": "minecraft:empty",
+                  "additionalEffects": [
+                    {
+                      "effect": "the_vault:vulnerable",
+                      "duration": 140,
+                      "amplifier": 2
+                    }
+                  ],
+                  "duration": 200,
+                  "radius": 4.0,
+                  "color": 12809569,
+                  "affectsOwner": false,
+                  "triggerChance": 0.05
+                }
+              },
+              {
+                "minLevel": 60,
+                "maxLevel": -1,
+                "weight": 10,
+                "value": {
+                  "tooltipDisplayName": "Vulnerability",
+                  "potion": "minecraft:empty",
+                  "additionalEffects": [
+                    {
+                      "effect": "the_vault:vulnerable",
+                      "duration": 140,
+                      "amplifier": 3
+                    }
+                  ],
+                  "duration": 240,
+                  "radius": 4.0,
+                  "color": 12809569,
+                  "affectsOwner": false,
+                  "triggerChance": 0.05
+                }
+              }
+            ]
+          }
         }
       ],
       "UNUSUAL_SUFFIX": [
@@ -121,6 +1753,294 @@
           "affix": "mod_lucky_hit_unusual",
           "group": "ModOnHit",
           "weight": 8
+        },
+        {
+          "raw": {
+            "attribute": "the_vault:effect_cloud_when_hit",
+            "group": "ModEffectCloud",
+            "identifier": "the_vault:mod_healing_cloud_unusual",
+            "tags": [
+              "noLegendary"
+            ],
+            "tiers": [
+              {
+                "minLevel": 0,
+                "maxLevel": -1,
+                "weight": 10,
+                "value": {
+                  "tooltipDisplayName": "Healing",
+                  "potion": "minecraft:empty",
+                  "additionalEffects": [
+                    {
+                      "effect": "minecraft:instant_health",
+                      "duration": 20,
+                      "amplifier": 0
+                    }
+                  ],
+                  "duration": 80,
+                  "radius": 4.0,
+                  "color": 16150747,
+                  "affectsOwner": true,
+                  "triggerChance": 0.05
+                }
+              },
+              {
+                "minLevel": 25,
+                "maxLevel": -1,
+                "weight": 10,
+                "value": {
+                  "tooltipDisplayName": "Healing",
+                  "potion": "minecraft:empty",
+                  "additionalEffects": [
+                    {
+                      "effect": "minecraft:instant_health",
+                      "duration": 20,
+                      "amplifier": 0
+                    }
+                  ],
+                  "duration": 120,
+                  "radius": 4.0,
+                  "color": 16150747,
+                  "affectsOwner": true,
+                  "triggerChance": 0.05
+                }
+              },
+              {
+                "minLevel": 45,
+                "maxLevel": -1,
+                "weight": 10,
+                "value": {
+                  "tooltipDisplayName": "Healing",
+                  "potion": "minecraft:empty",
+                  "additionalEffects": [
+                    {
+                      "effect": "minecraft:instant_health",
+                      "duration": 20,
+                      "amplifier": 0
+                    }
+                  ],
+                  "duration": 160,
+                  "radius": 4.0,
+                  "color": 16150747,
+                  "affectsOwner": true,
+                  "triggerChance": 0.05
+                }
+              },
+              {
+                "minLevel": 60,
+                "maxLevel": -1,
+                "weight": 10,
+                "value": {
+                  "tooltipDisplayName": "Healing",
+                  "potion": "minecraft:empty",
+                  "additionalEffects": [
+                    {
+                      "effect": "minecraft:instant_health",
+                      "duration": 20,
+                      "amplifier": 0
+                    }
+                  ],
+                  "duration": 200,
+                  "radius": 4.0,
+                  "color": 16150747,
+                  "affectsOwner": true,
+                  "triggerChance": 0.05
+                }
+              }
+            ]
+          }
+        },
+        {
+          "raw": {
+            "attribute": "the_vault:effect_cloud_when_hit",
+            "group": "ModEffectCloud",
+            "identifier": "the_vault:mod_weakness_cloud_unusual",
+            "tags": [
+              "noLegendary"
+            ],
+            "tiers": [
+              {
+                "minLevel": 0,
+                "maxLevel": -1,
+                "weight": 10,
+                "value": {
+                  "tooltipDisplayName": "Weakness",
+                  "potion": "minecraft:empty",
+                  "additionalEffects": [
+                    {
+                      "effect": "minecraft:weakness",
+                      "duration": 140,
+                      "amplifier": 0
+                    }
+                  ],
+                  "duration": 120,
+                  "radius": 4.0,
+                  "color": 10906908,
+                  "affectsOwner": false,
+                  "triggerChance": 0.05
+                }
+              },
+              {
+                "minLevel": 25,
+                "maxLevel": -1,
+                "weight": 10,
+                "value": {
+                  "tooltipDisplayName": "Weakness",
+                  "potion": "minecraft:empty",
+                  "additionalEffects": [
+                    {
+                      "effect": "minecraft:weakness",
+                      "duration": 140,
+                      "amplifier": 1
+                    }
+                  ],
+                  "duration": 160,
+                  "radius": 4.0,
+                  "color": 10906908,
+                  "affectsOwner": false,
+                  "triggerChance": 0.05
+                }
+              },
+              {
+                "minLevel": 45,
+                "maxLevel": -1,
+                "weight": 10,
+                "value": {
+                  "tooltipDisplayName": "Weakness",
+                  "potion": "minecraft:empty",
+                  "additionalEffects": [
+                    {
+                      "effect": "minecraft:weakness",
+                      "duration": 140,
+                      "amplifier": 2
+                    }
+                  ],
+                  "duration": 200,
+                  "radius": 4.0,
+                  "color": 10906908,
+                  "affectsOwner": false,
+                  "triggerChance": 0.05
+                }
+              },
+              {
+                "minLevel": 60,
+                "maxLevel": -1,
+                "weight": 10,
+                "value": {
+                  "tooltipDisplayName": "Weakness",
+                  "potion": "minecraft:empty",
+                  "additionalEffects": [
+                    {
+                      "effect": "minecraft:weakness",
+                      "duration": 140,
+                      "amplifier": 3
+                    }
+                  ],
+                  "duration": 240,
+                  "radius": 4.0,
+                  "color": 10906908,
+                  "affectsOwner": false,
+                  "triggerChance": 0.05
+                }
+              }
+            ]
+          }
+        },
+        {
+          "raw": {
+            "attribute": "the_vault:effect_cloud_when_hit",
+            "group": "ModEffectCloud",
+            "identifier": "the_vault:mod_slowness_cloud_unusual",
+            "tags": [
+              "noLegendary"
+            ],
+            "tiers": [
+              {
+                "minLevel": 0,
+                "maxLevel": -1,
+                "weight": 10,
+                "value": {
+                  "tooltipDisplayName": "Slowness",
+                  "potion": "minecraft:empty",
+                  "additionalEffects": [
+                    {
+                      "effect": "minecraft:slowness",
+                      "duration": 140,
+                      "amplifier": 0
+                    }
+                  ],
+                  "duration": 120,
+                  "radius": 4.0,
+                  "color": 7400423,
+                  "affectsOwner": false,
+                  "triggerChance": 0.05
+                }
+              },
+              {
+                "minLevel": 25,
+                "maxLevel": -1,
+                "weight": 10,
+                "value": {
+                  "tooltipDisplayName": "Slowness",
+                  "potion": "minecraft:empty",
+                  "additionalEffects": [
+                    {
+                      "effect": "minecraft:slowness",
+                      "duration": 140,
+                      "amplifier": 1
+                    }
+                  ],
+                  "duration": 160,
+                  "radius": 4.0,
+                  "color": 7400423,
+                  "affectsOwner": false,
+                  "triggerChance": 0.05
+                }
+              },
+              {
+                "minLevel": 45,
+                "maxLevel": -1,
+                "weight": 10,
+                "value": {
+                  "tooltipDisplayName": "Slowness",
+                  "potion": "minecraft:empty",
+                  "additionalEffects": [
+                    {
+                      "effect": "minecraft:slowness",
+                      "duration": 140,
+                      "amplifier": 2
+                    }
+                  ],
+                  "duration": 200,
+                  "radius": 4.0,
+                  "color": 7400423,
+                  "affectsOwner": false,
+                  "triggerChance": 0.05
+                }
+              },
+              {
+                "minLevel": 60,
+                "maxLevel": -1,
+                "weight": 10,
+                "value": {
+                  "tooltipDisplayName": "Slowness",
+                  "potion": "minecraft:empty",
+                  "additionalEffects": [
+                    {
+                      "effect": "minecraft:slowness",
+                      "duration": 140,
+                      "amplifier": 3
+                    }
+                  ],
+                  "duration": 240,
+                  "radius": 4.0,
+                  "color": 7400423,
+                  "affectsOwner": false,
+                  "triggerChance": 0.05
+                }
+              }
+            ]
+          }
         }
       ]
     },
@@ -197,6 +2117,81 @@
           "affix": "mod_effect_cloud_chance",
           "group": "ModBonus",
           "weight": 5
+        },
+        {
+          "raw": {
+            "attribute": "the_vault:effect_cloud",
+            "group": "ModOnHitAddition",
+            "identifier": "the_vault:mod_bleed_cloud_unusual",
+            "tags": [
+              "noLegendary"
+            ],
+            "tiers": [
+              {
+                "minLevel": 0,
+                "maxLevel": -1,
+                "weight": 10,
+                "value": {
+                  "tooltipDisplayName": "Bleed",
+                  "potion": "minecraft:empty",
+                  "additionalEffects": [
+                    {
+                      "effect": "the_vault:bleed",
+                      "duration": 40,
+                      "amplifier": 0
+                    }
+                  ],
+                  "duration": 80,
+                  "radius": 4.0,
+                  "color": 3080192,
+                  "affectsOwner": false,
+                  "triggerChance": 0.02
+                }
+              },
+              {
+                "minLevel": 32,
+                "maxLevel": -1,
+                "weight": 10,
+                "value": {
+                  "tooltipDisplayName": "Bleed",
+                  "potion": "minecraft:empty",
+                  "additionalEffects": [
+                    {
+                      "effect": "the_vault:bleed",
+                      "duration": 40,
+                      "amplifier": 1
+                    }
+                  ],
+                  "duration": 120,
+                  "radius": 4.0,
+                  "color": 3080192,
+                  "affectsOwner": false,
+                  "triggerChance": 0.02
+                }
+              },
+              {
+                "minLevel": 64,
+                "maxLevel": -1,
+                "weight": 10,
+                "value": {
+                  "tooltipDisplayName": "Bleed",
+                  "potion": "minecraft:empty",
+                  "additionalEffects": [
+                    {
+                      "effect": "the_vault:bleed",
+                      "duration": 40,
+                      "amplifier": 2
+                    }
+                  ],
+                  "duration": 160,
+                  "radius": 4.0,
+                  "color": 3080192,
+                  "affectsOwner": false,
+                  "triggerChance": 0.02
+                }
+              }
+            ]
+          }
         }
       ],
       "UNUSUAL_SUFFIX": [
@@ -981,6 +2976,1156 @@
           "affix": "mod_poison_nova_level",
           "group": "ModPoisonNovaLevel",
           "weight": 10
+        },
+        {
+          "raw": {
+            "attribute": "the_vault:effect_cloud",
+            "group": "ModEffectCloud1",
+            "identifier": "the_vault:mod_regen_cloud_brew",
+            "tags": [],
+            "tiers": [
+              {
+                "minLevel": 0,
+                "maxLevel": -1,
+                "weight": 10,
+                "value": {
+                  "tooltipDisplayName": "Regeneration I",
+                  "potion": "minecraft:empty",
+                  "additionalEffects": [
+                    {
+                      "effect": "minecraft:regeneration",
+                      "duration": 120,
+                      "amplifier": 0
+                    }
+                  ],
+                  "duration": 120,
+                  "radius": 4.0,
+                  "color": 13458603,
+                  "affectsOwner": true,
+                  "triggerChance": 0.05
+                }
+              },
+              {
+                "minLevel": 0,
+                "maxLevel": -1,
+                "weight": 10,
+                "value": {
+                  "tooltipDisplayName": "Regeneration II",
+                  "potion": "minecraft:empty",
+                  "additionalEffects": [
+                    {
+                      "effect": "minecraft:regeneration",
+                      "duration": 140,
+                      "amplifier": 0
+                    }
+                  ],
+                  "duration": 160,
+                  "radius": 4.0,
+                  "color": 13458603,
+                  "affectsOwner": true,
+                  "triggerChance": 0.05
+                }
+              },
+              {
+                "minLevel": 25,
+                "maxLevel": -1,
+                "weight": 10,
+                "value": {
+                  "tooltipDisplayName": "Regeneration III",
+                  "potion": "minecraft:empty",
+                  "additionalEffects": [
+                    {
+                      "effect": "minecraft:regeneration",
+                      "duration": 160,
+                      "amplifier": 0
+                    }
+                  ],
+                  "duration": 200,
+                  "radius": 4.0,
+                  "color": 13458603,
+                  "affectsOwner": true,
+                  "triggerChance": 0.05
+                }
+              },
+              {
+                "minLevel": 50,
+                "maxLevel": -1,
+                "weight": 10,
+                "value": {
+                  "tooltipDisplayName": "Regeneration IV",
+                  "potion": "minecraft:empty",
+                  "additionalEffects": [
+                    {
+                      "effect": "minecraft:regeneration",
+                      "duration": 180,
+                      "amplifier": 0
+                    }
+                  ],
+                  "duration": 240,
+                  "radius": 4.0,
+                  "color": 13458603,
+                  "affectsOwner": true,
+                  "triggerChance": 0.05
+                }
+              },
+              {
+                "minLevel": 75,
+                "maxLevel": -1,
+                "weight": 10,
+                "value": {
+                  "tooltipDisplayName": "Regeneration V",
+                  "potion": "minecraft:empty",
+                  "additionalEffects": [
+                    {
+                      "effect": "minecraft:regeneration",
+                      "duration": 200,
+                      "amplifier": 0
+                    }
+                  ],
+                  "duration": 300,
+                  "radius": 4.0,
+                  "color": 13458603,
+                  "affectsOwner": true,
+                  "triggerChance": 0.05
+                }
+              }
+            ]
+          }
+        },
+        {
+          "raw": {
+            "attribute": "the_vault:effect_cloud",
+            "group": "ModEffectCloud1",
+            "identifier": "the_vault:mod_healing_cloud_brew",
+            "tags": [],
+            "tiers": [
+              {
+                "minLevel": 0,
+                "maxLevel": -1,
+                "weight": 10,
+                "value": {
+                  "tooltipDisplayName": "Healing I",
+                  "potion": "minecraft:empty",
+                  "additionalEffects": [
+                    {
+                      "effect": "minecraft:instant_health",
+                      "duration": 20,
+                      "amplifier": 0
+                    }
+                  ],
+                  "duration": 80,
+                  "radius": 4.0,
+                  "color": 16262179,
+                  "affectsOwner": true,
+                  "triggerChance": 0.05
+                }
+              },
+              {
+                "minLevel": 0,
+                "maxLevel": -1,
+                "weight": 10,
+                "value": {
+                  "tooltipDisplayName": "Healing II",
+                  "potion": "minecraft:empty",
+                  "additionalEffects": [
+                    {
+                      "effect": "minecraft:instant_health",
+                      "duration": 20,
+                      "amplifier": 0
+                    }
+                  ],
+                  "duration": 120,
+                  "radius": 4.0,
+                  "color": 16262179,
+                  "affectsOwner": true,
+                  "triggerChance": 0.05
+                }
+              },
+              {
+                "minLevel": 25,
+                "maxLevel": -1,
+                "weight": 10,
+                "value": {
+                  "tooltipDisplayName": "Healing III",
+                  "potion": "minecraft:empty",
+                  "additionalEffects": [
+                    {
+                      "effect": "minecraft:instant_health",
+                      "duration": 20,
+                      "amplifier": 0
+                    }
+                  ],
+                  "duration": 160,
+                  "radius": 4.0,
+                  "color": 16262179,
+                  "affectsOwner": true,
+                  "triggerChance": 0.05
+                }
+              },
+              {
+                "minLevel": 50,
+                "maxLevel": -1,
+                "weight": 10,
+                "value": {
+                  "tooltipDisplayName": "Healing IV",
+                  "potion": "minecraft:empty",
+                  "additionalEffects": [
+                    {
+                      "effect": "minecraft:instant_health",
+                      "duration": 20,
+                      "amplifier": 1
+                    }
+                  ],
+                  "duration": 200,
+                  "radius": 4.0,
+                  "color": 16262179,
+                  "affectsOwner": true,
+                  "triggerChance": 0.05
+                }
+              },
+              {
+                "minLevel": 75,
+                "maxLevel": -1,
+                "weight": 10,
+                "value": {
+                  "tooltipDisplayName": "Healing V",
+                  "potion": "minecraft:empty",
+                  "additionalEffects": [
+                    {
+                      "effect": "minecraft:instant_health",
+                      "duration": 20,
+                      "amplifier": 2
+                    }
+                  ],
+                  "duration": 240,
+                  "radius": 4.0,
+                  "color": 16262179,
+                  "affectsOwner": true,
+                  "triggerChance": 0.05
+                }
+              }
+            ]
+          }
+        },
+        {
+          "raw": {
+            "attribute": "the_vault:effect_cloud",
+            "group": "ModEffectCloud1",
+            "identifier": "the_vault:mod_resistance_cloud_brew",
+            "tags": [],
+            "tiers": [
+              {
+                "minLevel": 0,
+                "maxLevel": -1,
+                "weight": 10,
+                "value": {
+                  "tooltipDisplayName": "Resistance I",
+                  "potion": "minecraft:empty",
+                  "additionalEffects": [
+                    {
+                      "effect": "minecraft:resistance",
+                      "duration": 120,
+                      "amplifier": 0
+                    }
+                  ],
+                  "duration": 80,
+                  "radius": 4.0,
+                  "color": 10044730,
+                  "affectsOwner": true,
+                  "triggerChance": 0.05
+                }
+              },
+              {
+                "minLevel": 0,
+                "maxLevel": -1,
+                "weight": 10,
+                "value": {
+                  "tooltipDisplayName": "Resistance II",
+                  "potion": "minecraft:empty",
+                  "additionalEffects": [
+                    {
+                      "effect": "minecraft:resistance",
+                      "duration": 160,
+                      "amplifier": 1
+                    }
+                  ],
+                  "duration": 120,
+                  "radius": 4.0,
+                  "color": 10044730,
+                  "affectsOwner": true,
+                  "triggerChance": 0.05
+                }
+              },
+              {
+                "minLevel": 25,
+                "maxLevel": -1,
+                "weight": 10,
+                "value": {
+                  "tooltipDisplayName": "Resistance III",
+                  "potion": "minecraft:empty",
+                  "additionalEffects": [
+                    {
+                      "effect": "minecraft:resistance",
+                      "duration": 200,
+                      "amplifier": 2
+                    }
+                  ],
+                  "duration": 160,
+                  "radius": 4.0,
+                  "color": 10044730,
+                  "affectsOwner": true,
+                  "triggerChance": 0.05
+                }
+              },
+              {
+                "minLevel": 50,
+                "maxLevel": -1,
+                "weight": 10,
+                "value": {
+                  "tooltipDisplayName": "Resistance IV",
+                  "potion": "minecraft:empty",
+                  "additionalEffects": [
+                    {
+                      "effect": "minecraft:resistance",
+                      "duration": 240,
+                      "amplifier": 3
+                    }
+                  ],
+                  "duration": 200,
+                  "radius": 4.0,
+                  "color": 10044730,
+                  "affectsOwner": true,
+                  "triggerChance": 0.05
+                }
+              },
+              {
+                "minLevel": 75,
+                "maxLevel": -1,
+                "weight": 10,
+                "value": {
+                  "tooltipDisplayName": "Resistance V",
+                  "potion": "minecraft:empty",
+                  "additionalEffects": [
+                    {
+                      "effect": "minecraft:resistance",
+                      "duration": 300,
+                      "amplifier": 4
+                    }
+                  ],
+                  "duration": 240,
+                  "radius": 4.0,
+                  "color": 10044730,
+                  "affectsOwner": true,
+                  "triggerChance": 0.05
+                }
+              }
+            ]
+          }
+        },
+        {
+          "raw": {
+            "attribute": "the_vault:effect_cloud",
+            "group": "ModEffectCloud2",
+            "identifier": "the_vault:mod_wither_cloud_brew",
+            "tags": [],
+            "tiers": [
+              {
+                "minLevel": 0,
+                "maxLevel": -1,
+                "weight": 10,
+                "value": {
+                  "tooltipDisplayName": "Wither I",
+                  "potion": "minecraft:empty",
+                  "additionalEffects": [
+                    {
+                      "effect": "minecraft:wither",
+                      "duration": 120,
+                      "amplifier": 0
+                    }
+                  ],
+                  "duration": 120,
+                  "radius": 4.0,
+                  "color": 3484199,
+                  "affectsOwner": false,
+                  "triggerChance": 0.05
+                }
+              },
+              {
+                "minLevel": 0,
+                "maxLevel": -1,
+                "weight": 10,
+                "value": {
+                  "tooltipDisplayName": "Wither II",
+                  "potion": "minecraft:empty",
+                  "additionalEffects": [
+                    {
+                      "effect": "minecraft:wither",
+                      "duration": 140,
+                      "amplifier": 1
+                    }
+                  ],
+                  "duration": 160,
+                  "radius": 4.0,
+                  "color": 3484199,
+                  "affectsOwner": false,
+                  "triggerChance": 0.05
+                }
+              },
+              {
+                "minLevel": 25,
+                "maxLevel": -1,
+                "weight": 10,
+                "value": {
+                  "tooltipDisplayName": "Wither III",
+                  "potion": "minecraft:empty",
+                  "additionalEffects": [
+                    {
+                      "effect": "minecraft:wither",
+                      "duration": 160,
+                      "amplifier": 2
+                    }
+                  ],
+                  "duration": 200,
+                  "radius": 4.0,
+                  "color": 3484199,
+                  "affectsOwner": false,
+                  "triggerChance": 0.05
+                }
+              },
+              {
+                "minLevel": 50,
+                "maxLevel": -1,
+                "weight": 10,
+                "value": {
+                  "tooltipDisplayName": "Wither IV",
+                  "potion": "minecraft:empty",
+                  "additionalEffects": [
+                    {
+                      "effect": "minecraft:wither",
+                      "duration": 180,
+                      "amplifier": 3
+                    }
+                  ],
+                  "duration": 240,
+                  "radius": 4.0,
+                  "color": 3484199,
+                  "affectsOwner": false,
+                  "triggerChance": 0.05
+                }
+              },
+              {
+                "minLevel": 75,
+                "maxLevel": -1,
+                "weight": 10,
+                "value": {
+                  "tooltipDisplayName": "Wither V",
+                  "potion": "minecraft:empty",
+                  "additionalEffects": [
+                    {
+                      "effect": "minecraft:wither",
+                      "duration": 200,
+                      "amplifier": 4
+                    }
+                  ],
+                  "duration": 300,
+                  "radius": 4.0,
+                  "color": 3484199,
+                  "affectsOwner": false,
+                  "triggerChance": 0.05
+                }
+              }
+            ]
+          }
+        },
+        {
+          "raw": {
+            "attribute": "the_vault:effect_cloud",
+            "group": "ModEffectCloud2",
+            "identifier": "the_vault:mod_bleed_cloud_brew",
+            "tags": [],
+            "tiers": [
+              {
+                "minLevel": 0,
+                "maxLevel": -1,
+                "weight": 10,
+                "value": {
+                  "tooltipDisplayName": "Bleed I",
+                  "potion": "minecraft:empty",
+                  "additionalEffects": [
+                    {
+                      "effect": "the_vault:bleed",
+                      "duration": 120,
+                      "amplifier": 0
+                    }
+                  ],
+                  "duration": 120,
+                  "radius": 4.0,
+                  "color": 16711680,
+                  "affectsOwner": false,
+                  "triggerChance": 0.05
+                }
+              },
+              {
+                "minLevel": 0,
+                "maxLevel": -1,
+                "weight": 10,
+                "value": {
+                  "tooltipDisplayName": "Bleed II",
+                  "potion": "minecraft:empty",
+                  "additionalEffects": [
+                    {
+                      "effect": "the_vault:bleed",
+                      "duration": 140,
+                      "amplifier": 1
+                    }
+                  ],
+                  "duration": 160,
+                  "radius": 4.0,
+                  "color": 16711680,
+                  "affectsOwner": false,
+                  "triggerChance": 0.05
+                }
+              },
+              {
+                "minLevel": 25,
+                "maxLevel": -1,
+                "weight": 10,
+                "value": {
+                  "tooltipDisplayName": "Bleed III",
+                  "potion": "minecraft:empty",
+                  "additionalEffects": [
+                    {
+                      "effect": "the_vault:bleed",
+                      "duration": 160,
+                      "amplifier": 2
+                    }
+                  ],
+                  "duration": 200,
+                  "radius": 4.0,
+                  "color": 16711680,
+                  "affectsOwner": false,
+                  "triggerChance": 0.05
+                }
+              },
+              {
+                "minLevel": 50,
+                "maxLevel": -1,
+                "weight": 10,
+                "value": {
+                  "tooltipDisplayName": "Bleed IV",
+                  "potion": "minecraft:empty",
+                  "additionalEffects": [
+                    {
+                      "effect": "the_vault:bleed",
+                      "duration": 180,
+                      "amplifier": 3
+                    }
+                  ],
+                  "duration": 240,
+                  "radius": 4.0,
+                  "color": 16711680,
+                  "affectsOwner": false,
+                  "triggerChance": 0.05
+                }
+              },
+              {
+                "minLevel": 75,
+                "maxLevel": -1,
+                "weight": 10,
+                "value": {
+                  "tooltipDisplayName": "Bleed V",
+                  "potion": "minecraft:empty",
+                  "additionalEffects": [
+                    {
+                      "effect": "the_vault:bleed",
+                      "duration": 200,
+                      "amplifier": 4
+                    }
+                  ],
+                  "duration": 300,
+                  "radius": 4.0,
+                  "color": 16711680,
+                  "affectsOwner": false,
+                  "triggerChance": 0.05
+                }
+              }
+            ]
+          }
+        },
+        {
+          "raw": {
+            "attribute": "the_vault:effect_cloud",
+            "group": "ModEffectCloud2",
+            "identifier": "the_vault:mod_poison_cloud_brew",
+            "tags": [],
+            "tiers": [
+              {
+                "minLevel": 0,
+                "maxLevel": -1,
+                "weight": 10,
+                "value": {
+                  "tooltipDisplayName": "Poison I",
+                  "potion": "minecraft:empty",
+                  "additionalEffects": [
+                    {
+                      "effect": "minecraft:poison",
+                      "duration": 120,
+                      "amplifier": 0
+                    }
+                  ],
+                  "duration": 120,
+                  "radius": 4.0,
+                  "color": 5149489,
+                  "affectsOwner": false,
+                  "triggerChance": 0.05
+                }
+              },
+              {
+                "minLevel": 0,
+                "maxLevel": -1,
+                "weight": 10,
+                "value": {
+                  "tooltipDisplayName": "Poison II",
+                  "potion": "minecraft:empty",
+                  "additionalEffects": [
+                    {
+                      "effect": "minecraft:poison",
+                      "duration": 140,
+                      "amplifier": 1
+                    }
+                  ],
+                  "duration": 160,
+                  "radius": 4.0,
+                  "color": 5149489,
+                  "affectsOwner": false,
+                  "triggerChance": 0.05
+                }
+              },
+              {
+                "minLevel": 25,
+                "maxLevel": -1,
+                "weight": 10,
+                "value": {
+                  "tooltipDisplayName": "Poison III",
+                  "potion": "minecraft:empty",
+                  "additionalEffects": [
+                    {
+                      "effect": "minecraft:poison",
+                      "duration": 160,
+                      "amplifier": 2
+                    }
+                  ],
+                  "duration": 200,
+                  "radius": 4.0,
+                  "color": 5149489,
+                  "affectsOwner": false,
+                  "triggerChance": 0.05
+                }
+              },
+              {
+                "minLevel": 50,
+                "maxLevel": -1,
+                "weight": 10,
+                "value": {
+                  "tooltipDisplayName": "Poison IV",
+                  "potion": "minecraft:empty",
+                  "additionalEffects": [
+                    {
+                      "effect": "minecraft:poison",
+                      "duration": 180,
+                      "amplifier": 3
+                    }
+                  ],
+                  "duration": 240,
+                  "radius": 4.0,
+                  "color": 5149489,
+                  "affectsOwner": false,
+                  "triggerChance": 0.05
+                }
+              },
+              {
+                "minLevel": 75,
+                "maxLevel": -1,
+                "weight": 10,
+                "value": {
+                  "tooltipDisplayName": "Poison V",
+                  "potion": "minecraft:empty",
+                  "additionalEffects": [
+                    {
+                      "effect": "minecraft:poison",
+                      "duration": 200,
+                      "amplifier": 4
+                    }
+                  ],
+                  "duration": 300,
+                  "radius": 4.0,
+                  "color": 5149489,
+                  "affectsOwner": false,
+                  "triggerChance": 0.05
+                }
+              }
+            ]
+          }
+        },
+        {
+          "raw": {
+            "attribute": "the_vault:effect_cloud",
+            "group": "ModEffectCloud3",
+            "identifier": "the_vault:mod_slowness_cloud_brew",
+            "tags": [],
+            "tiers": [
+              {
+                "minLevel": 0,
+                "maxLevel": -1,
+                "weight": 10,
+                "value": {
+                  "tooltipDisplayName": "Slowness I",
+                  "potion": "minecraft:empty",
+                  "additionalEffects": [
+                    {
+                      "effect": "minecraft:slowness",
+                      "duration": 120,
+                      "amplifier": 0
+                    }
+                  ],
+                  "duration": 120,
+                  "radius": 4.0,
+                  "color": 5926017,
+                  "affectsOwner": false,
+                  "triggerChance": 0.05
+                }
+              },
+              {
+                "minLevel": 0,
+                "maxLevel": -1,
+                "weight": 10,
+                "value": {
+                  "tooltipDisplayName": "Slowness II",
+                  "potion": "minecraft:empty",
+                  "additionalEffects": [
+                    {
+                      "effect": "minecraft:slowness",
+                      "duration": 140,
+                      "amplifier": 1
+                    }
+                  ],
+                  "duration": 160,
+                  "radius": 4.0,
+                  "color": 5926017,
+                  "affectsOwner": false,
+                  "triggerChance": 0.05
+                }
+              },
+              {
+                "minLevel": 25,
+                "maxLevel": -1,
+                "weight": 10,
+                "value": {
+                  "tooltipDisplayName": "Slowness III",
+                  "potion": "minecraft:empty",
+                  "additionalEffects": [
+                    {
+                      "effect": "minecraft:slowness",
+                      "duration": 160,
+                      "amplifier": 2
+                    }
+                  ],
+                  "duration": 200,
+                  "radius": 4.0,
+                  "color": 5926017,
+                  "affectsOwner": false,
+                  "triggerChance": 0.05
+                }
+              },
+              {
+                "minLevel": 50,
+                "maxLevel": -1,
+                "weight": 10,
+                "value": {
+                  "tooltipDisplayName": "Slowness IV",
+                  "potion": "minecraft:empty",
+                  "additionalEffects": [
+                    {
+                      "effect": "minecraft:slowness",
+                      "duration": 180,
+                      "amplifier": 3
+                    }
+                  ],
+                  "duration": 240,
+                  "radius": 4.0,
+                  "color": 5926017,
+                  "affectsOwner": false,
+                  "triggerChance": 0.05
+                }
+              },
+              {
+                "minLevel": 75,
+                "maxLevel": -1,
+                "weight": 10,
+                "value": {
+                  "tooltipDisplayName": "Slowness V",
+                  "potion": "minecraft:empty",
+                  "additionalEffects": [
+                    {
+                      "effect": "minecraft:slowness",
+                      "duration": 200,
+                      "amplifier": 4
+                    }
+                  ],
+                  "duration": 300,
+                  "radius": 4.0,
+                  "color": 5926017,
+                  "affectsOwner": false,
+                  "triggerChance": 0.05
+                }
+              }
+            ]
+          }
+        },
+        {
+          "raw": {
+            "attribute": "the_vault:effect_cloud",
+            "group": "ModEffectCloud3",
+            "identifier": "the_vault:mod_unluck_cloud_brew",
+            "tags": [],
+            "tiers": [
+              {
+                "minLevel": 0,
+                "maxLevel": -1,
+                "weight": 10,
+                "value": {
+                  "tooltipDisplayName": "Unluck I",
+                  "potion": "minecraft:empty",
+                  "additionalEffects": [
+                    {
+                      "effect": "minecraft:unluck",
+                      "duration": 120,
+                      "amplifier": 0
+                    }
+                  ],
+                  "duration": 120,
+                  "radius": 4.0,
+                  "color": 12624973,
+                  "affectsOwner": false,
+                  "triggerChance": 0.05
+                }
+              },
+              {
+                "minLevel": 0,
+                "maxLevel": -1,
+                "weight": 10,
+                "value": {
+                  "tooltipDisplayName": "Unluck II",
+                  "potion": "minecraft:empty",
+                  "additionalEffects": [
+                    {
+                      "effect": "minecraft:unluck",
+                      "duration": 160,
+                      "amplifier": 0
+                    }
+                  ],
+                  "duration": 160,
+                  "radius": 4.0,
+                  "color": 12624973,
+                  "affectsOwner": false,
+                  "triggerChance": 0.05
+                }
+              },
+              {
+                "minLevel": 25,
+                "maxLevel": -1,
+                "weight": 10,
+                "value": {
+                  "tooltipDisplayName": "Unluck III",
+                  "potion": "minecraft:empty",
+                  "additionalEffects": [
+                    {
+                      "effect": "minecraft:unluck",
+                      "duration": 200,
+                      "amplifier": 0
+                    }
+                  ],
+                  "duration": 200,
+                  "radius": 4.0,
+                  "color": 12624973,
+                  "affectsOwner": false,
+                  "triggerChance": 0.05
+                }
+              },
+              {
+                "minLevel": 50,
+                "maxLevel": -1,
+                "weight": 10,
+                "value": {
+                  "tooltipDisplayName": "Unluck IV",
+                  "potion": "minecraft:empty",
+                  "additionalEffects": [
+                    {
+                      "effect": "minecraft:unluck",
+                      "duration": 240,
+                      "amplifier": 0
+                    }
+                  ],
+                  "duration": 240,
+                  "radius": 4.0,
+                  "color": 12624973,
+                  "affectsOwner": false,
+                  "triggerChance": 0.05
+                }
+              },
+              {
+                "minLevel": 75,
+                "maxLevel": -1,
+                "weight": 10,
+                "value": {
+                  "tooltipDisplayName": "Unluck V",
+                  "potion": "minecraft:empty",
+                  "additionalEffects": [
+                    {
+                      "effect": "minecraft:unluck",
+                      "duration": 300,
+                      "amplifier": 0
+                    }
+                  ],
+                  "duration": 300,
+                  "radius": 4.0,
+                  "color": 12624973,
+                  "affectsOwner": false,
+                  "triggerChance": 0.05
+                }
+              }
+            ]
+          }
+        },
+        {
+          "raw": {
+            "attribute": "the_vault:effect_cloud",
+            "group": "ModEffectCloud3",
+            "identifier": "the_vault:mod_chilling_cloud_brew",
+            "tags": [],
+            "tiers": [
+              {
+                "minLevel": 0,
+                "maxLevel": -1,
+                "weight": 10,
+                "value": {
+                  "tooltipDisplayName": "Chilling I",
+                  "potion": "minecraft:empty",
+                  "additionalEffects": [
+                    {
+                      "effect": "the_vault:chilled",
+                      "duration": 120,
+                      "amplifier": 0
+                    }
+                  ],
+                  "duration": 120,
+                  "radius": 4.0,
+                  "color": 65526,
+                  "affectsOwner": false,
+                  "triggerChance": 0.05
+                }
+              },
+              {
+                "minLevel": 0,
+                "maxLevel": -1,
+                "weight": 10,
+                "value": {
+                  "tooltipDisplayName": "Chilling II",
+                  "potion": "minecraft:empty",
+                  "additionalEffects": [
+                    {
+                      "effect": "the_vault:chilled",
+                      "duration": 140,
+                      "amplifier": 1
+                    }
+                  ],
+                  "duration": 160,
+                  "radius": 4.0,
+                  "color": 65526,
+                  "affectsOwner": false,
+                  "triggerChance": 0.05
+                }
+              },
+              {
+                "minLevel": 25,
+                "maxLevel": -1,
+                "weight": 10,
+                "value": {
+                  "tooltipDisplayName": "Chilling III",
+                  "potion": "minecraft:empty",
+                  "additionalEffects": [
+                    {
+                      "effect": "the_vault:chilled",
+                      "duration": 160,
+                      "amplifier": 2
+                    }
+                  ],
+                  "duration": 200,
+                  "radius": 4.0,
+                  "color": 65526,
+                  "affectsOwner": false,
+                  "triggerChance": 0.05
+                }
+              },
+              {
+                "minLevel": 50,
+                "maxLevel": -1,
+                "weight": 10,
+                "value": {
+                  "tooltipDisplayName": "Chilling IV",
+                  "potion": "minecraft:empty",
+                  "additionalEffects": [
+                    {
+                      "effect": "the_vault:chilled",
+                      "duration": 180,
+                      "amplifier": 3
+                    }
+                  ],
+                  "duration": 240,
+                  "radius": 4.0,
+                  "color": 65526,
+                  "affectsOwner": false,
+                  "triggerChance": 0.05
+                }
+              },
+              {
+                "minLevel": 75,
+                "maxLevel": -1,
+                "weight": 10,
+                "value": {
+                  "tooltipDisplayName": "Chilling V",
+                  "potion": "minecraft:empty",
+                  "additionalEffects": [
+                    {
+                      "effect": "the_vault:chilled",
+                      "duration": 200,
+                      "amplifier": 4
+                    }
+                  ],
+                  "duration": 300,
+                  "radius": 4.0,
+                  "color": 65526,
+                  "affectsOwner": false,
+                  "triggerChance": 0.05
+                }
+              }
+            ]
+          }
+        },
+        {
+          "raw": {
+            "attribute": "the_vault:effect_cloud",
+            "group": "ModEffectCloud3",
+            "identifier": "the_vault:mod_weakness_cloud_brew",
+            "tags": [],
+            "tiers": [
+              {
+                "minLevel": 0,
+                "maxLevel": -1,
+                "weight": 10,
+                "value": {
+                  "tooltipDisplayName": "Weakness I",
+                  "potion": "minecraft:empty",
+                  "additionalEffects": [
+                    {
+                      "effect": "minecraft:weakness",
+                      "duration": 120,
+                      "amplifier": 0
+                    }
+                  ],
+                  "duration": 120,
+                  "radius": 4.0,
+                  "color": 4738376,
+                  "affectsOwner": false,
+                  "triggerChance": 0.05
+                }
+              },
+              {
+                "minLevel": 0,
+                "maxLevel": -1,
+                "weight": 10,
+                "value": {
+                  "tooltipDisplayName": "Weakness II",
+                  "potion": "minecraft:empty",
+                  "additionalEffects": [
+                    {
+                      "effect": "minecraft:weakness",
+                      "duration": 160,
+                      "amplifier": 0
+                    }
+                  ],
+                  "duration": 160,
+                  "radius": 4.0,
+                  "color": 4738376,
+                  "affectsOwner": false,
+                  "triggerChance": 0.05
+                }
+              },
+              {
+                "minLevel": 25,
+                "maxLevel": -1,
+                "weight": 10,
+                "value": {
+                  "tooltipDisplayName": "Weakness III",
+                  "potion": "minecraft:empty",
+                  "additionalEffects": [
+                    {
+                      "effect": "minecraft:weakness",
+                      "duration": 200,
+                      "amplifier": 0
+                    }
+                  ],
+                  "duration": 200,
+                  "radius": 4.0,
+                  "color": 4738376,
+                  "affectsOwner": false,
+                  "triggerChance": 0.05
+                }
+              },
+              {
+                "minLevel": 50,
+                "maxLevel": -1,
+                "weight": 10,
+                "value": {
+                  "tooltipDisplayName": "Weakness IV",
+                  "potion": "minecraft:empty",
+                  "additionalEffects": [
+                    {
+                      "effect": "minecraft:weakness",
+                      "duration": 240,
+                      "amplifier": 0
+                    }
+                  ],
+                  "duration": 240,
+                  "radius": 4.0,
+                  "color": 4738376,
+                  "affectsOwner": false,
+                  "triggerChance": 0.05
+                }
+              },
+              {
+                "minLevel": 75,
+                "maxLevel": -1,
+                "weight": 10,
+                "value": {
+                  "tooltipDisplayName": "Weakness V",
+                  "potion": "minecraft:empty",
+                  "additionalEffects": [
+                    {
+                      "effect": "minecraft:weakness",
+                      "duration": 300,
+                      "amplifier": 0
+                    }
+                  ],
+                  "duration": 300,
+                  "radius": 4.0,
+                  "color": 4738376,
+                  "affectsOwner": false,
+                  "triggerChance": 0.05
+                }
+              }
+            ]
+          }
         }
       ],
       "SUFFIX": [
@@ -1004,6 +4149,152 @@
           "affix": "mod_poison_trail",
           "group": "ModEffectTrail",
           "weight": 10
+        },
+        {
+          "raw": {
+            "attribute": "the_vault:effect_cloud",
+            "group": "ModEffectCloud",
+            "identifier": "the_vault:slowness_cloud_zeus",
+            "tags": [],
+            "tiers": [
+              {
+                "minLevel": 0,
+                "maxLevel": -1,
+                "weight": 10,
+                "value": {
+                  "tooltipDisplayName": "Slowness I",
+                  "potion": "minecraft:empty",
+                  "additionalEffects": [
+                    {
+                      "effect": "minecraft:slowness",
+                      "duration": 140,
+                      "amplifier": 0
+                    }
+                  ],
+                  "duration": 120,
+                  "radius": 4.0,
+                  "color": 5926017,
+                  "affectsOwner": false,
+                  "triggerChance": 0.05
+                }
+              },
+              {
+                "minLevel": 0,
+                "maxLevel": -1,
+                "weight": 10,
+                "value": {
+                  "tooltipDisplayName": "Slowness II",
+                  "potion": "minecraft:empty",
+                  "additionalEffects": [
+                    {
+                      "effect": "minecraft:slowness",
+                      "duration": 140,
+                      "amplifier": 1
+                    }
+                  ],
+                  "duration": 160,
+                  "radius": 4.0,
+                  "color": 5926017,
+                  "affectsOwner": false,
+                  "triggerChance": 0.05
+                }
+              },
+              {
+                "minLevel": 0,
+                "maxLevel": -1,
+                "weight": 10,
+                "value": {
+                  "tooltipDisplayName": "Slowness III",
+                  "potion": "minecraft:empty",
+                  "additionalEffects": [
+                    {
+                      "effect": "minecraft:slowness",
+                      "duration": 140,
+                      "amplifier": 2
+                    }
+                  ],
+                  "duration": 200,
+                  "radius": 4.0,
+                  "color": 5926017,
+                  "affectsOwner": false,
+                  "triggerChance": 0.05
+                }
+              }
+            ]
+          }
+        },
+        {
+          "raw": {
+            "attribute": "the_vault:effect_cloud",
+            "group": "ModEffectCloud",
+            "identifier": "the_vault:mod_healing_cloud_fork",
+            "tags": [],
+            "tiers": [
+              {
+                "minLevel": 0,
+                "maxLevel": -1,
+                "weight": 10,
+                "value": {
+                  "tooltipDisplayName": "Healing I",
+                  "potion": "minecraft:empty",
+                  "additionalEffects": [
+                    {
+                      "effect": "minecraft:instant_health",
+                      "duration": 20,
+                      "amplifier": 0
+                    }
+                  ],
+                  "duration": 80,
+                  "radius": 4.0,
+                  "color": 16262179,
+                  "affectsOwner": true,
+                  "triggerChance": 0.05
+                }
+              },
+              {
+                "minLevel": 0,
+                "maxLevel": -1,
+                "weight": 10,
+                "value": {
+                  "tooltipDisplayName": "Healing II",
+                  "potion": "minecraft:empty",
+                  "additionalEffects": [
+                    {
+                      "effect": "minecraft:instant_health",
+                      "duration": 20,
+                      "amplifier": 0
+                    }
+                  ],
+                  "duration": 120,
+                  "radius": 4.0,
+                  "color": 16262179,
+                  "affectsOwner": true,
+                  "triggerChance": 0.05
+                }
+              },
+              {
+                "minLevel": 0,
+                "maxLevel": -1,
+                "weight": 10,
+                "value": {
+                  "tooltipDisplayName": "Healing III",
+                  "potion": "minecraft:empty",
+                  "additionalEffects": [
+                    {
+                      "effect": "minecraft:instant_health",
+                      "duration": 20,
+                      "amplifier": 0
+                    }
+                  ],
+                  "duration": 160,
+                  "radius": 4.0,
+                  "color": 16262179,
+                  "affectsOwner": true,
+                  "triggerChance": 0.05
+                }
+              }
+            ]
+          }
         }
       ]
     },
@@ -1077,6 +4368,81 @@
           "affix": "mod_effect_cloud_chance",
           "group": "ModBonus",
           "weight": 5
+        },
+        {
+          "raw": {
+            "attribute": "the_vault:effect_cloud",
+            "group": "ModOnHitAddition",
+            "identifier": "the_vault:mod_bleed_cloud_unusual",
+            "tags": [
+              "noLegendary"
+            ],
+            "tiers": [
+              {
+                "minLevel": 0,
+                "maxLevel": -1,
+                "weight": 10,
+                "value": {
+                  "tooltipDisplayName": "Bleed",
+                  "potion": "minecraft:empty",
+                  "additionalEffects": [
+                    {
+                      "effect": "the_vault:bleed",
+                      "duration": 40,
+                      "amplifier": 0
+                    }
+                  ],
+                  "duration": 80,
+                  "radius": 4.0,
+                  "color": 3080192,
+                  "affectsOwner": false,
+                  "triggerChance": 0.02
+                }
+              },
+              {
+                "minLevel": 32,
+                "maxLevel": -1,
+                "weight": 10,
+                "value": {
+                  "tooltipDisplayName": "Bleed",
+                  "potion": "minecraft:empty",
+                  "additionalEffects": [
+                    {
+                      "effect": "the_vault:bleed",
+                      "duration": 40,
+                      "amplifier": 1
+                    }
+                  ],
+                  "duration": 120,
+                  "radius": 4.0,
+                  "color": 3080192,
+                  "affectsOwner": false,
+                  "triggerChance": 0.02
+                }
+              },
+              {
+                "minLevel": 64,
+                "maxLevel": -1,
+                "weight": 10,
+                "value": {
+                  "tooltipDisplayName": "Bleed",
+                  "potion": "minecraft:empty",
+                  "additionalEffects": [
+                    {
+                      "effect": "the_vault:bleed",
+                      "duration": 40,
+                      "amplifier": 2
+                    }
+                  ],
+                  "duration": 160,
+                  "radius": 4.0,
+                  "color": 3080192,
+                  "affectsOwner": false,
+                  "triggerChance": 0.02
+                }
+              }
+            ]
+          }
         }
       ],
       "UNUSUAL_SUFFIX": [
@@ -1245,6 +4611,81 @@
           "affix": "mod_effect_cloud_chance",
           "group": "ModBonus",
           "weight": 5
+        },
+        {
+          "raw": {
+            "attribute": "the_vault:effect_cloud",
+            "group": "ModOnHitAddition",
+            "identifier": "the_vault:mod_bleed_cloud_unusual",
+            "tags": [
+              "noLegendary"
+            ],
+            "tiers": [
+              {
+                "minLevel": 0,
+                "maxLevel": -1,
+                "weight": 10,
+                "value": {
+                  "tooltipDisplayName": "Bleed",
+                  "potion": "minecraft:empty",
+                  "additionalEffects": [
+                    {
+                      "effect": "the_vault:bleed",
+                      "duration": 40,
+                      "amplifier": 0
+                    }
+                  ],
+                  "duration": 80,
+                  "radius": 4.0,
+                  "color": 3080192,
+                  "affectsOwner": false,
+                  "triggerChance": 0.02
+                }
+              },
+              {
+                "minLevel": 32,
+                "maxLevel": -1,
+                "weight": 10,
+                "value": {
+                  "tooltipDisplayName": "Bleed",
+                  "potion": "minecraft:empty",
+                  "additionalEffects": [
+                    {
+                      "effect": "the_vault:bleed",
+                      "duration": 40,
+                      "amplifier": 1
+                    }
+                  ],
+                  "duration": 120,
+                  "radius": 4.0,
+                  "color": 3080192,
+                  "affectsOwner": false,
+                  "triggerChance": 0.02
+                }
+              },
+              {
+                "minLevel": 64,
+                "maxLevel": -1,
+                "weight": 10,
+                "value": {
+                  "tooltipDisplayName": "Bleed",
+                  "potion": "minecraft:empty",
+                  "additionalEffects": [
+                    {
+                      "effect": "the_vault:bleed",
+                      "duration": 40,
+                      "amplifier": 2
+                    }
+                  ],
+                  "duration": 160,
+                  "radius": 4.0,
+                  "color": 3080192,
+                  "affectsOwner": false,
+                  "triggerChance": 0.02
+                }
+              }
+            ]
+          }
         }
       ],
       "UNUSUAL_SUFFIX": [
@@ -1553,6 +4994,81 @@
           "affix": "mod_effect_cloud_chance",
           "group": "ModBonus",
           "weight": 5
+        },
+        {
+          "raw": {
+            "attribute": "the_vault:effect_cloud",
+            "group": "ModOnHitAddition",
+            "identifier": "the_vault:mod_bleed_cloud_unusual",
+            "tags": [
+              "noLegendary"
+            ],
+            "tiers": [
+              {
+                "minLevel": 0,
+                "maxLevel": -1,
+                "weight": 10,
+                "value": {
+                  "tooltipDisplayName": "Bleed",
+                  "potion": "minecraft:empty",
+                  "additionalEffects": [
+                    {
+                      "effect": "the_vault:bleed",
+                      "duration": 40,
+                      "amplifier": 0
+                    }
+                  ],
+                  "duration": 80,
+                  "radius": 4.0,
+                  "color": 3080192,
+                  "affectsOwner": false,
+                  "triggerChance": 0.02
+                }
+              },
+              {
+                "minLevel": 32,
+                "maxLevel": -1,
+                "weight": 10,
+                "value": {
+                  "tooltipDisplayName": "Bleed",
+                  "potion": "minecraft:empty",
+                  "additionalEffects": [
+                    {
+                      "effect": "the_vault:bleed",
+                      "duration": 40,
+                      "amplifier": 1
+                    }
+                  ],
+                  "duration": 120,
+                  "radius": 4.0,
+                  "color": 3080192,
+                  "affectsOwner": false,
+                  "triggerChance": 0.02
+                }
+              },
+              {
+                "minLevel": 64,
+                "maxLevel": -1,
+                "weight": 10,
+                "value": {
+                  "tooltipDisplayName": "Bleed",
+                  "potion": "minecraft:empty",
+                  "additionalEffects": [
+                    {
+                      "effect": "the_vault:bleed",
+                      "duration": 40,
+                      "amplifier": 2
+                    }
+                  ],
+                  "duration": 160,
+                  "radius": 4.0,
+                  "color": 3080192,
+                  "affectsOwner": false,
+                  "triggerChance": 0.02
+                }
+              }
+            ]
+          }
         }
       ],
       "UNUSUAL_SUFFIX": [
@@ -1728,6 +5244,466 @@
           "group": "ModAttackEcho",
           "identifier": "the_vault:mod_echoing_chance",
           "weight": 10
+        },
+        {
+          "raw": {
+            "attribute": "the_vault:effect_cloud",
+            "group": "ModPoisonCloud",
+            "identifier": "the_vault:mod_poison_cloud",
+            "tags": [],
+            "tiers": [
+              {
+                "minLevel": 0,
+                "maxLevel": -1,
+                "weight": 10,
+                "value": {
+                  "tooltipDisplayName": "Poison I",
+                  "potion": "minecraft:empty",
+                  "additionalEffects": [
+                    {
+                      "effect": "minecraft:poison",
+                      "duration": 60,
+                      "amplifier": 1
+                    }
+                  ],
+                  "duration": 120,
+                  "radius": 4.0,
+                  "color": 5149489,
+                  "affectsOwner": false,
+                  "triggerChance": 0.03
+                }
+              },
+              {
+                "minLevel": 32,
+                "maxLevel": -1,
+                "weight": 10,
+                "value": {
+                  "tooltipDisplayName": "Poison II",
+                  "potion": "minecraft:empty",
+                  "additionalEffects": [
+                    {
+                      "effect": "minecraft:poison",
+                      "duration": 60,
+                      "amplifier": 3
+                    }
+                  ],
+                  "duration": 160,
+                  "radius": 4.0,
+                  "color": 5149489,
+                  "affectsOwner": false,
+                  "triggerChance": 0.03
+                }
+              },
+              {
+                "minLevel": 64,
+                "maxLevel": -1,
+                "weight": 10,
+                "value": {
+                  "tooltipDisplayName": "Poison III",
+                  "potion": "minecraft:empty",
+                  "additionalEffects": [
+                    {
+                      "effect": "minecraft:poison",
+                      "duration": 60,
+                      "amplifier": 5
+                    }
+                  ],
+                  "duration": 200,
+                  "radius": 4.0,
+                  "color": 5149489,
+                  "affectsOwner": false,
+                  "triggerChance": 0.03
+                }
+              },
+              {
+                "minLevel": 101,
+                "maxLevel": -1,
+                "weight": 10,
+                "value": {
+                  "tooltipDisplayName": "Poison IV",
+                  "potion": "minecraft:empty",
+                  "additionalEffects": [
+                    {
+                      "effect": "minecraft:poison",
+                      "duration": 60,
+                      "amplifier": 7
+                    }
+                  ],
+                  "duration": 240,
+                  "radius": 4.0,
+                  "color": 5149489,
+                  "affectsOwner": false,
+                  "triggerChance": 0.03
+                }
+              },
+              {
+                "minLevel": 102,
+                "maxLevel": -1,
+                "weight": 10,
+                "value": {
+                  "tooltipDisplayName": "Poison V",
+                  "potion": "minecraft:empty",
+                  "additionalEffects": [
+                    {
+                      "effect": "minecraft:poison",
+                      "duration": 60,
+                      "amplifier": 9
+                    }
+                  ],
+                  "duration": 300,
+                  "radius": 4.0,
+                  "color": 5149489,
+                  "affectsOwner": false,
+                  "triggerChance": 0.03
+                }
+              }
+            ]
+          }
+        },
+        {
+          "raw": {
+            "attribute": "the_vault:effect_cloud",
+            "group": "ModSlownessCloud",
+            "identifier": "the_vault:mod_slowness_cloud",
+            "tags": [],
+            "tiers": [
+              {
+                "minLevel": 0,
+                "maxLevel": -1,
+                "weight": 10,
+                "value": {
+                  "tooltipDisplayName": "Slowness I",
+                  "potion": "minecraft:empty",
+                  "additionalEffects": [
+                    {
+                      "effect": "minecraft:slowness",
+                      "duration": 120,
+                      "amplifier": 0
+                    }
+                  ],
+                  "duration": 120,
+                  "radius": 4.0,
+                  "color": 5926017,
+                  "affectsOwner": false,
+                  "triggerChance": 0.03
+                }
+              },
+              {
+                "minLevel": 32,
+                "maxLevel": -1,
+                "weight": 10,
+                "value": {
+                  "tooltipDisplayName": "Slowness II",
+                  "potion": "minecraft:empty",
+                  "additionalEffects": [
+                    {
+                      "effect": "minecraft:slowness",
+                      "duration": 140,
+                      "amplifier": 1
+                    }
+                  ],
+                  "duration": 160,
+                  "radius": 4.0,
+                  "color": 5926017,
+                  "affectsOwner": false,
+                  "triggerChance": 0.03
+                }
+              },
+              {
+                "minLevel": 64,
+                "maxLevel": -1,
+                "weight": 10,
+                "value": {
+                  "tooltipDisplayName": "Slowness III",
+                  "potion": "minecraft:empty",
+                  "additionalEffects": [
+                    {
+                      "effect": "minecraft:slowness",
+                      "duration": 160,
+                      "amplifier": 2
+                    }
+                  ],
+                  "duration": 200,
+                  "radius": 4.0,
+                  "color": 5926017,
+                  "affectsOwner": false,
+                  "triggerChance": 0.03
+                }
+              },
+              {
+                "minLevel": 101,
+                "maxLevel": -1,
+                "weight": 10,
+                "value": {
+                  "tooltipDisplayName": "Slowness IV",
+                  "potion": "minecraft:empty",
+                  "additionalEffects": [
+                    {
+                      "effect": "minecraft:slowness",
+                      "duration": 180,
+                      "amplifier": 3
+                    }
+                  ],
+                  "duration": 240,
+                  "radius": 4.0,
+                  "color": 5926017,
+                  "affectsOwner": false,
+                  "triggerChance": 0.03
+                }
+              },
+              {
+                "minLevel": 102,
+                "maxLevel": -1,
+                "weight": 10,
+                "value": {
+                  "tooltipDisplayName": "Slowness V",
+                  "potion": "minecraft:empty",
+                  "additionalEffects": [
+                    {
+                      "effect": "minecraft:slowness",
+                      "duration": 200,
+                      "amplifier": 4
+                    }
+                  ],
+                  "duration": 300,
+                  "radius": 4.0,
+                  "color": 5926017,
+                  "affectsOwner": false,
+                  "triggerChance": 0.03
+                }
+              }
+            ]
+          }
+        },
+        {
+          "raw": {
+            "attribute": "the_vault:effect_cloud",
+            "group": "ModChillCloud",
+            "identifier": "the_vault:mod_chill_cloud",
+            "tags": [],
+            "tiers": [
+              {
+                "minLevel": 0,
+                "maxLevel": -1,
+                "weight": 10,
+                "value": {
+                  "tooltipDisplayName": "Chilling I",
+                  "potion": "minecraft:empty",
+                  "additionalEffects": [
+                    {
+                      "effect": "the_vault:chilled",
+                      "duration": 140,
+                      "amplifier": 0
+                    }
+                  ],
+                  "duration": 120,
+                  "radius": 4.0,
+                  "color": 65526,
+                  "affectsOwner": false,
+                  "triggerChance": 0.03
+                }
+              },
+              {
+                "minLevel": 32,
+                "maxLevel": -1,
+                "weight": 10,
+                "value": {
+                  "tooltipDisplayName": "Chilling II",
+                  "potion": "minecraft:empty",
+                  "additionalEffects": [
+                    {
+                      "effect": "the_vault:chilled",
+                      "duration": 140,
+                      "amplifier": 0
+                    }
+                  ],
+                  "duration": 160,
+                  "radius": 4.0,
+                  "color": 65526,
+                  "affectsOwner": false,
+                  "triggerChance": 0.03
+                }
+              },
+              {
+                "minLevel": 64,
+                "maxLevel": -1,
+                "weight": 10,
+                "value": {
+                  "tooltipDisplayName": "Chilling III",
+                  "potion": "minecraft:empty",
+                  "additionalEffects": [
+                    {
+                      "effect": "the_vault:chilled",
+                      "duration": 140,
+                      "amplifier": 0
+                    }
+                  ],
+                  "duration": 200,
+                  "radius": 4.0,
+                  "color": 65526,
+                  "affectsOwner": false,
+                  "triggerChance": 0.03
+                }
+              },
+              {
+                "minLevel": 101,
+                "maxLevel": -1,
+                "weight": 10,
+                "value": {
+                  "tooltipDisplayName": "Chilling IV",
+                  "potion": "minecraft:empty",
+                  "additionalEffects": [
+                    {
+                      "effect": "the_vault:chilled",
+                      "duration": 140,
+                      "amplifier": 0
+                    }
+                  ],
+                  "duration": 240,
+                  "radius": 4.0,
+                  "color": 65526,
+                  "affectsOwner": false,
+                  "triggerChance": 0.03
+                }
+              },
+              {
+                "minLevel": 102,
+                "maxLevel": -1,
+                "weight": 10,
+                "value": {
+                  "tooltipDisplayName": "Chilling V",
+                  "potion": "minecraft:empty",
+                  "additionalEffects": [
+                    {
+                      "effect": "the_vault:chilled",
+                      "duration": 140,
+                      "amplifier": 0
+                    }
+                  ],
+                  "duration": 300,
+                  "radius": 4.0,
+                  "color": 65526,
+                  "affectsOwner": false,
+                  "triggerChance": 0.03
+                }
+              }
+            ]
+          }
+        },
+        {
+          "raw": {
+            "attribute": "the_vault:effect_cloud",
+            "group": "ModFearCloud",
+            "identifier": "the_vault:mod_fear_cloud",
+            "tags": [],
+            "tiers": [
+              {
+                "minLevel": 0,
+                "maxLevel": -1,
+                "weight": 10,
+                "value": {
+                  "tooltipDisplayName": "Fear I",
+                  "potion": "minecraft:empty",
+                  "additionalEffects": [
+                    {
+                      "effect": "the_vault:taunt_repel_mob",
+                      "duration": 60,
+                      "amplifier": 0
+                    }
+                  ],
+                  "duration": 120,
+                  "radius": 4.0,
+                  "color": -12566464,
+                  "affectsOwner": false,
+                  "triggerChance": 0.03
+                }
+              },
+              {
+                "minLevel": 32,
+                "maxLevel": -1,
+                "weight": 10,
+                "value": {
+                  "tooltipDisplayName": "Fear II",
+                  "potion": "minecraft:empty",
+                  "additionalEffects": [
+                    {
+                      "effect": "the_vault:taunt_repel_mob",
+                      "duration": 60,
+                      "amplifier": 0
+                    }
+                  ],
+                  "duration": 160,
+                  "radius": 4.0,
+                  "color": -12566464,
+                  "affectsOwner": false,
+                  "triggerChance": 0.03
+                }
+              },
+              {
+                "minLevel": 64,
+                "maxLevel": -1,
+                "weight": 10,
+                "value": {
+                  "tooltipDisplayName": "Fear III",
+                  "potion": "minecraft:empty",
+                  "additionalEffects": [
+                    {
+                      "effect": "the_vault:taunt_repel_mob",
+                      "duration": 60,
+                      "amplifier": 0
+                    }
+                  ],
+                  "duration": 200,
+                  "radius": 4.0,
+                  "color": -12566464,
+                  "affectsOwner": false,
+                  "triggerChance": 0.03
+                }
+              },
+              {
+                "minLevel": 101,
+                "maxLevel": -1,
+                "weight": 10,
+                "value": {
+                  "tooltipDisplayName": "Fear IV",
+                  "potion": "minecraft:empty",
+                  "additionalEffects": [
+                    {
+                      "effect": "the_vault:taunt_repel_mob",
+                      "duration": 120,
+                      "amplifier": 0
+                    }
+                  ],
+                  "duration": 240,
+                  "radius": 4.0,
+                  "color": -12566464,
+                  "affectsOwner": false,
+                  "triggerChance": 0.03
+                }
+              },
+              {
+                "minLevel": 102,
+                "maxLevel": -1,
+                "weight": 10,
+                "value": {
+                  "tooltipDisplayName": "Fear V",
+                  "potion": "minecraft:empty",
+                  "additionalEffects": [
+                    {
+                      "effect": "the_vault:taunt_repel_mob",
+                      "duration": 120,
+                      "amplifier": 0
+                    }
+                  ],
+                  "duration": 300,
+                  "radius": 4.0,
+                  "color": -12566464,
+                  "affectsOwner": false,
+                  "triggerChance": 0.03
+                }
+              }
+            ]
+          }
         }
       ]
     },
@@ -2011,6 +5987,81 @@
           "affix": "mod_effect_cloud_chance",
           "group": "ModBonus",
           "weight": 5
+        },
+        {
+          "raw": {
+            "attribute": "the_vault:effect_cloud",
+            "group": "ModOnHitAddition",
+            "identifier": "the_vault:mod_bleed_cloud_unusual",
+            "tags": [
+              "noLegendary"
+            ],
+            "tiers": [
+              {
+                "minLevel": 0,
+                "maxLevel": -1,
+                "weight": 10,
+                "value": {
+                  "tooltipDisplayName": "Bleed",
+                  "potion": "minecraft:empty",
+                  "additionalEffects": [
+                    {
+                      "effect": "the_vault:bleed",
+                      "duration": 40,
+                      "amplifier": 0
+                    }
+                  ],
+                  "duration": 80,
+                  "radius": 4.0,
+                  "color": 3080192,
+                  "affectsOwner": false,
+                  "triggerChance": 0.02
+                }
+              },
+              {
+                "minLevel": 32,
+                "maxLevel": -1,
+                "weight": 10,
+                "value": {
+                  "tooltipDisplayName": "Bleed",
+                  "potion": "minecraft:empty",
+                  "additionalEffects": [
+                    {
+                      "effect": "the_vault:bleed",
+                      "duration": 40,
+                      "amplifier": 1
+                    }
+                  ],
+                  "duration": 120,
+                  "radius": 4.0,
+                  "color": 3080192,
+                  "affectsOwner": false,
+                  "triggerChance": 0.02
+                }
+              },
+              {
+                "minLevel": 64,
+                "maxLevel": -1,
+                "weight": 10,
+                "value": {
+                  "tooltipDisplayName": "Bleed",
+                  "potion": "minecraft:empty",
+                  "additionalEffects": [
+                    {
+                      "effect": "the_vault:bleed",
+                      "duration": 40,
+                      "amplifier": 2
+                    }
+                  ],
+                  "duration": 160,
+                  "radius": 4.0,
+                  "color": 3080192,
+                  "affectsOwner": false,
+                  "triggerChance": 0.02
+                }
+              }
+            ]
+          }
         }
       ],
       "UNUSUAL_SUFFIX": [
@@ -2189,6 +6240,696 @@
           "group": "ModRangeSpeed",
           "identifier": "the_vault:mod_attack_speed",
           "weight": 10
+        },
+        {
+          "raw": {
+            "attribute": "the_vault:effect_cloud",
+            "group": "ModHealBleedCloud",
+            "identifier": "the_vault:mod_bleed_cloud",
+            "tags": [],
+            "tiers": [
+              {
+                "minLevel": 0,
+                "maxLevel": -1,
+                "weight": 4,
+                "value": {
+                  "tooltipDisplayName": "Bleed I",
+                  "potion": "minecraft:empty",
+                  "additionalEffects": [
+                    {
+                      "effect": "the_vault:bleed",
+                      "duration": 40,
+                      "amplifier": 0
+                    }
+                  ],
+                  "duration": 80,
+                  "radius": 4.0,
+                  "color": 16711680,
+                  "affectsOwner": false,
+                  "triggerChance": 0.03
+                }
+              },
+              {
+                "minLevel": 32,
+                "maxLevel": -1,
+                "weight": 4,
+                "value": {
+                  "tooltipDisplayName": "Bleed II",
+                  "potion": "minecraft:empty",
+                  "additionalEffects": [
+                    {
+                      "effect": "the_vault:bleed",
+                      "duration": 40,
+                      "amplifier": 1
+                    }
+                  ],
+                  "duration": 120,
+                  "radius": 4.0,
+                  "color": 16711680,
+                  "affectsOwner": false,
+                  "triggerChance": 0.03
+                }
+              },
+              {
+                "minLevel": 64,
+                "maxLevel": -1,
+                "weight": 4,
+                "value": {
+                  "tooltipDisplayName": "Bleed III",
+                  "potion": "minecraft:empty",
+                  "additionalEffects": [
+                    {
+                      "effect": "the_vault:bleed",
+                      "duration": 40,
+                      "amplifier": 2
+                    }
+                  ],
+                  "duration": 160,
+                  "radius": 5.0,
+                  "color": 16711680,
+                  "affectsOwner": false,
+                  "triggerChance": 0.03
+                }
+              },
+              {
+                "minLevel": 101,
+                "maxLevel": -1,
+                "weight": 4,
+                "value": {
+                  "tooltipDisplayName": "Bleed IV",
+                  "potion": "minecraft:empty",
+                  "additionalEffects": [
+                    {
+                      "effect": "the_vault:bleed",
+                      "duration": 40,
+                      "amplifier": 3
+                    }
+                  ],
+                  "duration": 200,
+                  "radius": 5.0,
+                  "color": 16711680,
+                  "affectsOwner": false,
+                  "triggerChance": 0.03
+                }
+              },
+              {
+                "minLevel": 102,
+                "maxLevel": -1,
+                "weight": 4,
+                "value": {
+                  "tooltipDisplayName": "Bleed V",
+                  "potion": "minecraft:empty",
+                  "additionalEffects": [
+                    {
+                      "effect": "the_vault:bleed",
+                      "duration": 40,
+                      "amplifier": 4
+                    }
+                  ],
+                  "duration": 240,
+                  "radius": 5.0,
+                  "color": 16711680,
+                  "affectsOwner": false,
+                  "triggerChance": 0.03
+                }
+              }
+            ]
+          }
+        },
+        {
+          "raw": {
+            "attribute": "the_vault:effect_cloud",
+            "group": "ModHealBleedCloud",
+            "identifier": "the_vault:mod_heal_cloud",
+            "tags": [],
+            "tiers": [
+              {
+                "minLevel": 0,
+                "maxLevel": -1,
+                "weight": 4,
+                "value": {
+                  "tooltipDisplayName": "Healing I",
+                  "potion": "minecraft:empty",
+                  "additionalEffects": [
+                    {
+                      "effect": "minecraft:instant_health",
+                      "duration": 20,
+                      "amplifier": 0
+                    }
+                  ],
+                  "duration": 80,
+                  "radius": 4.0,
+                  "color": 16262179,
+                  "affectsOwner": true,
+                  "triggerChance": 0.03
+                }
+              },
+              {
+                "minLevel": 32,
+                "maxLevel": -1,
+                "weight": 4,
+                "value": {
+                  "tooltipDisplayName": "Healing II",
+                  "potion": "minecraft:empty",
+                  "additionalEffects": [
+                    {
+                      "effect": "minecraft:instant_health",
+                      "duration": 20,
+                      "amplifier": 0
+                    }
+                  ],
+                  "duration": 120,
+                  "radius": 4.0,
+                  "color": 16262179,
+                  "affectsOwner": true,
+                  "triggerChance": 0.03
+                }
+              },
+              {
+                "minLevel": 64,
+                "maxLevel": -1,
+                "weight": 4,
+                "value": {
+                  "tooltipDisplayName": "Healing III",
+                  "potion": "minecraft:empty",
+                  "additionalEffects": [
+                    {
+                      "effect": "minecraft:instant_health",
+                      "duration": 20,
+                      "amplifier": 0
+                    }
+                  ],
+                  "duration": 160,
+                  "radius": 5.0,
+                  "color": 16262179,
+                  "affectsOwner": true,
+                  "triggerChance": 0.03
+                }
+              },
+              {
+                "minLevel": 101,
+                "maxLevel": -1,
+                "weight": 4,
+                "value": {
+                  "tooltipDisplayName": "Healing IV",
+                  "potion": "minecraft:empty",
+                  "additionalEffects": [
+                    {
+                      "effect": "minecraft:instant_health",
+                      "duration": 20,
+                      "amplifier": 1
+                    }
+                  ],
+                  "duration": 200,
+                  "radius": 5.0,
+                  "color": 16262179,
+                  "affectsOwner": true,
+                  "triggerChance": 0.03
+                }
+              },
+              {
+                "minLevel": 102,
+                "maxLevel": -1,
+                "weight": 4,
+                "value": {
+                  "tooltipDisplayName": "Healing V",
+                  "potion": "minecraft:empty",
+                  "additionalEffects": [
+                    {
+                      "effect": "minecraft:instant_health",
+                      "duration": 20,
+                      "amplifier": 2
+                    }
+                  ],
+                  "duration": 240,
+                  "radius": 5.0,
+                  "color": 16262179,
+                  "affectsOwner": true,
+                  "triggerChance": 0.03
+                }
+              }
+            ]
+          }
+        },
+        {
+          "raw": {
+            "attribute": "the_vault:effect_cloud",
+            "group": "ModPoisonCloud",
+            "identifier": "the_vault:mod_poison_cloud",
+            "tags": [],
+            "tiers": [
+              {
+                "minLevel": 0,
+                "maxLevel": -1,
+                "weight": 10,
+                "value": {
+                  "tooltipDisplayName": "Poison I",
+                  "potion": "minecraft:empty",
+                  "additionalEffects": [
+                    {
+                      "effect": "minecraft:poison",
+                      "duration": 60,
+                      "amplifier": 3
+                    }
+                  ],
+                  "duration": 120,
+                  "radius": 4.0,
+                  "color": 5149489,
+                  "affectsOwner": false,
+                  "triggerChance": 0.075
+                }
+              },
+              {
+                "minLevel": 32,
+                "maxLevel": -1,
+                "weight": 10,
+                "value": {
+                  "tooltipDisplayName": "Poison II",
+                  "potion": "minecraft:empty",
+                  "additionalEffects": [
+                    {
+                      "effect": "minecraft:poison",
+                      "duration": 60,
+                      "amplifier": 5
+                    }
+                  ],
+                  "duration": 160,
+                  "radius": 4.0,
+                  "color": 5149489,
+                  "affectsOwner": false,
+                  "triggerChance": 0.075
+                }
+              },
+              {
+                "minLevel": 64,
+                "maxLevel": -1,
+                "weight": 10,
+                "value": {
+                  "tooltipDisplayName": "Poison III",
+                  "potion": "minecraft:empty",
+                  "additionalEffects": [
+                    {
+                      "effect": "minecraft:poison",
+                      "duration": 60,
+                      "amplifier": 7
+                    }
+                  ],
+                  "duration": 200,
+                  "radius": 4.0,
+                  "color": 5149489,
+                  "affectsOwner": false,
+                  "triggerChance": 0.075
+                }
+              },
+              {
+                "minLevel": 101,
+                "maxLevel": -1,
+                "weight": 10,
+                "value": {
+                  "tooltipDisplayName": "Poison IV",
+                  "potion": "minecraft:empty",
+                  "additionalEffects": [
+                    {
+                      "effect": "minecraft:poison",
+                      "duration": 60,
+                      "amplifier": 9
+                    }
+                  ],
+                  "duration": 240,
+                  "radius": 4.0,
+                  "color": 5149489,
+                  "affectsOwner": false,
+                  "triggerChance": 0.075
+                }
+              },
+              {
+                "minLevel": 102,
+                "maxLevel": -1,
+                "weight": 10,
+                "value": {
+                  "tooltipDisplayName": "Poison V",
+                  "potion": "minecraft:empty",
+                  "additionalEffects": [
+                    {
+                      "effect": "minecraft:poison",
+                      "duration": 60,
+                      "amplifier": 12
+                    }
+                  ],
+                  "duration": 300,
+                  "radius": 4.0,
+                  "color": 5149489,
+                  "affectsOwner": false,
+                  "triggerChance": 0.075
+                }
+              }
+            ]
+          }
+        },
+        {
+          "raw": {
+            "attribute": "the_vault:effect_cloud",
+            "group": "ModSlownessCloud",
+            "identifier": "the_vault:mod_slowness_cloud",
+            "tags": [],
+            "tiers": [
+              {
+                "minLevel": 0,
+                "maxLevel": -1,
+                "weight": 10,
+                "value": {
+                  "tooltipDisplayName": "Slowness I",
+                  "potion": "minecraft:empty",
+                  "additionalEffects": [
+                    {
+                      "effect": "minecraft:slowness",
+                      "duration": 120,
+                      "amplifier": 0
+                    }
+                  ],
+                  "duration": 120,
+                  "radius": 4.0,
+                  "color": 5926017,
+                  "affectsOwner": false,
+                  "triggerChance": 0.075
+                }
+              },
+              {
+                "minLevel": 32,
+                "maxLevel": -1,
+                "weight": 10,
+                "value": {
+                  "tooltipDisplayName": "Slowness II",
+                  "potion": "minecraft:empty",
+                  "additionalEffects": [
+                    {
+                      "effect": "minecraft:slowness",
+                      "duration": 140,
+                      "amplifier": 1
+                    }
+                  ],
+                  "duration": 160,
+                  "radius": 4.0,
+                  "color": 5926017,
+                  "affectsOwner": false,
+                  "triggerChance": 0.075
+                }
+              },
+              {
+                "minLevel": 64,
+                "maxLevel": -1,
+                "weight": 10,
+                "value": {
+                  "tooltipDisplayName": "Slowness III",
+                  "potion": "minecraft:empty",
+                  "additionalEffects": [
+                    {
+                      "effect": "minecraft:slowness",
+                      "duration": 160,
+                      "amplifier": 2
+                    }
+                  ],
+                  "duration": 200,
+                  "radius": 4.0,
+                  "color": 5926017,
+                  "affectsOwner": false,
+                  "triggerChance": 0.075
+                }
+              },
+              {
+                "minLevel": 101,
+                "maxLevel": -1,
+                "weight": 10,
+                "value": {
+                  "tooltipDisplayName": "Slowness IV",
+                  "potion": "minecraft:empty",
+                  "additionalEffects": [
+                    {
+                      "effect": "minecraft:slowness",
+                      "duration": 180,
+                      "amplifier": 3
+                    }
+                  ],
+                  "duration": 240,
+                  "radius": 4.0,
+                  "color": 5926017,
+                  "affectsOwner": false,
+                  "triggerChance": 0.075
+                }
+              },
+              {
+                "minLevel": 102,
+                "maxLevel": -1,
+                "weight": 10,
+                "value": {
+                  "tooltipDisplayName": "Slowness V",
+                  "potion": "minecraft:empty",
+                  "additionalEffects": [
+                    {
+                      "effect": "minecraft:slowness",
+                      "duration": 200,
+                      "amplifier": 4
+                    }
+                  ],
+                  "duration": 300,
+                  "radius": 4.0,
+                  "color": 5926017,
+                  "affectsOwner": false,
+                  "triggerChance": 0.075
+                }
+              }
+            ]
+          }
+        },
+        {
+          "raw": {
+            "attribute": "the_vault:effect_cloud",
+            "group": "ModChillCloud",
+            "identifier": "the_vault:mod_chill_cloud",
+            "tags": [],
+            "tiers": [
+              {
+                "minLevel": 0,
+                "maxLevel": -1,
+                "weight": 10,
+                "value": {
+                  "tooltipDisplayName": "Chilling I",
+                  "potion": "minecraft:empty",
+                  "additionalEffects": [
+                    {
+                      "effect": "the_vault:chilled",
+                      "duration": 140,
+                      "amplifier": 0
+                    }
+                  ],
+                  "duration": 120,
+                  "radius": 4.0,
+                  "color": 65526,
+                  "affectsOwner": false,
+                  "triggerChance": 0.075
+                }
+              },
+              {
+                "minLevel": 32,
+                "maxLevel": -1,
+                "weight": 10,
+                "value": {
+                  "tooltipDisplayName": "Chilling II",
+                  "potion": "minecraft:empty",
+                  "additionalEffects": [
+                    {
+                      "effect": "the_vault:chilled",
+                      "duration": 140,
+                      "amplifier": 0
+                    }
+                  ],
+                  "duration": 160,
+                  "radius": 4.0,
+                  "color": 65526,
+                  "affectsOwner": false,
+                  "triggerChance": 0.075
+                }
+              },
+              {
+                "minLevel": 64,
+                "maxLevel": -1,
+                "weight": 10,
+                "value": {
+                  "tooltipDisplayName": "Chilling III",
+                  "potion": "minecraft:empty",
+                  "additionalEffects": [
+                    {
+                      "effect": "the_vault:chilled",
+                      "duration": 140,
+                      "amplifier": 0
+                    }
+                  ],
+                  "duration": 200,
+                  "radius": 4.0,
+                  "color": 65526,
+                  "affectsOwner": false,
+                  "triggerChance": 0.075
+                }
+              },
+              {
+                "minLevel": 101,
+                "maxLevel": -1,
+                "weight": 10,
+                "value": {
+                  "tooltipDisplayName": "Chilling IV",
+                  "potion": "minecraft:empty",
+                  "additionalEffects": [
+                    {
+                      "effect": "the_vault:chilled",
+                      "duration": 140,
+                      "amplifier": 0
+                    }
+                  ],
+                  "duration": 240,
+                  "radius": 4.0,
+                  "color": 65526,
+                  "affectsOwner": false,
+                  "triggerChance": 0.075
+                }
+              },
+              {
+                "minLevel": 102,
+                "maxLevel": -1,
+                "weight": 10,
+                "value": {
+                  "tooltipDisplayName": "Chilling V",
+                  "potion": "minecraft:empty",
+                  "additionalEffects": [
+                    {
+                      "effect": "the_vault:chilled",
+                      "duration": 140,
+                      "amplifier": 0
+                    }
+                  ],
+                  "duration": 300,
+                  "radius": 4.0,
+                  "color": 65526,
+                  "affectsOwner": false,
+                  "triggerChance": 0.075
+                }
+              }
+            ]
+          }
+        },
+        {
+          "raw": {
+            "attribute": "the_vault:effect_cloud",
+            "group": "ModFearCloud",
+            "identifier": "the_vault:mod_fear_cloud",
+            "tags": [],
+            "tiers": [
+              {
+                "minLevel": 0,
+                "maxLevel": -1,
+                "weight": 10,
+                "value": {
+                  "tooltipDisplayName": "Fear I",
+                  "potion": "minecraft:empty",
+                  "additionalEffects": [
+                    {
+                      "effect": "the_vault:taunt_repel_mob",
+                      "duration": 60,
+                      "amplifier": 0
+                    }
+                  ],
+                  "duration": 120,
+                  "radius": 4.0,
+                  "color": -12566464,
+                  "affectsOwner": false,
+                  "triggerChance": 0.075
+                }
+              },
+              {
+                "minLevel": 32,
+                "maxLevel": -1,
+                "weight": 10,
+                "value": {
+                  "tooltipDisplayName": "Fear II",
+                  "potion": "minecraft:empty",
+                  "additionalEffects": [
+                    {
+                      "effect": "the_vault:taunt_repel_mob",
+                      "duration": 60,
+                      "amplifier": 0
+                    }
+                  ],
+                  "duration": 160,
+                  "radius": 4.0,
+                  "color": -12566464,
+                  "affectsOwner": false,
+                  "triggerChance": 0.075
+                }
+              },
+              {
+                "minLevel": 64,
+                "maxLevel": -1,
+                "weight": 10,
+                "value": {
+                  "tooltipDisplayName": "Fear III",
+                  "potion": "minecraft:empty",
+                  "additionalEffects": [
+                    {
+                      "effect": "the_vault:taunt_repel_mob",
+                      "duration": 60,
+                      "amplifier": 0
+                    }
+                  ],
+                  "duration": 200,
+                  "radius": 4.0,
+                  "color": -12566464,
+                  "affectsOwner": false,
+                  "triggerChance": 0.075
+                }
+              },
+              {
+                "minLevel": 101,
+                "maxLevel": -1,
+                "weight": 10,
+                "value": {
+                  "tooltipDisplayName": "Fear IV",
+                  "potion": "minecraft:empty",
+                  "additionalEffects": [
+                    {
+                      "effect": "the_vault:taunt_repel_mob",
+                      "duration": 120,
+                      "amplifier": 0
+                    }
+                  ],
+                  "duration": 240,
+                  "radius": 4.0,
+                  "color": -12566464,
+                  "affectsOwner": false,
+                  "triggerChance": 0.075
+                }
+              },
+              {
+                "minLevel": 102,
+                "maxLevel": -1,
+                "weight": 10,
+                "value": {
+                  "tooltipDisplayName": "Fear V",
+                  "potion": "minecraft:empty",
+                  "additionalEffects": [
+                    {
+                      "effect": "the_vault:taunt_repel_mob",
+                      "duration": 120,
+                      "amplifier": 0
+                    }
+                  ],
+                  "duration": 300,
+                  "radius": 4.0,
+                  "color": -12566464,
+                  "affectsOwner": false,
+                  "triggerChance": 0.075
+                }
+              }
+            ]
+          }
         }
       ],
       "UNUSUAL_PREFIX": [
@@ -2246,6 +6987,81 @@
           "affix": "mod_effect_cloud_chance",
           "group": "ModBonus",
           "weight": 5
+        },
+        {
+          "raw": {
+            "attribute": "the_vault:effect_cloud",
+            "group": "ModOnHitAddition",
+            "identifier": "the_vault:mod_bleed_cloud_unusual",
+            "tags": [
+              "noLegendary"
+            ],
+            "tiers": [
+              {
+                "minLevel": 0,
+                "maxLevel": -1,
+                "weight": 10,
+                "value": {
+                  "tooltipDisplayName": "Bleed",
+                  "potion": "minecraft:empty",
+                  "additionalEffects": [
+                    {
+                      "effect": "the_vault:bleed",
+                      "duration": 40,
+                      "amplifier": 0
+                    }
+                  ],
+                  "duration": 80,
+                  "radius": 4.0,
+                  "color": 3080192,
+                  "affectsOwner": false,
+                  "triggerChance": 0.02
+                }
+              },
+              {
+                "minLevel": 32,
+                "maxLevel": -1,
+                "weight": 10,
+                "value": {
+                  "tooltipDisplayName": "Bleed",
+                  "potion": "minecraft:empty",
+                  "additionalEffects": [
+                    {
+                      "effect": "the_vault:bleed",
+                      "duration": 40,
+                      "amplifier": 1
+                    }
+                  ],
+                  "duration": 120,
+                  "radius": 4.0,
+                  "color": 3080192,
+                  "affectsOwner": false,
+                  "triggerChance": 0.02
+                }
+              },
+              {
+                "minLevel": 64,
+                "maxLevel": -1,
+                "weight": 10,
+                "value": {
+                  "tooltipDisplayName": "Bleed",
+                  "potion": "minecraft:empty",
+                  "additionalEffects": [
+                    {
+                      "effect": "the_vault:bleed",
+                      "duration": 40,
+                      "amplifier": 2
+                    }
+                  ],
+                  "duration": 160,
+                  "radius": 4.0,
+                  "color": 3080192,
+                  "affectsOwner": false,
+                  "triggerChance": 0.02
+                }
+              }
+            ]
+          }
         }
       ],
       "UNUSUAL_SUFFIX": [
@@ -2288,6 +7104,772 @@
           "affix": "mod_hexing_chance_unusual",
           "group": "ModOnHitType",
           "weight": 4
+        }
+      ]
+    },
+    "dagger_sub": {
+      "BASE_ATTRIBUTES": [
+        {
+          "affix": "wolds_base_durability_dagger_sub",
+          "group": "BaseDurability",
+          "identifier": "the_vault:base_durability",
+          "weight": 10
+        },
+        {
+          "affix": "base_soulbound",
+          "group": "BaseSoulbound",
+          "weight": 20
+        },
+        {
+          "affix": "base_no_soulbound",
+          "group": "BaseSoulbound",
+          "weight": 80
+        },
+        {
+          "affix": "base_living",
+          "group": "BaseLiving",
+          "weight": 2
+        },
+        {
+          "affix": "base_no_living",
+          "group": "BaseLiving",
+          "weight": 98
+        }
+      ],
+      "IMPLICIT": [
+        {
+          "affix": "wolds_base_attack_damage_dagger_sub",
+          "group": "BaseAttackDamage",
+          "identifier": "the_vault:base_attack_damage",
+          "weight": 10
+        }
+      ],
+      "PREFIX": [
+        {
+          "affix": "wolds_mod_soul_chance",
+          "group": "ModSoulChance",
+          "identifier": "the_vault:mod_soul_chance",
+          "weight": 200
+        },
+        {
+          "affix": "mod_chaining",
+          "group": "ModChaining",
+          "weight": 10
+        },
+        {
+          "affix": "wolds_mod_echoing_chance",
+          "group": "ModEchoingChance",
+          "identifier": "the_vault:mod_echoing_chance",
+          "weight": 10
+        },
+        {
+          "affix": "mod_reaving",
+          "group": "ModReaving",
+          "weight": 10
+        }
+      ],
+      "SUFFIX": [
+        {
+          "affix": "wolds_mod_durability_dagger_sub",
+          "group": "ModDurability",
+          "identifier": "the_vault:mod_durability",
+          "weight": 200
+        },
+        {
+          "affix": "mod_lucky_hit_dagger_sub",
+          "group": "ModLuckyHit",
+          "identifier": "the_vault:mod_lucky_hit",
+          "weight": 10
+        },
+        {
+          "raw": {
+            "attribute": "the_vault:effect_cloud",
+            "group": "ModHealBleedStorm",
+            "identifier": "the_vault:mod_bleed_storm",
+            "tags": [],
+            "tiers": [
+              {
+                "minLevel": 0,
+                "maxLevel": -1,
+                "weight": 4,
+                "value": {
+                  "tooltipDisplayName": "Blood Storm I",
+                  "potion": "minecraft:empty",
+                  "additionalEffects": [
+                    {
+                      "effect": "the_vault:bleed",
+                      "duration": 40,
+                      "amplifier": 0
+                    }
+                  ],
+                  "duration": 5,
+                  "radius": 24.0,
+                  "color": 16711680,
+                  "affectsOwner": false,
+                  "triggerChance": 0.03
+                }
+              },
+              {
+                "minLevel": 32,
+                "maxLevel": -1,
+                "weight": 4,
+                "value": {
+                  "tooltipDisplayName": "Blood Storm II",
+                  "potion": "minecraft:empty",
+                  "additionalEffects": [
+                    {
+                      "effect": "the_vault:bleed",
+                      "duration": 40,
+                      "amplifier": 1
+                    }
+                  ],
+                  "duration": 5,
+                  "radius": 28.0,
+                  "color": 16711680,
+                  "affectsOwner": false,
+                  "triggerChance": 0.03
+                }
+              },
+              {
+                "minLevel": 64,
+                "maxLevel": -1,
+                "weight": 4,
+                "value": {
+                  "tooltipDisplayName": "Blood Storm III",
+                  "potion": "minecraft:empty",
+                  "additionalEffects": [
+                    {
+                      "effect": "the_vault:bleed",
+                      "duration": 40,
+                      "amplifier": 2
+                    }
+                  ],
+                  "duration": 5,
+                  "radius": 32.0,
+                  "color": 16711680,
+                  "affectsOwner": false,
+                  "triggerChance": 0.03
+                }
+              },
+              {
+                "minLevel": 101,
+                "maxLevel": -1,
+                "weight": 4,
+                "value": {
+                  "tooltipDisplayName": "Blood Storm IV",
+                  "potion": "minecraft:empty",
+                  "additionalEffects": [
+                    {
+                      "effect": "the_vault:bleed",
+                      "duration": 40,
+                      "amplifier": 3
+                    }
+                  ],
+                  "duration": 5,
+                  "radius": 47.0,
+                  "color": 16711680,
+                  "affectsOwner": false,
+                  "triggerChance": 0.03
+                }
+              },
+              {
+                "minLevel": 102,
+                "maxLevel": -1,
+                "weight": 4,
+                "value": {
+                  "tooltipDisplayName": "Blood Storm V",
+                  "potion": "minecraft:empty",
+                  "additionalEffects": [
+                    {
+                      "effect": "the_vault:bleed",
+                      "duration": 40,
+                      "amplifier": 4
+                    }
+                  ],
+                  "duration": 5,
+                  "radius": 94.0,
+                  "color": 16711680,
+                  "affectsOwner": false,
+                  "triggerChance": 0.03
+                }
+              }
+            ]
+          }
+        },
+        {
+          "raw": {
+            "attribute": "the_vault:effect_cloud",
+            "group": "ModHealBleedStorm",
+            "identifier": "the_vault:mod_heal_storm",
+            "tags": [],
+            "tiers": [
+              {
+                "minLevel": 0,
+                "maxLevel": -1,
+                "weight": 4,
+                "value": {
+                  "tooltipDisplayName": "Healing Storm I",
+                  "potion": "minecraft:empty",
+                  "additionalEffects": [
+                    {
+                      "effect": "minecraft:instant_health",
+                      "duration": 20,
+                      "amplifier": 0
+                    }
+                  ],
+                  "duration": 5,
+                  "radius": 24.0,
+                  "color": 16262179,
+                  "affectsOwner": true,
+                  "triggerChance": 0.03
+                }
+              },
+              {
+                "minLevel": 32,
+                "maxLevel": -1,
+                "weight": 4,
+                "value": {
+                  "tooltipDisplayName": "Healing Storm II",
+                  "potion": "minecraft:empty",
+                  "additionalEffects": [
+                    {
+                      "effect": "minecraft:instant_health",
+                      "duration": 20,
+                      "amplifier": 0
+                    }
+                  ],
+                  "duration": 5,
+                  "radius": 28.0,
+                  "color": 16262179,
+                  "affectsOwner": true,
+                  "triggerChance": 0.03
+                }
+              },
+              {
+                "minLevel": 64,
+                "maxLevel": -1,
+                "weight": 4,
+                "value": {
+                  "tooltipDisplayName": "Healing Storm III",
+                  "potion": "minecraft:empty",
+                  "additionalEffects": [
+                    {
+                      "effect": "minecraft:instant_health",
+                      "duration": 20,
+                      "amplifier": 1
+                    }
+                  ],
+                  "duration": 5,
+                  "radius": 32.0,
+                  "color": 16262179,
+                  "affectsOwner": true,
+                  "triggerChance": 0.03
+                }
+              },
+              {
+                "minLevel": 101,
+                "maxLevel": -1,
+                "weight": 4,
+                "value": {
+                  "tooltipDisplayName": "Healing Storm IV",
+                  "potion": "minecraft:empty",
+                  "additionalEffects": [
+                    {
+                      "effect": "minecraft:instant_health",
+                      "duration": 20,
+                      "amplifier": 1
+                    }
+                  ],
+                  "duration": 5,
+                  "radius": 47.0,
+                  "color": 16262179,
+                  "affectsOwner": true,
+                  "triggerChance": 0.03
+                }
+              },
+              {
+                "minLevel": 102,
+                "maxLevel": -1,
+                "weight": 4,
+                "value": {
+                  "tooltipDisplayName": "Healing Storm V",
+                  "potion": "minecraft:empty",
+                  "additionalEffects": [
+                    {
+                      "effect": "minecraft:instant_health",
+                      "duration": 20,
+                      "amplifier": 2
+                    }
+                  ],
+                  "duration": 5,
+                  "radius": 94.0,
+                  "color": 16262179,
+                  "affectsOwner": true,
+                  "triggerChance": 0.03
+                }
+              }
+            ]
+          }
+        },
+        {
+          "raw": {
+            "attribute": "the_vault:effect_cloud",
+            "group": "ModPoisonStorm",
+            "identifier": "the_vault:mod_poison_storm",
+            "tags": [],
+            "tiers": [
+              {
+                "minLevel": 0,
+                "maxLevel": -1,
+                "weight": 10,
+                "value": {
+                  "tooltipDisplayName": "Poison Storm I",
+                  "potion": "minecraft:empty",
+                  "additionalEffects": [
+                    {
+                      "effect": "minecraft:poison",
+                      "duration": 60,
+                      "amplifier": 3
+                    }
+                  ],
+                  "duration": 5,
+                  "radius": 24.0,
+                  "color": 5149489,
+                  "affectsOwner": false,
+                  "triggerChance": 0.075
+                }
+              },
+              {
+                "minLevel": 32,
+                "maxLevel": -1,
+                "weight": 10,
+                "value": {
+                  "tooltipDisplayName": "Poison Storm II",
+                  "potion": "minecraft:empty",
+                  "additionalEffects": [
+                    {
+                      "effect": "minecraft:poison",
+                      "duration": 60,
+                      "amplifier": 5
+                    }
+                  ],
+                  "duration": 5,
+                  "radius": 28.0,
+                  "color": 5149489,
+                  "affectsOwner": false,
+                  "triggerChance": 0.075
+                }
+              },
+              {
+                "minLevel": 64,
+                "maxLevel": -1,
+                "weight": 10,
+                "value": {
+                  "tooltipDisplayName": "Poison Storm III",
+                  "potion": "minecraft:empty",
+                  "additionalEffects": [
+                    {
+                      "effect": "minecraft:poison",
+                      "duration": 60,
+                      "amplifier": 7
+                    }
+                  ],
+                  "duration": 5,
+                  "radius": 32.0,
+                  "color": 5149489,
+                  "affectsOwner": false,
+                  "triggerChance": 0.075
+                }
+              },
+              {
+                "minLevel": 101,
+                "maxLevel": -1,
+                "weight": 10,
+                "value": {
+                  "tooltipDisplayName": "Poison Storm IV",
+                  "potion": "minecraft:empty",
+                  "additionalEffects": [
+                    {
+                      "effect": "minecraft:poison",
+                      "duration": 60,
+                      "amplifier": 9
+                    }
+                  ],
+                  "duration": 5,
+                  "radius": 47.0,
+                  "color": 5149489,
+                  "affectsOwner": false,
+                  "triggerChance": 0.075
+                }
+              },
+              {
+                "minLevel": 102,
+                "maxLevel": -1,
+                "weight": 10,
+                "value": {
+                  "tooltipDisplayName": "Poison Storm V",
+                  "potion": "minecraft:empty",
+                  "additionalEffects": [
+                    {
+                      "effect": "minecraft:poison",
+                      "duration": 60,
+                      "amplifier": 12
+                    }
+                  ],
+                  "duration": 5,
+                  "radius": 94.0,
+                  "color": 5149489,
+                  "affectsOwner": false,
+                  "triggerChance": 0.075
+                }
+              }
+            ]
+          }
+        },
+        {
+          "raw": {
+            "attribute": "the_vault:effect_cloud",
+            "group": "ModSlownessStorm",
+            "identifier": "the_vault:mod_slowness_storm",
+            "tags": [],
+            "tiers": [
+              {
+                "minLevel": 0,
+                "maxLevel": -1,
+                "weight": 10,
+                "value": {
+                  "tooltipDisplayName": "Slowness Storm I",
+                  "potion": "minecraft:empty",
+                  "additionalEffects": [
+                    {
+                      "effect": "minecraft:slowness",
+                      "duration": 120,
+                      "amplifier": 0
+                    }
+                  ],
+                  "duration": 5,
+                  "radius": 24.0,
+                  "color": 5926017,
+                  "affectsOwner": false,
+                  "triggerChance": 0.075
+                }
+              },
+              {
+                "minLevel": 32,
+                "maxLevel": -1,
+                "weight": 10,
+                "value": {
+                  "tooltipDisplayName": "Slowness Storm II",
+                  "potion": "minecraft:empty",
+                  "additionalEffects": [
+                    {
+                      "effect": "minecraft:slowness",
+                      "duration": 140,
+                      "amplifier": 1
+                    }
+                  ],
+                  "duration": 5,
+                  "radius": 28.0,
+                  "color": 5926017,
+                  "affectsOwner": false,
+                  "triggerChance": 0.075
+                }
+              },
+              {
+                "minLevel": 64,
+                "maxLevel": -1,
+                "weight": 10,
+                "value": {
+                  "tooltipDisplayName": "Slowness Storm III",
+                  "potion": "minecraft:empty",
+                  "additionalEffects": [
+                    {
+                      "effect": "minecraft:slowness",
+                      "duration": 160,
+                      "amplifier": 2
+                    }
+                  ],
+                  "duration": 5,
+                  "radius": 32.0,
+                  "color": 5926017,
+                  "affectsOwner": false,
+                  "triggerChance": 0.075
+                }
+              },
+              {
+                "minLevel": 101,
+                "maxLevel": -1,
+                "weight": 10,
+                "value": {
+                  "tooltipDisplayName": "Slowness Storm IV",
+                  "potion": "minecraft:empty",
+                  "additionalEffects": [
+                    {
+                      "effect": "minecraft:slowness",
+                      "duration": 180,
+                      "amplifier": 3
+                    }
+                  ],
+                  "duration": 5,
+                  "radius": 47.0,
+                  "color": 5926017,
+                  "affectsOwner": false,
+                  "triggerChance": 0.075
+                }
+              },
+              {
+                "minLevel": 102,
+                "maxLevel": -1,
+                "weight": 10,
+                "value": {
+                  "tooltipDisplayName": "Slowness Storm V",
+                  "potion": "minecraft:empty",
+                  "additionalEffects": [
+                    {
+                      "effect": "minecraft:slowness",
+                      "duration": 200,
+                      "amplifier": 4
+                    }
+                  ],
+                  "duration": 5,
+                  "radius": 4.0,
+                  "color": 5926017,
+                  "affectsOwner": false,
+                  "triggerChance": 0.075
+                }
+              }
+            ]
+          }
+        },
+        {
+          "raw": {
+            "attribute": "the_vault:effect_cloud",
+            "group": "ModChillStorm",
+            "identifier": "the_vault:mod_chill_storm",
+            "tags": [],
+            "tiers": [
+              {
+                "minLevel": 0,
+                "maxLevel": -1,
+                "weight": 10,
+                "value": {
+                  "tooltipDisplayName": "Chilling Storm I",
+                  "potion": "minecraft:empty",
+                  "additionalEffects": [
+                    {
+                      "effect": "the_vault:chilled",
+                      "duration": 60,
+                      "amplifier": 1
+                    }
+                  ],
+                  "duration": 5,
+                  "radius": 24.0,
+                  "color": 65526,
+                  "affectsOwner": false,
+                  "triggerChance": 0.075
+                }
+              },
+              {
+                "minLevel": 32,
+                "maxLevel": -1,
+                "weight": 10,
+                "value": {
+                  "tooltipDisplayName": "Chilling Storm II",
+                  "potion": "minecraft:empty",
+                  "additionalEffects": [
+                    {
+                      "effect": "the_vault:chilled",
+                      "duration": 60,
+                      "amplifier": 2
+                    }
+                  ],
+                  "duration": 5,
+                  "radius": 28.0,
+                  "color": 65526,
+                  "affectsOwner": false,
+                  "triggerChance": 0.075
+                }
+              },
+              {
+                "minLevel": 64,
+                "maxLevel": -1,
+                "weight": 10,
+                "value": {
+                  "tooltipDisplayName": "Chilling Storm III",
+                  "potion": "minecraft:empty",
+                  "additionalEffects": [
+                    {
+                      "effect": "the_vault:chilled",
+                      "duration": 60,
+                      "amplifier": 3
+                    }
+                  ],
+                  "duration": 5,
+                  "radius": 32.0,
+                  "color": 65526,
+                  "affectsOwner": false,
+                  "triggerChance": 0.075
+                }
+              },
+              {
+                "minLevel": 101,
+                "maxLevel": -1,
+                "weight": 10,
+                "value": {
+                  "tooltipDisplayName": "Chilling Storm IV",
+                  "potion": "minecraft:empty",
+                  "additionalEffects": [
+                    {
+                      "effect": "the_vault:chilled",
+                      "duration": 60,
+                      "amplifier": 4
+                    }
+                  ],
+                  "duration": 5,
+                  "radius": 47.0,
+                  "color": 65526,
+                  "affectsOwner": false,
+                  "triggerChance": 0.075
+                }
+              },
+              {
+                "minLevel": 102,
+                "maxLevel": -1,
+                "weight": 10,
+                "value": {
+                  "tooltipDisplayName": "Chilling Storm V",
+                  "potion": "minecraft:empty",
+                  "additionalEffects": [
+                    {
+                      "effect": "the_vault:chilled",
+                      "duration": 60,
+                      "amplifier": 5
+                    }
+                  ],
+                  "duration": 5,
+                  "radius": 94.0,
+                  "color": 65526,
+                  "affectsOwner": false,
+                  "triggerChance": 0.075
+                }
+              }
+            ]
+          }
+        },
+        {
+          "raw": {
+            "attribute": "the_vault:effect_cloud",
+            "group": "ModFearStorm",
+            "identifier": "the_vault:mod_fear_storm",
+            "tags": [],
+            "tiers": [
+              {
+                "minLevel": 0,
+                "maxLevel": -1,
+                "weight": 10,
+                "value": {
+                  "tooltipDisplayName": "Fear Storm I",
+                  "potion": "minecraft:empty",
+                  "additionalEffects": [
+                    {
+                      "effect": "the_vault:taunt_repel_mob",
+                      "duration": 60,
+                      "amplifier": 0
+                    }
+                  ],
+                  "duration": 5,
+                  "radius": 24.0,
+                  "color": -12566464,
+                  "affectsOwner": false,
+                  "triggerChance": 0.075
+                }
+              },
+              {
+                "minLevel": 32,
+                "maxLevel": -1,
+                "weight": 10,
+                "value": {
+                  "tooltipDisplayName": "Fear Storm II",
+                  "potion": "minecraft:empty",
+                  "additionalEffects": [
+                    {
+                      "effect": "the_vault:taunt_repel_mob",
+                      "duration": 60,
+                      "amplifier": 0
+                    }
+                  ],
+                  "duration": 5,
+                  "radius": 28.0,
+                  "color": -12566464,
+                  "affectsOwner": false,
+                  "triggerChance": 0.075
+                }
+              },
+              {
+                "minLevel": 64,
+                "maxLevel": -1,
+                "weight": 10,
+                "value": {
+                  "tooltipDisplayName": "Fear Storm III",
+                  "potion": "minecraft:empty",
+                  "additionalEffects": [
+                    {
+                      "effect": "the_vault:taunt_repel_mob",
+                      "duration": 60,
+                      "amplifier": 0
+                    }
+                  ],
+                  "duration": 5,
+                  "radius": 32.0,
+                  "color": -12566464,
+                  "affectsOwner": false,
+                  "triggerChance": 0.075
+                }
+              },
+              {
+                "minLevel": 101,
+                "maxLevel": -1,
+                "weight": 10,
+                "value": {
+                  "tooltipDisplayName": "Fear Storm IV",
+                  "potion": "minecraft:empty",
+                  "additionalEffects": [
+                    {
+                      "effect": "the_vault:taunt_repel_mob",
+                      "duration": 120,
+                      "amplifier": 0
+                    }
+                  ],
+                  "duration": 5,
+                  "radius": 47.0,
+                  "color": -12566464,
+                  "affectsOwner": false,
+                  "triggerChance": 0.075
+                }
+              },
+              {
+                "minLevel": 102,
+                "maxLevel": -1,
+                "weight": 10,
+                "value": {
+                  "tooltipDisplayName": "Fear Storm V",
+                  "potion": "minecraft:empty",
+                  "additionalEffects": [
+                    {
+                      "effect": "the_vault:taunt_repel_mob",
+                      "duration": 120,
+                      "amplifier": 0
+                    }
+                  ],
+                  "duration": 5,
+                  "radius": 94.0,
+                  "color": -12566464,
+                  "affectsOwner": false,
+                  "triggerChance": 0.075
+                }
+              }
+            ]
+          }
         }
       ]
     }

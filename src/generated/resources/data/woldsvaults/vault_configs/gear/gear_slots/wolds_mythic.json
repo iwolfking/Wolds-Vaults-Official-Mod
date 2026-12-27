@@ -1240,6 +1240,79 @@
           "group": "ModChillCloud",
           "identifier": "the_vault:mod_chill_cloud",
           "weight": 10
+        },
+        {
+          "raw": {
+            "attribute": "the_vault:effect_cloud",
+            "group": "ModFearCloud",
+            "identifier": "the_vault:mod_fear_cloud",
+            "tags": [],
+            "tiers": [
+              {
+                "minLevel": 101,
+                "maxLevel": -1,
+                "weight": 10,
+                "value": {
+                  "tooltipDisplayName": "Fear IV",
+                  "potion": "minecraft:empty",
+                  "additionalEffects": [
+                    {
+                      "effect": "the_vault:taunt_repel_mob",
+                      "duration": 120,
+                      "amplifier": 0
+                    }
+                  ],
+                  "duration": 240,
+                  "radius": 4.0,
+                  "color": -12566464,
+                  "affectsOwner": false,
+                  "triggerChance": 0.075
+                }
+              },
+              {
+                "minLevel": 102,
+                "maxLevel": -1,
+                "weight": 10,
+                "value": {
+                  "tooltipDisplayName": "Fear V",
+                  "potion": "minecraft:empty",
+                  "additionalEffects": [
+                    {
+                      "effect": "the_vault:taunt_repel_mob",
+                      "duration": 120,
+                      "amplifier": 0
+                    }
+                  ],
+                  "duration": 300,
+                  "radius": 4.0,
+                  "color": -12566464,
+                  "affectsOwner": false,
+                  "triggerChance": 0.075
+                }
+              },
+              {
+                "minLevel": 102,
+                "maxLevel": -1,
+                "weight": 10,
+                "value": {
+                  "tooltipDisplayName": "Fear VI",
+                  "potion": "minecraft:empty",
+                  "additionalEffects": [
+                    {
+                      "effect": "the_vault:taunt_repel_mob",
+                      "duration": 120,
+                      "amplifier": 0
+                    }
+                  ],
+                  "duration": 360,
+                  "radius": 4.0,
+                  "color": -12566464,
+                  "affectsOwner": false,
+                  "triggerChance": 0.075
+                }
+              }
+            ]
+          }
         }
       ]
     },
@@ -1313,6 +1386,696 @@
           "group": "ModLuckyHit",
           "identifier": "the_vault:mod_lucky_hit",
           "weight": 10
+        },
+        {
+          "raw": {
+            "attribute": "the_vault:effect_cloud",
+            "group": "ModHealBleedStorm",
+            "identifier": "the_vault:mod_bleed_storm",
+            "tags": [],
+            "tiers": [
+              {
+                "minLevel": 0,
+                "maxLevel": -1,
+                "weight": 4,
+                "value": {
+                  "tooltipDisplayName": "Blood Storm I",
+                  "potion": "minecraft:empty",
+                  "additionalEffects": [
+                    {
+                      "effect": "the_vault:bleed",
+                      "duration": 40,
+                      "amplifier": 0
+                    }
+                  ],
+                  "duration": 5,
+                  "radius": 24.0,
+                  "color": 16711680,
+                  "affectsOwner": false,
+                  "triggerChance": 0.03
+                }
+              },
+              {
+                "minLevel": 32,
+                "maxLevel": -1,
+                "weight": 4,
+                "value": {
+                  "tooltipDisplayName": "Blood Storm II",
+                  "potion": "minecraft:empty",
+                  "additionalEffects": [
+                    {
+                      "effect": "the_vault:bleed",
+                      "duration": 40,
+                      "amplifier": 1
+                    }
+                  ],
+                  "duration": 5,
+                  "radius": 28.0,
+                  "color": 16711680,
+                  "affectsOwner": false,
+                  "triggerChance": 0.03
+                }
+              },
+              {
+                "minLevel": 64,
+                "maxLevel": -1,
+                "weight": 4,
+                "value": {
+                  "tooltipDisplayName": "Blood Storm III",
+                  "potion": "minecraft:empty",
+                  "additionalEffects": [
+                    {
+                      "effect": "the_vault:bleed",
+                      "duration": 40,
+                      "amplifier": 2
+                    }
+                  ],
+                  "duration": 5,
+                  "radius": 32.0,
+                  "color": 16711680,
+                  "affectsOwner": false,
+                  "triggerChance": 0.03
+                }
+              },
+              {
+                "minLevel": 101,
+                "maxLevel": -1,
+                "weight": 4,
+                "value": {
+                  "tooltipDisplayName": "Blood Storm IV",
+                  "potion": "minecraft:empty",
+                  "additionalEffects": [
+                    {
+                      "effect": "the_vault:bleed",
+                      "duration": 40,
+                      "amplifier": 3
+                    }
+                  ],
+                  "duration": 5,
+                  "radius": 47.0,
+                  "color": 16711680,
+                  "affectsOwner": false,
+                  "triggerChance": 0.03
+                }
+              },
+              {
+                "minLevel": 102,
+                "maxLevel": -1,
+                "weight": 4,
+                "value": {
+                  "tooltipDisplayName": "Blood Storm V",
+                  "potion": "minecraft:empty",
+                  "additionalEffects": [
+                    {
+                      "effect": "the_vault:bleed",
+                      "duration": 40,
+                      "amplifier": 4
+                    }
+                  ],
+                  "duration": 5,
+                  "radius": 94.0,
+                  "color": 16711680,
+                  "affectsOwner": false,
+                  "triggerChance": 0.03
+                }
+              }
+            ]
+          }
+        },
+        {
+          "raw": {
+            "attribute": "the_vault:effect_cloud",
+            "group": "ModHealBleedStorm",
+            "identifier": "the_vault:mod_heal_storm",
+            "tags": [],
+            "tiers": [
+              {
+                "minLevel": 0,
+                "maxLevel": -1,
+                "weight": 4,
+                "value": {
+                  "tooltipDisplayName": "Healing Storm I",
+                  "potion": "minecraft:empty",
+                  "additionalEffects": [
+                    {
+                      "effect": "minecraft:instant_health",
+                      "duration": 20,
+                      "amplifier": 0
+                    }
+                  ],
+                  "duration": 5,
+                  "radius": 24.0,
+                  "color": 16262179,
+                  "affectsOwner": true,
+                  "triggerChance": 0.03
+                }
+              },
+              {
+                "minLevel": 32,
+                "maxLevel": -1,
+                "weight": 4,
+                "value": {
+                  "tooltipDisplayName": "Healing Storm II",
+                  "potion": "minecraft:empty",
+                  "additionalEffects": [
+                    {
+                      "effect": "minecraft:instant_health",
+                      "duration": 20,
+                      "amplifier": 0
+                    }
+                  ],
+                  "duration": 5,
+                  "radius": 28.0,
+                  "color": 16262179,
+                  "affectsOwner": true,
+                  "triggerChance": 0.03
+                }
+              },
+              {
+                "minLevel": 64,
+                "maxLevel": -1,
+                "weight": 4,
+                "value": {
+                  "tooltipDisplayName": "Healing Storm III",
+                  "potion": "minecraft:empty",
+                  "additionalEffects": [
+                    {
+                      "effect": "minecraft:instant_health",
+                      "duration": 20,
+                      "amplifier": 1
+                    }
+                  ],
+                  "duration": 5,
+                  "radius": 32.0,
+                  "color": 16262179,
+                  "affectsOwner": true,
+                  "triggerChance": 0.03
+                }
+              },
+              {
+                "minLevel": 101,
+                "maxLevel": -1,
+                "weight": 4,
+                "value": {
+                  "tooltipDisplayName": "Healing Storm IV",
+                  "potion": "minecraft:empty",
+                  "additionalEffects": [
+                    {
+                      "effect": "minecraft:instant_health",
+                      "duration": 20,
+                      "amplifier": 1
+                    }
+                  ],
+                  "duration": 5,
+                  "radius": 47.0,
+                  "color": 16262179,
+                  "affectsOwner": true,
+                  "triggerChance": 0.03
+                }
+              },
+              {
+                "minLevel": 102,
+                "maxLevel": -1,
+                "weight": 4,
+                "value": {
+                  "tooltipDisplayName": "Healing Storm V",
+                  "potion": "minecraft:empty",
+                  "additionalEffects": [
+                    {
+                      "effect": "minecraft:instant_health",
+                      "duration": 20,
+                      "amplifier": 2
+                    }
+                  ],
+                  "duration": 5,
+                  "radius": 94.0,
+                  "color": 16262179,
+                  "affectsOwner": true,
+                  "triggerChance": 0.03
+                }
+              }
+            ]
+          }
+        },
+        {
+          "raw": {
+            "attribute": "the_vault:effect_cloud",
+            "group": "ModPoisonStorm",
+            "identifier": "the_vault:mod_poison_storm",
+            "tags": [],
+            "tiers": [
+              {
+                "minLevel": 0,
+                "maxLevel": -1,
+                "weight": 10,
+                "value": {
+                  "tooltipDisplayName": "Poison Storm I",
+                  "potion": "minecraft:empty",
+                  "additionalEffects": [
+                    {
+                      "effect": "minecraft:poison",
+                      "duration": 60,
+                      "amplifier": 3
+                    }
+                  ],
+                  "duration": 5,
+                  "radius": 24.0,
+                  "color": 5149489,
+                  "affectsOwner": false,
+                  "triggerChance": 0.075
+                }
+              },
+              {
+                "minLevel": 32,
+                "maxLevel": -1,
+                "weight": 10,
+                "value": {
+                  "tooltipDisplayName": "Poison Storm II",
+                  "potion": "minecraft:empty",
+                  "additionalEffects": [
+                    {
+                      "effect": "minecraft:poison",
+                      "duration": 60,
+                      "amplifier": 5
+                    }
+                  ],
+                  "duration": 5,
+                  "radius": 28.0,
+                  "color": 5149489,
+                  "affectsOwner": false,
+                  "triggerChance": 0.075
+                }
+              },
+              {
+                "minLevel": 64,
+                "maxLevel": -1,
+                "weight": 10,
+                "value": {
+                  "tooltipDisplayName": "Poison Storm III",
+                  "potion": "minecraft:empty",
+                  "additionalEffects": [
+                    {
+                      "effect": "minecraft:poison",
+                      "duration": 60,
+                      "amplifier": 7
+                    }
+                  ],
+                  "duration": 5,
+                  "radius": 32.0,
+                  "color": 5149489,
+                  "affectsOwner": false,
+                  "triggerChance": 0.075
+                }
+              },
+              {
+                "minLevel": 101,
+                "maxLevel": -1,
+                "weight": 10,
+                "value": {
+                  "tooltipDisplayName": "Poison Storm IV",
+                  "potion": "minecraft:empty",
+                  "additionalEffects": [
+                    {
+                      "effect": "minecraft:poison",
+                      "duration": 60,
+                      "amplifier": 9
+                    }
+                  ],
+                  "duration": 5,
+                  "radius": 47.0,
+                  "color": 5149489,
+                  "affectsOwner": false,
+                  "triggerChance": 0.075
+                }
+              },
+              {
+                "minLevel": 102,
+                "maxLevel": -1,
+                "weight": 10,
+                "value": {
+                  "tooltipDisplayName": "Poison Storm V",
+                  "potion": "minecraft:empty",
+                  "additionalEffects": [
+                    {
+                      "effect": "minecraft:poison",
+                      "duration": 60,
+                      "amplifier": 12
+                    }
+                  ],
+                  "duration": 5,
+                  "radius": 94.0,
+                  "color": 5149489,
+                  "affectsOwner": false,
+                  "triggerChance": 0.075
+                }
+              }
+            ]
+          }
+        },
+        {
+          "raw": {
+            "attribute": "the_vault:effect_cloud",
+            "group": "ModSlownessStorm",
+            "identifier": "the_vault:mod_slowness_storm",
+            "tags": [],
+            "tiers": [
+              {
+                "minLevel": 0,
+                "maxLevel": -1,
+                "weight": 10,
+                "value": {
+                  "tooltipDisplayName": "Slowness Storm I",
+                  "potion": "minecraft:empty",
+                  "additionalEffects": [
+                    {
+                      "effect": "minecraft:slowness",
+                      "duration": 120,
+                      "amplifier": 0
+                    }
+                  ],
+                  "duration": 5,
+                  "radius": 24.0,
+                  "color": 5926017,
+                  "affectsOwner": false,
+                  "triggerChance": 0.075
+                }
+              },
+              {
+                "minLevel": 32,
+                "maxLevel": -1,
+                "weight": 10,
+                "value": {
+                  "tooltipDisplayName": "Slowness Storm II",
+                  "potion": "minecraft:empty",
+                  "additionalEffects": [
+                    {
+                      "effect": "minecraft:slowness",
+                      "duration": 140,
+                      "amplifier": 1
+                    }
+                  ],
+                  "duration": 5,
+                  "radius": 28.0,
+                  "color": 5926017,
+                  "affectsOwner": false,
+                  "triggerChance": 0.075
+                }
+              },
+              {
+                "minLevel": 64,
+                "maxLevel": -1,
+                "weight": 10,
+                "value": {
+                  "tooltipDisplayName": "Slowness Storm III",
+                  "potion": "minecraft:empty",
+                  "additionalEffects": [
+                    {
+                      "effect": "minecraft:slowness",
+                      "duration": 160,
+                      "amplifier": 2
+                    }
+                  ],
+                  "duration": 5,
+                  "radius": 32.0,
+                  "color": 5926017,
+                  "affectsOwner": false,
+                  "triggerChance": 0.075
+                }
+              },
+              {
+                "minLevel": 101,
+                "maxLevel": -1,
+                "weight": 10,
+                "value": {
+                  "tooltipDisplayName": "Slowness Storm IV",
+                  "potion": "minecraft:empty",
+                  "additionalEffects": [
+                    {
+                      "effect": "minecraft:slowness",
+                      "duration": 180,
+                      "amplifier": 3
+                    }
+                  ],
+                  "duration": 5,
+                  "radius": 47.0,
+                  "color": 5926017,
+                  "affectsOwner": false,
+                  "triggerChance": 0.075
+                }
+              },
+              {
+                "minLevel": 102,
+                "maxLevel": -1,
+                "weight": 10,
+                "value": {
+                  "tooltipDisplayName": "Slowness Storm V",
+                  "potion": "minecraft:empty",
+                  "additionalEffects": [
+                    {
+                      "effect": "minecraft:slowness",
+                      "duration": 200,
+                      "amplifier": 4
+                    }
+                  ],
+                  "duration": 5,
+                  "radius": 4.0,
+                  "color": 5926017,
+                  "affectsOwner": false,
+                  "triggerChance": 0.075
+                }
+              }
+            ]
+          }
+        },
+        {
+          "raw": {
+            "attribute": "the_vault:effect_cloud",
+            "group": "ModChillStorm",
+            "identifier": "the_vault:mod_chill_storm",
+            "tags": [],
+            "tiers": [
+              {
+                "minLevel": 0,
+                "maxLevel": -1,
+                "weight": 10,
+                "value": {
+                  "tooltipDisplayName": "Chilling Storm I",
+                  "potion": "minecraft:empty",
+                  "additionalEffects": [
+                    {
+                      "effect": "the_vault:chilled",
+                      "duration": 60,
+                      "amplifier": 1
+                    }
+                  ],
+                  "duration": 5,
+                  "radius": 24.0,
+                  "color": 65526,
+                  "affectsOwner": false,
+                  "triggerChance": 0.075
+                }
+              },
+              {
+                "minLevel": 32,
+                "maxLevel": -1,
+                "weight": 10,
+                "value": {
+                  "tooltipDisplayName": "Chilling Storm II",
+                  "potion": "minecraft:empty",
+                  "additionalEffects": [
+                    {
+                      "effect": "the_vault:chilled",
+                      "duration": 60,
+                      "amplifier": 2
+                    }
+                  ],
+                  "duration": 5,
+                  "radius": 28.0,
+                  "color": 65526,
+                  "affectsOwner": false,
+                  "triggerChance": 0.075
+                }
+              },
+              {
+                "minLevel": 64,
+                "maxLevel": -1,
+                "weight": 10,
+                "value": {
+                  "tooltipDisplayName": "Chilling Storm III",
+                  "potion": "minecraft:empty",
+                  "additionalEffects": [
+                    {
+                      "effect": "the_vault:chilled",
+                      "duration": 60,
+                      "amplifier": 3
+                    }
+                  ],
+                  "duration": 5,
+                  "radius": 32.0,
+                  "color": 65526,
+                  "affectsOwner": false,
+                  "triggerChance": 0.075
+                }
+              },
+              {
+                "minLevel": 101,
+                "maxLevel": -1,
+                "weight": 10,
+                "value": {
+                  "tooltipDisplayName": "Chilling Storm IV",
+                  "potion": "minecraft:empty",
+                  "additionalEffects": [
+                    {
+                      "effect": "the_vault:chilled",
+                      "duration": 60,
+                      "amplifier": 4
+                    }
+                  ],
+                  "duration": 5,
+                  "radius": 47.0,
+                  "color": 65526,
+                  "affectsOwner": false,
+                  "triggerChance": 0.075
+                }
+              },
+              {
+                "minLevel": 102,
+                "maxLevel": -1,
+                "weight": 10,
+                "value": {
+                  "tooltipDisplayName": "Chilling Storm V",
+                  "potion": "minecraft:empty",
+                  "additionalEffects": [
+                    {
+                      "effect": "the_vault:chilled",
+                      "duration": 60,
+                      "amplifier": 5
+                    }
+                  ],
+                  "duration": 5,
+                  "radius": 94.0,
+                  "color": 65526,
+                  "affectsOwner": false,
+                  "triggerChance": 0.075
+                }
+              }
+            ]
+          }
+        },
+        {
+          "raw": {
+            "attribute": "the_vault:effect_cloud",
+            "group": "ModFearStorm",
+            "identifier": "the_vault:mod_fear_storm",
+            "tags": [],
+            "tiers": [
+              {
+                "minLevel": 0,
+                "maxLevel": -1,
+                "weight": 10,
+                "value": {
+                  "tooltipDisplayName": "Fear Storm I",
+                  "potion": "minecraft:empty",
+                  "additionalEffects": [
+                    {
+                      "effect": "the_vault:taunt_repel_mob",
+                      "duration": 60,
+                      "amplifier": 0
+                    }
+                  ],
+                  "duration": 5,
+                  "radius": 24.0,
+                  "color": -12566464,
+                  "affectsOwner": false,
+                  "triggerChance": 0.075
+                }
+              },
+              {
+                "minLevel": 32,
+                "maxLevel": -1,
+                "weight": 10,
+                "value": {
+                  "tooltipDisplayName": "Fear Storm II",
+                  "potion": "minecraft:empty",
+                  "additionalEffects": [
+                    {
+                      "effect": "the_vault:taunt_repel_mob",
+                      "duration": 60,
+                      "amplifier": 0
+                    }
+                  ],
+                  "duration": 5,
+                  "radius": 28.0,
+                  "color": -12566464,
+                  "affectsOwner": false,
+                  "triggerChance": 0.075
+                }
+              },
+              {
+                "minLevel": 64,
+                "maxLevel": -1,
+                "weight": 10,
+                "value": {
+                  "tooltipDisplayName": "Fear Storm III",
+                  "potion": "minecraft:empty",
+                  "additionalEffects": [
+                    {
+                      "effect": "the_vault:taunt_repel_mob",
+                      "duration": 60,
+                      "amplifier": 0
+                    }
+                  ],
+                  "duration": 5,
+                  "radius": 32.0,
+                  "color": -12566464,
+                  "affectsOwner": false,
+                  "triggerChance": 0.075
+                }
+              },
+              {
+                "minLevel": 101,
+                "maxLevel": -1,
+                "weight": 10,
+                "value": {
+                  "tooltipDisplayName": "Fear Storm IV",
+                  "potion": "minecraft:empty",
+                  "additionalEffects": [
+                    {
+                      "effect": "the_vault:taunt_repel_mob",
+                      "duration": 120,
+                      "amplifier": 0
+                    }
+                  ],
+                  "duration": 5,
+                  "radius": 47.0,
+                  "color": -12566464,
+                  "affectsOwner": false,
+                  "triggerChance": 0.075
+                }
+              },
+              {
+                "minLevel": 102,
+                "maxLevel": -1,
+                "weight": 10,
+                "value": {
+                  "tooltipDisplayName": "Fear Storm V",
+                  "potion": "minecraft:empty",
+                  "additionalEffects": [
+                    {
+                      "effect": "the_vault:taunt_repel_mob",
+                      "duration": 120,
+                      "amplifier": 0
+                    }
+                  ],
+                  "duration": 5,
+                  "radius": 94.0,
+                  "color": -12566464,
+                  "affectsOwner": false,
+                  "triggerChance": 0.075
+                }
+              }
+            ]
+          }
         }
       ]
     },
@@ -2084,9 +2847,7 @@
                     {
                       "effect": "minecraft:weakness",
                       "duration": 140,
-                      "amplifier": 5,
-                      "showParticles": true,
-                      "showIcon": true
+                      "amplifier": 5
                     }
                   ],
                   "duration": 60,
@@ -2107,9 +2868,7 @@
                     {
                       "effect": "minecraft:weakness",
                       "duration": 80,
-                      "amplifier": 5,
-                      "showParticles": true,
-                      "showIcon": true
+                      "amplifier": 5
                     }
                   ],
                   "duration": 5,
@@ -2130,9 +2889,7 @@
                     {
                       "effect": "minecraft:weakness",
                       "duration": 140,
-                      "amplifier": 4,
-                      "showParticles": true,
-                      "showIcon": true
+                      "amplifier": 4
                     }
                   ],
                   "duration": 60,
@@ -2153,9 +2910,7 @@
                     {
                       "effect": "minecraft:weakness",
                       "duration": 80,
-                      "amplifier": 6,
-                      "showParticles": true,
-                      "showIcon": true
+                      "amplifier": 6
                     }
                   ],
                   "duration": 5,
@@ -2586,9 +3341,7 @@
                     {
                       "effect": "minecraft:weakness",
                       "duration": 140,
-                      "amplifier": 5,
-                      "showParticles": true,
-                      "showIcon": true
+                      "amplifier": 5
                     }
                   ],
                   "duration": 60,
@@ -2609,9 +3362,7 @@
                     {
                       "effect": "minecraft:weakness",
                       "duration": 80,
-                      "amplifier": 5,
-                      "showParticles": true,
-                      "showIcon": true
+                      "amplifier": 5
                     }
                   ],
                   "duration": 5,
@@ -2632,9 +3383,7 @@
                     {
                       "effect": "minecraft:weakness",
                       "duration": 140,
-                      "amplifier": 4,
-                      "showParticles": true,
-                      "showIcon": true
+                      "amplifier": 4
                     }
                   ],
                   "duration": 60,
@@ -2655,9 +3404,7 @@
                     {
                       "effect": "minecraft:weakness",
                       "duration": 80,
-                      "amplifier": 6,
-                      "showParticles": true,
-                      "showIcon": true
+                      "amplifier": 6
                     }
                   ],
                   "duration": 5,
@@ -3846,9 +4593,7 @@
                     {
                       "effect": "minecraft:instant_health",
                       "duration": 20,
-                      "amplifier": 0,
-                      "showParticles": true,
-                      "showIcon": true
+                      "amplifier": 0
                     }
                   ],
                   "duration": 80,
@@ -3869,9 +4614,7 @@
                     {
                       "effect": "minecraft:instant_health",
                       "duration": 20,
-                      "amplifier": 0,
-                      "showParticles": true,
-                      "showIcon": true
+                      "amplifier": 0
                     }
                   ],
                   "duration": 120,
@@ -3892,9 +4635,7 @@
                     {
                       "effect": "minecraft:instant_health",
                       "duration": 20,
-                      "amplifier": 0,
-                      "showParticles": true,
-                      "showIcon": true
+                      "amplifier": 0
                     }
                   ],
                   "duration": 160,
@@ -3915,9 +4656,7 @@
                     {
                       "effect": "minecraft:instant_health",
                       "duration": 20,
-                      "amplifier": 0,
-                      "showParticles": true,
-                      "showIcon": true
+                      "amplifier": 0
                     }
                   ],
                   "duration": 200,
@@ -3938,9 +4677,7 @@
                     {
                       "effect": "minecraft:instant_health",
                       "duration": 20,
-                      "amplifier": 0,
-                      "showParticles": true,
-                      "showIcon": true
+                      "amplifier": 0
                     }
                   ],
                   "duration": 240,
@@ -3973,9 +4710,7 @@
                     {
                       "effect": "minecraft:poison",
                       "duration": 60,
-                      "amplifier": 3,
-                      "showParticles": true,
-                      "showIcon": true
+                      "amplifier": 3
                     }
                   ],
                   "duration": 120,
@@ -3996,9 +4731,7 @@
                     {
                       "effect": "minecraft:poison",
                       "duration": 60,
-                      "amplifier": 5,
-                      "showParticles": true,
-                      "showIcon": true
+                      "amplifier": 5
                     }
                   ],
                   "duration": 160,
@@ -4019,9 +4752,7 @@
                     {
                       "effect": "minecraft:poison",
                       "duration": 60,
-                      "amplifier": 7,
-                      "showParticles": true,
-                      "showIcon": true
+                      "amplifier": 7
                     }
                   ],
                   "duration": 200,
@@ -4042,9 +4773,7 @@
                     {
                       "effect": "minecraft:poison",
                       "duration": 60,
-                      "amplifier": 9,
-                      "showParticles": true,
-                      "showIcon": true
+                      "amplifier": 9
                     }
                   ],
                   "duration": 240,
@@ -4065,9 +4794,7 @@
                     {
                       "effect": "minecraft:poison",
                       "duration": 60,
-                      "amplifier": 12,
-                      "showParticles": true,
-                      "showIcon": true
+                      "amplifier": 12
                     }
                   ],
                   "duration": 300,
@@ -4100,9 +4827,7 @@
                     {
                       "effect": "minecraft:slowness",
                       "duration": 140,
-                      "amplifier": 0,
-                      "showParticles": true,
-                      "showIcon": true
+                      "amplifier": 0
                     }
                   ],
                   "duration": 120,
@@ -4123,9 +4848,7 @@
                     {
                       "effect": "minecraft:slowness",
                       "duration": 140,
-                      "amplifier": 0,
-                      "showParticles": true,
-                      "showIcon": true
+                      "amplifier": 0
                     }
                   ],
                   "duration": 160,
@@ -4146,9 +4869,7 @@
                     {
                       "effect": "minecraft:slowness",
                       "duration": 140,
-                      "amplifier": 0,
-                      "showParticles": true,
-                      "showIcon": true
+                      "amplifier": 0
                     }
                   ],
                   "duration": 200,
@@ -4169,9 +4890,7 @@
                     {
                       "effect": "minecraft:slowness",
                       "duration": 140,
-                      "amplifier": 1,
-                      "showParticles": true,
-                      "showIcon": true
+                      "amplifier": 1
                     }
                   ],
                   "duration": 240,
@@ -4192,9 +4911,7 @@
                     {
                       "effect": "minecraft:slowness",
                       "duration": 140,
-                      "amplifier": 1,
-                      "showParticles": true,
-                      "showIcon": true
+                      "amplifier": 1
                     }
                   ],
                   "duration": 300,
@@ -4227,9 +4944,7 @@
                     {
                       "effect": "the_vault:taunt_repel_mob",
                       "duration": 60,
-                      "amplifier": 0,
-                      "showParticles": true,
-                      "showIcon": true
+                      "amplifier": 0
                     }
                   ],
                   "duration": 120,
@@ -4250,9 +4965,7 @@
                     {
                       "effect": "the_vault:taunt_repel_mob",
                       "duration": 60,
-                      "amplifier": 0,
-                      "showParticles": true,
-                      "showIcon": true
+                      "amplifier": 0
                     }
                   ],
                   "duration": 160,
@@ -4273,9 +4986,7 @@
                     {
                       "effect": "the_vault:taunt_repel_mob",
                       "duration": 60,
-                      "amplifier": 0,
-                      "showParticles": true,
-                      "showIcon": true
+                      "amplifier": 0
                     }
                   ],
                   "duration": 200,
@@ -4296,9 +5007,7 @@
                     {
                       "effect": "the_vault:taunt_repel_mob",
                       "duration": 120,
-                      "amplifier": 0,
-                      "showParticles": true,
-                      "showIcon": true
+                      "amplifier": 0
                     }
                   ],
                   "duration": 260,
@@ -4319,9 +5028,7 @@
                     {
                       "effect": "the_vault:taunt_repel_mob",
                       "duration": 120,
-                      "amplifier": 0,
-                      "showParticles": true,
-                      "showIcon": true
+                      "amplifier": 0
                     }
                   ],
                   "duration": 300,
@@ -4354,9 +5061,7 @@
                     {
                       "effect": "the_vault:chilled",
                       "duration": 140,
-                      "amplifier": 0,
-                      "showParticles": true,
-                      "showIcon": true
+                      "amplifier": 0
                     }
                   ],
                   "duration": 120,
@@ -4377,9 +5082,7 @@
                     {
                       "effect": "the_vault:chilled",
                       "duration": 140,
-                      "amplifier": 0,
-                      "showParticles": true,
-                      "showIcon": true
+                      "amplifier": 0
                     }
                   ],
                   "duration": 160,
@@ -4400,9 +5103,7 @@
                     {
                       "effect": "the_vault:chilled",
                       "duration": 140,
-                      "amplifier": 0,
-                      "showParticles": true,
-                      "showIcon": true
+                      "amplifier": 0
                     }
                   ],
                   "duration": 200,
@@ -4423,9 +5124,7 @@
                     {
                       "effect": "the_vault:chilled",
                       "duration": 140,
-                      "amplifier": 1,
-                      "showParticles": true,
-                      "showIcon": true
+                      "amplifier": 1
                     }
                   ],
                   "duration": 240,
@@ -4446,9 +5145,7 @@
                     {
                       "effect": "the_vault:chilled",
                       "duration": 140,
-                      "amplifier": 1,
-                      "showParticles": true,
-                      "showIcon": true
+                      "amplifier": 1
                     }
                   ],
                   "duration": 300,
@@ -4640,9 +5337,7 @@
                     {
                       "effect": "minecraft:instant_health",
                       "duration": 20,
-                      "amplifier": 0,
-                      "showParticles": true,
-                      "showIcon": true
+                      "amplifier": 0
                     }
                   ],
                   "duration": 80,
@@ -4663,9 +5358,7 @@
                     {
                       "effect": "minecraft:instant_health",
                       "duration": 20,
-                      "amplifier": 0,
-                      "showParticles": true,
-                      "showIcon": true
+                      "amplifier": 0
                     }
                   ],
                   "duration": 120,
@@ -4686,9 +5379,7 @@
                     {
                       "effect": "minecraft:instant_health",
                       "duration": 20,
-                      "amplifier": 0,
-                      "showParticles": true,
-                      "showIcon": true
+                      "amplifier": 0
                     }
                   ],
                   "duration": 160,
@@ -4709,9 +5400,7 @@
                     {
                       "effect": "minecraft:instant_health",
                       "duration": 20,
-                      "amplifier": 0,
-                      "showParticles": true,
-                      "showIcon": true
+                      "amplifier": 0
                     }
                   ],
                   "duration": 200,
@@ -4732,9 +5421,7 @@
                     {
                       "effect": "minecraft:instant_health",
                       "duration": 20,
-                      "amplifier": 0,
-                      "showParticles": true,
-                      "showIcon": true
+                      "amplifier": 0
                     }
                   ],
                   "duration": 240,
@@ -4767,9 +5454,7 @@
                     {
                       "effect": "minecraft:poison",
                       "duration": 60,
-                      "amplifier": 3,
-                      "showParticles": true,
-                      "showIcon": true
+                      "amplifier": 3
                     }
                   ],
                   "duration": 120,
@@ -4790,9 +5475,7 @@
                     {
                       "effect": "minecraft:poison",
                       "duration": 60,
-                      "amplifier": 5,
-                      "showParticles": true,
-                      "showIcon": true
+                      "amplifier": 5
                     }
                   ],
                   "duration": 160,
@@ -4813,9 +5496,7 @@
                     {
                       "effect": "minecraft:poison",
                       "duration": 60,
-                      "amplifier": 7,
-                      "showParticles": true,
-                      "showIcon": true
+                      "amplifier": 7
                     }
                   ],
                   "duration": 200,
@@ -4836,9 +5517,7 @@
                     {
                       "effect": "minecraft:poison",
                       "duration": 60,
-                      "amplifier": 9,
-                      "showParticles": true,
-                      "showIcon": true
+                      "amplifier": 9
                     }
                   ],
                   "duration": 240,
@@ -4859,9 +5538,7 @@
                     {
                       "effect": "minecraft:poison",
                       "duration": 60,
-                      "amplifier": 12,
-                      "showParticles": true,
-                      "showIcon": true
+                      "amplifier": 12
                     }
                   ],
                   "duration": 300,
@@ -4894,9 +5571,7 @@
                     {
                       "effect": "minecraft:slowness",
                       "duration": 140,
-                      "amplifier": 0,
-                      "showParticles": true,
-                      "showIcon": true
+                      "amplifier": 0
                     }
                   ],
                   "duration": 120,
@@ -4917,9 +5592,7 @@
                     {
                       "effect": "minecraft:slowness",
                       "duration": 140,
-                      "amplifier": 0,
-                      "showParticles": true,
-                      "showIcon": true
+                      "amplifier": 0
                     }
                   ],
                   "duration": 160,
@@ -4940,9 +5613,7 @@
                     {
                       "effect": "minecraft:slowness",
                       "duration": 140,
-                      "amplifier": 0,
-                      "showParticles": true,
-                      "showIcon": true
+                      "amplifier": 0
                     }
                   ],
                   "duration": 200,
@@ -4963,9 +5634,7 @@
                     {
                       "effect": "minecraft:slowness",
                       "duration": 140,
-                      "amplifier": 1,
-                      "showParticles": true,
-                      "showIcon": true
+                      "amplifier": 1
                     }
                   ],
                   "duration": 240,
@@ -4986,9 +5655,7 @@
                     {
                       "effect": "minecraft:slowness",
                       "duration": 140,
-                      "amplifier": 1,
-                      "showParticles": true,
-                      "showIcon": true
+                      "amplifier": 1
                     }
                   ],
                   "duration": 300,
@@ -5021,9 +5688,7 @@
                     {
                       "effect": "the_vault:taunt_repel_mob",
                       "duration": 60,
-                      "amplifier": 0,
-                      "showParticles": true,
-                      "showIcon": true
+                      "amplifier": 0
                     }
                   ],
                   "duration": 120,
@@ -5044,9 +5709,7 @@
                     {
                       "effect": "the_vault:taunt_repel_mob",
                       "duration": 60,
-                      "amplifier": 0,
-                      "showParticles": true,
-                      "showIcon": true
+                      "amplifier": 0
                     }
                   ],
                   "duration": 160,
@@ -5067,9 +5730,7 @@
                     {
                       "effect": "the_vault:taunt_repel_mob",
                       "duration": 60,
-                      "amplifier": 0,
-                      "showParticles": true,
-                      "showIcon": true
+                      "amplifier": 0
                     }
                   ],
                   "duration": 200,
@@ -5090,9 +5751,7 @@
                     {
                       "effect": "the_vault:taunt_repel_mob",
                       "duration": 120,
-                      "amplifier": 0,
-                      "showParticles": true,
-                      "showIcon": true
+                      "amplifier": 0
                     }
                   ],
                   "duration": 260,
@@ -5113,9 +5772,7 @@
                     {
                       "effect": "the_vault:taunt_repel_mob",
                       "duration": 120,
-                      "amplifier": 0,
-                      "showParticles": true,
-                      "showIcon": true
+                      "amplifier": 0
                     }
                   ],
                   "duration": 300,
@@ -5148,9 +5805,7 @@
                     {
                       "effect": "the_vault:chilled",
                       "duration": 140,
-                      "amplifier": 0,
-                      "showParticles": true,
-                      "showIcon": true
+                      "amplifier": 0
                     }
                   ],
                   "duration": 120,
@@ -5171,9 +5826,7 @@
                     {
                       "effect": "the_vault:chilled",
                       "duration": 140,
-                      "amplifier": 0,
-                      "showParticles": true,
-                      "showIcon": true
+                      "amplifier": 0
                     }
                   ],
                   "duration": 160,
@@ -5194,9 +5847,7 @@
                     {
                       "effect": "the_vault:chilled",
                       "duration": 140,
-                      "amplifier": 0,
-                      "showParticles": true,
-                      "showIcon": true
+                      "amplifier": 0
                     }
                   ],
                   "duration": 200,
@@ -5217,9 +5868,7 @@
                     {
                       "effect": "the_vault:chilled",
                       "duration": 140,
-                      "amplifier": 1,
-                      "showParticles": true,
-                      "showIcon": true
+                      "amplifier": 1
                     }
                   ],
                   "duration": 240,
@@ -5240,9 +5889,7 @@
                     {
                       "effect": "the_vault:chilled",
                       "duration": 140,
-                      "amplifier": 1,
-                      "showParticles": true,
-                      "showIcon": true
+                      "amplifier": 1
                     }
                   ],
                   "duration": 300,
