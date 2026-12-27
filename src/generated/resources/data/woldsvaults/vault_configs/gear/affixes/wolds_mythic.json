@@ -1,0 +1,7723 @@
+{
+  "spread": 0.0,
+  "levelCap": 0,
+  "magicResistanceK": 0.0,
+  "greaterLevelsAhead": 0,
+  "legendaryLevelsAhead": 0,
+  "affixes": {
+    "base_durability_mythic": {
+      "attribute": "the_vault:durability",
+      "value": {
+        "step": 1.0
+      },
+      "numbers": [
+        {
+          "kind": "curve",
+          "low": "min",
+          "high": "max",
+          "at0": 7266.1073,
+          "at100": 18000.0,
+          "shape": 0.9,
+          "step": 1.0
+        }
+      ],
+      "tags": [
+        "resilientFocusTarget"
+      ]
+    },
+    "base_divine_mythic": {
+      "attribute": "the_vault:divine",
+      "value": {
+        "flag": true
+      }
+    },
+    "base_no_divine_mythic": {
+      "attribute": "the_vault:divine",
+      "value": {
+        "flag": false
+      }
+    },
+    "base_weapon_type_anchor_mythic": {
+      "attribute": "the_vault:weapon_type",
+      "value": {
+        "value": "Anchor"
+      },
+      "tags": [
+        "weaponType"
+      ]
+    },
+    "base_weapon_type_hammer_mythic": {
+      "attribute": "the_vault:weapon_type",
+      "value": {
+        "value": "Hammer"
+      },
+      "tags": [
+        "weaponType"
+      ]
+    },
+    "base_weapon_type_mace_mythic": {
+      "attribute": "the_vault:weapon_type",
+      "value": {
+        "value": "Mace"
+      },
+      "tags": [
+        "weaponType"
+      ]
+    },
+    "base_weapon_type_pickaxe_mythic": {
+      "attribute": "the_vault:weapon_type",
+      "value": {
+        "value": "Pickaxe"
+      },
+      "tags": [
+        "weaponType"
+      ]
+    },
+    "base_weapon_type_axe_mythic": {
+      "attribute": "the_vault:weapon_type",
+      "value": {
+        "value": "Axe"
+      },
+      "tags": [
+        "weaponType"
+      ]
+    },
+    "base_attack_damage_mythic": {
+      "attribute": "the_vault:attack_damage",
+      "value": {
+        "step": 1.0
+      },
+      "numbers": [
+        {
+          "kind": "curve",
+          "low": "min",
+          "high": "max",
+          "at0": 96.22,
+          "at100": 760.5066,
+          "shape": 1.85,
+          "step": 1.0
+        }
+      ]
+    },
+    "base_attack_speed_mythic": {
+      "attribute": "the_vault:attack_speed",
+      "value": {
+        "step": 0.01
+      },
+      "numbers": [
+        {
+          "kind": "static",
+          "low": "min",
+          "high": "max",
+          "min": -2.9,
+          "max": -2.7,
+          "step": 0.01
+        }
+      ]
+    },
+    "base_double_hit_chance_mythic": {
+      "attribute": "the_vault:double_hit_chance",
+      "value": {
+        "step": 0.05
+      },
+      "numbers": [
+        {
+          "kind": "curve",
+          "low": "min",
+          "high": "max",
+          "at0": 0.1,
+          "at100": 0.35,
+          "shape": 0.65,
+          "step": 0.05,
+          "spread": 0.198,
+          "greater": 1.286,
+          "legendary": 1.643
+        }
+      ]
+    },
+    "mod_lucky_hit_chance_mythic": {
+      "attribute": "the_vault:lucky_hit_chance",
+      "value": {
+        "step": 0.01
+      },
+      "numbers": [
+        {
+          "kind": "static",
+          "low": "min",
+          "high": "max",
+          "min": 0.0229,
+          "max": 0.1147,
+          "step": 0.01,
+          "greater": 2.087,
+          "legendary": 2.824
+        }
+      ],
+      "tags": [
+        "focusLuckyHitChance"
+      ]
+    },
+    "mod_reaving_damage_mythic": {
+      "attribute": "the_vault:reaving_damage",
+      "value": {
+        "step": 0.01
+      },
+      "numbers": [
+        {
+          "kind": "static",
+          "low": "min",
+          "high": "max",
+          "min": 0.2,
+          "max": 0.35,
+          "step": 0.01,
+          "greater": 1.364,
+          "legendary": 1.818
+        }
+      ],
+      "tags": [
+        "focusReavingDamage"
+      ]
+    },
+    "mod_on_hit_aoe_mythic": {
+      "attribute": "the_vault:on_hit_aoe",
+      "value": {
+        "step": 1.0
+      },
+      "numbers": [
+        {
+          "kind": "static",
+          "low": "min",
+          "high": "max",
+          "min": 4.0,
+          "max": 6.0,
+          "step": 1.0,
+          "greater": 1.3,
+          "legendary": 1.5
+        }
+      ]
+    },
+    "mod_on_hit_chain_mythic": {
+      "attribute": "the_vault:on_hit_chain",
+      "value": {
+        "step": 1.0
+      },
+      "numbers": [
+        {
+          "kind": "curve",
+          "low": "min",
+          "high": "max",
+          "at0": 1.7727,
+          "at100": 8.8636,
+          "shape": 1.35,
+          "step": 1.0,
+          "greater": 1.267,
+          "legendary": 1.667
+        }
+      ],
+      "tags": [
+        "focusChaining"
+      ]
+    },
+    "mod_damage_illagers_mythic": {
+      "attribute": "the_vault:damage_illagers",
+      "value": {
+        "step": 0.01
+      },
+      "numbers": [
+        {
+          "kind": "static",
+          "low": "min",
+          "high": "max",
+          "min": 0.75,
+          "max": 1.25,
+          "step": 0.01,
+          "greater": 1.6,
+          "legendary": 2.1
+        }
+      ],
+      "tags": [
+        "focusDamageIllager"
+      ]
+    },
+    "mod_damage_spiders_mythic": {
+      "attribute": "the_vault:damage_spiders",
+      "value": {
+        "step": 0.01
+      },
+      "numbers": [
+        {
+          "kind": "static",
+          "low": "min",
+          "high": "max",
+          "min": 0.75,
+          "max": 1.25,
+          "step": 0.01,
+          "greater": 1.6,
+          "legendary": 2.1
+        }
+      ],
+      "tags": [
+        "focusDamageSpiders",
+        "noLegendary"
+      ]
+    },
+    "mod_damage_undead_mythic": {
+      "attribute": "the_vault:damage_undead",
+      "value": {
+        "step": 0.01
+      },
+      "numbers": [
+        {
+          "kind": "static",
+          "low": "min",
+          "high": "max",
+          "min": 0.75,
+          "max": 1.25,
+          "step": 0.01,
+          "greater": 1.6,
+          "legendary": 2.1
+        }
+      ],
+      "tags": [
+        "focusDamageUndead",
+        "noLegendary"
+      ]
+    },
+    "mod_damage_nether_mythic": {
+      "attribute": "the_vault:damage_nether",
+      "value": {
+        "step": 0.01
+      },
+      "numbers": [
+        {
+          "kind": "static",
+          "low": "min",
+          "high": "max",
+          "min": 0.75,
+          "max": 1.25,
+          "step": 0.01,
+          "greater": 1.6,
+          "legendary": 2.1
+        }
+      ],
+      "tags": [
+        "focusDamageNether",
+        "noLegendary"
+      ]
+    },
+    "mod_damage_champion_mythic": {
+      "attribute": "the_vault:damage_champion",
+      "value": {
+        "step": 0.01
+      },
+      "numbers": [
+        {
+          "kind": "curve",
+          "low": "min",
+          "high": "max",
+          "at0": 1.6818,
+          "at100": 5.924,
+          "shape": 1.5,
+          "step": 0.01,
+          "greater": 1.437,
+          "legendary": 1.841
+        }
+      ],
+      "tags": [
+        "focusDamageChampion"
+      ]
+    },
+    "mod_damage_dungeon_mythic": {
+      "attribute": "the_vault:damage_dungeon",
+      "value": {
+        "step": 0.01
+      },
+      "numbers": [
+        {
+          "kind": "curve",
+          "low": "min",
+          "high": "max",
+          "at0": 1.6818,
+          "at100": 5.924,
+          "shape": 1.5,
+          "step": 0.01,
+          "greater": 1.437,
+          "legendary": 1.841
+        }
+      ],
+      "tags": [
+        "focusDamageDungeon"
+      ]
+    },
+    "mod_damage_assassin_mythic": {
+      "attribute": "the_vault:damage_assassin",
+      "value": {
+        "step": 0.01
+      },
+      "numbers": [
+        {
+          "kind": "curve",
+          "low": "min",
+          "high": "max",
+          "at0": 1.6818,
+          "at100": 5.924,
+          "shape": 1.5,
+          "step": 0.01,
+          "greater": 1.437,
+          "legendary": 1.841
+        }
+      ],
+      "tags": [
+        "focusDamageAssassin"
+      ]
+    },
+    "mod_damage_horde_mythic": {
+      "attribute": "the_vault:damage_horde",
+      "value": {
+        "step": 0.01
+      },
+      "numbers": [
+        {
+          "kind": "curve",
+          "low": "min",
+          "high": "max",
+          "at0": 1.6818,
+          "at100": 5.924,
+          "shape": 1.5,
+          "step": 0.01,
+          "greater": 1.437,
+          "legendary": 1.841
+        }
+      ],
+      "tags": [
+        "focusDamageHorde"
+      ]
+    },
+    "mod_damage_tank_mythic": {
+      "attribute": "the_vault:damage_tank",
+      "value": {
+        "step": 0.01
+      },
+      "numbers": [
+        {
+          "kind": "curve",
+          "low": "min",
+          "high": "max",
+          "at0": 1.6818,
+          "at100": 5.924,
+          "shape": 1.5,
+          "step": 0.01,
+          "greater": 1.437,
+          "legendary": 1.841
+        }
+      ],
+      "tags": [
+        "focusDamageTank"
+      ]
+    },
+    "mod_damage_dweller_mythic": {
+      "attribute": "the_vault:damage_dweller",
+      "value": {
+        "step": 0.01
+      },
+      "numbers": [
+        {
+          "kind": "curve",
+          "low": "min",
+          "high": "max",
+          "at0": 1.6818,
+          "at100": 5.924,
+          "shape": 1.5,
+          "step": 0.01,
+          "greater": 1.437,
+          "legendary": 1.841
+        }
+      ],
+      "tags": [
+        "focusDamageDweller"
+      ]
+    },
+    "hithearts_mythic": {
+      "attribute": "the_vault:hit_hearts",
+      "value": {
+        "step": 0.01
+      },
+      "numbers": [
+        {
+          "kind": "curve",
+          "low": "min",
+          "high": "max",
+          "at0": 0.06,
+          "at100": 0.225,
+          "shape": 0.85,
+          "step": 0.01,
+          "greater": 1.333,
+          "legendary": 1.911
+        }
+      ],
+      "tags": [
+        "focusHitHearts"
+      ]
+    },
+    "mod_attack_damage_mythic": {
+      "attribute": "the_vault:attack_damage",
+      "value": {
+        "step": 0.5
+      },
+      "numbers": [
+        {
+          "kind": "curve",
+          "low": "min",
+          "high": "max",
+          "at0": 24.4205,
+          "at100": 175.7881,
+          "shape": 1.55,
+          "step": 0.5,
+          "greater": 1.495,
+          "legendary": 2.491
+        }
+      ],
+      "tags": [
+        "focusAttackDamage"
+      ]
+    },
+    "mod_bleed_cloud_mythic": {
+      "attribute": "the_vault:effect_cloud",
+      "value": {
+        "tooltipDisplayName": "Bleed IV",
+        "potion": "minecraft:empty",
+        "additionalEffects": [
+          {
+            "effect": "the_vault:bleed",
+            "duration": 40,
+            "amplifier": 3,
+            "showParticles": true,
+            "showIcon": true
+          }
+        ],
+        "duration": 160,
+        "radius": 5.0,
+        "color": 3080192,
+        "affectsOwner": false,
+        "triggerChance": 0.02
+      },
+      "tags": [
+        "focusBleedingCloud"
+      ]
+    },
+    "mod_healing_cloud_mythic": {
+      "attribute": "the_vault:effect_cloud",
+      "value": {
+        "tooltipDisplayName": "Healing IV",
+        "potion": "minecraft:empty",
+        "additionalEffects": [
+          {
+            "effect": "minecraft:instant_health",
+            "duration": 20,
+            "amplifier": 3,
+            "showParticles": true,
+            "showIcon": true
+          }
+        ],
+        "duration": 160,
+        "radius": 5.0,
+        "color": 16150747,
+        "affectsOwner": true,
+        "triggerChance": 0.02
+      },
+      "tags": [
+        "focusHealingCloud"
+      ]
+    },
+    "mod_poison_cloud_mythic": {
+      "attribute": "the_vault:effect_cloud",
+      "value": {
+        "tooltipDisplayName": "Poison IV",
+        "potion": "minecraft:empty",
+        "additionalEffects": [
+          {
+            "effect": "minecraft:poison",
+            "duration": 60,
+            "amplifier": 9,
+            "showParticles": true,
+            "showIcon": true
+          }
+        ],
+        "duration": 200,
+        "radius": 4.0,
+        "color": 4236591,
+        "affectsOwner": false,
+        "triggerChance": 0.05
+      },
+      "tags": [
+        "focusPoisonCloud"
+      ]
+    },
+    "mod_slowness_cloud_mythic": {
+      "attribute": "the_vault:effect_cloud",
+      "value": {
+        "tooltipDisplayName": "Slowness IV",
+        "potion": "minecraft:empty",
+        "additionalEffects": [
+          {
+            "effect": "minecraft:slowness",
+            "duration": 140,
+            "amplifier": 3,
+            "showParticles": true,
+            "showIcon": true
+          }
+        ],
+        "duration": 200,
+        "radius": 4.0,
+        "color": 7400423,
+        "affectsOwner": false,
+        "triggerChance": 0.05
+      },
+      "tags": [
+        "focusSlownessCloud"
+      ]
+    },
+    "mod_fear_cloud_mythic": {
+      "attribute": "the_vault:effect_cloud",
+      "value": {
+        "tooltipDisplayName": "Fear IV",
+        "potion": "minecraft:empty",
+        "additionalEffects": [
+          {
+            "effect": "the_vault:taunt_repel_mob",
+            "duration": 120,
+            "amplifier": 0,
+            "showParticles": true,
+            "showIcon": true
+          }
+        ],
+        "duration": 260,
+        "radius": 4.0,
+        "color": 2818160,
+        "affectsOwner": false,
+        "triggerChance": 0.05
+      },
+      "tags": [
+        "focusFearCloud"
+      ]
+    },
+    "mod_chilling_cloud_mythic": {
+      "attribute": "the_vault:effect_cloud",
+      "value": {
+        "tooltipDisplayName": "Chilling IV",
+        "potion": "minecraft:empty",
+        "additionalEffects": [
+          {
+            "effect": "the_vault:chilled",
+            "duration": 140,
+            "amplifier": 0,
+            "showParticles": true,
+            "showIcon": true
+          }
+        ],
+        "duration": 240,
+        "radius": 4.0,
+        "color": 3138042,
+        "affectsOwner": false,
+        "triggerChance": 0.05
+      },
+      "tags": [
+        "focusChillingCloud"
+      ]
+    },
+    "mod_echoing_chance_mythic": {
+      "attribute": "the_vault:echoing_chance",
+      "value": {
+        "step": 0.01
+      },
+      "numbers": [
+        {
+          "kind": "curve",
+          "low": "min",
+          "high": "max",
+          "at0": 0.0522,
+          "at100": 0.1855,
+          "shape": 2.1,
+          "step": 0.01,
+          "greater": 1.125,
+          "legendary": 1.281
+        }
+      ],
+      "tags": [
+        "focusEchoingChance"
+      ]
+    },
+    "base_durability_battlestaff_mythic": {
+      "attribute": "the_vault:durability",
+      "value": {
+        "step": 1.0
+      },
+      "numbers": [
+        {
+          "kind": "curve",
+          "low": "min",
+          "high": "max",
+          "at0": 9696.5003,
+          "at100": 24020.7027,
+          "shape": 0.9,
+          "step": 1.0
+        }
+      ],
+      "tags": [
+        "resilientFocusTarget"
+      ]
+    },
+    "base_weapon_type_staff_mythic": {
+      "attribute": "the_vault:weapon_type",
+      "value": {
+        "value": "Staff"
+      },
+      "tags": [
+        "weaponType"
+      ]
+    },
+    "base_weapon_type_halberd_mythic": {
+      "attribute": "the_vault:weapon_type",
+      "value": {
+        "value": "Halberd"
+      },
+      "tags": [
+        "weaponType"
+      ]
+    },
+    "base_weapon_type_battlestaff_mythic": {
+      "attribute": "the_vault:weapon_type",
+      "value": {
+        "value": "Battlestaff"
+      },
+      "tags": [
+        "weaponType"
+      ]
+    },
+    "base_attack_damage_battlestaff_mythic": {
+      "attribute": "the_vault:attack_damage",
+      "value": {
+        "step": 1.0
+      },
+      "numbers": [
+        {
+          "kind": "curve",
+          "low": "min",
+          "high": "max",
+          "at0": 38.488,
+          "at100": 304.2026,
+          "shape": 1.85,
+          "step": 1.0
+        }
+      ]
+    },
+    "base_ap_mythic": {
+      "attribute": "the_vault:ability_power",
+      "value": {
+        "step": 0.5
+      },
+      "numbers": [
+        {
+          "kind": "curve",
+          "low": "min",
+          "high": "max",
+          "at0": 261.1151,
+          "at100": 1915.2907,
+          "shape": 0.95,
+          "step": 0.5
+        }
+      ]
+    },
+    "mod_lucky_hit_chance_implicit_mythic": {
+      "attribute": "the_vault:lucky_hit_chance",
+      "value": {
+        "step": 0.01
+      },
+      "numbers": [
+        {
+          "kind": "static",
+          "low": "min",
+          "high": "max",
+          "min": 0.0187,
+          "max": 0.0932,
+          "step": 0.01,
+          "greater": 2.087,
+          "legendary": 2.824
+        }
+      ],
+      "tags": [
+        "focusLuckyHitChance"
+      ]
+    },
+    "mod_mana_regen_mythic": {
+      "attribute": "the_vault:mana_regen",
+      "value": {
+        "step": 0.01
+      },
+      "numbers": [
+        {
+          "kind": "curve",
+          "low": "min",
+          "high": "max",
+          "at0": 0.4144,
+          "at100": 1.0428,
+          "shape": 1.65,
+          "step": 0.01,
+          "spread": 0.325,
+          "greater": 1.662,
+          "legendary": 2.325
+        }
+      ],
+      "tags": [
+        "focusManaRegen"
+      ]
+    },
+    "mod_resistance_mythic": {
+      "attribute": "the_vault:resistance",
+      "value": {
+        "step": 0.01
+      },
+      "numbers": [
+        {
+          "kind": "static",
+          "low": "min",
+          "high": "max",
+          "min": 0.17,
+          "max": 0.24,
+          "step": 0.01
+        }
+      ]
+    },
+    "base_attack_speed_battlestaff_mythic": {
+      "attribute": "the_vault:attack_speed",
+      "value": {
+        "step": 0.01
+      },
+      "numbers": [
+        {
+          "kind": "static",
+          "low": "min",
+          "high": "max",
+          "min": -1.93,
+          "max": -1.8,
+          "step": 0.01
+        }
+      ]
+    },
+    "base_magic_burst_combo_mythic": {
+      "attribute": "woldsvaults:magic_burst_combo",
+      "value": {
+        "scaledAttribute": "the_vault:ability_power",
+        "associatedEffect": "woldsvaults:magic_burst_combo",
+        "effectDuration": 80,
+        "damageMultiplier": {
+          "step": 0.01
+        },
+        "requiredHits": {
+          "step": 1.0
+        }
+      },
+      "numbers": [
+        {
+          "kind": "static",
+          "low": "min",
+          "high": "max",
+          "min": 0.8,
+          "max": 1.25,
+          "step": 0.01,
+          "container": "damageMultiplier"
+        },
+        {
+          "kind": "static",
+          "low": "min",
+          "high": "max",
+          "min": 4.0,
+          "max": 6.0,
+          "step": 1.0,
+          "container": "requiredHits"
+        }
+      ]
+    },
+    "base_physical_burst_combo_mythic": {
+      "attribute": "woldsvaults:magic_burst_combo",
+      "value": {
+        "scaledAttribute": "the_vault:attack_damage",
+        "associatedEffect": "woldsvaults:damage_burst_combo",
+        "effectDuration": 80,
+        "damageMultiplier": {
+          "step": 0.01
+        },
+        "requiredHits": {
+          "step": 1.0
+        }
+      },
+      "numbers": [
+        {
+          "kind": "static",
+          "low": "min",
+          "high": "max",
+          "min": 0.76,
+          "max": 1.0,
+          "step": 0.01,
+          "container": "damageMultiplier"
+        },
+        {
+          "kind": "static",
+          "low": "min",
+          "high": "max",
+          "min": 4.0,
+          "max": 6.0,
+          "step": 1.0,
+          "container": "requiredHits"
+        }
+      ]
+    },
+    "base_mana_burst_combo_mythic": {
+      "attribute": "woldsvaults:magic_burst_combo",
+      "value": {
+        "scaledAttribute": "the_vault:mana_additive",
+        "associatedEffect": "woldsvaults:mana_burst_combo",
+        "effectDuration": 80,
+        "damageMultiplier": {
+          "step": 0.01
+        },
+        "requiredHits": {
+          "step": 1.0
+        }
+      },
+      "numbers": [
+        {
+          "kind": "static",
+          "low": "min",
+          "high": "max",
+          "min": 1.51,
+          "max": 2.0,
+          "step": 0.01,
+          "container": "damageMultiplier"
+        },
+        {
+          "kind": "static",
+          "low": "min",
+          "high": "max",
+          "min": 4.0,
+          "max": 6.0,
+          "step": 1.0,
+          "container": "requiredHits"
+        }
+      ]
+    },
+    "base_current_health_burst_combo_mythic": {
+      "attribute": "woldsvaults:health_scaling_combo",
+      "value": {
+        "scalingType": "CURRENT_HEALTH",
+        "associatedEffect": "woldsvaults:health_burst_combo",
+        "effectDuration": 80,
+        "healthMultiplier": {
+          "step": 0.01
+        },
+        "requiredHits": {
+          "step": 1.0
+        }
+      },
+      "numbers": [
+        {
+          "kind": "static",
+          "low": "min",
+          "high": "max",
+          "min": 0.13,
+          "max": 0.18,
+          "step": 0.01,
+          "container": "healthMultiplier"
+        },
+        {
+          "kind": "static",
+          "low": "min",
+          "high": "max",
+          "min": 4.0,
+          "max": 6.0,
+          "step": 1.0,
+          "container": "requiredHits"
+        }
+      ]
+    },
+    "base_max_health_burst_combo_mythic": {
+      "attribute": "woldsvaults:health_scaling_combo",
+      "value": {
+        "scalingType": "MAX_HEALTH",
+        "associatedEffect": "woldsvaults:health_burst_combo",
+        "effectDuration": 80,
+        "healthMultiplier": {
+          "step": 0.01
+        },
+        "requiredHits": {
+          "step": 1.0
+        }
+      },
+      "numbers": [
+        {
+          "kind": "static",
+          "low": "min",
+          "high": "max",
+          "min": 0.09,
+          "max": 0.1,
+          "step": 0.01,
+          "container": "healthMultiplier"
+        },
+        {
+          "kind": "static",
+          "low": "min",
+          "high": "max",
+          "min": 4.0,
+          "max": 6.0,
+          "step": 1.0,
+          "container": "requiredHits"
+        }
+      ]
+    },
+    "base_bleed_effect_combo_mythic": {
+      "attribute": "woldsvaults:effect_combo",
+      "value": {
+        "effectId": "the_vault:bleed",
+        "associatedEffect": "woldsvaults:bleed_effect_combo",
+        "effectDuration": 80,
+        "amplifier": {
+          "step": 1.0
+        },
+        "duration": {
+          "step": 10.0
+        },
+        "requiredHits": {
+          "step": 1.0
+        }
+      },
+      "numbers": [
+        {
+          "kind": "static",
+          "low": "min",
+          "high": "max",
+          "min": 4.0,
+          "max": 5.0,
+          "step": 1.0,
+          "container": "amplifier"
+        },
+        {
+          "kind": "static",
+          "low": "min",
+          "high": "max",
+          "min": 120.0,
+          "max": 160.0,
+          "step": 10.0,
+          "container": "duration"
+        },
+        {
+          "kind": "static",
+          "low": "min",
+          "high": "max",
+          "min": 4.0,
+          "max": 6.0,
+          "step": 1.0,
+          "container": "requiredHits"
+        }
+      ]
+    },
+    "base_poison_effect_combo_mythic": {
+      "attribute": "woldsvaults:effect_combo",
+      "value": {
+        "effectId": "minecraft:poison",
+        "associatedEffect": "woldsvaults:poison_effect_combo",
+        "effectDuration": 80,
+        "amplifier": {
+          "step": 1.0
+        },
+        "duration": {
+          "step": 10.0
+        },
+        "requiredHits": {
+          "step": 1.0
+        }
+      },
+      "numbers": [
+        {
+          "kind": "static",
+          "low": "min",
+          "high": "max",
+          "min": 7.0,
+          "max": 10.0,
+          "step": 1.0,
+          "container": "amplifier"
+        },
+        {
+          "kind": "static",
+          "low": "min",
+          "high": "max",
+          "min": 120.0,
+          "max": 160.0,
+          "step": 10.0,
+          "container": "duration"
+        },
+        {
+          "kind": "static",
+          "low": "min",
+          "high": "max",
+          "min": 4.0,
+          "max": 6.0,
+          "step": 1.0,
+          "container": "requiredHits"
+        }
+      ]
+    },
+    "base_wither_effect_combo_mythic": {
+      "attribute": "woldsvaults:effect_combo",
+      "value": {
+        "effectId": "minecraft:wither",
+        "associatedEffect": "woldsvaults:wither_effect_combo",
+        "effectDuration": 80,
+        "amplifier": {
+          "step": 1.0
+        },
+        "duration": {
+          "step": 10.0
+        },
+        "requiredHits": {
+          "step": 1.0
+        }
+      },
+      "numbers": [
+        {
+          "kind": "static",
+          "low": "min",
+          "high": "max",
+          "min": 4.0,
+          "max": 6.0,
+          "step": 1.0,
+          "container": "amplifier"
+        },
+        {
+          "kind": "static",
+          "low": "min",
+          "high": "max",
+          "min": 120.0,
+          "max": 160.0,
+          "step": 10.0,
+          "container": "duration"
+        },
+        {
+          "kind": "static",
+          "low": "min",
+          "high": "max",
+          "min": 4.0,
+          "max": 6.0,
+          "step": 1.0,
+          "container": "requiredHits"
+        }
+      ]
+    },
+    "base_invoke_frost_nova_mythic": {
+      "attribute": "woldsvaults:ability_invoke_combo",
+      "value": {
+        "abilityId": "Nova_Slow",
+        "associatedEffect": "woldsvaults:chilling_combo",
+        "effectDuration": 80,
+        "level": {
+          "step": 1.0
+        },
+        "requiredHits": {
+          "step": 1.0
+        }
+      },
+      "numbers": [
+        {
+          "kind": "static",
+          "low": "min",
+          "high": "max",
+          "min": 5.0,
+          "max": 6.0,
+          "step": 1.0,
+          "container": "level"
+        },
+        {
+          "kind": "static",
+          "low": "min",
+          "high": "max",
+          "min": 4.0,
+          "max": 6.0,
+          "step": 1.0,
+          "container": "requiredHits"
+        }
+      ]
+    },
+    "base_invoke_expunge_mythic": {
+      "attribute": "woldsvaults:ability_invoke_combo",
+      "value": {
+        "abilityId": "Expunge_Base",
+        "associatedEffect": "woldsvaults:diffuse_combo",
+        "effectDuration": 80,
+        "level": {
+          "step": 1.0
+        },
+        "requiredHits": {
+          "step": 1.0
+        }
+      },
+      "numbers": [
+        {
+          "kind": "static",
+          "low": "min",
+          "high": "max",
+          "min": 5.0,
+          "max": 6.0,
+          "step": 1.0,
+          "container": "level"
+        },
+        {
+          "kind": "static",
+          "low": "min",
+          "high": "max",
+          "min": 4.0,
+          "max": 6.0,
+          "step": 1.0,
+          "container": "requiredHits"
+        }
+      ]
+    },
+    "mod_lucky_hit_chance_battlestaff_mythic": {
+      "attribute": "the_vault:lucky_hit_chance",
+      "value": {
+        "step": 0.01
+      },
+      "numbers": [
+        {
+          "kind": "static",
+          "low": "min",
+          "high": "max",
+          "min": 0.0183,
+          "max": 0.0914,
+          "step": 0.01,
+          "greater": 2.087,
+          "legendary": 2.824
+        }
+      ],
+      "tags": [
+        "focusLuckyHitChance"
+      ]
+    },
+    "mod_soul_chance_mythic": {
+      "attribute": "the_vault:soul_chance",
+      "value": {
+        "step": 0.01
+      },
+      "numbers": [
+        {
+          "kind": "curve",
+          "low": "min",
+          "high": "max",
+          "at0": 0.0713,
+          "at100": 0.5007,
+          "shape": 0.45,
+          "step": 0.01,
+          "greater": 1.769,
+          "legendary": 2.506
+        }
+      ],
+      "tags": [
+        "focusSoulChance"
+      ]
+    },
+    "mod_ability_increase_mythic": {
+      "attribute": "the_vault:ability_power_percent",
+      "value": {
+        "step": 0.01
+      },
+      "numbers": [
+        {
+          "kind": "curve",
+          "low": "min",
+          "high": "max",
+          "at0": 0.3134,
+          "at100": 0.9119,
+          "shape": 0.3,
+          "step": 0.01,
+          "greater": 2.436,
+          "legendary": 3.2
+        }
+      ],
+      "tags": [
+        "focusAbilityDamage"
+      ]
+    },
+    "mod_damage_illagers_battlestaff_mythic": {
+      "attribute": "the_vault:damage_illagers",
+      "value": {
+        "step": 0.01
+      },
+      "numbers": [
+        {
+          "kind": "curve",
+          "low": "min",
+          "high": "max",
+          "at0": 0.1989,
+          "at100": 1.0,
+          "shape": 0.95,
+          "step": 0.01,
+          "greater": 1.426,
+          "legendary": 1.994
+        }
+      ],
+      "tags": [
+        "focusDamageIllager"
+      ]
+    },
+    "mod_damage_spiders_battlestaff_mythic": {
+      "attribute": "the_vault:damage_spiders",
+      "value": {
+        "step": 0.01
+      },
+      "numbers": [
+        {
+          "kind": "curve",
+          "low": "min",
+          "high": "max",
+          "at0": 0.1989,
+          "at100": 1.0,
+          "shape": 0.95,
+          "step": 0.01,
+          "greater": 1.426,
+          "legendary": 1.994
+        }
+      ],
+      "tags": [
+        "focusDamageSpiders",
+        "noLegendary"
+      ]
+    },
+    "mod_damage_undead_battlestaff_mythic": {
+      "attribute": "the_vault:damage_undead",
+      "value": {
+        "step": 0.01
+      },
+      "numbers": [
+        {
+          "kind": "curve",
+          "low": "min",
+          "high": "max",
+          "at0": 0.1989,
+          "at100": 1.0,
+          "shape": 0.95,
+          "step": 0.01,
+          "greater": 1.426,
+          "legendary": 1.994
+        }
+      ],
+      "tags": [
+        "focusDamageUndead",
+        "noLegendary"
+      ]
+    },
+    "mod_damage_nether_battlestaff_mythic": {
+      "attribute": "the_vault:damage_nether",
+      "value": {
+        "step": 0.01
+      },
+      "numbers": [
+        {
+          "kind": "curve",
+          "low": "min",
+          "high": "max",
+          "at0": 0.1989,
+          "at100": 1.0,
+          "shape": 0.95,
+          "step": 0.01,
+          "greater": 1.426,
+          "legendary": 1.994
+        }
+      ],
+      "tags": [
+        "focusDamageNether",
+        "noLegendary"
+      ]
+    },
+    "mod_attack_damage_battlestaff_mythic": {
+      "attribute": "the_vault:attack_damage",
+      "value": {
+        "step": 0.5
+      },
+      "numbers": [
+        {
+          "kind": "curve",
+          "low": "min",
+          "high": "max",
+          "at0": 34.6224,
+          "at100": 249.2255,
+          "shape": 1.55,
+          "step": 0.5,
+          "greater": 1.495,
+          "legendary": 2.491
+        }
+      ],
+      "tags": [
+        "focusAttackDamage"
+      ]
+    },
+    "mod_healing_cloud_battlestaff_mythic": {
+      "attribute": "the_vault:effect_cloud",
+      "value": {
+        "tooltipDisplayName": "Healing IV",
+        "potion": "minecraft:empty",
+        "additionalEffects": [
+          {
+            "effect": "minecraft:instant_health",
+            "duration": 20,
+            "amplifier": 0,
+            "showParticles": true,
+            "showIcon": true
+          }
+        ],
+        "duration": 200,
+        "radius": 5.0,
+        "color": 16150747,
+        "affectsOwner": true,
+        "triggerChance": 0.02
+      },
+      "tags": [
+        "focusHealingCloud"
+      ]
+    },
+    "mod_poison_cloud_battlestaff_mythic": {
+      "attribute": "the_vault:effect_cloud",
+      "value": {
+        "tooltipDisplayName": "Poison IV",
+        "potion": "minecraft:empty",
+        "additionalEffects": [
+          {
+            "effect": "minecraft:poison",
+            "duration": 60,
+            "amplifier": 9,
+            "showParticles": true,
+            "showIcon": true
+          }
+        ],
+        "duration": 240,
+        "radius": 4.0,
+        "color": 4236591,
+        "affectsOwner": false,
+        "triggerChance": 0.05
+      },
+      "tags": [
+        "focusPoisonCloud"
+      ]
+    },
+    "mod_slowness_cloud_battlestaff_mythic": {
+      "attribute": "the_vault:effect_cloud",
+      "value": {
+        "tooltipDisplayName": "Slowness IV",
+        "potion": "minecraft:empty",
+        "additionalEffects": [
+          {
+            "effect": "minecraft:slowness",
+            "duration": 140,
+            "amplifier": 1,
+            "showParticles": true,
+            "showIcon": true
+          }
+        ],
+        "duration": 240,
+        "radius": 4.0,
+        "color": 7400423,
+        "affectsOwner": false,
+        "triggerChance": 0.05
+      },
+      "tags": [
+        "focusSlownessCloud"
+      ]
+    },
+    "mod_fear_cloud_battlestaff_mythic": {
+      "attribute": "the_vault:effect_cloud",
+      "value": {
+        "tooltipDisplayName": "Fear IV",
+        "potion": "minecraft:empty",
+        "additionalEffects": [
+          {
+            "effect": "the_vault:taunt_repel_mob",
+            "duration": 60,
+            "amplifier": 0,
+            "showParticles": true,
+            "showIcon": true
+          }
+        ],
+        "duration": 260,
+        "radius": 4.0,
+        "color": 2818160,
+        "affectsOwner": false,
+        "triggerChance": 0.05
+      },
+      "tags": [
+        "focusFearCloud"
+      ]
+    },
+    "mod_chilling_cloud_battlestaff_mythic": {
+      "attribute": "the_vault:effect_cloud",
+      "value": {
+        "tooltipDisplayName": "Chilling IV",
+        "potion": "minecraft:empty",
+        "additionalEffects": [
+          {
+            "effect": "the_vault:chilled",
+            "duration": 140,
+            "amplifier": 1,
+            "showParticles": true,
+            "showIcon": true
+          }
+        ],
+        "duration": 240,
+        "radius": 4.0,
+        "color": 3138042,
+        "affectsOwner": false,
+        "triggerChance": 0.05
+      },
+      "tags": [
+        "focusChillingCloud"
+      ]
+    },
+    "mod_attack_speed_percent_mythic": {
+      "attribute": "the_vault:attack_speed_percent",
+      "value": {
+        "step": 0.01
+      },
+      "numbers": [
+        {
+          "kind": "curve",
+          "low": "min",
+          "high": "max",
+          "at0": 0.0897,
+          "at100": 0.275,
+          "shape": 1.7,
+          "step": 0.01,
+          "greater": 1.217,
+          "legendary": 1.435
+        }
+      ],
+      "tags": [
+        "focusAttackSpeedPercent",
+        "noLegendary"
+      ]
+    },
+    "mod_attack_range_mythic": {
+      "attribute": "the_vault:attack_range",
+      "value": {
+        "step": 0.01
+      },
+      "numbers": [
+        {
+          "kind": "curve",
+          "low": "min",
+          "high": "max",
+          "at0": 0.206,
+          "at100": 0.625,
+          "shape": 0.95,
+          "step": 0.01,
+          "greater": 1.22,
+          "legendary": 1.549
+        }
+      ],
+      "tags": [
+        "focusAttackRange"
+      ]
+    },
+    "mod_on_hit_shock_mythic": {
+      "attribute": "the_vault:shocking_hit_chance",
+      "value": {
+        "step": 0.01
+      },
+      "numbers": [
+        {
+          "kind": "curve",
+          "low": "min",
+          "high": "max",
+          "at0": 0.0867,
+          "at100": 0.385,
+          "shape": 1.45,
+          "step": 0.01,
+          "greater": 1.27,
+          "legendary": 1.631
+        }
+      ],
+      "tags": [
+        "focusShocking"
+      ]
+    },
+    "mod_echoing_chance_battlestaff_mythic": {
+      "attribute": "the_vault:echoing_chance",
+      "value": {
+        "step": 0.01
+      },
+      "numbers": [
+        {
+          "kind": "curve",
+          "low": "min",
+          "high": "max",
+          "at0": 0.0506,
+          "at100": 0.18,
+          "shape": 2.1,
+          "step": 0.01,
+          "greater": 1.125,
+          "legendary": 1.281
+        }
+      ],
+      "tags": [
+        "focusEchoingChance"
+      ]
+    },
+    "mod_area_of_effect_mythic": {
+      "attribute": "the_vault:area_of_effect",
+      "value": {
+        "step": 0.01
+      },
+      "numbers": [
+        {
+          "kind": "curve",
+          "low": "min",
+          "high": "max",
+          "at0": 0.0851,
+          "at100": 0.1399,
+          "shape": 1.25,
+          "step": 0.01,
+          "spread": 0.3,
+          "greater": 2.043,
+          "legendary": 2.565
+        }
+      ],
+      "tags": [
+        "focusEffectRadius"
+      ]
+    },
+    "base_durability_boots_mythic": {
+      "attribute": "the_vault:durability",
+      "value": {
+        "step": 1.0
+      },
+      "numbers": [
+        {
+          "kind": "curve",
+          "low": "min",
+          "high": "max",
+          "at0": 1935.4839,
+          "at100": 17000.0,
+          "shape": 2.1,
+          "step": 1.0
+        }
+      ],
+      "tags": [
+        "resilientFocusTarget"
+      ]
+    },
+    "base_armor_mythic": {
+      "attribute": "the_vault:armor",
+      "value": {
+        "step": 1.0
+      },
+      "numbers": [
+        {
+          "kind": "curve",
+          "low": "min",
+          "high": "max",
+          "at0": 5.1191,
+          "at100": 37.0302,
+          "shape": 1.1,
+          "step": 1.0
+        }
+      ]
+    },
+    "base_critical_hit_mitigation_mythic": {
+      "attribute": "the_vault:critical_hit_mitigation",
+      "value": {
+        "step": 0.01
+      },
+      "numbers": [
+        {
+          "kind": "static",
+          "low": "min",
+          "high": "max",
+          "min": 0.4,
+          "max": 0.5,
+          "step": 0.01
+        }
+      ]
+    },
+    "base_ap_boots_mythic": {
+      "attribute": "the_vault:ability_power",
+      "value": {
+        "step": 0.5
+      },
+      "numbers": [
+        {
+          "kind": "static",
+          "low": "min",
+          "high": "max",
+          "min": 50.0,
+          "max": 80.0,
+          "step": 0.5
+        }
+      ]
+    },
+    "base_movement_mythic": {
+      "attribute": "the_vault:movement_speed",
+      "value": {
+        "step": 0.01
+      },
+      "numbers": [
+        {
+          "kind": "static",
+          "low": "min",
+          "high": "max",
+          "min": 0.2,
+          "max": 0.3,
+          "step": 0.01
+        }
+      ]
+    },
+    "potion_effect_multijump_mythic": {
+      "attribute": "the_vault:effect",
+      "value": {
+        "effectKey": "occultism:double_jump"
+      },
+      "steps": {
+        "key": "amplifier",
+        "greaterBonus": 0,
+        "legendaryBonus": 0,
+        "bands": [
+          {
+            "fromLevel": 0,
+            "min": 2,
+            "max": 2
+          },
+          {
+            "fromLevel": 1,
+            "min": 3,
+            "max": 3
+          }
+        ]
+      }
+    },
+    "mod_armor_mythic": {
+      "attribute": "the_vault:armor",
+      "value": {
+        "step": 1.0
+      },
+      "numbers": [
+        {
+          "kind": "static",
+          "low": "min",
+          "high": "max",
+          "min": 10.0,
+          "max": 14.0,
+          "step": 1.0,
+          "greater": 1.292,
+          "legendary": 1.417
+        }
+      ],
+      "tags": [
+        "focusArmor"
+      ]
+    },
+    "mod_health_mythic": {
+      "attribute": "the_vault:health",
+      "value": {
+        "step": 1.0
+      },
+      "numbers": [
+        {
+          "kind": "curve",
+          "low": "min",
+          "high": "max",
+          "at0": 3.3333,
+          "at100": 8.0,
+          "shape": 0.95,
+          "step": 1.0,
+          "greater": 1.167,
+          "legendary": 1.333
+        }
+      ],
+      "tags": [
+        "focusHealth"
+      ]
+    },
+    "mod_mana_additive_percentile_mythic": {
+      "attribute": "the_vault:mana_additive_percentile",
+      "value": {
+        "step": 0.01
+      },
+      "numbers": [
+        {
+          "kind": "static",
+          "low": "min",
+          "high": "max",
+          "min": 0.45,
+          "max": 0.55,
+          "step": 0.01,
+          "greater": 1.21,
+          "legendary": 1.75
+        }
+      ],
+      "tags": [
+        "focusManaPercentile",
+        "antiqueAnyMana"
+      ]
+    },
+    "mod_resistance_boots_mythic": {
+      "attribute": "the_vault:resistance",
+      "value": {
+        "step": 0.01
+      },
+      "numbers": [
+        {
+          "kind": "static",
+          "low": "min",
+          "high": "max",
+          "min": 0.14,
+          "max": 0.18,
+          "step": 0.01,
+          "greater": 1.219,
+          "legendary": 1.344
+        }
+      ],
+      "tags": [
+        "focusResistance"
+      ]
+    },
+    "mod_damage_increase_mythic": {
+      "attribute": "the_vault:damage_increase",
+      "value": {
+        "step": 0.01
+      },
+      "numbers": [
+        {
+          "kind": "curve",
+          "low": "min",
+          "high": "max",
+          "at0": 0.5676,
+          "at100": 1.4274,
+          "shape": 0.3,
+          "step": 0.01,
+          "greater": 2.439,
+          "legendary": 3.2
+        }
+      ],
+      "tags": [
+        "focusDamage"
+      ]
+    },
+    "mod_ability_increase_boots_mythic": {
+      "attribute": "the_vault:ability_power_percent",
+      "value": {
+        "step": 0.01
+      },
+      "numbers": [
+        {
+          "kind": "curve",
+          "low": "min",
+          "high": "max",
+          "at0": 0.2995,
+          "at100": 0.8713,
+          "shape": 0.3,
+          "step": 0.01,
+          "greater": 2.436,
+          "legendary": 3.2
+        }
+      ],
+      "tags": [
+        "focusAbilityDamage"
+      ]
+    },
+    "mod_knockback_resistance_mythic": {
+      "attribute": "the_vault:knockback_resistance",
+      "value": {
+        "step": 0.01
+      },
+      "numbers": [
+        {
+          "kind": "static",
+          "low": "min",
+          "high": "max",
+          "min": 0.1164,
+          "max": 0.4655,
+          "step": 0.01,
+          "greater": 2.213,
+          "legendary": 3.339,
+          "cap": 1.0
+        }
+      ],
+      "tags": [
+        "focusKnockbackRes"
+      ]
+    },
+    "mod_effect_avoidance_mythic": {
+      "attribute": "the_vault:effect_list_avoidance",
+      "value": {
+        "effectKeys": [
+          "minecraft:poison",
+          "minecraft:wither",
+          "minecraft:levitation",
+          "minecraft:slowness",
+          "minecraft:blindness",
+          "minecraft:hunger",
+          "the_vault:bleed",
+          "the_vault:chilled",
+          "the_vault:corruption"
+        ],
+        "name": "the_vault.gear_attribute.effect_avoidance.avoidance.bad_effects",
+        "minChance": 0.27,
+        "maxChance": 0.35,
+        "step": 0.01
+      },
+      "tags": [
+        "focusEffAvoidance"
+      ]
+    },
+    "mod_effect_duration_mythic": {
+      "attribute": "the_vault:effect_duration",
+      "value": {
+        "step": 0.01
+      },
+      "numbers": [
+        {
+          "kind": "static",
+          "low": "min",
+          "high": "max",
+          "min": 0.0332,
+          "max": 0.2211,
+          "step": 0.01,
+          "greater": 2.217,
+          "legendary": 3.087
+        }
+      ],
+      "tags": [
+        "focusDuration"
+      ]
+    },
+    "mod_item_quantity_mythic": {
+      "attribute": "the_vault:item_quantity",
+      "value": {
+        "step": 0.01
+      },
+      "numbers": [
+        {
+          "kind": "static",
+          "low": "min",
+          "high": "max",
+          "min": 0.16,
+          "max": 0.2,
+          "step": 0.01,
+          "greater": 1.278,
+          "legendary": 1.694
+        }
+      ],
+      "tags": [
+        "focusItemQuantity"
+      ]
+    },
+    "mod_item_rarity_mythic": {
+      "attribute": "the_vault:item_rarity",
+      "value": {
+        "step": 0.01
+      },
+      "numbers": [
+        {
+          "kind": "static",
+          "low": "min",
+          "high": "max",
+          "min": 0.31,
+          "max": 0.35,
+          "step": 0.01,
+          "greater": 1.227,
+          "legendary": 1.53
+        }
+      ],
+      "tags": [
+        "focusItemRarity"
+      ]
+    },
+    "mod_trap_disarming_mythic": {
+      "attribute": "the_vault:trap_disarming",
+      "value": {
+        "step": 0.01
+      },
+      "numbers": [
+        {
+          "kind": "static",
+          "low": "min",
+          "high": "max",
+          "min": 0.19,
+          "max": 0.25,
+          "step": 0.01,
+          "greater": 1.318,
+          "legendary": 1.773
+        }
+      ],
+      "tags": [
+        "focusTrapDisarming"
+      ]
+    },
+    "mod_mana_regen_boots_mythic": {
+      "attribute": "the_vault:mana_regen",
+      "value": {
+        "step": 0.01
+      },
+      "numbers": [
+        {
+          "kind": "curve",
+          "low": "min",
+          "high": "max",
+          "at0": 0.3398,
+          "at100": 0.8551,
+          "shape": 1.65,
+          "step": 0.01,
+          "spread": 0.325,
+          "greater": 1.662,
+          "legendary": 2.325
+        }
+      ],
+      "tags": [
+        "focusManaRegen",
+        "antiqueAnyMana"
+      ]
+    },
+    "mod_soul_chance_boots_mythic": {
+      "attribute": "the_vault:soul_chance",
+      "value": {
+        "step": 0.01
+      },
+      "numbers": [
+        {
+          "kind": "curve",
+          "low": "min",
+          "high": "max",
+          "at0": 0.0528,
+          "at100": 0.3705,
+          "shape": 0.45,
+          "step": 0.01,
+          "greater": 1.769,
+          "legendary": 2.506
+        }
+      ],
+      "tags": [
+        "focusSoulChance"
+      ]
+    },
+    "base_durability_chestplate_mythic": {
+      "attribute": "the_vault:durability",
+      "value": {
+        "step": 1.0
+      },
+      "numbers": [
+        {
+          "kind": "curve",
+          "low": "min",
+          "high": "max",
+          "at0": 1935.4839,
+          "at100": 17000.0,
+          "shape": 2.1,
+          "step": 1.0
+        }
+      ],
+      "tags": [
+        "resilientFocusTarget"
+      ]
+    },
+    "base_ap_chestplate_mythic": {
+      "attribute": "the_vault:ability_power",
+      "value": {
+        "step": 0.5
+      },
+      "numbers": [
+        {
+          "kind": "static",
+          "low": "min",
+          "high": "max",
+          "min": 50.0,
+          "max": 80.0,
+          "step": 0.5
+        }
+      ]
+    },
+    "base_mana_additive_mythic": {
+      "attribute": "the_vault:mana_additive",
+      "value": {
+        "step": 1.0
+      },
+      "numbers": [
+        {
+          "kind": "static",
+          "low": "min",
+          "high": "max",
+          "min": 60.0,
+          "max": 100.0,
+          "step": 1.0
+        }
+      ]
+    },
+    "base_block_chance_mythic": {
+      "attribute": "the_vault:block",
+      "value": {
+        "step": 0.01
+      },
+      "numbers": [
+        {
+          "kind": "static",
+          "low": "min",
+          "high": "max",
+          "min": 0.1,
+          "max": 0.15,
+          "step": 0.01
+        }
+      ]
+    },
+    "base_thorns_damage_flat_mythic": {
+      "attribute": "the_vault:thorns_damage_flat",
+      "value": {
+        "step": 0.5
+      },
+      "numbers": [
+        {
+          "kind": "static",
+          "low": "min",
+          "high": "max",
+          "min": 40.0,
+          "max": 60.0,
+          "step": 0.5
+        }
+      ]
+    },
+    "base_soul_leech_mythic": {
+      "attribute": "the_vault:soul_leech_flat",
+      "value": {
+        "step": 1.0
+      },
+      "numbers": [
+        {
+          "kind": "static",
+          "low": "min",
+          "high": "max",
+          "min": 1.0,
+          "max": 3.0,
+          "step": 1.0
+        }
+      ]
+    },
+    "mod_effect_cloud_chance_mythic": {
+      "attribute": "the_vault:effect_cloud_chance_additive",
+      "value": {
+        "step": 0.01
+      },
+      "numbers": [
+        {
+          "kind": "static",
+          "low": "min",
+          "high": "max",
+          "min": 0.05,
+          "max": 0.08,
+          "step": 0.01,
+          "greater": 1.385,
+          "legendary": 1.692
+        }
+      ],
+      "tags": [
+        "focusEffectCloud"
+      ]
+    },
+    "mod_resistance_chestplate_mythic": {
+      "attribute": "the_vault:resistance",
+      "value": {
+        "step": 0.01
+      },
+      "numbers": [
+        {
+          "kind": "static",
+          "low": "min",
+          "high": "max",
+          "min": 0.14,
+          "max": 0.18,
+          "step": 0.01,
+          "greater": 1.219,
+          "legendary": 1.344
+        }
+      ],
+      "tags": [
+        "focusResistance"
+      ]
+    },
+    "mod_dodge_chance_mythic": {
+      "attribute": "the_vault:dodge_percent",
+      "value": {
+        "step": 0.01
+      },
+      "numbers": [
+        {
+          "kind": "static",
+          "low": "min",
+          "high": "max",
+          "min": 0.06,
+          "max": 0.1,
+          "step": 0.01,
+          "greater": 1.5,
+          "legendary": 2.0
+        }
+      ],
+      "tags": [
+        "focusResistance"
+      ]
+    },
+    "mod_ability_increase_chestplate_mythic": {
+      "attribute": "the_vault:ability_power_percent",
+      "value": {
+        "step": 0.01
+      },
+      "numbers": [
+        {
+          "kind": "curve",
+          "low": "min",
+          "high": "max",
+          "at0": 0.2995,
+          "at100": 0.8713,
+          "shape": 0.3,
+          "step": 0.01,
+          "greater": 2.436,
+          "legendary": 3.2
+        }
+      ],
+      "tags": [
+        "focusAbilityDamage"
+      ]
+    },
+    "mod_added_ability_level_expunge_mythic": {
+      "attribute": "the_vault:added_ability_level",
+      "value": {
+        "abilityKey": "Expunge"
+      },
+      "steps": {
+        "key": "levelChange",
+        "greaterBonus": 2,
+        "legendaryBonus": 0,
+        "bands": [
+          {
+            "fromLevel": 25,
+            "min": 2,
+            "max": 2
+          },
+          {
+            "fromLevel": 50,
+            "min": 3,
+            "max": 3
+          }
+        ]
+      },
+      "tags": [
+        "focusAbilityPower",
+        "focusAbilityPowerExpunge"
+      ]
+    },
+    "mod_added_ability_level_icebolt_mythic": {
+      "attribute": "the_vault:added_ability_level",
+      "value": {
+        "abilityKey": "Ice_Bolt"
+      },
+      "steps": {
+        "key": "levelChange",
+        "greaterBonus": 2,
+        "legendaryBonus": 0,
+        "bands": [
+          {
+            "fromLevel": 1,
+            "min": 2,
+            "max": 2
+          },
+          {
+            "fromLevel": 2,
+            "min": 3,
+            "max": 3
+          }
+        ]
+      },
+      "tags": [
+        "focusAbilityPower",
+        "focusAbilityPowerNova"
+      ]
+    },
+    "mod_added_ability_level_nova_mythic": {
+      "attribute": "the_vault:added_ability_level",
+      "value": {
+        "abilityKey": "Nova"
+      },
+      "steps": {
+        "key": "levelChange",
+        "greaterBonus": 2,
+        "legendaryBonus": 0,
+        "bands": [
+          {
+            "fromLevel": 25,
+            "min": 2,
+            "max": 2
+          },
+          {
+            "fromLevel": 50,
+            "min": 3,
+            "max": 3
+          }
+        ]
+      },
+      "tags": [
+        "focusAbilityPower",
+        "focusAbilityPowerNova"
+      ]
+    },
+    "mod_added_ability_level_colossus_mythic": {
+      "attribute": "the_vault:added_ability_level",
+      "value": {
+        "abilityKey": "Colossus"
+      },
+      "steps": {
+        "key": "levelChange",
+        "greaterBonus": 2,
+        "legendaryBonus": 0,
+        "bands": [
+          {
+            "fromLevel": 25,
+            "min": 2,
+            "max": 2
+          },
+          {
+            "fromLevel": 50,
+            "min": 3,
+            "max": 3
+          }
+        ]
+      },
+      "tags": [
+        "focusAbilityPower",
+        "focusAbilityPowerColossus"
+      ]
+    },
+    "mod_added_ability_level_veinminer_mythic": {
+      "attribute": "the_vault:added_ability_level",
+      "value": {
+        "abilityKey": "Vein_Miner"
+      },
+      "steps": {
+        "key": "levelChange",
+        "greaterBonus": 2,
+        "legendaryBonus": 0,
+        "bands": [
+          {
+            "fromLevel": 25,
+            "min": 2,
+            "max": 2
+          },
+          {
+            "fromLevel": 50,
+            "min": 3,
+            "max": 3
+          }
+        ]
+      },
+      "tags": [
+        "focusAbilityPower",
+        "focusAbilityPowerVeinMiner"
+      ]
+    },
+    "mod_added_ability_level_heal_mythic": {
+      "attribute": "the_vault:added_ability_level",
+      "value": {
+        "abilityKey": "Heal"
+      },
+      "steps": {
+        "key": "levelChange",
+        "greaterBonus": 2,
+        "legendaryBonus": 0,
+        "bands": [
+          {
+            "fromLevel": 25,
+            "min": 2,
+            "max": 2
+          },
+          {
+            "fromLevel": 50,
+            "min": 3,
+            "max": 3
+          }
+        ]
+      },
+      "tags": [
+        "focusAbilityPower",
+        "focusAbilityPowerHeal"
+      ]
+    },
+    "mod_added_ability_level_dash_mythic": {
+      "attribute": "the_vault:added_ability_level",
+      "value": {
+        "abilityKey": "Dash"
+      },
+      "steps": {
+        "key": "levelChange",
+        "greaterBonus": 2,
+        "legendaryBonus": 0,
+        "bands": [
+          {
+            "fromLevel": 25,
+            "min": 2,
+            "max": 2
+          },
+          {
+            "fromLevel": 50,
+            "min": 3,
+            "max": 3
+          }
+        ]
+      },
+      "tags": [
+        "focusAbilityPower",
+        "focusAbilityPowerDash"
+      ]
+    },
+    "mod_added_ability_level_ghostwalk_mythic": {
+      "attribute": "the_vault:added_ability_level",
+      "value": {
+        "abilityKey": "Ghost_Walk"
+      },
+      "steps": {
+        "key": "levelChange",
+        "greaterBonus": 2,
+        "legendaryBonus": 0,
+        "bands": [
+          {
+            "fromLevel": 25,
+            "min": 2,
+            "max": 2
+          },
+          {
+            "fromLevel": 50,
+            "min": 3,
+            "max": 3
+          }
+        ]
+      },
+      "tags": [
+        "focusAbilityPower",
+        "focusAbilityPowerGhostWalk"
+      ]
+    },
+    "mod_added_ability_level_megajump_mythic": {
+      "attribute": "the_vault:added_ability_level",
+      "value": {
+        "abilityKey": "Mega_Jump"
+      },
+      "steps": {
+        "key": "levelChange",
+        "greaterBonus": 2,
+        "legendaryBonus": 0,
+        "bands": [
+          {
+            "fromLevel": 25,
+            "min": 2,
+            "max": 2
+          },
+          {
+            "fromLevel": 50,
+            "min": 3,
+            "max": 3
+          }
+        ]
+      },
+      "tags": [
+        "focusAbilityPower",
+        "focusAbilityPowerMegaJump"
+      ]
+    },
+    "mod_added_ability_level_rampage_mythic": {
+      "attribute": "the_vault:added_ability_level",
+      "value": {
+        "abilityKey": "Rampage"
+      },
+      "steps": {
+        "key": "levelChange",
+        "greaterBonus": 2,
+        "legendaryBonus": 0,
+        "bands": [
+          {
+            "fromLevel": 25,
+            "min": 2,
+            "max": 2
+          },
+          {
+            "fromLevel": 50,
+            "min": 3,
+            "max": 3
+          }
+        ]
+      },
+      "tags": [
+        "focusAbilityPower",
+        "focusAbilityPowerRampage"
+      ]
+    },
+    "mod_added_ability_level_smite_mythic": {
+      "attribute": "the_vault:added_ability_level",
+      "value": {
+        "abilityKey": "Smite"
+      },
+      "steps": {
+        "key": "levelChange",
+        "greaterBonus": 2,
+        "legendaryBonus": 0,
+        "bands": [
+          {
+            "fromLevel": 25,
+            "min": 2,
+            "max": 2
+          },
+          {
+            "fromLevel": 50,
+            "min": 3,
+            "max": 3
+          }
+        ]
+      },
+      "tags": [
+        "focusAbilityPower",
+        "focusAbilityPowerSmite"
+      ]
+    },
+    "mod_added_ability_level_empower_mythic": {
+      "attribute": "the_vault:added_ability_level",
+      "value": {
+        "abilityKey": "Empower"
+      },
+      "steps": {
+        "key": "levelChange",
+        "greaterBonus": 2,
+        "legendaryBonus": 0,
+        "bands": [
+          {
+            "fromLevel": 25,
+            "min": 2,
+            "max": 2
+          },
+          {
+            "fromLevel": 50,
+            "min": 3,
+            "max": 3
+          }
+        ]
+      },
+      "tags": [
+        "focusAbilityPower",
+        "focusAbilityPowerEmpower"
+      ]
+    },
+    "mod_added_ability_level_hunter_mythic": {
+      "attribute": "the_vault:added_ability_level",
+      "value": {
+        "abilityKey": "Hunter"
+      },
+      "steps": {
+        "key": "levelChange",
+        "greaterBonus": 2,
+        "legendaryBonus": 0,
+        "bands": [
+          {
+            "fromLevel": 25,
+            "min": 2,
+            "max": 2
+          },
+          {
+            "fromLevel": 50,
+            "min": 3,
+            "max": 3
+          }
+        ]
+      },
+      "tags": [
+        "focusAbilityPower",
+        "focusAbilityPowerHunter"
+      ]
+    },
+    "mod_added_ability_level_manashield_mythic": {
+      "attribute": "the_vault:added_ability_level",
+      "value": {
+        "abilityKey": "Mana_Shield"
+      },
+      "steps": {
+        "key": "levelChange",
+        "greaterBonus": 2,
+        "legendaryBonus": 0,
+        "bands": [
+          {
+            "fromLevel": 25,
+            "min": 2,
+            "max": 2
+          },
+          {
+            "fromLevel": 50,
+            "min": 3,
+            "max": 3
+          }
+        ]
+      },
+      "tags": [
+        "focusAbilityPower",
+        "focusAbilityPowerManaShield"
+      ]
+    },
+    "mod_added_ability_level_taunt_mythic": {
+      "attribute": "the_vault:added_ability_level",
+      "value": {
+        "abilityKey": "Taunt"
+      },
+      "steps": {
+        "key": "levelChange",
+        "greaterBonus": 2,
+        "legendaryBonus": 0,
+        "bands": [
+          {
+            "fromLevel": 25,
+            "min": 2,
+            "max": 2
+          },
+          {
+            "fromLevel": 50,
+            "min": 3,
+            "max": 3
+          }
+        ]
+      },
+      "tags": [
+        "focusAbilityPower",
+        "focusAbilityPowerTaunt"
+      ]
+    },
+    "mod_added_ability_level_stonefall_mythic": {
+      "attribute": "the_vault:added_ability_level",
+      "value": {
+        "abilityKey": "Stonefall"
+      },
+      "steps": {
+        "key": "levelChange",
+        "greaterBonus": 2,
+        "legendaryBonus": 0,
+        "bands": [
+          {
+            "fromLevel": 25,
+            "min": 2,
+            "max": 2
+          },
+          {
+            "fromLevel": 50,
+            "min": 3,
+            "max": 3
+          }
+        ]
+      },
+      "tags": [
+        "focusAbilityPower",
+        "focusAbilityPowerStonefall"
+      ]
+    },
+    "mod_added_ability_level_totem_mythic": {
+      "attribute": "the_vault:added_ability_level",
+      "value": {
+        "abilityKey": "Totem"
+      },
+      "steps": {
+        "key": "levelChange",
+        "greaterBonus": 2,
+        "legendaryBonus": 0,
+        "bands": [
+          {
+            "fromLevel": 25,
+            "min": 2,
+            "max": 2
+          },
+          {
+            "fromLevel": 50,
+            "min": 3,
+            "max": 3
+          }
+        ]
+      },
+      "tags": [
+        "focusAbilityPower",
+        "focusAbilityPowerTotem"
+      ]
+    },
+    "mod_added_ability_level_javelin_mythic": {
+      "attribute": "the_vault:added_ability_level",
+      "value": {
+        "abilityKey": "Javelin"
+      },
+      "steps": {
+        "key": "levelChange",
+        "greaterBonus": 2,
+        "legendaryBonus": 0,
+        "bands": [
+          {
+            "fromLevel": 25,
+            "min": 2,
+            "max": 2
+          },
+          {
+            "fromLevel": 50,
+            "min": 3,
+            "max": 3
+          }
+        ]
+      },
+      "tags": [
+        "focusAbilityPower",
+        "focusAbilityPowerJavelin"
+      ]
+    },
+    "mod_added_ability_level_shell_mythic": {
+      "attribute": "the_vault:added_ability_level",
+      "value": {
+        "abilityKey": "Shell"
+      },
+      "steps": {
+        "key": "levelChange",
+        "greaterBonus": 2,
+        "legendaryBonus": 0,
+        "bands": [
+          {
+            "fromLevel": 25,
+            "min": 2,
+            "max": 2
+          },
+          {
+            "fromLevel": 50,
+            "min": 3,
+            "max": 3
+          }
+        ]
+      },
+      "tags": [
+        "focusAbilityPower",
+        "focusAbilityPowerShell"
+      ]
+    },
+    "mod_added_ability_level_fireball_mythic": {
+      "attribute": "the_vault:added_ability_level",
+      "value": {
+        "abilityKey": "Fireball"
+      },
+      "steps": {
+        "key": "levelChange",
+        "greaterBonus": 2,
+        "legendaryBonus": 0,
+        "bands": [
+          {
+            "fromLevel": 25,
+            "min": 2,
+            "max": 2
+          },
+          {
+            "fromLevel": 50,
+            "min": 3,
+            "max": 3
+          }
+        ]
+      },
+      "tags": [
+        "focusAbilityPower",
+        "focusAbilityPowerFireball"
+      ]
+    },
+    "mod_added_ability_level_battlecry_mythic": {
+      "attribute": "the_vault:added_ability_level",
+      "value": {
+        "abilityKey": "Battle_Cry"
+      },
+      "steps": {
+        "key": "levelChange",
+        "greaterBonus": 2,
+        "legendaryBonus": 0,
+        "bands": [
+          {
+            "fromLevel": 25,
+            "min": 2,
+            "max": 2
+          },
+          {
+            "fromLevel": 50,
+            "min": 3,
+            "max": 3
+          }
+        ]
+      },
+      "tags": [
+        "focusAbilityPower",
+        "focusAbilityPowerBattleCry"
+      ]
+    },
+    "mod_added_ability_level_implode_life_tap_mythic": {
+      "attribute": "the_vault:added_ability_level",
+      "value": {
+        "abilityKey": "Implode"
+      },
+      "steps": {
+        "key": "levelChange",
+        "greaterBonus": 2,
+        "legendaryBonus": 0,
+        "bands": [
+          {
+            "fromLevel": 25,
+            "min": 2,
+            "max": 2
+          },
+          {
+            "fromLevel": 50,
+            "min": 3,
+            "max": 3
+          }
+        ]
+      },
+      "tags": [
+        "focusAbilityPower",
+        "focusAbilityImplodeLifeTap"
+      ]
+    },
+    "mod_added_ability_level_earthquake_mythic": {
+      "attribute": "the_vault:added_ability_level",
+      "value": {
+        "abilityKey": "Earthquake"
+      },
+      "steps": {
+        "key": "levelChange",
+        "greaterBonus": 2,
+        "legendaryBonus": 0,
+        "bands": [
+          {
+            "fromLevel": 25,
+            "min": 2,
+            "max": 2
+          },
+          {
+            "fromLevel": 50,
+            "min": 3,
+            "max": 3
+          }
+        ]
+      },
+      "tags": [
+        "focusAbilityPower",
+        "focusAbilityEarthquake"
+      ]
+    },
+    "mod_added_ability_level_grenade_chaos_mythic": {
+      "attribute": "the_vault:added_ability_level",
+      "value": {
+        "abilityKey": "Grenade"
+      },
+      "steps": {
+        "key": "levelChange",
+        "greaterBonus": 2,
+        "legendaryBonus": 0,
+        "bands": [
+          {
+            "fromLevel": 25,
+            "min": 2,
+            "max": 2
+          },
+          {
+            "fromLevel": 50,
+            "min": 3,
+            "max": 3
+          }
+        ]
+      },
+      "tags": [
+        "focusAbilityPower",
+        "focusAbilityGrenadeChaos"
+      ]
+    },
+    "mod_added_ability_level_fangs_mythic": {
+      "attribute": "the_vault:added_ability_level",
+      "value": {
+        "abilityKey": "Fangs"
+      },
+      "steps": {
+        "key": "levelChange",
+        "greaterBonus": 2,
+        "legendaryBonus": 0,
+        "bands": [
+          {
+            "fromLevel": 25,
+            "min": 2,
+            "max": 2
+          },
+          {
+            "fromLevel": 50,
+            "min": 3,
+            "max": 3
+          }
+        ]
+      },
+      "tags": [
+        "focusAbilityPower",
+        "focusAbilityFangs"
+      ]
+    },
+    "mod_added_ability_level_arcane_mythic": {
+      "attribute": "the_vault:added_ability_level",
+      "value": {
+        "abilityKey": "Arcane"
+      },
+      "steps": {
+        "key": "levelChange",
+        "greaterBonus": 2,
+        "legendaryBonus": 0,
+        "bands": [
+          {
+            "fromLevel": 25,
+            "min": 2,
+            "max": 2
+          },
+          {
+            "fromLevel": 50,
+            "min": 3,
+            "max": 3
+          }
+        ]
+      },
+      "tags": [
+        "focusAbilityPower",
+        "focusAbilityPowerArcane"
+      ]
+    },
+    "mod_added_ability_level_lightning_strike_mythic": {
+      "attribute": "the_vault:added_ability_level",
+      "value": {
+        "abilityKey": "Chain_Lightning"
+      },
+      "steps": {
+        "key": "levelChange",
+        "greaterBonus": 2,
+        "legendaryBonus": 0,
+        "bands": [
+          {
+            "fromLevel": 25,
+            "min": 2,
+            "max": 2
+          },
+          {
+            "fromLevel": 50,
+            "min": 3,
+            "max": 3
+          }
+        ]
+      },
+      "tags": [
+        "focusAbilityPower",
+        "focusAbilityPowerLightningStrike"
+      ]
+    },
+    "mod_mana_regen_chestplate_mythic": {
+      "attribute": "the_vault:mana_regen",
+      "value": {
+        "step": 0.01
+      },
+      "numbers": [
+        {
+          "kind": "curve",
+          "low": "min",
+          "high": "max",
+          "at0": 0.3398,
+          "at100": 0.8551,
+          "shape": 1.65,
+          "step": 0.01,
+          "spread": 0.325,
+          "greater": 1.662,
+          "legendary": 2.325
+        }
+      ],
+      "tags": [
+        "focusManaRegen",
+        "antiqueAnyMana"
+      ]
+    },
+    "mod_soul_chance_chestplate_mythic": {
+      "attribute": "the_vault:soul_chance",
+      "value": {
+        "step": 0.01
+      },
+      "numbers": [
+        {
+          "kind": "curve",
+          "low": "min",
+          "high": "max",
+          "at0": 0.0528,
+          "at100": 0.3705,
+          "shape": 0.45,
+          "step": 0.01,
+          "greater": 1.769,
+          "legendary": 2.506
+        }
+      ],
+      "tags": [
+        "focusSoulChance"
+      ]
+    },
+    "base_weapon_type_dagger_mythic": {
+      "attribute": "the_vault:weapon_type",
+      "value": {
+        "value": "Dagger"
+      },
+      "tags": [
+        "weaponType"
+      ]
+    },
+    "base_attack_damage_dagger_mythic": {
+      "attribute": "the_vault:attack_damage",
+      "value": {
+        "step": 1.0
+      },
+      "numbers": [
+        {
+          "kind": "curve",
+          "low": "min",
+          "high": "max",
+          "at0": 104.4377,
+          "at100": 825.4573,
+          "shape": 1.85,
+          "step": 1.0
+        }
+      ]
+    },
+    "base_attack_speed_dagger_mythic": {
+      "attribute": "the_vault:attack_speed",
+      "value": {
+        "step": 0.01
+      },
+      "numbers": [
+        {
+          "kind": "static",
+          "low": "min",
+          "high": "max",
+          "min": -1.95,
+          "max": -1.85,
+          "step": 0.01
+        }
+      ]
+    },
+    "mod_soul_chance_dagger_mythic": {
+      "attribute": "the_vault:soul_chance",
+      "value": {
+        "step": 0.01
+      },
+      "numbers": [
+        {
+          "kind": "curve",
+          "low": "min",
+          "high": "max",
+          "at0": 0.0539,
+          "at100": 0.3783,
+          "shape": 0.45,
+          "step": 0.01,
+          "greater": 1.769,
+          "legendary": 2.506
+        }
+      ],
+      "tags": [
+        "focusSoulChance"
+      ]
+    },
+    "mod_champion_damage_mythic": {
+      "attribute": "the_vault:damage_champion",
+      "value": {
+        "step": 0.01
+      },
+      "numbers": [
+        {
+          "kind": "curve",
+          "low": "min",
+          "high": "max",
+          "at0": 1.6818,
+          "at100": 5.924,
+          "shape": 1.5,
+          "step": 0.01,
+          "greater": 1.437,
+          "legendary": 1.841
+        }
+      ],
+      "tags": [
+        "focusDamageChampion"
+      ]
+    },
+    "mod_dungeon_damage_mythic": {
+      "attribute": "the_vault:damage_dungeon",
+      "value": {
+        "step": 0.01
+      },
+      "numbers": [
+        {
+          "kind": "curve",
+          "low": "min",
+          "high": "max",
+          "at0": 1.6818,
+          "at100": 5.924,
+          "shape": 1.5,
+          "step": 0.01,
+          "greater": 1.437,
+          "legendary": 1.841
+        }
+      ],
+      "tags": [
+        "focusDamageDungeon"
+      ]
+    },
+    "mod_tank_damage_mythic": {
+      "attribute": "the_vault:damage_tank",
+      "value": {
+        "step": 0.01
+      },
+      "numbers": [
+        {
+          "kind": "curve",
+          "low": "min",
+          "high": "max",
+          "at0": 1.6818,
+          "at100": 5.924,
+          "shape": 1.5,
+          "step": 0.01,
+          "greater": 1.437,
+          "legendary": 1.841
+        }
+      ],
+      "tags": [
+        "focusDamageTank"
+      ]
+    },
+    "mod_dweller_damage_mythic": {
+      "attribute": "the_vault:damage_dweller",
+      "value": {
+        "step": 0.01
+      },
+      "numbers": [
+        {
+          "kind": "curve",
+          "low": "min",
+          "high": "max",
+          "at0": 1.6818,
+          "at100": 5.924,
+          "shape": 1.5,
+          "step": 0.01,
+          "greater": 1.437,
+          "legendary": 1.841
+        }
+      ],
+      "tags": [
+        "focusDamageDweller"
+      ]
+    },
+    "mod_assassin_damage_mythic": {
+      "attribute": "the_vault:damage_assassin",
+      "value": {
+        "step": 0.01
+      },
+      "numbers": [
+        {
+          "kind": "curve",
+          "low": "min",
+          "high": "max",
+          "at0": 1.6818,
+          "at100": 5.924,
+          "shape": 1.5,
+          "step": 0.01,
+          "greater": 1.437,
+          "legendary": 1.841
+        }
+      ],
+      "tags": [
+        "focusDamageAssassin"
+      ]
+    },
+    "mod_horde_damage_mythic": {
+      "attribute": "the_vault:damage_horde",
+      "value": {
+        "step": 0.01
+      },
+      "numbers": [
+        {
+          "kind": "curve",
+          "low": "min",
+          "high": "max",
+          "at0": 1.6818,
+          "at100": 5.924,
+          "shape": 1.5,
+          "step": 0.01,
+          "greater": 1.437,
+          "legendary": 1.841
+        }
+      ],
+      "tags": [
+        "focusDamageHorde"
+      ]
+    },
+    "mod_lucky_hit_mythic": {
+      "attribute": "the_vault:lucky_hit_chance",
+      "value": {
+        "step": 0.01
+      },
+      "numbers": [
+        {
+          "kind": "static",
+          "low": "min",
+          "high": "max",
+          "min": 0.0252,
+          "max": 0.1259,
+          "step": 0.01,
+          "greater": 2.087,
+          "legendary": 2.824
+        }
+      ],
+      "tags": [
+        "focusLuckyHitChance"
+      ]
+    },
+    "mod_double_hit_chance_mythic": {
+      "attribute": "the_vault:double_hit_chance",
+      "value": {
+        "step": 0.05
+      },
+      "numbers": [
+        {
+          "kind": "curve",
+          "low": "min",
+          "high": "max",
+          "at0": 0.3947,
+          "at100": 1.0,
+          "shape": 0.95,
+          "step": 0.05
+        }
+      ]
+    },
+    "mod_durability_mythic": {
+      "attribute": "the_vault:durability",
+      "value": {
+        "step": 1.0
+      },
+      "numbers": [
+        {
+          "kind": "curve",
+          "low": "min",
+          "high": "max",
+          "at0": 8998.0439,
+          "at100": 29994.4795,
+          "shape": 1.1,
+          "step": 1.0,
+          "greater": 1.4,
+          "legendary": 1.8
+        }
+      ],
+      "tags": [
+        "focusDurability"
+      ]
+    },
+    "mod_attack_damage_dagger_mythic": {
+      "attribute": "the_vault:attack_damage",
+      "value": {
+        "step": 0.5
+      },
+      "numbers": [
+        {
+          "kind": "curve",
+          "low": "min",
+          "high": "max",
+          "at0": 18.3295,
+          "at100": 131.9429,
+          "shape": 1.55,
+          "step": 0.5,
+          "greater": 1.495,
+          "legendary": 2.491
+        }
+      ],
+      "tags": [
+        "focusAttackDamage"
+      ]
+    },
+    "mod_echoing_chance_dagger_mythic": {
+      "attribute": "the_vault:echoing_chance",
+      "value": {
+        "step": 0.01
+      },
+      "numbers": [
+        {
+          "kind": "curve",
+          "low": "min",
+          "high": "max",
+          "at0": 0.0505,
+          "at100": 0.1795,
+          "shape": 2.1,
+          "step": 0.01,
+          "greater": 1.125,
+          "legendary": 1.281
+        }
+      ],
+      "tags": [
+        "focusEchoingChance"
+      ]
+    },
+    "mod_attack_speed_mythic": {
+      "attribute": "the_vault:attack_speed_percent",
+      "value": {
+        "step": 0.01
+      },
+      "numbers": [
+        {
+          "kind": "curve",
+          "low": "min",
+          "high": "max",
+          "at0": 0.0913,
+          "at100": 0.28,
+          "shape": 1.7,
+          "step": 0.01,
+          "greater": 1.217,
+          "legendary": 1.435
+        }
+      ],
+      "tags": [
+        "focusAttackSpeedPercent"
+      ]
+    },
+    "mod_bleed_cloud_dagger_mythic": {
+      "attribute": "the_vault:effect_cloud",
+      "value": {
+        "tooltipDisplayName": "Bleed IV",
+        "potion": "minecraft:empty",
+        "additionalEffects": [
+          {
+            "effect": "the_vault:bleed",
+            "duration": 40,
+            "amplifier": 3
+          }
+        ],
+        "duration": 160,
+        "radius": 5.0,
+        "color": 16711680,
+        "affectsOwner": false,
+        "triggerChance": 0.03
+      }
+    },
+    "mod_heal_cloud_mythic": {
+      "attribute": "the_vault:effect_cloud",
+      "value": {
+        "tooltipDisplayName": "Healing IV",
+        "potion": "minecraft:empty",
+        "additionalEffects": [
+          {
+            "effect": "minecraft:instant_health",
+            "duration": 20,
+            "amplifier": 0
+          }
+        ],
+        "duration": 200,
+        "radius": 5.0,
+        "color": 16262179,
+        "affectsOwner": true,
+        "triggerChance": 0.03
+      }
+    },
+    "mod_poison_cloud_dagger_mythic": {
+      "attribute": "the_vault:effect_cloud",
+      "value": {
+        "tooltipDisplayName": "Poison IV",
+        "potion": "minecraft:empty",
+        "additionalEffects": [
+          {
+            "effect": "minecraft:poison",
+            "duration": 60,
+            "amplifier": 9
+          }
+        ],
+        "duration": 240,
+        "radius": 4.0,
+        "color": 5149489,
+        "affectsOwner": false,
+        "triggerChance": 0.075
+      }
+    },
+    "mod_slowness_cloud_dagger_mythic": {
+      "attribute": "the_vault:effect_cloud",
+      "value": {
+        "tooltipDisplayName": "Slowness IV",
+        "potion": "minecraft:empty",
+        "additionalEffects": [
+          {
+            "effect": "minecraft:slowness",
+            "duration": 180,
+            "amplifier": 3
+          }
+        ],
+        "duration": 240,
+        "radius": 4.0,
+        "color": 5926017,
+        "affectsOwner": false,
+        "triggerChance": 0.075
+      }
+    },
+    "mod_chill_cloud_mythic": {
+      "attribute": "the_vault:effect_cloud",
+      "value": {
+        "tooltipDisplayName": "Chilling IV",
+        "potion": "minecraft:empty",
+        "additionalEffects": [
+          {
+            "effect": "the_vault:chilled",
+            "duration": 140,
+            "amplifier": 1
+          }
+        ],
+        "duration": 240,
+        "radius": 4.0,
+        "color": 65526,
+        "affectsOwner": false,
+        "triggerChance": 0.075
+      }
+    },
+    "mod_chaining_mythic": {
+      "attribute": "the_vault:on_hit_chain",
+      "value": {
+        "step": 1.0
+      },
+      "numbers": [
+        {
+          "kind": "curve",
+          "low": "min",
+          "high": "max",
+          "at0": 1.0,
+          "at100": 3.0,
+          "shape": 0.65,
+          "step": 1.0,
+          "spread": 0.0,
+          "greater": 1.333,
+          "legendary": 1.667
+        }
+      ]
+    },
+    "mod_reaving_mythic": {
+      "attribute": "the_vault:reaving_damage",
+      "value": {
+        "step": 0.01
+      },
+      "numbers": [
+        {
+          "kind": "curve",
+          "low": "min",
+          "high": "max",
+          "at0": 0.13,
+          "at100": 0.265,
+          "shape": 0.45,
+          "step": 0.01,
+          "greater": 1.245,
+          "legendary": 1.66
+        }
+      ]
+    },
+    "base_durability_focus_mythic": {
+      "attribute": "the_vault:durability",
+      "value": {
+        "step": 1.0
+      },
+      "numbers": [
+        {
+          "kind": "curve",
+          "low": "min",
+          "high": "max",
+          "at0": 4640.9176,
+          "at100": 12000.0,
+          "shape": 1.4,
+          "step": 1.0
+        }
+      ],
+      "tags": [
+        "resilientFocusTarget"
+      ]
+    },
+    "base_mana_additive_focus_mythic": {
+      "attribute": "the_vault:mana_additive",
+      "value": {
+        "step": 1.0
+      },
+      "numbers": [
+        {
+          "kind": "static",
+          "low": "min",
+          "high": "max",
+          "min": 100.0,
+          "max": 150.0,
+          "step": 1.0
+        }
+      ]
+    },
+    "mod_soul_chance_focus_mythic": {
+      "attribute": "the_vault:soul_chance",
+      "value": {
+        "step": 0.01
+      },
+      "numbers": [
+        {
+          "kind": "curve",
+          "low": "min",
+          "high": "max",
+          "at0": 0.0594,
+          "at100": 0.4172,
+          "shape": 0.45,
+          "step": 0.01,
+          "greater": 1.769,
+          "legendary": 2.506
+        }
+      ],
+      "tags": [
+        "focusSoulChance"
+      ]
+    },
+    "mod_added_ability_level_necro_mythic": {
+      "attribute": "the_vault:added_ability_level",
+      "value": {
+        "abilityKey": "Necromancy",
+        "levelChange": 2
+      },
+      "tags": [
+        "focusAbilityPower",
+        "focusAbilityPowerNecro"
+      ]
+    },
+    "mod_added_ability_level_totem_focus_mythic": {
+      "attribute": "the_vault:added_ability_level",
+      "value": {
+        "abilityKey": "Totem",
+        "levelChange": 2
+      },
+      "tags": [
+        "focusAbilityPower",
+        "focusAbilityPowerTotem"
+      ]
+    },
+    "mod_added_ability_level_manashield_focus_mythic": {
+      "attribute": "the_vault:added_ability_level",
+      "value": {
+        "abilityKey": "Mana_Shield",
+        "levelChange": 2
+      },
+      "tags": [
+        "focusAbilityPower",
+        "focusAbilityPowerManaShield"
+      ]
+    },
+    "mod_added_ability_level_stonefall_focus_mythic": {
+      "attribute": "the_vault:added_ability_level",
+      "value": {
+        "abilityKey": "Stonefall",
+        "levelChange": 2
+      },
+      "tags": [
+        "focusAbilityPower",
+        "focusAbilityPowerStonefall"
+      ]
+    },
+    "mod_added_ability_level_colossus_focus_mythic": {
+      "attribute": "the_vault:added_ability_level",
+      "value": {
+        "abilityKey": "Colossus",
+        "levelChange": 2
+      },
+      "tags": [
+        "focusAbilityPower",
+        "focusAbilityPowerColossus"
+      ]
+    },
+    "mod_added_ability_level_heal_focus_mythic": {
+      "attribute": "the_vault:added_ability_level",
+      "value": {
+        "abilityKey": "Heal",
+        "levelChange": 2
+      },
+      "tags": [
+        "focusAbilityPower",
+        "focusAbilityPowerHeal"
+      ]
+    },
+    "mod_added_ability_level_dash_focus_mythic": {
+      "attribute": "the_vault:added_ability_level",
+      "value": {
+        "abilityKey": "Dash",
+        "levelChange": 2
+      },
+      "tags": [
+        "focusAbilityPower",
+        "focusAbilityPowerDash"
+      ]
+    },
+    "mod_added_ability_level_ghostwalk_focus_mythic": {
+      "attribute": "the_vault:added_ability_level",
+      "value": {
+        "abilityKey": "Ghost_Walk",
+        "levelChange": 2
+      },
+      "tags": [
+        "focusAbilityPower",
+        "focusAbilityPowerGhostWalk"
+      ]
+    },
+    "mod_added_ability_level_megajump_focus_mythic": {
+      "attribute": "the_vault:added_ability_level",
+      "value": {
+        "abilityKey": "Mega_Jump",
+        "levelChange": 2
+      },
+      "tags": [
+        "focusAbilityPower",
+        "focusAbilityPowerMegaJump"
+      ]
+    },
+    "mod_added_ability_level_empower_focus_mythic": {
+      "attribute": "the_vault:added_ability_level",
+      "value": {
+        "abilityKey": "Empower",
+        "levelChange": 2
+      },
+      "tags": [
+        "focusAbilityPower",
+        "focusAbilityPowerEmpower"
+      ]
+    },
+    "mod_added_ability_level_hunter_focus_mythic": {
+      "attribute": "the_vault:added_ability_level",
+      "value": {
+        "abilityKey": "Hunter",
+        "levelChange": 2
+      },
+      "tags": [
+        "focusAbilityPower",
+        "focusAbilityPowerHunter"
+      ]
+    },
+    "mod_added_ability_level_veinminer_focus_mythic": {
+      "attribute": "the_vault:added_ability_level",
+      "value": {
+        "abilityKey": "Vein_Miner",
+        "levelChange": 2
+      },
+      "tags": [
+        "focusAbilityPower",
+        "focusAbilityPowerVeinMiner"
+      ]
+    },
+    "mod_added_ability_level_rampage_focus_mythic": {
+      "attribute": "the_vault:added_ability_level",
+      "value": {
+        "abilityKey": "Rampage",
+        "levelChange": 2
+      },
+      "tags": [
+        "focusAbilityPower",
+        "focusAbilityPowerRampage"
+      ]
+    },
+    "mod_added_ability_level_taunt_focus_mythic": {
+      "attribute": "the_vault:added_ability_level",
+      "value": {
+        "abilityKey": "Taunt",
+        "levelChange": 2
+      },
+      "tags": [
+        "focusAbilityPower",
+        "focusAbilityPowerTaunt"
+      ]
+    },
+    "mod_added_ability_level_javelin_focus_mythic": {
+      "attribute": "the_vault:added_ability_level",
+      "value": {
+        "abilityKey": "Javelin",
+        "levelChange": 2
+      },
+      "tags": [
+        "focusAbilityPower",
+        "focusAbilityPowerJavelin"
+      ]
+    },
+    "mod_added_ability_level_shell_focus_mythic": {
+      "attribute": "the_vault:added_ability_level",
+      "value": {
+        "abilityKey": "Shell",
+        "levelChange": 2
+      },
+      "tags": [
+        "focusAbilityPower",
+        "focusAbilityPowerShell"
+      ]
+    },
+    "mod_added_ability_level_battlecry_focus_mythic": {
+      "attribute": "the_vault:added_ability_level",
+      "value": {
+        "abilityKey": "Battle_Cry",
+        "levelChange": 2
+      },
+      "tags": [
+        "focusAbilityPower",
+        "focusAbilityPowerBattleCry"
+      ]
+    },
+    "mod_added_ability_level_icebolt_focus_mythic": {
+      "attribute": "the_vault:added_ability_level",
+      "value": {
+        "abilityKey": "Ice_Bolt",
+        "levelChange": 2
+      },
+      "tags": [
+        "focusAbilityPower",
+        "focusAbilityPowerIceBolt"
+      ]
+    },
+    "mod_added_ability_level_implode_life_tap_focus_mythic": {
+      "attribute": "the_vault:added_ability_level",
+      "value": {
+        "abilityKey": "Implode",
+        "levelChange": 2
+      },
+      "tags": [
+        "focusAbilityPower",
+        "focusAbilityImplodeLifeTap"
+      ]
+    },
+    "mod_mana_regen_focus_mythic": {
+      "attribute": "the_vault:mana_regen",
+      "value": {
+        "step": 0.01
+      },
+      "numbers": [
+        {
+          "kind": "curve",
+          "low": "min",
+          "high": "max",
+          "at0": 0.3398,
+          "at100": 0.8551,
+          "shape": 1.65,
+          "step": 0.01,
+          "spread": 0.325,
+          "greater": 1.662,
+          "legendary": 2.325
+        }
+      ],
+      "tags": [
+        "focusManaRegen",
+        "antiqueAnyMana"
+      ]
+    },
+    "mod_healing_efficiency_mythic": {
+      "attribute": "the_vault:healing_effectiveness",
+      "value": {
+        "step": 0.01
+      },
+      "numbers": [
+        {
+          "kind": "curve",
+          "low": "min",
+          "high": "max",
+          "at0": 0.1744,
+          "at100": 0.2644,
+          "shape": 1.2,
+          "step": 0.01,
+          "spread": 0.3,
+          "greater": 2.191,
+          "legendary": 3.0
+        }
+      ],
+      "tags": [
+        "focusHealingEff"
+      ]
+    },
+    "mod_lucky_hit_chance_focus_mythic": {
+      "attribute": "the_vault:lucky_hit_chance",
+      "value": {
+        "step": 0.01
+      },
+      "numbers": [
+        {
+          "kind": "static",
+          "low": "min",
+          "high": "max",
+          "min": 0.0242,
+          "max": 0.1211,
+          "step": 0.01,
+          "greater": 2.087,
+          "legendary": 2.824
+        }
+      ],
+      "tags": [
+        "focusLuckyHitChance"
+      ]
+    },
+    "mod_trap_disarming_focus_mythic": {
+      "attribute": "the_vault:trap_disarming",
+      "value": {
+        "step": 0.01
+      },
+      "numbers": [
+        {
+          "kind": "static",
+          "low": "min",
+          "high": "max",
+          "min": 0.15,
+          "max": 0.2,
+          "step": 0.01,
+          "greater": 1.286,
+          "legendary": 1.571
+        }
+      ],
+      "tags": [
+        "focusTrapDisarming"
+      ]
+    },
+    "base_durability_helmet_mythic": {
+      "attribute": "the_vault:durability",
+      "value": {
+        "step": 1.0
+      },
+      "numbers": [
+        {
+          "kind": "curve",
+          "low": "min",
+          "high": "max",
+          "at0": 1992.4099,
+          "at100": 17500.0,
+          "shape": 2.1,
+          "step": 1.0
+        }
+      ],
+      "tags": [
+        "resilientFocusTarget"
+      ]
+    },
+    "base_ap_helmet_mythic": {
+      "attribute": "the_vault:ability_power",
+      "value": {
+        "step": 0.5
+      },
+      "numbers": [
+        {
+          "kind": "static",
+          "low": "min",
+          "high": "max",
+          "min": 50.0,
+          "max": 80.0,
+          "step": 0.5
+        }
+      ]
+    },
+    "base_lucky_hit_chance_mythic": {
+      "attribute": "the_vault:lucky_hit_chance",
+      "value": {
+        "step": 0.01
+      },
+      "numbers": [
+        {
+          "kind": "static",
+          "low": "min",
+          "high": "max",
+          "min": 0.06,
+          "max": 0.08,
+          "step": 0.01
+        }
+      ]
+    },
+    "mod_resistance_helmet_mythic": {
+      "attribute": "the_vault:resistance",
+      "value": {
+        "step": 0.01
+      },
+      "numbers": [
+        {
+          "kind": "static",
+          "low": "min",
+          "high": "max",
+          "min": 0.14,
+          "max": 0.18,
+          "step": 0.01,
+          "greater": 1.219,
+          "legendary": 1.344
+        }
+      ],
+      "tags": [
+        "focusResistance"
+      ]
+    },
+    "mod_ability_increase_helmet_mythic": {
+      "attribute": "the_vault:ability_power_percent",
+      "value": {
+        "step": 0.01
+      },
+      "numbers": [
+        {
+          "kind": "curve",
+          "low": "min",
+          "high": "max",
+          "at0": 0.2995,
+          "at100": 0.8713,
+          "shape": 0.3,
+          "step": 0.01,
+          "greater": 2.436,
+          "legendary": 3.2
+        }
+      ],
+      "tags": [
+        "focusAbilityDamage"
+      ]
+    },
+    "mod_cooldown_reduction_mythic": {
+      "attribute": "the_vault:cooldown_speed",
+      "value": {
+        "step": 0.01
+      },
+      "numbers": [
+        {
+          "kind": "curve",
+          "low": "min",
+          "high": "max",
+          "at0": 0.2763,
+          "at100": 0.9616,
+          "shape": 1.0,
+          "step": 0.01,
+          "greater": 1.887,
+          "legendary": 2.559
+        }
+      ],
+      "tags": [
+        "focusCooldown"
+      ]
+    },
+    "mod_effect_duration_helmet_mythic": {
+      "attribute": "the_vault:effect_duration",
+      "value": {
+        "step": 0.01
+      },
+      "numbers": [
+        {
+          "kind": "static",
+          "low": "min",
+          "high": "max",
+          "min": 0.0347,
+          "max": 0.2316,
+          "step": 0.01,
+          "greater": 2.217,
+          "legendary": 3.087
+        }
+      ],
+      "tags": [
+        "focusDuration"
+      ]
+    },
+    "mod_item_quantity_helmet_mythic": {
+      "attribute": "the_vault:item_quantity",
+      "value": {
+        "step": 0.01
+      },
+      "numbers": [
+        {
+          "kind": "static",
+          "low": "min",
+          "high": "max",
+          "min": 0.16,
+          "max": 0.2,
+          "step": 0.01,
+          "greater": 1.278,
+          "legendary": 1.694
+        }
+      ],
+      "tags": [
+        "focusItemQuantity",
+        "antiqueAnyLooting"
+      ]
+    },
+    "mod_item_rarity_helmet_mythic": {
+      "attribute": "the_vault:item_rarity",
+      "value": {
+        "step": 0.01
+      },
+      "numbers": [
+        {
+          "kind": "static",
+          "low": "min",
+          "high": "max",
+          "min": 0.31,
+          "max": 0.35,
+          "step": 0.01,
+          "greater": 1.227,
+          "legendary": 1.53
+        }
+      ],
+      "tags": [
+        "focusItemRarity",
+        "antiqueAnyLooting"
+      ]
+    },
+    "mod_mana_regen_helmet_mythic": {
+      "attribute": "the_vault:mana_regen",
+      "value": {
+        "step": 0.01
+      },
+      "numbers": [
+        {
+          "kind": "curve",
+          "low": "min",
+          "high": "max",
+          "at0": 0.3398,
+          "at100": 0.8551,
+          "shape": 1.65,
+          "step": 0.01,
+          "spread": 0.325,
+          "greater": 1.662,
+          "legendary": 2.325
+        }
+      ],
+      "tags": [
+        "focusManaRegen",
+        "antiqueAnyMana"
+      ]
+    },
+    "mod_soul_chance_helmet_mythic": {
+      "attribute": "the_vault:soul_chance",
+      "value": {
+        "step": 0.01
+      },
+      "numbers": [
+        {
+          "kind": "curve",
+          "low": "min",
+          "high": "max",
+          "at0": 0.0528,
+          "at100": 0.3705,
+          "shape": 0.45,
+          "step": 0.01,
+          "greater": 1.769,
+          "legendary": 2.506
+        }
+      ],
+      "tags": [
+        "focusSoulChance"
+      ]
+    },
+    "base_durability_leggings_mythic": {
+      "attribute": "the_vault:durability",
+      "value": {
+        "step": 1.0
+      },
+      "numbers": [
+        {
+          "kind": "curve",
+          "low": "min",
+          "high": "max",
+          "at0": 1992.4099,
+          "at100": 17500.0,
+          "shape": 2.1,
+          "step": 1.0
+        }
+      ],
+      "tags": [
+        "resilientFocusTarget"
+      ]
+    },
+    "base_thorns_damage_flat_leggings_mythic": {
+      "attribute": "the_vault:thorns_damage_flat",
+      "value": {
+        "step": 0.5
+      },
+      "numbers": [
+        {
+          "kind": "static",
+          "low": "min",
+          "high": "max",
+          "min": 30.0,
+          "max": 50.0,
+          "step": 0.5
+        }
+      ]
+    },
+    "base_ap_leggings_mythic": {
+      "attribute": "the_vault:ability_power",
+      "value": {
+        "step": 0.5
+      },
+      "numbers": [
+        {
+          "kind": "static",
+          "low": "min",
+          "high": "max",
+          "min": 50.0,
+          "max": 80.0,
+          "step": 0.5
+        }
+      ]
+    },
+    "potion_effect_fleetfooted_mythic": {
+      "attribute": "the_vault:effect",
+      "value": {
+        "effectKey": "alexsmobs:fleet_footed"
+      },
+      "steps": {
+        "key": "amplifier",
+        "greaterBonus": 0,
+        "legendaryBonus": 0,
+        "bands": [
+          {
+            "fromLevel": 0,
+            "min": 2,
+            "max": 2
+          },
+          {
+            "fromLevel": 1,
+            "min": 3,
+            "max": 3
+          }
+        ]
+      }
+    },
+    "mod_resistance_leggings_mythic": {
+      "attribute": "the_vault:resistance",
+      "value": {
+        "step": 0.01
+      },
+      "numbers": [
+        {
+          "kind": "static",
+          "low": "min",
+          "high": "max",
+          "min": 0.14,
+          "max": 0.18,
+          "step": 0.01,
+          "greater": 1.219,
+          "legendary": 1.344
+        }
+      ],
+      "tags": [
+        "focusResistance"
+      ]
+    },
+    "mod_ability_increase_leggings_mythic": {
+      "attribute": "the_vault:ability_power_percent",
+      "value": {
+        "step": 0.01
+      },
+      "numbers": [
+        {
+          "kind": "curve",
+          "low": "min",
+          "high": "max",
+          "at0": 0.2995,
+          "at100": 0.8713,
+          "shape": 0.3,
+          "step": 0.01,
+          "greater": 2.436,
+          "legendary": 3.2
+        }
+      ],
+      "tags": [
+        "focusAbilityDamage"
+      ]
+    },
+    "mod_mana_regen_leggings_mythic": {
+      "attribute": "the_vault:mana_regen",
+      "value": {
+        "step": 0.01
+      },
+      "numbers": [
+        {
+          "kind": "curve",
+          "low": "min",
+          "high": "max",
+          "at0": 0.3398,
+          "at100": 0.8551,
+          "shape": 1.65,
+          "step": 0.01,
+          "spread": 0.325,
+          "greater": 1.662,
+          "legendary": 2.325
+        }
+      ],
+      "tags": [
+        "focusManaRegen",
+        "antiqueAnyMana"
+      ]
+    },
+    "mod_soul_chance_leggings_mythic": {
+      "attribute": "the_vault:soul_chance",
+      "value": {
+        "step": 0.01
+      },
+      "numbers": [
+        {
+          "kind": "curve",
+          "low": "min",
+          "high": "max",
+          "at0": 0.0528,
+          "at100": 0.3705,
+          "shape": 0.45,
+          "step": 0.01,
+          "greater": 1.769,
+          "legendary": 2.506
+        }
+      ],
+      "tags": [
+        "focusSoulChance"
+      ]
+    },
+    "base_durability_loot_sack_mythic": {
+      "attribute": "the_vault:durability",
+      "value": {
+        "step": 1.0
+      },
+      "numbers": [
+        {
+          "kind": "curve",
+          "low": "min",
+          "high": "max",
+          "at0": 15238.3068,
+          "at100": 39401.622,
+          "shape": 1.4,
+          "step": 1.0
+        }
+      ],
+      "tags": [
+        "resilientFocusTarget"
+      ]
+    },
+    "mod_effect_haste_mythic": {
+      "attribute": "the_vault:effect",
+      "value": {
+        "effectKey": "minecraft:haste"
+      },
+      "steps": {
+        "key": "amplifier",
+        "greaterBonus": 0,
+        "legendaryBonus": 0,
+        "bands": [
+          {
+            "fromLevel": 20,
+            "min": 2,
+            "max": 2
+          },
+          {
+            "fromLevel": 50,
+            "min": 3,
+            "max": 3
+          }
+        ]
+      },
+      "tags": [
+        "noLegendary"
+      ]
+    },
+    "mod_mining_speed_mythic": {
+      "attribute": "the_vault:mining_speed",
+      "value": {
+        "step": 0.1
+      },
+      "numbers": [
+        {
+          "kind": "curve",
+          "low": "min",
+          "high": "max",
+          "at0": 18.8474,
+          "at100": 55.0,
+          "shape": 0.75,
+          "step": 0.1,
+          "greater": 1.561,
+          "legendary": 2.184
+        }
+      ],
+      "tags": [
+        "focusMiningSpeed"
+      ]
+    },
+    "mod_reach_mythic": {
+      "attribute": "the_vault:reach",
+      "value": {
+        "step": 0.01
+      },
+      "numbers": [
+        {
+          "kind": "curve",
+          "low": "min",
+          "high": "max",
+          "at0": 0.2952,
+          "at100": 1.6,
+          "shape": 1.45,
+          "step": 0.01,
+          "greater": 1.203,
+          "legendary": 1.572
+        }
+      ],
+      "tags": [
+        "focusReach"
+      ]
+    },
+    "base_movement_loot_sack_mythic": {
+      "attribute": "the_vault:movement_speed",
+      "value": {
+        "step": 0.01
+      },
+      "numbers": [
+        {
+          "kind": "curve",
+          "low": "min",
+          "high": "max",
+          "at0": 0.0695,
+          "at100": 0.3363,
+          "shape": 2.5,
+          "step": 0.01,
+          "greater": 1.5,
+          "legendary": 1.75
+        }
+      ],
+      "tags": [
+        "focusMovement",
+        "noLegendary"
+      ]
+    },
+    "mod_item_quantity_loot_sack_mythic": {
+      "attribute": "the_vault:item_quantity",
+      "value": {
+        "step": 0.01
+      },
+      "numbers": [
+        {
+          "kind": "curve",
+          "low": "min",
+          "high": "max",
+          "at0": 0.0676,
+          "at100": 0.325,
+          "shape": 2.6,
+          "step": 0.01,
+          "greater": 1.297,
+          "legendary": 1.594
+        }
+      ],
+      "tags": [
+        "focusItemQuantity"
+      ]
+    },
+    "mod_item_rarity_loot_sack_mythic": {
+      "attribute": "the_vault:item_rarity",
+      "value": {
+        "step": 0.01
+      },
+      "numbers": [
+        {
+          "kind": "curve",
+          "low": "min",
+          "high": "max",
+          "at0": 0.1085,
+          "at100": 0.375,
+          "shape": 2.3,
+          "step": 0.01,
+          "greater": 1.331,
+          "legendary": 1.785
+        }
+      ],
+      "tags": [
+        "focusItemRarity"
+      ]
+    },
+    "copiously_mythic": {
+      "attribute": "the_vault:copiously",
+      "value": {
+        "step": 0.001
+      },
+      "numbers": [
+        {
+          "kind": "curve",
+          "low": "min",
+          "high": "max",
+          "at0": 0.0352,
+          "at100": 0.27,
+          "shape": 1.45,
+          "step": 0.001,
+          "greater": 1.217,
+          "legendary": 1.543
+        }
+      ],
+      "tags": [
+        "focusCopiously"
+      ]
+    },
+    "mod_trap_disarming_loot_sack_mythic": {
+      "attribute": "the_vault:trap_disarming",
+      "value": {
+        "step": 0.01
+      },
+      "numbers": [
+        {
+          "kind": "curve",
+          "low": "min",
+          "high": "max",
+          "at0": 0.1868,
+          "at100": 0.8518,
+          "shape": 1.85,
+          "step": 0.01,
+          "greater": 1.798,
+          "legendary": 2.373
+        }
+      ],
+      "tags": [
+        "focusTrapDisarming"
+      ]
+    },
+    "base_durability_magnet_mythic": {
+      "attribute": "the_vault:durability",
+      "value": {
+        "step": 1.0
+      },
+      "numbers": [
+        {
+          "kind": "curve",
+          "low": "min",
+          "high": "max",
+          "at0": 38111.6458,
+          "at100": 53000.0,
+          "shape": 1.1,
+          "step": 1.0
+        }
+      ],
+      "tags": [
+        "resilientFocusTarget"
+      ]
+    },
+    "base_range_mythic": {
+      "attribute": "the_vault:range",
+      "value": {
+        "step": 0.1
+      },
+      "numbers": [
+        {
+          "kind": "curve",
+          "low": "min",
+          "high": "max",
+          "at0": 4.4214,
+          "at100": 35.3215,
+          "shape": 2.15,
+          "step": 0.1
+        }
+      ]
+    },
+    "base_velocity_mythic": {
+      "attribute": "the_vault:velocity",
+      "value": {
+        "step": 0.01
+      },
+      "numbers": [
+        {
+          "kind": "static",
+          "low": "min",
+          "high": "max",
+          "min": 0.24,
+          "max": 0.3,
+          "step": 0.01
+        }
+      ]
+    },
+    "base_endergized_mythic": {
+      "attribute": "the_vault:endergized",
+      "value": {
+        "flag": true
+      }
+    },
+    "base_no_endergized_mythic": {
+      "attribute": "the_vault:endergized",
+      "value": {
+        "flag": false
+      }
+    },
+    "mod_mining_speed_magnet_mythic": {
+      "attribute": "the_vault:mining_speed",
+      "value": {
+        "step": 0.1
+      },
+      "numbers": [
+        {
+          "kind": "curve",
+          "low": "min",
+          "high": "max",
+          "at0": 7.5389,
+          "at100": 22.0,
+          "shape": 0.75,
+          "step": 0.1,
+          "greater": 1.561,
+          "legendary": 2.184
+        }
+      ],
+      "tags": [
+        "focusMiningSpeed"
+      ]
+    },
+    "mod_range_mythic": {
+      "attribute": "the_vault:range",
+      "value": {
+        "step": 0.1
+      },
+      "numbers": [
+        {
+          "kind": "static",
+          "low": "min",
+          "high": "max",
+          "min": 9.0,
+          "max": 11.0,
+          "step": 0.1,
+          "greater": 1.205,
+          "legendary": 1.555
+        }
+      ],
+      "tags": [
+        "focusMagnetRange"
+      ]
+    },
+    "mod_velocity_mythic": {
+      "attribute": "the_vault:velocity",
+      "value": {
+        "step": 0.01
+      },
+      "numbers": [
+        {
+          "kind": "static",
+          "low": "min",
+          "high": "max",
+          "min": 0.18,
+          "max": 0.23,
+          "step": 0.01,
+          "greater": 1.22,
+          "legendary": 1.439
+        }
+      ],
+      "tags": [
+        "focusMagnetVelocity"
+      ]
+    },
+    "mod_item_quantity_magnet_mythic": {
+      "attribute": "the_vault:item_quantity",
+      "value": {
+        "step": 0.01
+      },
+      "numbers": [
+        {
+          "kind": "curve",
+          "low": "min",
+          "high": "max",
+          "at0": 0.1267,
+          "at100": 0.6095,
+          "shape": 2.6,
+          "step": 0.01,
+          "greater": 1.297,
+          "legendary": 1.594
+        }
+      ],
+      "tags": [
+        "focusItemQuantity"
+      ]
+    },
+    "copiously_magnet_mythic": {
+      "attribute": "the_vault:copiously",
+      "value": {
+        "step": 0.001
+      },
+      "numbers": [
+        {
+          "kind": "curve",
+          "low": "min",
+          "high": "max",
+          "at0": 0.0333,
+          "at100": 0.255,
+          "shape": 1.45,
+          "step": 0.001,
+          "greater": 1.217,
+          "legendary": 1.543
+        }
+      ],
+      "tags": [
+        "focusCopiously"
+      ]
+    },
+    "mod_soul_chance_magnet_mythic": {
+      "attribute": "the_vault:soul_chance",
+      "value": {
+        "step": 0.01
+      },
+      "numbers": [
+        {
+          "kind": "curve",
+          "low": "min",
+          "high": "max",
+          "at0": 0.0499,
+          "at100": 0.3505,
+          "shape": 0.45,
+          "step": 0.01,
+          "greater": 1.769,
+          "legendary": 2.506
+        }
+      ],
+      "tags": [
+        "focusSoulChance"
+      ]
+    },
+    "mod_trap_disarming_magnet_mythic": {
+      "attribute": "the_vault:trap_disarming",
+      "value": {
+        "step": 0.01
+      },
+      "numbers": [
+        {
+          "kind": "curve",
+          "low": "min",
+          "high": "max",
+          "at0": 0.1351,
+          "at100": 0.6159,
+          "shape": 1.85,
+          "step": 0.01,
+          "greater": 1.798,
+          "legendary": 2.373
+        }
+      ],
+      "tags": [
+        "focusTrapDisarming"
+      ]
+    },
+    "base_durability_plushie_mythic": {
+      "attribute": "the_vault:durability",
+      "value": {
+        "step": 1.0
+      },
+      "numbers": [
+        {
+          "kind": "curve",
+          "low": "min",
+          "high": "max",
+          "at0": 12698.589,
+          "at100": 32834.685,
+          "shape": 1.4,
+          "step": 1.0
+        }
+      ],
+      "tags": [
+        "resilientFocusTarget"
+      ]
+    },
+    "potion_effect_plush_nv_mythic": {
+      "attribute": "the_vault:effect",
+      "value": {
+        "effectKey": "minecraft:night_vision",
+        "amplifier": 1
+      }
+    },
+    "potion_effect_plush_sf_mythic": {
+      "attribute": "the_vault:effect",
+      "value": {
+        "effectKey": "minecraft:slow_falling",
+        "amplifier": 2
+      }
+    },
+    "potion_effect_plush_cl_mythic": {
+      "attribute": "the_vault:effect",
+      "value": {
+        "effectKey": "alexsmobs:clinging",
+        "amplifier": 1
+      }
+    },
+    "potion_effect_plush_jb_mythic": {
+      "attribute": "the_vault:effect",
+      "value": {
+        "effectKey": "minecraft:jump_boost"
+      },
+      "steps": {
+        "key": "amplifier",
+        "greaterBonus": 0,
+        "legendaryBonus": 0,
+        "bands": [
+          {
+            "fromLevel": 0,
+            "min": 3,
+            "max": 3
+          },
+          {
+            "fromLevel": 65,
+            "min": 4,
+            "max": 4
+          },
+          {
+            "fromLevel": 80,
+            "min": 5,
+            "max": 5
+          }
+        ]
+      }
+    },
+    "potion_effect_plush_explosion_mythic": {
+      "attribute": "the_vault:effect",
+      "value": {
+        "effectKey": "cofh_core:explosion_resistance",
+        "amplifier": 10
+      }
+    },
+    "potion_effect_plush_breathing_mythic": {
+      "attribute": "the_vault:effect",
+      "value": {
+        "effectKey": "minecraft:water_breathing",
+        "amplifier": 1
+      }
+    },
+    "potion_effect_plush_saturation_mythic": {
+      "attribute": "the_vault:effect",
+      "value": {
+        "effectKey": "minecraft:saturation",
+        "amplifier": 3
+      }
+    },
+    "potion_effect_plush_luck_mythic": {
+      "attribute": "the_vault:effect",
+      "value": {
+        "effectKey": "minecraft:luck",
+        "amplifier": 1
+      }
+    },
+    "base_critical_hit_mitigation_plushie_mythic": {
+      "attribute": "the_vault:critical_hit_mitigation",
+      "value": {
+        "step": 0.01
+      },
+      "numbers": [
+        {
+          "kind": "curve",
+          "low": "min",
+          "high": "max",
+          "at0": 0.1127,
+          "at100": 0.4,
+          "shape": 1.05,
+          "step": 0.01,
+          "greater": 1.197,
+          "legendary": 1.324
+        }
+      ]
+    },
+    "base_ap_plushie_mythic": {
+      "attribute": "the_vault:ability_power",
+      "value": {
+        "step": 0.5
+      },
+      "numbers": [
+        {
+          "kind": "curve",
+          "low": "min",
+          "high": "max",
+          "at0": 217.5958,
+          "at100": 1596.0756,
+          "shape": 0.95,
+          "step": 0.5
+        }
+      ]
+    },
+    "mod_damage_increase_plushie_mythic": {
+      "attribute": "the_vault:damage_increase",
+      "value": {
+        "step": 0.01
+      },
+      "numbers": [
+        {
+          "kind": "curve",
+          "low": "min",
+          "high": "max",
+          "at0": 0.5446,
+          "at100": 1.3695,
+          "shape": 0.3,
+          "step": 0.01,
+          "greater": 2.439,
+          "legendary": 3.2
+        }
+      ],
+      "tags": [
+        "focusDamage"
+      ]
+    },
+    "base_movement_plushie_mythic": {
+      "attribute": "the_vault:movement_speed",
+      "value": {
+        "step": 0.01
+      },
+      "numbers": [
+        {
+          "kind": "curve",
+          "low": "min",
+          "high": "max",
+          "at0": 0.0427,
+          "at100": 0.2065,
+          "shape": 2.5,
+          "step": 0.01,
+          "greater": 1.5,
+          "legendary": 1.75
+        }
+      ],
+      "tags": [
+        "focusMovement"
+      ]
+    },
+    "mod_on_hit_chain_plushie_mythic": {
+      "attribute": "the_vault:on_hit_chain",
+      "value": {
+        "step": 1.0
+      },
+      "numbers": [
+        {
+          "kind": "curve",
+          "low": "min",
+          "high": "max",
+          "at0": 0.8,
+          "at100": 4.0,
+          "shape": 1.35,
+          "step": 1.0,
+          "greater": 1.267,
+          "legendary": 1.667
+        }
+      ],
+      "tags": [
+        "focusChaining"
+      ]
+    },
+    "mod_damage_champion_plushie_mythic": {
+      "attribute": "the_vault:damage_champion",
+      "value": {
+        "step": 0.01
+      },
+      "numbers": [
+        {
+          "kind": "curve",
+          "low": "min",
+          "high": "max",
+          "at0": 0.7568,
+          "at100": 2.6658,
+          "shape": 1.5,
+          "step": 0.01,
+          "greater": 1.437,
+          "legendary": 1.841
+        }
+      ],
+      "tags": [
+        "focusDamageChampion"
+      ]
+    },
+    "mod_damage_dungeon_plushie_mythic": {
+      "attribute": "the_vault:damage_dungeon",
+      "value": {
+        "step": 0.01
+      },
+      "numbers": [
+        {
+          "kind": "curve",
+          "low": "min",
+          "high": "max",
+          "at0": 0.7568,
+          "at100": 2.6658,
+          "shape": 1.5,
+          "step": 0.01,
+          "greater": 1.437,
+          "legendary": 1.841
+        }
+      ],
+      "tags": [
+        "focusDamageDungeon"
+      ]
+    },
+    "mod_damage_assassin_plushie_mythic": {
+      "attribute": "the_vault:damage_assassin",
+      "value": {
+        "step": 0.01
+      },
+      "numbers": [
+        {
+          "kind": "curve",
+          "low": "min",
+          "high": "max",
+          "at0": 0.7568,
+          "at100": 2.6658,
+          "shape": 1.5,
+          "step": 0.01,
+          "greater": 1.437,
+          "legendary": 1.841
+        }
+      ],
+      "tags": [
+        "focusDamageAssassin"
+      ]
+    },
+    "mod_damage_horde_plushie_mythic": {
+      "attribute": "the_vault:damage_horde",
+      "value": {
+        "step": 0.01
+      },
+      "numbers": [
+        {
+          "kind": "curve",
+          "low": "min",
+          "high": "max",
+          "at0": 0.7568,
+          "at100": 2.6658,
+          "shape": 1.5,
+          "step": 0.01,
+          "greater": 1.437,
+          "legendary": 1.841
+        }
+      ],
+      "tags": [
+        "focusDamageHorde"
+      ]
+    },
+    "mod_damage_tank_plushie_mythic": {
+      "attribute": "the_vault:damage_tank",
+      "value": {
+        "step": 0.01
+      },
+      "numbers": [
+        {
+          "kind": "curve",
+          "low": "min",
+          "high": "max",
+          "at0": 0.7568,
+          "at100": 2.6658,
+          "shape": 1.5,
+          "step": 0.01,
+          "greater": 1.437,
+          "legendary": 1.841
+        }
+      ],
+      "tags": [
+        "focusDamageTank"
+      ]
+    },
+    "mod_damage_dweller_plushie_mythic": {
+      "attribute": "the_vault:damage_dweller",
+      "value": {
+        "step": 0.01
+      },
+      "numbers": [
+        {
+          "kind": "curve",
+          "low": "min",
+          "high": "max",
+          "at0": 0.7568,
+          "at100": 2.6658,
+          "shape": 1.5,
+          "step": 0.01,
+          "greater": 1.437,
+          "legendary": 1.841
+        }
+      ],
+      "tags": [
+        "focusDamageDweller"
+      ]
+    },
+    "mod_resistance_plushie_mythic": {
+      "attribute": "the_vault:resistance",
+      "value": {
+        "step": 0.01
+      },
+      "numbers": [
+        {
+          "kind": "static",
+          "low": "min",
+          "high": "max",
+          "min": 0.14,
+          "max": 0.18,
+          "step": 0.01,
+          "greater": 1.25,
+          "legendary": 1.437
+        }
+      ],
+      "tags": [
+        "focusResistance"
+      ]
+    },
+    "mod_vulnerable_cloud_mythic": {
+      "attribute": "the_vault:effect_cloud_when_hit",
+      "value": {
+        "tooltipDisplayName": "Vulnerability IV",
+        "potion": "minecraft:empty",
+        "additionalEffects": [
+          {
+            "effect": "the_vault:vulnerable",
+            "duration": 140,
+            "amplifier": 3,
+            "showParticles": true,
+            "showIcon": true
+          }
+        ],
+        "duration": 200,
+        "radius": 4.0,
+        "color": 12809569,
+        "affectsOwner": false,
+        "triggerChance": 0.02
+      },
+      "tags": [
+        "focusVulnerableCloud"
+      ]
+    },
+    "mod_attack_speed_percent_plushie_mythic": {
+      "attribute": "the_vault:attack_speed_percent",
+      "value": {
+        "step": 0.01
+      },
+      "numbers": [
+        {
+          "kind": "curve",
+          "low": "min",
+          "high": "max",
+          "at0": 0.0832,
+          "at100": 0.255,
+          "shape": 1.7,
+          "step": 0.01,
+          "greater": 1.217,
+          "legendary": 1.435
+        }
+      ],
+      "tags": [
+        "focusAttackSpeedPercent",
+        "noLegendary"
+      ]
+    },
+    "mod_on_hit_stun_mythic": {
+      "attribute": "the_vault:on_hit_stun",
+      "value": {
+        "step": 0.01
+      },
+      "numbers": [
+        {
+          "kind": "curve",
+          "low": "min",
+          "high": "max",
+          "at0": 0.0439,
+          "at100": 0.16,
+          "shape": 0.85,
+          "step": 0.01,
+          "greater": 1.927,
+          "legendary": 2.762
+        }
+      ],
+      "tags": [
+        "focusStun"
+      ]
+    },
+    "mod_mana_regen_plushie_mythic": {
+      "attribute": "the_vault:mana_regen",
+      "value": {
+        "step": 0.01
+      },
+      "numbers": [
+        {
+          "kind": "curve",
+          "low": "min",
+          "high": "max",
+          "at0": 0.3398,
+          "at100": 0.8551,
+          "shape": 1.65,
+          "step": 0.01,
+          "spread": 0.325,
+          "greater": 1.662,
+          "legendary": 2.325
+        }
+      ],
+      "tags": [
+        "focusManaRegen"
+      ]
+    },
+    "mod_lucky_hit_chance_plushie_mythic": {
+      "attribute": "the_vault:lucky_hit_chance",
+      "value": {
+        "step": 0.01
+      },
+      "numbers": [
+        {
+          "kind": "static",
+          "low": "min",
+          "high": "max",
+          "min": 0.0232,
+          "max": 0.1158,
+          "step": 0.01,
+          "greater": 2.087,
+          "legendary": 2.824
+        }
+      ],
+      "tags": [
+        "focusLuckyHitChance"
+      ]
+    },
+    "base_durability_rang_mythic": {
+      "attribute": "the_vault:durability",
+      "value": {
+        "step": 1.0
+      },
+      "numbers": [
+        {
+          "kind": "curve",
+          "low": "min",
+          "high": "max",
+          "at0": 3016.689,
+          "at100": 26496.5847,
+          "shape": 2.1,
+          "step": 1.0
+        }
+      ],
+      "tags": [
+        "resilientFocusTarget"
+      ]
+    },
+    "base_attack_damage_rang_mythic": {
+      "attribute": "the_vault:attack_damage",
+      "value": {
+        "step": 1.0
+      },
+      "numbers": [
+        {
+          "kind": "curve",
+          "low": "min",
+          "high": "max",
+          "at0": 57.732,
+          "at100": 456.3039,
+          "shape": 1.85,
+          "step": 1.0
+        }
+      ]
+    },
+    "base_attack_speed_rang_mythic": {
+      "attribute": "the_vault:attack_speed",
+      "value": {
+        "step": 0.01
+      },
+      "numbers": [
+        {
+          "kind": "static",
+          "low": "min",
+          "high": "max",
+          "min": -2.4,
+          "max": -2.2,
+          "step": 0.01
+        }
+      ]
+    },
+    "base_range_rang_mythic": {
+      "attribute": "the_vault:range",
+      "value": {
+        "step": 0.1
+      },
+      "numbers": [
+        {
+          "kind": "curve",
+          "low": "min",
+          "high": "max",
+          "at0": 5.3221,
+          "at100": 42.5166,
+          "shape": 2.15,
+          "step": 0.1
+        }
+      ]
+    },
+    "base_velocity_rang_mythic": {
+      "attribute": "the_vault:velocity",
+      "value": {
+        "step": 0.01
+      },
+      "numbers": [
+        {
+          "kind": "curve",
+          "low": "min",
+          "high": "max",
+          "at0": 0.0307,
+          "at100": 0.115,
+          "shape": 0.7,
+          "step": 0.01
+        }
+      ]
+    },
+    "mod_lucky_hit_chance_rang_mythic": {
+      "attribute": "the_vault:lucky_hit_chance",
+      "value": {
+        "step": 0.01
+      },
+      "numbers": [
+        {
+          "kind": "static",
+          "low": "min",
+          "high": "max",
+          "min": 0.0191,
+          "max": 0.0956,
+          "step": 0.01,
+          "greater": 2.087,
+          "legendary": 2.824
+        }
+      ],
+      "tags": [
+        "focusLuckyHitChance"
+      ]
+    },
+    "mod_piercing_mythic": {
+      "attribute": "the_vault:piercing",
+      "value": {
+        "step": 1.0
+      },
+      "numbers": [
+        {
+          "kind": "curve",
+          "low": "min",
+          "high": "max",
+          "at0": 1.3,
+          "at100": 6.5,
+          "shape": 0.75,
+          "step": 1.0,
+          "greater": 1.2,
+          "legendary": 1.4
+        }
+      ],
+      "tags": [
+        "focusPiercing"
+      ]
+    },
+    "mod_returning_damage_mythic": {
+      "attribute": "the_vault:returning_damage",
+      "value": {
+        "step": 0.01
+      },
+      "numbers": [
+        {
+          "kind": "curve",
+          "low": "min",
+          "high": "max",
+          "at0": 0.2872,
+          "at100": 0.695,
+          "shape": 0.55,
+          "step": 0.01,
+          "greater": 1.165,
+          "legendary": 1.446
+        }
+      ],
+      "tags": [
+        "focusReturnDamage"
+      ]
+    },
+    "mod_on_hit_ricochet_mythic": {
+      "attribute": "the_vault:ricochet",
+      "value": {
+        "step": 1.0
+      },
+      "numbers": [
+        {
+          "kind": "curve",
+          "low": "min",
+          "high": "max",
+          "at0": 2.75,
+          "at100": 5.5,
+          "shape": 1.05,
+          "step": 1.0,
+          "greater": 1.2,
+          "legendary": 1.6
+        }
+      ],
+      "tags": [
+        "focusChaining"
+      ]
+    },
+    "mod_damage_illagers_rang_mythic": {
+      "attribute": "the_vault:damage_illagers",
+      "value": {
+        "step": 0.01
+      },
+      "numbers": [
+        {
+          "kind": "curve",
+          "low": "min",
+          "high": "max",
+          "at0": 0.1989,
+          "at100": 1.0,
+          "shape": 0.95,
+          "step": 0.01,
+          "greater": 1.426,
+          "legendary": 1.994
+        }
+      ],
+      "tags": [
+        "focusDamageIllager"
+      ]
+    },
+    "mod_damage_spiders_rang_mythic": {
+      "attribute": "the_vault:damage_spiders",
+      "value": {
+        "step": 0.01
+      },
+      "numbers": [
+        {
+          "kind": "curve",
+          "low": "min",
+          "high": "max",
+          "at0": 0.1989,
+          "at100": 1.0,
+          "shape": 0.95,
+          "step": 0.01,
+          "greater": 1.426,
+          "legendary": 1.994
+        }
+      ],
+      "tags": [
+        "focusDamageSpiders",
+        "noLegendary"
+      ]
+    },
+    "mod_damage_undead_rang_mythic": {
+      "attribute": "the_vault:damage_undead",
+      "value": {
+        "step": 0.01
+      },
+      "numbers": [
+        {
+          "kind": "curve",
+          "low": "min",
+          "high": "max",
+          "at0": 0.1989,
+          "at100": 1.0,
+          "shape": 0.95,
+          "step": 0.01,
+          "greater": 1.426,
+          "legendary": 1.994
+        }
+      ],
+      "tags": [
+        "focusDamageUndead",
+        "noLegendary"
+      ]
+    },
+    "mod_damage_nether_rang_mythic": {
+      "attribute": "the_vault:damage_nether",
+      "value": {
+        "step": 0.01
+      },
+      "numbers": [
+        {
+          "kind": "curve",
+          "low": "min",
+          "high": "max",
+          "at0": 0.1989,
+          "at100": 1.0,
+          "shape": 0.95,
+          "step": 0.01,
+          "greater": 1.426,
+          "legendary": 1.994
+        }
+      ],
+      "tags": [
+        "focusDamageNether",
+        "noLegendary"
+      ]
+    },
+    "mod_healing_cloud_rang_mythic": {
+      "attribute": "the_vault:effect_cloud",
+      "value": {
+        "tooltipDisplayName": "Healing IV",
+        "potion": "minecraft:empty",
+        "additionalEffects": [
+          {
+            "effect": "minecraft:instant_health",
+            "duration": 20,
+            "amplifier": 0,
+            "showParticles": true,
+            "showIcon": true
+          }
+        ],
+        "duration": 200,
+        "radius": 5.0,
+        "color": 16150747,
+        "affectsOwner": true,
+        "triggerChance": 0.02
+      },
+      "tags": [
+        "focusHealingCloud"
+      ]
+    },
+    "mod_poison_cloud_rang_mythic": {
+      "attribute": "the_vault:effect_cloud",
+      "value": {
+        "tooltipDisplayName": "Poison IV",
+        "potion": "minecraft:empty",
+        "additionalEffects": [
+          {
+            "effect": "minecraft:poison",
+            "duration": 60,
+            "amplifier": 9,
+            "showParticles": true,
+            "showIcon": true
+          }
+        ],
+        "duration": 240,
+        "radius": 4.0,
+        "color": 4236591,
+        "affectsOwner": false,
+        "triggerChance": 0.05
+      },
+      "tags": [
+        "focusPoisonCloud"
+      ]
+    },
+    "mod_slowness_cloud_rang_mythic": {
+      "attribute": "the_vault:effect_cloud",
+      "value": {
+        "tooltipDisplayName": "Slowness IV",
+        "potion": "minecraft:empty",
+        "additionalEffects": [
+          {
+            "effect": "minecraft:slowness",
+            "duration": 140,
+            "amplifier": 1,
+            "showParticles": true,
+            "showIcon": true
+          }
+        ],
+        "duration": 240,
+        "radius": 4.0,
+        "color": 7400423,
+        "affectsOwner": false,
+        "triggerChance": 0.05
+      },
+      "tags": [
+        "focusSlownessCloud"
+      ]
+    },
+    "mod_fear_cloud_rang_mythic": {
+      "attribute": "the_vault:effect_cloud",
+      "value": {
+        "tooltipDisplayName": "Fear IV",
+        "potion": "minecraft:empty",
+        "additionalEffects": [
+          {
+            "effect": "the_vault:taunt_repel_mob",
+            "duration": 60,
+            "amplifier": 0,
+            "showParticles": true,
+            "showIcon": true
+          }
+        ],
+        "duration": 260,
+        "radius": 4.0,
+        "color": 2818160,
+        "affectsOwner": false,
+        "triggerChance": 0.05
+      },
+      "tags": [
+        "focusFearCloud"
+      ]
+    },
+    "mod_chilling_cloud_rang_mythic": {
+      "attribute": "the_vault:effect_cloud",
+      "value": {
+        "tooltipDisplayName": "Chilling IV",
+        "potion": "minecraft:empty",
+        "additionalEffects": [
+          {
+            "effect": "the_vault:chilled",
+            "duration": 140,
+            "amplifier": 1,
+            "showParticles": true,
+            "showIcon": true
+          }
+        ],
+        "duration": 240,
+        "radius": 4.0,
+        "color": 3138042,
+        "affectsOwner": false,
+        "triggerChance": 0.05
+      },
+      "tags": [
+        "focusChillingCloud"
+      ]
+    },
+    "mod_echoing_chance_rang_mythic": {
+      "attribute": "the_vault:echoing_chance",
+      "value": {
+        "step": 0.01
+      },
+      "numbers": [
+        {
+          "kind": "curve",
+          "low": "min",
+          "high": "max",
+          "at0": 0.0506,
+          "at100": 0.18,
+          "shape": 2.1,
+          "step": 0.01,
+          "greater": 1.125,
+          "legendary": 1.281
+        }
+      ],
+      "tags": [
+        "focusEchoingChance"
+      ]
+    },
+    "base_durability_rod_mythic": {
+      "attribute": "the_vault:durability",
+      "value": {
+        "step": 1.0
+      },
+      "numbers": [
+        {
+          "kind": "curve",
+          "low": "min",
+          "high": "max",
+          "at0": 3016.689,
+          "at100": 26496.5847,
+          "shape": 2.1,
+          "step": 1.0
+        }
+      ]
+    },
+    "base_attack_damage_rod_mythic": {
+      "attribute": "the_vault:attack_damage",
+      "value": {
+        "step": 1.0
+      },
+      "numbers": [
+        {
+          "kind": "curve",
+          "low": "min",
+          "high": "max",
+          "at0": 114.6148,
+          "at100": 905.8956,
+          "shape": 1.85,
+          "step": 1.0
+        }
+      ]
+    },
+    "base_attack_speed_rod_mythic": {
+      "attribute": "the_vault:attack_speed",
+      "value": {
+        "step": 0.01
+      },
+      "numbers": [
+        {
+          "kind": "static",
+          "low": "min",
+          "high": "max",
+          "min": -2.45,
+          "max": -2.35,
+          "step": 0.01
+        }
+      ]
+    },
+    "mod_soul_chance_rod_mythic": {
+      "attribute": "the_vault:soul_chance",
+      "value": {
+        "step": 0.01
+      },
+      "numbers": [
+        {
+          "kind": "curve",
+          "low": "min",
+          "high": "max",
+          "at0": 0.0556,
+          "at100": 0.3902,
+          "shape": 0.45,
+          "step": 0.01,
+          "greater": 1.769,
+          "legendary": 2.506
+        }
+      ],
+      "tags": [
+        "focusSoulChance"
+      ]
+    },
+    "mod_double_hit_chance_rod_mythic": {
+      "attribute": "the_vault:double_hit_chance",
+      "value": {
+        "step": 0.05
+      },
+      "numbers": [
+        {
+          "kind": "curve",
+          "low": "min",
+          "high": "max",
+          "at0": 0.3857,
+          "at100": 0.9771,
+          "shape": 0.95,
+          "step": 0.05
+        }
+      ]
+    },
+    "mod_lucky_hit_rod_mythic": {
+      "attribute": "the_vault:lucky_hit_chance",
+      "value": {
+        "step": 0.01
+      },
+      "numbers": [
+        {
+          "kind": "static",
+          "low": "min",
+          "high": "max",
+          "min": 0.0255,
+          "max": 0.1273,
+          "step": 0.01,
+          "greater": 2.087,
+          "legendary": 2.824
+        }
+      ],
+      "tags": [
+        "focusLuckyHitChance"
+      ]
+    },
+    "mod_on_hit_aoe_rod_mythic": {
+      "attribute": "the_vault:on_hit_aoe",
+      "value": {
+        "step": 1.0
+      },
+      "numbers": [
+        {
+          "kind": "static",
+          "low": "min",
+          "high": "max",
+          "min": 4.0,
+          "max": 5.0,
+          "step": 1.0,
+          "greater": 1.222,
+          "legendary": 1.444
+        }
+      ]
+    },
+    "mod_on_hit_chain_rod_mythic": {
+      "attribute": "the_vault:on_hit_chain",
+      "value": {
+        "step": 1.0
+      },
+      "numbers": [
+        {
+          "kind": "curve",
+          "low": "min",
+          "high": "max",
+          "at0": 2.0,
+          "at100": 10.0,
+          "shape": 1.35,
+          "step": 1.0,
+          "greater": 1.267,
+          "legendary": 1.667
+        }
+      ],
+      "tags": [
+        "focusChaining"
+      ]
+    },
+    "mod_champion_damage_rod_mythic": {
+      "attribute": "the_vault:damage_champion",
+      "value": {
+        "step": 0.01
+      },
+      "numbers": [
+        {
+          "kind": "curve",
+          "low": "min",
+          "high": "max",
+          "at0": 0.597,
+          "at100": 2.103,
+          "shape": 1.5,
+          "step": 0.01,
+          "greater": 1.437,
+          "legendary": 1.841
+        }
+      ],
+      "tags": [
+        "focusDamageChampion"
+      ]
+    },
+    "mod_dungeon_damage_rod_mythic": {
+      "attribute": "the_vault:damage_dungeon",
+      "value": {
+        "step": 0.01
+      },
+      "numbers": [
+        {
+          "kind": "curve",
+          "low": "min",
+          "high": "max",
+          "at0": 0.597,
+          "at100": 2.103,
+          "shape": 1.5,
+          "step": 0.01,
+          "greater": 1.437,
+          "legendary": 1.841
+        }
+      ],
+      "tags": [
+        "focusDamageDungeon"
+      ]
+    },
+    "mod_tank_damage_rod_mythic": {
+      "attribute": "the_vault:damage_tank",
+      "value": {
+        "step": 0.01
+      },
+      "numbers": [
+        {
+          "kind": "curve",
+          "low": "min",
+          "high": "max",
+          "at0": 0.597,
+          "at100": 2.103,
+          "shape": 1.5,
+          "step": 0.01,
+          "greater": 1.437,
+          "legendary": 1.841
+        }
+      ],
+      "tags": [
+        "focusDamageTank"
+      ]
+    },
+    "mod_dweller_damage_rod_mythic": {
+      "attribute": "the_vault:damage_dweller",
+      "value": {
+        "step": 0.01
+      },
+      "numbers": [
+        {
+          "kind": "curve",
+          "low": "min",
+          "high": "max",
+          "at0": 0.597,
+          "at100": 2.103,
+          "shape": 1.5,
+          "step": 0.01,
+          "greater": 1.437,
+          "legendary": 1.841
+        }
+      ],
+      "tags": [
+        "focusDamageDweller"
+      ]
+    },
+    "mod_assassin_damage_rod_mythic": {
+      "attribute": "the_vault:damage_assassin",
+      "value": {
+        "step": 0.01
+      },
+      "numbers": [
+        {
+          "kind": "curve",
+          "low": "min",
+          "high": "max",
+          "at0": 0.597,
+          "at100": 2.103,
+          "shape": 1.5,
+          "step": 0.01,
+          "greater": 1.437,
+          "legendary": 1.841
+        }
+      ],
+      "tags": [
+        "focusDamageAssassin"
+      ]
+    },
+    "mod_horde_damage_rod_mythic": {
+      "attribute": "the_vault:damage_horde",
+      "value": {
+        "step": 0.01
+      },
+      "numbers": [
+        {
+          "kind": "curve",
+          "low": "min",
+          "high": "max",
+          "at0": 0.597,
+          "at100": 2.103,
+          "shape": 1.5,
+          "step": 0.01,
+          "greater": 1.437,
+          "legendary": 1.841
+        }
+      ],
+      "tags": [
+        "focusDamageHorde"
+      ]
+    },
+    "mod_attack_damage_rod_mythic": {
+      "attribute": "the_vault:attack_damage",
+      "value": {
+        "step": 0.5
+      },
+      "numbers": [
+        {
+          "kind": "curve",
+          "low": "min",
+          "high": "max",
+          "at0": 24.4393,
+          "at100": 175.9238,
+          "shape": 1.55,
+          "step": 0.5,
+          "greater": 1.495,
+          "legendary": 2.491
+        }
+      ],
+      "tags": [
+        "focusAttackDamage"
+      ]
+    },
+    "mod_hit_hearts_mythic": {
+      "attribute": "the_vault:hit_hearts",
+      "value": {
+        "step": 0.01
+      },
+      "numbers": [
+        {
+          "kind": "curve",
+          "low": "min",
+          "high": "max",
+          "at0": 0.0718,
+          "at100": 0.2692,
+          "shape": 1.45,
+          "step": 0.01,
+          "greater": 1.333,
+          "legendary": 1.911
+        }
+      ],
+      "tags": [
+        "focusHitHearts"
+      ]
+    },
+    "mod_poison_cloud_rod_mythic": {
+      "attribute": "the_vault:effect_cloud",
+      "value": {
+        "tooltipDisplayName": "Poison IV",
+        "potion": "minecraft:empty",
+        "additionalEffects": [
+          {
+            "effect": "minecraft:poison",
+            "duration": 60,
+            "amplifier": 7
+          }
+        ],
+        "duration": 240,
+        "radius": 4.0,
+        "color": 5149489,
+        "affectsOwner": false,
+        "triggerChance": 0.03
+      }
+    },
+    "mod_slowness_cloud_rod_mythic": {
+      "attribute": "the_vault:effect_cloud",
+      "value": {
+        "tooltipDisplayName": "Slowness IV",
+        "potion": "minecraft:empty",
+        "additionalEffects": [
+          {
+            "effect": "minecraft:slowness",
+            "duration": 180,
+            "amplifier": 3
+          }
+        ],
+        "duration": 200,
+        "radius": 4.0,
+        "color": 5926017,
+        "affectsOwner": false,
+        "triggerChance": 0.03
+      }
+    },
+    "mod_chill_cloud_rod_mythic": {
+      "attribute": "the_vault:effect_cloud",
+      "value": {
+        "tooltipDisplayName": "Chilling IV",
+        "potion": "minecraft:empty",
+        "additionalEffects": [
+          {
+            "effect": "the_vault:chilled",
+            "duration": 140,
+            "amplifier": 0
+          }
+        ],
+        "duration": 240,
+        "radius": 4.0,
+        "color": 65526,
+        "affectsOwner": false,
+        "triggerChance": 0.03
+      }
+    },
+    "mod_fear_cloud_rod_mythic": {
+      "attribute": "the_vault:effect_cloud",
+      "value": {
+        "tooltipDisplayName": "Fear IV",
+        "potion": "minecraft:empty",
+        "additionalEffects": [
+          {
+            "effect": "the_vault:taunt_repel_mob",
+            "duration": 120,
+            "amplifier": 0
+          }
+        ],
+        "duration": 240,
+        "radius": 4.0,
+        "color": -12566464,
+        "affectsOwner": false,
+        "triggerChance": 0.03
+      }
+    },
+    "base_durability_scepter_mythic": {
+      "attribute": "the_vault:durability",
+      "value": {
+        "step": 1.0
+      },
+      "numbers": [
+        {
+          "kind": "curve",
+          "low": "min",
+          "high": "max",
+          "at0": 2260.5667,
+          "at100": 19855.3111,
+          "shape": 2.1,
+          "step": 1.0
+        }
+      ],
+      "tags": [
+        "resilientFocusTarget"
+      ]
+    },
+    "base_ability_power_mythic": {
+      "attribute": "the_vault:ability_power",
+      "value": {
+        "step": 0.5
+      },
+      "numbers": [
+        {
+          "kind": "curve",
+          "low": "min",
+          "high": "max",
+          "at0": 186.4891,
+          "at100": 1367.9062,
+          "shape": 0.95,
+          "step": 0.5
+        }
+      ]
+    },
+    "base_attack_speed_scepter_mythic": {
+      "attribute": "the_vault:attack_speed",
+      "value": {
+        "step": 0.01
+      },
+      "numbers": [
+        {
+          "kind": "static",
+          "low": "min",
+          "high": "max",
+          "min": -2.24,
+          "max": -2.19,
+          "step": 0.01
+        }
+      ]
+    },
+    "base_sparkles_type_mythic": {
+      "attribute": "woldsvaults:scepter_sparkles",
+      "value": {
+        "flag": true
+      }
+    },
+    "base_beam_type_mythic": {
+      "attribute": "woldsvaults:scepter_beam",
+      "value": {
+        "flag": true
+      }
+    },
+    "base_invoke_type_fireball_mythic": {
+      "attribute": "woldsvaults:scepter_invoke",
+      "value": {
+        "abilityId": "Fireball_Base",
+        "level": {
+          "step": 1.0
+        },
+        "chargeTicks": {
+          "step": 10.0
+        }
+      },
+      "numbers": [
+        {
+          "kind": "static",
+          "low": "min",
+          "high": "max",
+          "min": 16.0,
+          "max": 30.0,
+          "step": 1.0,
+          "container": "level"
+        },
+        {
+          "kind": "static",
+          "low": "min",
+          "high": "max",
+          "min": 45.0,
+          "max": 85.0,
+          "step": 10.0,
+          "container": "chargeTicks"
+        }
+      ]
+    },
+    "base_invoke_type_nova_mythic": {
+      "attribute": "woldsvaults:scepter_invoke",
+      "value": {
+        "abilityId": "Nova_Base",
+        "level": {
+          "step": 1.0
+        },
+        "chargeTicks": {
+          "step": 10.0
+        }
+      },
+      "numbers": [
+        {
+          "kind": "static",
+          "low": "min",
+          "high": "max",
+          "min": 16.0,
+          "max": 30.0,
+          "step": 1.0,
+          "container": "level"
+        },
+        {
+          "kind": "static",
+          "low": "min",
+          "high": "max",
+          "min": 35.0,
+          "max": 75.0,
+          "step": 10.0,
+          "container": "chargeTicks"
+        }
+      ]
+    },
+    "base_invoke_type_implode_mythic": {
+      "attribute": "woldsvaults:scepter_invoke",
+      "value": {
+        "abilityId": "Mana_Shield_Implode",
+        "level": {
+          "step": 1.0
+        },
+        "chargeTicks": {
+          "step": 10.0
+        }
+      },
+      "numbers": [
+        {
+          "kind": "static",
+          "low": "min",
+          "high": "max",
+          "min": 16.0,
+          "max": 30.0,
+          "step": 1.0,
+          "container": "level"
+        },
+        {
+          "kind": "static",
+          "low": "min",
+          "high": "max",
+          "min": 50.0,
+          "max": 80.0,
+          "step": 10.0,
+          "container": "chargeTicks"
+        }
+      ]
+    },
+    "base_invoke_type_arcane_prism_mythic": {
+      "attribute": "woldsvaults:scepter_invoke",
+      "value": {
+        "abilityId": "Arcane_Prism",
+        "level": {
+          "step": 1.0
+        },
+        "chargeTicks": {
+          "step": 10.0
+        }
+      },
+      "numbers": [
+        {
+          "kind": "static",
+          "low": "min",
+          "high": "max",
+          "min": 16.0,
+          "max": 30.0,
+          "step": 1.0,
+          "container": "level"
+        },
+        {
+          "kind": "static",
+          "low": "min",
+          "high": "max",
+          "min": 45.0,
+          "max": 85.0,
+          "step": 10.0,
+          "container": "chargeTicks"
+        }
+      ]
+    },
+    "base_invoke_type_lightning_ball_mythic": {
+      "attribute": "woldsvaults:scepter_invoke",
+      "value": {
+        "abilityId": "Chain_Lightning_Orbs",
+        "level": {
+          "step": 1.0
+        },
+        "chargeTicks": {
+          "step": 10.0
+        }
+      },
+      "numbers": [
+        {
+          "kind": "static",
+          "low": "min",
+          "high": "max",
+          "min": 16.0,
+          "max": 30.0,
+          "step": 1.0,
+          "container": "level"
+        },
+        {
+          "kind": "static",
+          "low": "min",
+          "high": "max",
+          "min": 50.0,
+          "max": 80.0,
+          "step": 10.0,
+          "container": "chargeTicks"
+        }
+      ]
+    },
+    "base_invoke_type_charged_bolts_mythic": {
+      "attribute": "woldsvaults:scepter_invoke",
+      "value": {
+        "abilityId": "Chain_Lightning_Charged_Bolts",
+        "level": {
+          "step": 1.0
+        },
+        "chargeTicks": {
+          "step": 10.0
+        }
+      },
+      "numbers": [
+        {
+          "kind": "static",
+          "low": "min",
+          "high": "max",
+          "min": 16.0,
+          "max": 30.0,
+          "step": 1.0,
+          "container": "level"
+        },
+        {
+          "kind": "static",
+          "low": "min",
+          "high": "max",
+          "min": 30.0,
+          "max": 65.0,
+          "step": 10.0,
+          "container": "chargeTicks"
+        }
+      ]
+    },
+    "base_invoke_type_necromancy_mythic": {
+      "attribute": "woldsvaults:scepter_invoke",
+      "value": {
+        "abilityId": "Necromancy_Base",
+        "level": {
+          "step": 1.0
+        },
+        "chargeTicks": {
+          "step": 10.0
+        }
+      },
+      "numbers": [
+        {
+          "kind": "static",
+          "low": "min",
+          "high": "max",
+          "min": 16.0,
+          "max": 30.0,
+          "step": 1.0,
+          "container": "level"
+        },
+        {
+          "kind": "static",
+          "low": "min",
+          "high": "max",
+          "min": 30.0,
+          "max": 65.0,
+          "step": 10.0,
+          "container": "chargeTicks"
+        }
+      ]
+    },
+    "base_magibash_type_mythic": {
+      "attribute": "woldsvaults:scepter_magibash",
+      "value": {
+        "flag": true
+      }
+    },
+    "base_weapon_type_mythic": {
+      "attribute": "the_vault:weapon_type",
+      "value": {
+        "value": "Wand"
+      },
+      "tags": [
+        "weaponType"
+      ]
+    },
+    "mod_ability_power_mythic": {
+      "attribute": "the_vault:ability_power",
+      "value": {
+        "step": 0.5
+      },
+      "numbers": [
+        {
+          "kind": "curve",
+          "low": "min",
+          "high": "max",
+          "at0": 97.0356,
+          "at100": 698.5007,
+          "shape": 1.55,
+          "step": 0.5,
+          "greater": 1.495,
+          "legendary": 2.491
+        }
+      ],
+      "tags": [
+        "focusAP",
+        "focusAbilityDamage"
+      ]
+    },
+    "mod_ability_power_percent_mythic": {
+      "attribute": "the_vault:ability_power_percent",
+      "value": {
+        "step": 0.01
+      },
+      "numbers": [
+        {
+          "kind": "curve",
+          "low": "min",
+          "high": "max",
+          "at0": 0.3761,
+          "at100": 1.0942,
+          "shape": 0.3,
+          "step": 0.01,
+          "greater": 2.436,
+          "legendary": 3.2
+        }
+      ],
+      "tags": [
+        "focusAbilityDamage"
+      ]
+    },
+    "mod_soul_chance_scepter_mythic": {
+      "attribute": "the_vault:soul_chance",
+      "value": {
+        "step": 0.01
+      },
+      "numbers": [
+        {
+          "kind": "curve",
+          "low": "min",
+          "high": "max",
+          "at0": 0.0594,
+          "at100": 0.4172,
+          "shape": 0.45,
+          "step": 0.01,
+          "greater": 1.769,
+          "legendary": 2.506
+        }
+      ],
+      "tags": [
+        "focusSoulChance"
+      ]
+    },
+    "mod_effect_radius_mythic": {
+      "attribute": "the_vault:area_of_effect",
+      "value": {
+        "step": 0.01
+      },
+      "numbers": [
+        {
+          "kind": "curve",
+          "low": "min",
+          "high": "max",
+          "at0": 0.1065,
+          "at100": 0.175,
+          "shape": 1.25,
+          "step": 0.01,
+          "spread": 0.3,
+          "greater": 2.043,
+          "legendary": 2.565
+        }
+      ],
+      "tags": [
+        "focusEffectRadius"
+      ]
+    },
+    "mod_healing_effect_mythic": {
+      "attribute": "the_vault:healing_effectiveness",
+      "value": {
+        "step": 0.01
+      },
+      "numbers": [
+        {
+          "kind": "curve",
+          "low": "min",
+          "high": "max",
+          "at0": 0.235,
+          "at100": 0.3563,
+          "shape": 1.2,
+          "step": 0.01,
+          "spread": 0.3,
+          "greater": 2.191,
+          "legendary": 3.0
+        }
+      ],
+      "tags": [
+        "focusHealingEff"
+      ]
+    },
+    "mod_cooldown_reduction_scepter_mythic": {
+      "attribute": "the_vault:cooldown_speed",
+      "value": {
+        "step": 0.01
+      },
+      "numbers": [
+        {
+          "kind": "curve",
+          "low": "min",
+          "high": "max",
+          "at0": 0.38,
+          "at100": 1.3224,
+          "shape": 1.0,
+          "step": 0.01,
+          "greater": 1.887,
+          "legendary": 2.559
+        }
+      ],
+      "tags": [
+        "focusCooldown"
+      ]
+    },
+    "mod_attack_speed_percent_scepter_mythic": {
+      "attribute": "the_vault:attack_speed_percent",
+      "value": {
+        "step": 0.01
+      },
+      "numbers": [
+        {
+          "kind": "curve",
+          "low": "min",
+          "high": "max",
+          "at0": 0.088,
+          "at100": 0.27,
+          "shape": 1.7,
+          "step": 0.01,
+          "greater": 1.217,
+          "legendary": 1.435
+        }
+      ],
+      "tags": [
+        "focusAttackSpeedPercent",
+        "noLegendary"
+      ]
+    },
+    "mod_mana_regen_scepter_mythic": {
+      "attribute": "the_vault:mana_regen",
+      "value": {
+        "step": 0.01
+      },
+      "numbers": [
+        {
+          "kind": "curve",
+          "low": "min",
+          "high": "max",
+          "at0": 0.4509,
+          "at100": 1.1347,
+          "shape": 1.65,
+          "step": 0.01,
+          "spread": 0.325,
+          "greater": 1.662,
+          "legendary": 2.325
+        }
+      ],
+      "tags": [
+        "focusManaRegen"
+      ]
+    },
+    "mod_stun_chance_mythic": {
+      "attribute": "the_vault:on_hit_stun",
+      "value": {
+        "step": 0.01
+      },
+      "numbers": [
+        {
+          "kind": "curve",
+          "low": "min",
+          "high": "max",
+          "at0": 0.0549,
+          "at100": 0.2,
+          "shape": 0.85,
+          "step": 0.01,
+          "greater": 1.927,
+          "legendary": 2.762
+        }
+      ],
+      "tags": [
+        "focusStun"
+      ]
+    },
+    "mod_effect_duration_scepter_mythic": {
+      "attribute": "the_vault:effect_duration",
+      "value": {
+        "step": 0.01
+      },
+      "numbers": [
+        {
+          "kind": "static",
+          "low": "min",
+          "high": "max",
+          "min": 0.0453,
+          "max": 0.3019,
+          "step": 0.01,
+          "greater": 2.217,
+          "legendary": 3.087
+        }
+      ],
+      "tags": [
+        "focusDuration",
+        "focusEffectDuration"
+      ]
+    },
+    "mod_ability_cooldown_skip_mythic": {
+      "attribute": "the_vault:ability_cooldown_skip",
+      "value": {
+        "step": 0.01
+      },
+      "numbers": [
+        {
+          "kind": "static",
+          "low": "min",
+          "high": "max",
+          "min": 0.24,
+          "max": 0.3,
+          "step": 0.01,
+          "greater": 1.296,
+          "legendary": 1.556
+        }
+      ],
+      "tags": [
+        "focusAbilitySkip"
+      ]
+    },
+    "mod_hexing_chance_mythic": {
+      "attribute": "the_vault:hexing_chance",
+      "value": {
+        "step": 0.01
+      },
+      "numbers": [
+        {
+          "kind": "static",
+          "low": "min",
+          "high": "max",
+          "min": 0.24,
+          "max": 0.3,
+          "step": 0.01,
+          "greater": 1.296,
+          "legendary": 1.556
+        }
+      ],
+      "tags": [
+        "focusHexingChance"
+      ]
+    },
+    "mod_fire_element_mythic": {
+      "attribute": "woldsvaults:fire_element",
+      "value": {
+        "flag": true
+      },
+      "tags": [
+        "focusElement"
+      ]
+    },
+    "mod_ice_element_mythic": {
+      "attribute": "woldsvaults:ice_element",
+      "value": {
+        "flag": true
+      },
+      "tags": [
+        "focusElement"
+      ]
+    },
+    "mod_poison_element_mythic": {
+      "attribute": "woldsvaults:poison_element",
+      "value": {
+        "flag": true
+      },
+      "tags": [
+        "focusElement"
+      ]
+    },
+    "mod_lightning_element_mythic": {
+      "attribute": "woldsvaults:lightning_element",
+      "value": {
+        "flag": true
+      },
+      "tags": [
+        "focusElement"
+      ]
+    },
+    "base_durability_shield_mythic": {
+      "attribute": "the_vault:durability",
+      "value": {
+        "step": 1.0
+      },
+      "numbers": [
+        {
+          "kind": "curve",
+          "low": "min",
+          "high": "max",
+          "at0": 5801.147,
+          "at100": 15000.0,
+          "shape": 1.4,
+          "step": 1.0
+        }
+      ],
+      "tags": [
+        "resilientFocusTarget"
+      ]
+    },
+    "base_block_mythic": {
+      "attribute": "the_vault:block",
+      "value": {
+        "step": 0.01
+      },
+      "numbers": [
+        {
+          "kind": "curve",
+          "low": "min",
+          "high": "max",
+          "at0": 0.0844,
+          "at100": 0.315,
+          "shape": 1.05,
+          "step": 0.01
+        }
+      ]
+    },
+    "base_thorns_damage_flat_shield_mythic": {
+      "attribute": "the_vault:thorns_damage_flat",
+      "value": {
+        "step": 0.5
+      },
+      "numbers": [
+        {
+          "kind": "curve",
+          "low": "min",
+          "high": "max",
+          "at0": 44.2918,
+          "at100": 262.4927,
+          "shape": 1.35,
+          "step": 0.5
+        }
+      ]
+    },
+    "mod_health_shield_mythic": {
+      "attribute": "the_vault:health",
+      "value": {
+        "step": 1.0
+      },
+      "numbers": [
+        {
+          "kind": "curve",
+          "low": "min",
+          "high": "max",
+          "at0": 3.75,
+          "at100": 9.0,
+          "shape": 0.95,
+          "step": 1.0,
+          "greater": 1.167,
+          "legendary": 1.333
+        }
+      ],
+      "tags": [
+        "focusHealth"
+      ]
+    },
+    "mod_thorns_damage_mythic": {
+      "attribute": "the_vault:thorns_damage_flat",
+      "value": {
+        "step": 0.5
+      },
+      "numbers": [
+        {
+          "kind": "curve",
+          "low": "min",
+          "high": "max",
+          "at0": 24.4595,
+          "at100": 225.3416,
+          "shape": 1.75,
+          "step": 0.5,
+          "greater": 1.725,
+          "legendary": 2.26
+        }
+      ],
+      "tags": [
+        "focusThornsDamage"
+      ]
+    },
+    "mod_resistance_shield_mythic": {
+      "attribute": "the_vault:resistance",
+      "value": {
+        "step": 0.01
+      },
+      "numbers": [
+        {
+          "kind": "static",
+          "low": "min",
+          "high": "max",
+          "min": 0.15,
+          "max": 0.2,
+          "step": 0.01,
+          "greater": 1.286,
+          "legendary": 1.571
+        }
+      ],
+      "tags": [
+        "focusResistance"
+      ]
+    },
+    "mod_soul_chance_shield_mythic": {
+      "attribute": "the_vault:soul_chance",
+      "value": {
+        "step": 0.01
+      },
+      "numbers": [
+        {
+          "kind": "curve",
+          "low": "min",
+          "high": "max",
+          "at0": 0.0594,
+          "at100": 0.4172,
+          "shape": 0.45,
+          "step": 0.01,
+          "greater": 1.769,
+          "legendary": 2.506
+        }
+      ],
+      "tags": [
+        "focusSoulChance"
+      ]
+    },
+    "mod_knockback_resistance_shield_mythic": {
+      "attribute": "the_vault:knockback_resistance",
+      "value": {
+        "step": 0.01
+      },
+      "numbers": [
+        {
+          "kind": "static",
+          "low": "min",
+          "high": "max",
+          "min": 0.1145,
+          "max": 0.4582,
+          "step": 0.01,
+          "greater": 2.213,
+          "legendary": 3.339,
+          "cap": 1.0
+        }
+      ],
+      "tags": [
+        "focusKnockbackRes"
+      ]
+    },
+    "mod_weakness_cloud_mythic": {
+      "attribute": "the_vault:effect_cloud_when_hit",
+      "value": {
+        "tooltipDisplayName": "Weakness IV",
+        "potion": "minecraft:empty",
+        "additionalEffects": [
+          {
+            "effect": "minecraft:weakness",
+            "duration": 140,
+            "amplifier": 3,
+            "showParticles": true,
+            "showIcon": true
+          }
+        ],
+        "duration": 200,
+        "radius": 4.0,
+        "color": 10906908,
+        "affectsOwner": false,
+        "triggerChance": 0.05
+      },
+      "tags": [
+        "focusWeaknessCloud"
+      ]
+    },
+    "mod_effect_avoidance_shield_mythic": {
+      "attribute": "the_vault:effect_list_avoidance",
+      "value": {
+        "effectKeys": [
+          "minecraft:poison",
+          "minecraft:wither",
+          "minecraft:levitation",
+          "minecraft:slowness",
+          "minecraft:blindness",
+          "minecraft:hunger",
+          "the_vault:bleed",
+          "the_vault:chilled",
+          "the_vault:corruption"
+        ],
+        "name": "the_vault.gear_attribute.effect_avoidance.avoidance.bad_effects",
+        "minChance": 0.26,
+        "maxChance": 0.33,
+        "step": 0.01
+      },
+      "tags": [
+        "focusEffAvoidance"
+      ]
+    },
+    "mod_lucky_hit_chance_shield_mythic": {
+      "attribute": "the_vault:lucky_hit_chance",
+      "value": {
+        "step": 0.01
+      },
+      "numbers": [
+        {
+          "kind": "static",
+          "low": "min",
+          "high": "max",
+          "min": 0.0232,
+          "max": 0.1158,
+          "step": 0.01,
+          "greater": 2.087,
+          "legendary": 2.824
+        }
+      ],
+      "tags": [
+        "focusLuckyHitChance"
+      ]
+    },
+    "base_durability_sword_mythic": {
+      "attribute": "the_vault:durability",
+      "value": {
+        "step": 1.0
+      },
+      "numbers": [
+        {
+          "kind": "curve",
+          "low": "min",
+          "high": "max",
+          "at0": 5651.4168,
+          "at100": 14000.0,
+          "shape": 0.9,
+          "step": 1.0
+        }
+      ],
+      "tags": [
+        "resilientFocusTarget"
+      ]
+    },
+    "base_weapon_type_cutlass_mythic": {
+      "attribute": "the_vault:weapon_type",
+      "value": {
+        "value": "Cutlass"
+      },
+      "tags": [
+        "weaponType"
+      ]
+    },
+    "base_weapon_type_rapier_mythic": {
+      "attribute": "the_vault:weapon_type",
+      "value": {
+        "value": "Rapier"
+      },
+      "tags": [
+        "weaponType"
+      ]
+    },
+    "base_weapon_type_sword_mythic": {
+      "attribute": "the_vault:weapon_type",
+      "value": {
+        "value": "Sword"
+      },
+      "tags": [
+        "weaponType"
+      ]
+    },
+    "base_attack_damage_sword_mythic": {
+      "attribute": "the_vault:attack_damage",
+      "value": {
+        "step": 1.0
+      },
+      "numbers": [
+        {
+          "kind": "curve",
+          "low": "min",
+          "high": "max",
+          "at0": 99.8571,
+          "at100": 789.253,
+          "shape": 1.85,
+          "step": 1.0
+        }
+      ]
+    },
+    "base_attack_speed_sword_mythic": {
+      "attribute": "the_vault:attack_speed",
+      "value": {
+        "step": 0.01
+      },
+      "numbers": [
+        {
+          "kind": "static",
+          "low": "min",
+          "high": "max",
+          "min": -2.24,
+          "max": -2.19,
+          "step": 0.01
+        }
+      ]
+    },
+    "mod_lucky_hit_chance_sword_mythic": {
+      "attribute": "the_vault:lucky_hit_chance",
+      "value": {
+        "step": 0.01
+      },
+      "numbers": [
+        {
+          "kind": "static",
+          "low": "min",
+          "high": "max",
+          "min": 0.0232,
+          "max": 0.1158,
+          "step": 0.01,
+          "greater": 2.087,
+          "legendary": 2.824
+        }
+      ],
+      "tags": [
+        "focusLuckyHitChance"
+      ]
+    },
+    "mod_soul_chance_sword_mythic": {
+      "attribute": "the_vault:soul_chance",
+      "value": {
+        "step": 0.01
+      },
+      "numbers": [
+        {
+          "kind": "curve",
+          "low": "min",
+          "high": "max",
+          "at0": 0.0594,
+          "at100": 0.4172,
+          "shape": 0.45,
+          "step": 0.01,
+          "greater": 1.769,
+          "legendary": 2.506
+        }
+      ],
+      "tags": [
+        "focusSoulChance"
+      ]
+    },
+    "mod_echoing_chance_sword_mythic": {
+      "attribute": "the_vault:echoing_chance",
+      "value": {
+        "step": 0.01
+      },
+      "numbers": [
+        {
+          "kind": "curve",
+          "low": "min",
+          "high": "max",
+          "at0": 0.0505,
+          "at100": 0.1794,
+          "shape": 2.1,
+          "step": 0.01,
+          "greater": 1.125,
+          "legendary": 1.281
+        }
+      ],
+      "tags": [
+        "focusEchoingChance"
+      ]
+    },
+    "mod_attack_damage_sword_mythic": {
+      "attribute": "the_vault:attack_damage",
+      "value": {
+        "step": 0.5
+      },
+      "numbers": [
+        {
+          "kind": "curve",
+          "low": "min",
+          "high": "max",
+          "at0": 20.0945,
+          "at100": 144.6485,
+          "shape": 1.55,
+          "step": 0.5,
+          "greater": 1.495,
+          "legendary": 2.491
+        }
+      ],
+      "tags": [
+        "focusAttackDamage"
+      ]
+    },
+    "mod_healing_cloud_sword_mythic": {
+      "attribute": "the_vault:effect_cloud",
+      "value": {
+        "tooltipDisplayName": "Healing IV",
+        "potion": "minecraft:empty",
+        "additionalEffects": [
+          {
+            "effect": "minecraft:instant_health",
+            "duration": 20,
+            "amplifier": 0,
+            "showParticles": true,
+            "showIcon": true
+          }
+        ],
+        "duration": 200,
+        "radius": 5.0,
+        "color": 16150747,
+        "affectsOwner": true,
+        "triggerChance": 0.02
+      },
+      "tags": [
+        "focusHealingCloud"
+      ]
+    },
+    "mod_poison_cloud_sword_mythic": {
+      "attribute": "the_vault:effect_cloud",
+      "value": {
+        "tooltipDisplayName": "Poison IV",
+        "potion": "minecraft:empty",
+        "additionalEffects": [
+          {
+            "effect": "minecraft:poison",
+            "duration": 60,
+            "amplifier": 9,
+            "showParticles": true,
+            "showIcon": true
+          }
+        ],
+        "duration": 240,
+        "radius": 4.0,
+        "color": 4236591,
+        "affectsOwner": false,
+        "triggerChance": 0.05
+      },
+      "tags": [
+        "focusPoisonCloud"
+      ]
+    },
+    "mod_slowness_cloud_sword_mythic": {
+      "attribute": "the_vault:effect_cloud",
+      "value": {
+        "tooltipDisplayName": "Slowness IV",
+        "potion": "minecraft:empty",
+        "additionalEffects": [
+          {
+            "effect": "minecraft:slowness",
+            "duration": 140,
+            "amplifier": 1,
+            "showParticles": true,
+            "showIcon": true
+          }
+        ],
+        "duration": 240,
+        "radius": 4.0,
+        "color": 7400423,
+        "affectsOwner": false,
+        "triggerChance": 0.05
+      },
+      "tags": [
+        "focusSlownessCloud"
+      ]
+    },
+    "mod_fear_cloud_sword_mythic": {
+      "attribute": "the_vault:effect_cloud",
+      "value": {
+        "tooltipDisplayName": "Fear IV",
+        "potion": "minecraft:empty",
+        "additionalEffects": [
+          {
+            "effect": "the_vault:taunt_repel_mob",
+            "duration": 60,
+            "amplifier": 0,
+            "showParticles": true,
+            "showIcon": true
+          }
+        ],
+        "duration": 260,
+        "radius": 4.0,
+        "color": 2818160,
+        "affectsOwner": false,
+        "triggerChance": 0.05
+      },
+      "tags": [
+        "focusFearCloud"
+      ]
+    },
+    "mod_chilling_cloud_sword_mythic": {
+      "attribute": "the_vault:effect_cloud",
+      "value": {
+        "tooltipDisplayName": "Chilling IV",
+        "potion": "minecraft:empty",
+        "additionalEffects": [
+          {
+            "effect": "the_vault:chilled",
+            "duration": 140,
+            "amplifier": 1,
+            "showParticles": true,
+            "showIcon": true
+          }
+        ],
+        "duration": 240,
+        "radius": 4.0,
+        "color": 3138042,
+        "affectsOwner": false,
+        "triggerChance": 0.05
+      },
+      "tags": [
+        "focusChillingCloud"
+      ]
+    },
+    "mod_attack_speed_percent_sword_mythic": {
+      "attribute": "the_vault:attack_speed_percent",
+      "value": {
+        "step": 0.01
+      },
+      "numbers": [
+        {
+          "kind": "curve",
+          "low": "min",
+          "high": "max",
+          "at0": 0.088,
+          "at100": 0.27,
+          "shape": 1.7,
+          "step": 0.01,
+          "greater": 1.217,
+          "legendary": 1.435
+        }
+      ],
+      "tags": [
+        "focusAttackSpeedPercent",
+        "noLegendary"
+      ]
+    },
+    "mod_on_hit_shock_sword_mythic": {
+      "attribute": "the_vault:shocking_hit_chance",
+      "value": {
+        "step": 0.01
+      },
+      "numbers": [
+        {
+          "kind": "curve",
+          "low": "min",
+          "high": "max",
+          "at0": 0.1389,
+          "at100": 0.6167,
+          "shape": 1.45,
+          "step": 0.01,
+          "greater": 1.27,
+          "legendary": 1.631
+        }
+      ],
+      "tags": [
+        "focusShocking"
+      ]
+    },
+    "base_durability_trident_mythic": {
+      "attribute": "the_vault:durability",
+      "value": {
+        "step": 1.0
+      },
+      "numbers": [
+        {
+          "kind": "curve",
+          "low": "min",
+          "high": "max",
+          "at0": 5333.0752,
+          "at100": 13211.3866,
+          "shape": 0.9,
+          "step": 1.0
+        }
+      ]
+    },
+    "base_weapon_type_anchor_trident_mythic": {
+      "attribute": "the_vault:weapon_type",
+      "value": {
+        "value": "Trident"
+      },
+      "tags": [
+        "weaponType"
+      ]
+    },
+    "base_weapon_type_hammer_trident_mythic": {
+      "attribute": "the_vault:weapon_type",
+      "value": {
+        "value": "Spear"
+      },
+      "tags": [
+        "weaponType"
+      ]
+    },
+    "base_attack_damage_trident_mythic": {
+      "attribute": "the_vault:attack_damage",
+      "value": {
+        "step": 1.0
+      },
+      "numbers": [
+        {
+          "kind": "curve",
+          "low": "min",
+          "high": "max",
+          "at0": 108.4663,
+          "at100": 857.2984,
+          "shape": 1.85,
+          "step": 1.0
+        }
+      ]
+    },
+    "base_attack_speed_trident_mythic": {
+      "attribute": "the_vault:attack_speed",
+      "value": {
+        "step": 0.01
+      },
+      "numbers": [
+        {
+          "kind": "static",
+          "low": "min",
+          "high": "max",
+          "min": -2.75,
+          "max": -2.7,
+          "step": 0.01
+        }
+      ]
+    },
+    "trident_loyalty_mythic": {
+      "attribute": "the_vault:trident_loyalty",
+      "value": {
+        "step": 1.0
+      },
+      "numbers": [
+        {
+          "kind": "curve",
+          "low": "min",
+          "high": "max",
+          "at0": 1.1667,
+          "at100": 3.5,
+          "shape": 0.9,
+          "step": 1.0
+        }
+      ]
+    },
+    "trident_riptide_mythic": {
+      "attribute": "the_vault:trident_riptide",
+      "value": {
+        "step": 1.0
+      },
+      "numbers": [
+        {
+          "kind": "curve",
+          "low": "min",
+          "high": "max",
+          "at0": 1.3333,
+          "at100": 4.0,
+          "shape": 0.9,
+          "step": 1.0
+        }
+      ]
+    },
+    "mod_lucky_hit_chance_trident_mythic": {
+      "attribute": "the_vault:lucky_hit_chance",
+      "value": {
+        "step": 0.01
+      },
+      "numbers": [
+        {
+          "kind": "static",
+          "low": "min",
+          "high": "max",
+          "min": 0.0191,
+          "max": 0.0956,
+          "step": 0.01,
+          "greater": 2.087,
+          "legendary": 2.824
+        }
+      ],
+      "tags": [
+        "focusLuckyHitChance"
+      ]
+    },
+    "mod_soul_chance_trident_mythic": {
+      "attribute": "the_vault:soul_chance",
+      "value": {
+        "step": 0.01
+      },
+      "numbers": [
+        {
+          "kind": "curve",
+          "low": "min",
+          "high": "max",
+          "at0": 0.0547,
+          "at100": 0.3838,
+          "shape": 0.45,
+          "step": 0.01,
+          "greater": 1.769,
+          "legendary": 2.506
+        }
+      ],
+      "tags": [
+        "focusSoulChance"
+      ]
+    },
+    "mod_trident_windup_mythic": {
+      "attribute": "the_vault:trident_wind_up_percent",
+      "value": {
+        "step": 0.01
+      },
+      "numbers": [
+        {
+          "kind": "curve",
+          "low": "min",
+          "high": "max",
+          "at0": 0.1896,
+          "at100": 0.575,
+          "shape": 0.6,
+          "step": 0.01,
+          "greater": 1.33,
+          "legendary": 1.879
+        }
+      ],
+      "tags": [
+        "focusWindUp"
+      ]
+    },
+    "mod_trident_channeling_chance_mythic": {
+      "attribute": "the_vault:trident_channeling_chance",
+      "value": {
+        "step": 0.01
+      },
+      "numbers": [
+        {
+          "kind": "curve",
+          "low": "min",
+          "high": "max",
+          "at0": 0.206,
+          "at100": 0.625,
+          "shape": 0.6,
+          "step": 0.01,
+          "greater": 1.495,
+          "legendary": 1.879
+        }
+      ],
+      "tags": [
+        "focusChannelingChance"
+      ]
+    },
+    "mod_damage_illagers_trident_mythic": {
+      "attribute": "the_vault:damage_illagers",
+      "value": {
+        "step": 0.01
+      },
+      "numbers": [
+        {
+          "kind": "curve",
+          "low": "min",
+          "high": "max",
+          "at0": 0.1989,
+          "at100": 1.0,
+          "shape": 0.95,
+          "step": 0.01,
+          "greater": 1.426,
+          "legendary": 1.994
+        }
+      ],
+      "tags": [
+        "focusDamageIllager"
+      ]
+    },
+    "mod_damage_spiders_trident_mythic": {
+      "attribute": "the_vault:damage_spiders",
+      "value": {
+        "step": 0.01
+      },
+      "numbers": [
+        {
+          "kind": "curve",
+          "low": "min",
+          "high": "max",
+          "at0": 0.1989,
+          "at100": 1.0,
+          "shape": 0.95,
+          "step": 0.01,
+          "greater": 1.426,
+          "legendary": 1.994
+        }
+      ],
+      "tags": [
+        "focusDamageSpiders",
+        "noLegendary"
+      ]
+    },
+    "mod_damage_undead_trident_mythic": {
+      "attribute": "the_vault:damage_undead",
+      "value": {
+        "step": 0.01
+      },
+      "numbers": [
+        {
+          "kind": "curve",
+          "low": "min",
+          "high": "max",
+          "at0": 0.1989,
+          "at100": 1.0,
+          "shape": 0.95,
+          "step": 0.01,
+          "greater": 1.426,
+          "legendary": 1.994
+        }
+      ],
+      "tags": [
+        "focusDamageUndead",
+        "noLegendary"
+      ]
+    },
+    "mod_damage_nether_trident_mythic": {
+      "attribute": "the_vault:damage_nether",
+      "value": {
+        "step": 0.01
+      },
+      "numbers": [
+        {
+          "kind": "curve",
+          "low": "min",
+          "high": "max",
+          "at0": 0.1989,
+          "at100": 1.0,
+          "shape": 0.95,
+          "step": 0.01,
+          "greater": 1.426,
+          "legendary": 1.994
+        }
+      ],
+      "tags": [
+        "focusDamageNether",
+        "noLegendary"
+      ]
+    },
+    "mod_attack_damage_trident_mythic": {
+      "attribute": "the_vault:attack_damage",
+      "value": {
+        "step": 0.5
+      },
+      "numbers": [
+        {
+          "kind": "curve",
+          "low": "min",
+          "high": "max",
+          "at0": 54.9885,
+          "at100": 395.8286,
+          "shape": 1.55,
+          "step": 0.5,
+          "greater": 1.495,
+          "legendary": 2.491
+        }
+      ],
+      "tags": [
+        "focusAttackDamage"
+      ]
+    },
+    "mod_attack_speed_percent_trident_mythic": {
+      "attribute": "the_vault:attack_speed_percent",
+      "value": {
+        "step": 0.01
+      },
+      "numbers": [
+        {
+          "kind": "curve",
+          "low": "min",
+          "high": "max",
+          "at0": 0.1043,
+          "at100": 0.32,
+          "shape": 1.7,
+          "step": 0.01,
+          "greater": 1.217,
+          "legendary": 1.435
+        }
+      ],
+      "tags": [
+        "focusAttackSpeedPercent",
+        "noLegendary"
+      ]
+    },
+    "mod_attack_range_trident_mythic": {
+      "attribute": "the_vault:attack_range",
+      "value": {
+        "step": 0.01
+      },
+      "numbers": [
+        {
+          "kind": "curve",
+          "low": "min",
+          "high": "max",
+          "at0": 0.1896,
+          "at100": 0.575,
+          "shape": 0.95,
+          "step": 0.01,
+          "greater": 1.22,
+          "legendary": 1.549
+        }
+      ],
+      "tags": [
+        "focusAttackRange"
+      ]
+    },
+    "mod_on_hit_shock_trident_mythic": {
+      "attribute": "the_vault:shocking_hit_chance",
+      "value": {
+        "step": 0.01
+      },
+      "numbers": [
+        {
+          "kind": "curve",
+          "low": "min",
+          "high": "max",
+          "at0": 0.0654,
+          "at100": 0.29,
+          "shape": 1.45,
+          "step": 0.01,
+          "greater": 1.27,
+          "legendary": 1.631
+        }
+      ],
+      "tags": [
+        "focusShocking"
+      ]
+    },
+    "base_durability_wand_mythic": {
+      "attribute": "the_vault:durability",
+      "value": {
+        "step": 1.0
+      },
+      "numbers": [
+        {
+          "kind": "curve",
+          "low": "min",
+          "high": "max",
+          "at0": 5801.147,
+          "at100": 15000.0,
+          "shape": 1.4,
+          "step": 1.0
+        }
+      ],
+      "tags": [
+        "resilientFocusTarget"
+      ]
+    },
+    "base_ap_wand_mythic": {
+      "attribute": "the_vault:ability_power",
+      "value": {
+        "step": 0.5
+      },
+      "numbers": [
+        {
+          "kind": "curve",
+          "low": "min",
+          "high": "max",
+          "at0": 241.1687,
+          "at100": 1768.9838,
+          "shape": 0.95,
+          "step": 0.5
+        }
+      ]
+    },
+    "mod_soul_chance_wand_mythic": {
+      "attribute": "the_vault:soul_chance",
+      "value": {
+        "step": 0.01
+      },
+      "numbers": [
+        {
+          "kind": "curve",
+          "low": "min",
+          "high": "max",
+          "at0": 0.0547,
+          "at100": 0.3838,
+          "shape": 0.45,
+          "step": 0.01,
+          "greater": 1.769,
+          "legendary": 2.506
+        }
+      ],
+      "tags": [
+        "focusSoulChance"
+      ]
+    },
+    "mod_ability_increase_wand_mythic": {
+      "attribute": "the_vault:ability_power_percent",
+      "value": {
+        "step": 0.01
+      },
+      "numbers": [
+        {
+          "kind": "curve",
+          "low": "min",
+          "high": "max",
+          "at0": 0.2995,
+          "at100": 0.8713,
+          "shape": 0.3,
+          "step": 0.01,
+          "greater": 2.436,
+          "legendary": 3.2
+        }
+      ],
+      "tags": [
+        "focusAbilityDamage",
+        "antiqueAnyAbilityPower"
+      ]
+    },
+    "mod_added_ability_level_expunge_wand_mythic": {
+      "attribute": "the_vault:added_ability_level",
+      "value": {
+        "abilityKey": "Expunge",
+        "levelChange": 2
+      },
+      "tags": [
+        "focusAbilityPower",
+        "focusAbilityPowerExpunge"
+      ]
+    },
+    "mod_added_ability_level_nova_wand_mythic": {
+      "attribute": "the_vault:added_ability_level",
+      "value": {
+        "abilityKey": "Nova",
+        "levelChange": 2
+      },
+      "tags": [
+        "focusAbilityPower",
+        "focusAbilityPowerNova"
+      ]
+    },
+    "mod_added_ability_level_totemhatred_mythic": {
+      "attribute": "the_vault:added_ability_level",
+      "value": {
+        "abilityKey": "Totem",
+        "levelChange": 2
+      },
+      "tags": [
+        "focusAbilityPower",
+        "focusAbilityPowerTotem"
+      ]
+    },
+    "mod_added_ability_level_smite_wand_mythic": {
+      "attribute": "the_vault:added_ability_level",
+      "value": {
+        "abilityKey": "Smite",
+        "levelChange": 2
+      },
+      "tags": [
+        "focusAbilityPower",
+        "focusAbilityPowerSmite"
+      ]
+    },
+    "mod_added_ability_level_stonefallsnow_mythic": {
+      "attribute": "the_vault:added_ability_level",
+      "value": {
+        "abilityKey": "Stonefall",
+        "levelChange": 2
+      },
+      "tags": [
+        "focusAbilityPower",
+        "focusAbilityPowerStonefall"
+      ]
+    },
+    "mod_added_ability_level_tauntcharm_mythic": {
+      "attribute": "the_vault:added_ability_level",
+      "value": {
+        "abilityKey": "Taunt",
+        "levelChange": 2
+      },
+      "tags": [
+        "focusAbilityPower",
+        "focusAbilityPowerTaunt"
+      ]
+    },
+    "mod_added_ability_level_fireball_wand_mythic": {
+      "attribute": "the_vault:added_ability_level",
+      "value": {
+        "abilityKey": "Fireball",
+        "levelChange": 2
+      },
+      "tags": [
+        "focusAbilityPower",
+        "focusAbilityPowerFireball"
+      ]
+    },
+    "mod_added_ability_level_battlecry_spectral_mythic": {
+      "attribute": "the_vault:added_ability_level",
+      "value": {
+        "abilityKey": "Battle_Cry",
+        "levelChange": 2
+      },
+      "tags": [
+        "focusAbilityPower",
+        "focusAbilityPowerBattleCrySpectral"
+      ]
+    },
+    "mod_added_ability_level_stormarrow_mythic": {
+      "attribute": "the_vault:added_ability_level",
+      "value": {
+        "abilityKey": "Storm_Arrow",
+        "levelChange": 2
+      },
+      "tags": [
+        "focusAbilityPower",
+        "focusAbilityPowerStormArrow"
+      ]
+    },
+    "mod_added_ability_level_arcane_wand_mythic": {
+      "attribute": "the_vault:added_ability_level",
+      "value": {
+        "abilityKey": "Arcane",
+        "levelChange": 2
+      },
+      "tags": [
+        "focusAbilityPower",
+        "focusAbilityPowerArcane"
+      ]
+    },
+    "mod_added_ability_level_lightning_strike_wand_mythic": {
+      "attribute": "the_vault:added_ability_level",
+      "value": {
+        "abilityKey": "Chain_Lightning",
+        "levelChange": 2
+      },
+      "tags": [
+        "focusAbilityPower",
+        "focusAbilityPowerLightningStrike"
+      ]
+    },
+    "mod_added_ability_level_grenade_toxic_mythic": {
+      "attribute": "the_vault:added_ability_level",
+      "value": {
+        "abilityKey": "Grenade",
+        "levelChange": 2
+      },
+      "tags": [
+        "focusAbilityPower",
+        "focusAbilityPowerGrenadeToxic"
+      ]
+    },
+    "mod_area_of_effect_wand_mythic": {
+      "attribute": "the_vault:area_of_effect",
+      "value": {
+        "step": 0.01
+      },
+      "numbers": [
+        {
+          "kind": "curve",
+          "low": "min",
+          "high": "max",
+          "at0": 0.0814,
+          "at100": 0.1336,
+          "shape": 1.25,
+          "step": 0.01,
+          "spread": 0.3,
+          "greater": 2.043,
+          "legendary": 2.565
+        }
+      ],
+      "tags": [
+        "focusEffectRadius"
+      ]
+    },
+    "mod_cooldown_reduction_wand_mythic": {
+      "attribute": "the_vault:cooldown_speed",
+      "value": {
+        "step": 0.01
+      },
+      "numbers": [
+        {
+          "kind": "curve",
+          "low": "min",
+          "high": "max",
+          "at0": 0.287,
+          "at100": 0.9989,
+          "shape": 1.0,
+          "step": 0.01,
+          "greater": 1.887,
+          "legendary": 2.559
+        }
+      ],
+      "tags": [
+        "focusCooldown"
+      ]
+    },
+    "mod_healing_efficiency_wand_mythic": {
+      "attribute": "the_vault:healing_effectiveness",
+      "value": {
+        "step": 0.01
+      },
+      "numbers": [
+        {
+          "kind": "static",
+          "low": "min",
+          "high": "max",
+          "min": 0.4,
+          "max": 0.45,
+          "step": 0.01,
+          "greater": 1.235,
+          "legendary": 1.588
+        }
+      ],
+      "tags": [
+        "focusHealingEff"
+      ]
+    },
+    "mod_lucky_hit_chance_wand_mythic": {
+      "attribute": "the_vault:lucky_hit_chance",
+      "value": {
+        "step": 0.01
+      },
+      "numbers": [
+        {
+          "kind": "static",
+          "low": "min",
+          "high": "max",
+          "min": 0.0232,
+          "max": 0.1158,
+          "step": 0.01,
+          "greater": 2.087,
+          "legendary": 2.824
+        }
+      ],
+      "tags": [
+        "focusLuckyHitChance"
+      ]
+    },
+    "mod_effect_duration_wand_mythic": {
+      "attribute": "the_vault:effect_duration",
+      "value": {
+        "step": 0.01
+      },
+      "numbers": [
+        {
+          "kind": "static",
+          "low": "min",
+          "high": "max",
+          "min": 0.0355,
+          "max": 0.2368,
+          "step": 0.01,
+          "greater": 2.217,
+          "legendary": 3.087
+        }
+      ],
+      "tags": [
+        "focusDuration"
+      ]
+    }
+  }
+}

@@ -1,0 +1,5261 @@
+{
+  "slots": {
+    "axe_mythic": {
+      "BASE_ATTRIBUTES": [
+        {
+          "affix": "base_durability_mythic",
+          "group": "BaseDurability",
+          "identifier": "the_vault:base_durability",
+          "weight": 10
+        },
+        {
+          "affix": "base_soulbound",
+          "group": "BaseSoulbound",
+          "weight": 50
+        },
+        {
+          "affix": "base_no_soulbound",
+          "group": "BaseSoulbound",
+          "weight": 50
+        },
+        {
+          "affix": "base_divine_mythic",
+          "group": "BaseDivine",
+          "identifier": "the_vault:base_divine",
+          "weight": 4
+        },
+        {
+          "affix": "base_no_divine_mythic",
+          "group": "BaseDivine",
+          "identifier": "the_vault:base_no_divine",
+          "weight": 75
+        },
+        {
+          "affix": "base_weapon_type_anchor_mythic",
+          "group": "BaseWeaponType",
+          "identifier": "the_vault:base_weapon_type_anchor",
+          "weight": 5
+        },
+        {
+          "affix": "base_weapon_type_hammer_mythic",
+          "group": "BaseWeaponType",
+          "identifier": "the_vault:base_weapon_type_hammer",
+          "weight": 5
+        },
+        {
+          "affix": "base_weapon_type_mace_mythic",
+          "group": "BaseWeaponType",
+          "identifier": "the_vault:base_weapon_type_mace",
+          "weight": 5
+        },
+        {
+          "affix": "base_weapon_type_pickaxe_mythic",
+          "group": "BaseWeaponType",
+          "identifier": "the_vault:base_weapon_type_pickaxe",
+          "weight": 5
+        },
+        {
+          "affix": "base_weapon_type_axe_mythic",
+          "group": "BaseWeaponType",
+          "identifier": "the_vault:base_weapon_type_axe",
+          "weight": 80
+        }
+      ],
+      "IMPLICIT": [
+        {
+          "affix": "base_attack_damage_mythic",
+          "group": "BaseAttackDamage",
+          "identifier": "the_vault:base_attack_damage",
+          "weight": 10
+        },
+        {
+          "affix": "base_attack_speed_mythic",
+          "group": "BaseAttackSpeed",
+          "identifier": "the_vault:base_attack_speed",
+          "weight": 10
+        }
+      ],
+      "PREFIX": [
+        {
+          "affix": "base_double_hit_chance_mythic",
+          "group": "ModOnHitType",
+          "identifier": "the_vault:base_double_hit_chance",
+          "weight": 10
+        },
+        {
+          "affix": "mod_lucky_hit_chance_mythic",
+          "group": "ModOnHitType",
+          "identifier": "the_vault:mod_lucky_hit_chance",
+          "weight": 10
+        },
+        {
+          "affix": "mod_reaving_damage_mythic",
+          "group": "ModOnHitType",
+          "identifier": "the_vault:mod_reaving_damage",
+          "weight": 10
+        },
+        {
+          "affix": "mod_on_hit_aoe_mythic",
+          "group": "ModOnHitType",
+          "identifier": "the_vault:mod_on_hit_aoe",
+          "weight": 10
+        },
+        {
+          "affix": "mod_on_hit_chain_mythic",
+          "group": "ModOnHitType",
+          "identifier": "the_vault:mod_on_hit_chain",
+          "weight": 10
+        },
+        {
+          "affix": "mod_soul_chance",
+          "group": "ModSoulChance",
+          "weight": 10
+        },
+        {
+          "affix": "mod_damage_illagers_mythic",
+          "group": "ModDamageIllagers",
+          "identifier": "the_vault:mod_damage_illagers",
+          "weight": 0
+        },
+        {
+          "affix": "mod_damage_spiders_mythic",
+          "group": "ModDamageSpiders",
+          "identifier": "the_vault:mod_damage_spiders",
+          "weight": 0
+        },
+        {
+          "affix": "mod_damage_undead_mythic",
+          "group": "ModDamageUndead",
+          "identifier": "the_vault:mod_damage_undead",
+          "weight": 0
+        },
+        {
+          "affix": "mod_damage_nether_mythic",
+          "group": "ModDamageNether",
+          "identifier": "the_vault:mod_damage_nether",
+          "weight": 0
+        },
+        {
+          "affix": "mod_damage_champion_mythic",
+          "group": "modDamageChampion",
+          "identifier": "the_vault:mod_damage_champion",
+          "weight": 10
+        },
+        {
+          "affix": "mod_damage_dungeon_mythic",
+          "group": "modDamageDungeon",
+          "identifier": "the_vault:mod_damage_dungeon",
+          "weight": 10
+        },
+        {
+          "affix": "mod_damage_assassin_mythic",
+          "group": "modDamageDungeon",
+          "identifier": "the_vault:mod_damage_assassin",
+          "weight": 10
+        },
+        {
+          "affix": "mod_damage_horde_mythic",
+          "group": "modDamageHorde",
+          "identifier": "the_vault:mod_damage_horde",
+          "weight": 10
+        },
+        {
+          "affix": "mod_damage_tank_mythic",
+          "group": "modDamageTank",
+          "identifier": "the_vault:mod_damage_tank",
+          "weight": 10
+        },
+        {
+          "affix": "mod_damage_dweller_mythic",
+          "group": "modDamageDweller",
+          "identifier": "the_vault:mod_damage_dweller",
+          "weight": 10
+        }
+      ],
+      "SUFFIX": [
+        {
+          "affix": "mod_ability_power",
+          "group": "ModOnHitAddition",
+          "weight": 10,
+          "tags": [
+            "focusAbilityPower"
+          ]
+        },
+        {
+          "affix": "hithearts_mythic",
+          "group": "ModHitHearts",
+          "identifier": "the_vault:hithearts",
+          "weight": 10
+        },
+        {
+          "affix": "mod_attack_damage_mythic",
+          "group": "ModOnHitAddition",
+          "identifier": "the_vault:mod_attack_damage",
+          "weight": 10
+        },
+        {
+          "affix": "mod_bleed_cloud_mythic",
+          "group": "ModHitCloud",
+          "identifier": "the_vault:mod_bleed_cloud",
+          "weight": 4
+        },
+        {
+          "affix": "mod_healing_cloud_mythic",
+          "group": "ModHitCloud",
+          "identifier": "the_vault:mod_healing_cloud",
+          "weight": 4
+        },
+        {
+          "affix": "mod_poison_cloud_mythic",
+          "group": "ModHitCloud",
+          "identifier": "the_vault:mod_poison_cloud",
+          "weight": 10
+        },
+        {
+          "affix": "mod_slowness_cloud_mythic",
+          "group": "ModHitCloud",
+          "identifier": "the_vault:mod_slowness_cloud",
+          "weight": 10
+        },
+        {
+          "affix": "mod_fear_cloud_mythic",
+          "group": "ModHitCloud",
+          "identifier": "the_vault:mod_fear_cloud",
+          "weight": 10
+        },
+        {
+          "affix": "mod_chilling_cloud_mythic",
+          "group": "ModHitCloud",
+          "identifier": "the_vault:mod_chilling_cloud",
+          "weight": 10
+        },
+        {
+          "affix": "mod_attack_speed_percent",
+          "group": "ModAttackType",
+          "weight": 10,
+          "tags": [
+            "noLegendary"
+          ]
+        },
+        {
+          "affix": "mod_attack_range",
+          "group": "ModAttackType",
+          "weight": 10
+        },
+        {
+          "affix": "mod_on_hit_stun",
+          "group": "ModOnHitAddition",
+          "weight": 10
+        },
+        {
+          "affix": "mod_on_hit_shock",
+          "group": "ModOnHitAddition",
+          "weight": 10
+        },
+        {
+          "affix": "mod_echoing_chance_mythic",
+          "group": "ModOnHitAddition",
+          "identifier": "the_vault:mod_echoing_chance",
+          "weight": 10
+        }
+      ]
+    },
+    "battlestaff_mythic": {
+      "BASE_ATTRIBUTES": [
+        {
+          "affix": "base_durability_battlestaff_mythic",
+          "group": "BaseDurability",
+          "identifier": "the_vault:base_durability",
+          "weight": 10
+        },
+        {
+          "affix": "base_soulbound",
+          "group": "BaseSoulbound",
+          "weight": 50
+        },
+        {
+          "affix": "base_no_soulbound",
+          "group": "BaseSoulbound",
+          "weight": 50
+        },
+        {
+          "affix": "base_divine_mythic",
+          "group": "BaseDivine",
+          "identifier": "the_vault:base_divine",
+          "weight": 4
+        },
+        {
+          "affix": "base_no_divine_mythic",
+          "group": "BaseDivine",
+          "identifier": "the_vault:base_no_divine",
+          "weight": 75
+        },
+        {
+          "affix": "base_weapon_type_staff_mythic",
+          "group": "BaseWeaponType",
+          "identifier": "the_vault:base_weapon_type_staff",
+          "weight": 10
+        },
+        {
+          "affix": "base_weapon_type_halberd_mythic",
+          "group": "BaseWeaponType",
+          "identifier": "the_vault:base_weapon_type_halberd",
+          "weight": 5
+        },
+        {
+          "affix": "base_weapon_type_battlestaff_mythic",
+          "group": "BaseWeaponType",
+          "identifier": "the_vault:base_weapon_type_battlestaff",
+          "weight": 85
+        }
+      ],
+      "IMPLICIT": [
+        {
+          "affix": "base_attack_damage_battlestaff_mythic",
+          "group": "BaseAttackDamage",
+          "identifier": "the_vault:base_attack_damage",
+          "weight": 10
+        },
+        {
+          "affix": "base_ap_mythic",
+          "group": "ModStaffBonusOffensive",
+          "identifier": "the_vault:base_ap",
+          "weight": 20
+        },
+        {
+          "affix": "mod_lucky_hit_chance_implicit_mythic",
+          "group": "ModStaffBonusOffensive",
+          "identifier": "the_vault:mod_lucky_hit_chance_implicit",
+          "weight": 10
+        },
+        {
+          "affix": "mod_mana_regen_mythic",
+          "group": "ModStaffBonusDefensive",
+          "identifier": "the_vault:mod_mana_regen",
+          "weight": 10
+        },
+        {
+          "affix": "mod_resistance_mythic",
+          "group": "ModStaffBonusDefensive",
+          "identifier": "the_vault:mod_resistance",
+          "weight": 10
+        },
+        {
+          "affix": "base_attack_speed_battlestaff_mythic",
+          "group": "BaseAttackSpeed",
+          "identifier": "the_vault:base_attack_speed",
+          "weight": 10
+        },
+        {
+          "affix": "base_magic_burst_combo_mythic",
+          "group": "BaseCombo",
+          "identifier": "the_vault:base_magic_burst_combo"
+        },
+        {
+          "affix": "base_physical_burst_combo_mythic",
+          "group": "BaseCombo",
+          "identifier": "the_vault:base_physical_burst_combo"
+        },
+        {
+          "affix": "base_mana_burst_combo_mythic",
+          "group": "BaseCombo",
+          "identifier": "the_vault:base_mana_burst_combo",
+          "weight": 40
+        },
+        {
+          "affix": "base_current_health_burst_combo_mythic",
+          "group": "BaseCombo",
+          "identifier": "the_vault:base_current_health_burst_combo",
+          "weight": 40
+        },
+        {
+          "affix": "base_max_health_burst_combo_mythic",
+          "group": "BaseCombo",
+          "identifier": "the_vault:base_max_health_burst_combo",
+          "weight": 40
+        },
+        {
+          "affix": "base_bleed_effect_combo_mythic",
+          "group": "BaseCombo",
+          "identifier": "the_vault:base_bleed_effect_combo",
+          "weight": 40
+        },
+        {
+          "affix": "base_poison_effect_combo_mythic",
+          "group": "BaseCombo",
+          "identifier": "the_vault:base_poison_effect_combo",
+          "weight": 40
+        },
+        {
+          "affix": "base_wither_effect_combo_mythic",
+          "group": "BaseCombo",
+          "identifier": "the_vault:base_wither_effect_combo",
+          "weight": 40
+        },
+        {
+          "affix": "base_invoke_frost_nova_mythic",
+          "group": "BaseCombo",
+          "identifier": "the_vault:base_invoke_frost_nova",
+          "weight": 40
+        },
+        {
+          "affix": "base_invoke_expunge_mythic",
+          "group": "BaseCombo",
+          "identifier": "the_vault:base_invoke_expunge",
+          "weight": 40
+        }
+      ],
+      "PREFIX": [
+        {
+          "affix": "base_block",
+          "group": "BaseBlock",
+          "weight": 10
+        },
+        {
+          "affix": "mod_lucky_hit_chance_battlestaff_mythic",
+          "group": "ModOnHitType",
+          "identifier": "the_vault:mod_lucky_hit_chance",
+          "weight": 10
+        },
+        {
+          "affix": "mod_soul_chance_mythic",
+          "group": "ModSoulChance",
+          "identifier": "the_vault:mod_soul_chance",
+          "weight": 10
+        },
+        {
+          "affix": "mod_ability_increase_mythic",
+          "group": "ModAPLvl",
+          "identifier": "the_vault:mod_ability_increase",
+          "weight": 10
+        },
+        {
+          "affix": "mod_damage_illagers_battlestaff_mythic",
+          "group": "ModDamageIllagers",
+          "identifier": "the_vault:mod_damage_illagers",
+          "weight": 0
+        },
+        {
+          "affix": "mod_damage_spiders_battlestaff_mythic",
+          "group": "ModDamageSpiders",
+          "identifier": "the_vault:mod_damage_spiders",
+          "weight": 0
+        },
+        {
+          "affix": "mod_damage_undead_battlestaff_mythic",
+          "group": "ModDamageUndead",
+          "identifier": "the_vault:mod_damage_undead",
+          "weight": 0
+        },
+        {
+          "affix": "mod_damage_nether_battlestaff_mythic",
+          "group": "ModDamageNether",
+          "identifier": "the_vault:mod_damage_nether",
+          "weight": 0
+        },
+        {
+          "affix": "mod_damage_champion_mythic",
+          "group": "modDamageChampion",
+          "identifier": "the_vault:mod_damage_champion",
+          "weight": 10
+        },
+        {
+          "affix": "mod_damage_dungeon_mythic",
+          "group": "modDamageDungeon",
+          "identifier": "the_vault:mod_damage_dungeon",
+          "weight": 10
+        },
+        {
+          "affix": "mod_damage_assassin_mythic",
+          "group": "modDamageDungeon",
+          "identifier": "the_vault:mod_damage_assassin",
+          "weight": 10
+        },
+        {
+          "affix": "mod_damage_horde_mythic",
+          "group": "modDamageHorde",
+          "identifier": "the_vault:mod_damage_horde",
+          "weight": 10
+        },
+        {
+          "affix": "mod_damage_tank_mythic",
+          "group": "modDamageTank",
+          "identifier": "the_vault:mod_damage_tank",
+          "weight": 10
+        },
+        {
+          "affix": "mod_damage_dweller_mythic",
+          "group": "modDamageDweller",
+          "identifier": "the_vault:mod_damage_dweller",
+          "weight": 10
+        },
+        {
+          "affix": "mod_on_hit_chain",
+          "group": "ModOnHitType",
+          "identifier": "the_vault:on_hit_chain",
+          "weight": 10
+        }
+      ],
+      "SUFFIX": [
+        {
+          "affix": "hithearts_mythic",
+          "group": "ModHitHearts",
+          "identifier": "the_vault:hithearts",
+          "weight": 10
+        },
+        {
+          "affix": "mod_attack_damage_battlestaff_mythic",
+          "group": "ModOnHitAddition",
+          "identifier": "the_vault:mod_attack_damage",
+          "weight": 10
+        },
+        {
+          "affix": "mod_healing_cloud_battlestaff_mythic",
+          "group": "ModOnHitAddition",
+          "identifier": "the_vault:mod_healing_cloud",
+          "weight": 4
+        },
+        {
+          "affix": "mod_poison_cloud_battlestaff_mythic",
+          "group": "ModOnHitAddition",
+          "identifier": "the_vault:mod_poison_cloud",
+          "weight": 10
+        },
+        {
+          "affix": "mod_slowness_cloud_battlestaff_mythic",
+          "group": "ModOnHitAddition",
+          "identifier": "the_vault:mod_slowness_cloud",
+          "weight": 10
+        },
+        {
+          "affix": "mod_fear_cloud_battlestaff_mythic",
+          "group": "ModOnHitAddition",
+          "identifier": "the_vault:mod_fear_cloud",
+          "weight": 10
+        },
+        {
+          "affix": "mod_chilling_cloud_battlestaff_mythic",
+          "group": "ModOnHitAddition",
+          "identifier": "the_vault:mod_chilling_cloud",
+          "weight": 10
+        },
+        {
+          "affix": "mod_attack_speed_percent_mythic",
+          "group": "ModAttackType",
+          "identifier": "the_vault:mod_attack_speed_percent",
+          "weight": 10
+        },
+        {
+          "affix": "mod_attack_range_mythic",
+          "group": "ModAttackType",
+          "identifier": "the_vault:mod_attack_range",
+          "weight": 10
+        },
+        {
+          "affix": "mod_on_hit_stun",
+          "group": "ModOnHitAddition",
+          "weight": 10
+        },
+        {
+          "affix": "mod_on_hit_shock_mythic",
+          "group": "ModOnHitAddition",
+          "identifier": "the_vault:mod_on_hit_shock",
+          "weight": 10
+        },
+        {
+          "affix": "mod_echoing_chance_battlestaff_mythic",
+          "group": "ModOnHitAddition",
+          "identifier": "the_vault:mod_echoing_chance",
+          "weight": 10
+        },
+        {
+          "affix": "mod_area_of_effect_mythic",
+          "group": "ModEffectRadius",
+          "identifier": "the_vault:mod_area_of_effect",
+          "weight": 10
+        },
+        {
+          "affix": "mod_cooldown_speed",
+          "group": "ModCooldownReduction",
+          "weight": 10
+        },
+        {
+          "affix": "mod_healing_efficiency",
+          "group": "ModHealth",
+          "weight": 10
+        },
+        {
+          "affix": "mod_knockback_resistance",
+          "group": "ModKnockbackResistance",
+          "weight": 10
+        }
+      ]
+    },
+    "boots_mythic": {
+      "BASE_ATTRIBUTES": [
+        {
+          "affix": "base_durability_boots_mythic",
+          "group": "BaseDurability",
+          "identifier": "the_vault:base_durability"
+        },
+        {
+          "affix": "base_soulbound",
+          "group": "BaseSoulbound",
+          "weight": 50
+        },
+        {
+          "affix": "base_no_soulbound",
+          "group": "BaseSoulbound",
+          "weight": 50
+        },
+        {
+          "affix": "base_divine_mythic",
+          "group": "BaseDivine",
+          "identifier": "the_vault:base_divine",
+          "weight": 4
+        },
+        {
+          "affix": "base_no_divine_mythic",
+          "group": "BaseDivine",
+          "identifier": "the_vault:base_no_divine",
+          "weight": 96
+        }
+      ],
+      "IMPLICIT": [
+        {
+          "affix": "base_armor_mythic",
+          "group": "BaseModArmor",
+          "identifier": "the_vault:base_armor"
+        },
+        {
+          "affix": "base_critical_hit_mitigation_mythic",
+          "group": "BaseBonusPool",
+          "identifier": "the_vault:base_critical_hit_mitigation"
+        },
+        {
+          "affix": "base_ap_boots_mythic",
+          "group": "BaseBonusPool",
+          "identifier": "the_vault:base_ap"
+        },
+        {
+          "affix": "base_movement_mythic",
+          "group": "BaseBonusPool",
+          "identifier": "the_vault:base_movement"
+        },
+        {
+          "affix": "potion_effect_multijump_mythic",
+          "group": "BaseBonusPool",
+          "identifier": "the_vault:potion_effect_multijump",
+          "weight": 40
+        }
+      ],
+      "PREFIX": [
+        {
+          "affix": "mod_armor_mythic",
+          "group": "ModArmor",
+          "identifier": "the_vault:mod_armor",
+          "weight": 600
+        },
+        {
+          "affix": "mod_health_mythic",
+          "group": "ModHealthMana",
+          "identifier": "the_vault:mod_health",
+          "weight": 500
+        },
+        {
+          "affix": "mod_mana_additive_percentile_mythic",
+          "group": "ModHealthMana",
+          "identifier": "the_vault:mod_mana_additive_percentile",
+          "weight": 400
+        },
+        {
+          "affix": "mod_resistance_boots_mythic",
+          "group": "ModResistance",
+          "identifier": "the_vault:mod_resistance",
+          "weight": 400
+        },
+        {
+          "affix": "mod_damage_increase_mythic",
+          "group": "ModResistance",
+          "identifier": "the_vault:mod_damage_increase",
+          "weight": 600
+        },
+        {
+          "affix": "mod_ability_increase_boots_mythic",
+          "group": "ModResistance",
+          "identifier": "the_vault:mod_ability_increase",
+          "weight": 600
+        },
+        {
+          "affix": "mod_knockback_resistance_mythic",
+          "group": "ModKnockbackResistance",
+          "identifier": "the_vault:mod_knockback_resistance",
+          "weight": 600
+        },
+        {
+          "affix": "mod_effect_avoidance_mythic",
+          "group": "ModEffectAvoidance",
+          "identifier": "the_vault:mod_effect_avoidance",
+          "weight": 600
+        }
+      ],
+      "SUFFIX": [
+        {
+          "affix": "mod_cooldown_speed",
+          "group": "ModCooldownReduction"
+        },
+        {
+          "affix": "mod_effect_duration_mythic",
+          "group": "ModCooldownReduction",
+          "identifier": "the_vault:mod_effect_duration"
+        },
+        {
+          "affix": "mod_item_quantity_mythic",
+          "group": "ModItemQuantity",
+          "identifier": "the_vault:mod_item_quantity"
+        },
+        {
+          "affix": "mod_item_rarity_mythic",
+          "group": "ModItemRarity",
+          "identifier": "the_vault:mod_item_rarity"
+        },
+        {
+          "affix": "mod_trap_disarming_mythic",
+          "group": "ModTrapDisarming",
+          "identifier": "the_vault:mod_trap_disarming"
+        },
+        {
+          "affix": "mod_healing_efficiency",
+          "group": "ModHealthEff"
+        },
+        {
+          "affix": "mod_mana_regen_boots_mythic",
+          "group": "ModManaRegen",
+          "identifier": "the_vault:mod_mana_regen"
+        },
+        {
+          "affix": "mod_soul_chance_boots_mythic",
+          "group": "ModSoulChance",
+          "identifier": "the_vault:mod_soul_chance",
+          "weight": 140
+        }
+      ]
+    },
+    "chestplate_mythic": {
+      "BASE_ATTRIBUTES": [
+        {
+          "affix": "base_durability_chestplate_mythic",
+          "group": "BaseDurability",
+          "identifier": "the_vault:base_durability"
+        },
+        {
+          "affix": "base_soulbound",
+          "group": "BaseSoulbound",
+          "weight": 50
+        },
+        {
+          "affix": "base_no_soulbound",
+          "group": "BaseSoulbound",
+          "weight": 50
+        },
+        {
+          "affix": "base_divine_mythic",
+          "group": "BaseDivine",
+          "identifier": "the_vault:base_divine",
+          "weight": 4
+        },
+        {
+          "affix": "base_no_divine_mythic",
+          "group": "BaseDivine",
+          "identifier": "the_vault:base_no_divine",
+          "weight": 96
+        }
+      ],
+      "IMPLICIT": [
+        {
+          "affix": "base_armor_mythic",
+          "group": "BaseModAbility",
+          "identifier": "the_vault:base_armor"
+        },
+        {
+          "affix": "base_critical_hit_mitigation_mythic",
+          "group": "BaseBonusPool",
+          "identifier": "the_vault:base_critical_hit_mitigation"
+        },
+        {
+          "affix": "base_ap_chestplate_mythic",
+          "group": "BaseBonusPool",
+          "identifier": "the_vault:base_ap"
+        },
+        {
+          "affix": "base_mana_additive_mythic",
+          "group": "BaseBonusPool",
+          "identifier": "the_vault:base_mana_additive"
+        },
+        {
+          "affix": "base_block_chance_mythic",
+          "group": "BaseBonusPool",
+          "identifier": "the_vault:base_block_chance"
+        },
+        {
+          "affix": "base_thorns_damage_flat_mythic",
+          "group": "BaseBonusPool",
+          "identifier": "the_vault:base_thorns_damage_flat"
+        },
+        {
+          "affix": "base_soul_leech_mythic",
+          "group": "BaseBonusPool",
+          "identifier": "the_vault:base_soul_leech"
+        }
+      ],
+      "PREFIX": [
+        {
+          "affix": "mod_armor_mythic",
+          "group": "ModArmor",
+          "identifier": "the_vault:mod_armor",
+          "weight": 600
+        },
+        {
+          "affix": "mod_health_mythic",
+          "group": "ModHealthMana",
+          "identifier": "the_vault:mod_health",
+          "weight": 500
+        },
+        {
+          "affix": "mod_mana_additive_percentile_mythic",
+          "group": "ModHealthMana",
+          "identifier": "the_vault:mod_mana_additive_percentile",
+          "weight": 400
+        },
+        {
+          "affix": "mod_effect_cloud_chance_mythic",
+          "group": "ModResistance",
+          "identifier": "the_vault:mod_effect_cloud_chance",
+          "weight": 300
+        },
+        {
+          "affix": "mod_resistance_chestplate_mythic",
+          "group": "ModResistance",
+          "identifier": "the_vault:mod_resistance",
+          "weight": 400
+        },
+        {
+          "affix": "mod_dodge_chance_mythic",
+          "group": "ModResistance",
+          "identifier": "the_vault:mod_dodge_chance",
+          "weight": 200
+        },
+        {
+          "affix": "mod_damage_increase_mythic",
+          "group": "ModResistance",
+          "identifier": "the_vault:mod_damage_increase",
+          "weight": 600
+        },
+        {
+          "affix": "mod_ability_increase_chestplate_mythic",
+          "group": "ModResistance",
+          "identifier": "the_vault:mod_ability_increase",
+          "weight": 600
+        },
+        {
+          "affix": "mod_knockback_resistance_mythic",
+          "group": "ModKnockbackResistance",
+          "identifier": "the_vault:mod_knockback_resistance",
+          "weight": 600
+        },
+        {
+          "affix": "mod_added_ability_level_expunge_mythic",
+          "group": "ModAbility",
+          "identifier": "the_vault:mod_added_ability_level_expunge",
+          "weight": 20
+        },
+        {
+          "affix": "mod_added_ability_level_icebolt_mythic",
+          "group": "ModAbility",
+          "identifier": "the_vault:mod_added_ability_level_icebolt",
+          "weight": 8
+        },
+        {
+          "affix": "mod_added_ability_level_nova_mythic",
+          "group": "ModAbility",
+          "identifier": "the_vault:mod_added_ability_level_nova",
+          "weight": 20
+        },
+        {
+          "affix": "mod_added_ability_level_colossus_mythic",
+          "group": "ModAbility",
+          "identifier": "the_vault:mod_added_ability_level_colossus",
+          "weight": 20
+        },
+        {
+          "affix": "mod_added_ability_level_veinminer_mythic",
+          "group": "ModAbility",
+          "identifier": "the_vault:mod_added_ability_level_veinminer",
+          "weight": 20
+        },
+        {
+          "affix": "mod_added_ability_level_heal_mythic",
+          "group": "ModAbility",
+          "identifier": "the_vault:mod_added_ability_level_heal",
+          "weight": 20
+        },
+        {
+          "affix": "mod_added_ability_level_dash_mythic",
+          "group": "ModAbility",
+          "identifier": "the_vault:mod_added_ability_level_dash",
+          "weight": 20
+        },
+        {
+          "affix": "mod_added_ability_level_ghostwalk_mythic",
+          "group": "ModAbility",
+          "identifier": "the_vault:mod_added_ability_level_ghostwalk",
+          "weight": 20
+        },
+        {
+          "affix": "mod_added_ability_level_megajump_mythic",
+          "group": "ModAbility",
+          "identifier": "the_vault:mod_added_ability_level_megajump",
+          "weight": 20
+        },
+        {
+          "affix": "mod_added_ability_level_rampage_mythic",
+          "group": "ModAbility",
+          "identifier": "the_vault:mod_added_ability_level_rampage",
+          "weight": 20
+        },
+        {
+          "affix": "mod_added_ability_level_smite_mythic",
+          "group": "ModAbility",
+          "identifier": "the_vault:mod_added_ability_level_smite",
+          "weight": 20
+        },
+        {
+          "affix": "mod_added_ability_level_empower_mythic",
+          "group": "ModAbility",
+          "identifier": "the_vault:mod_added_ability_level_empower",
+          "weight": 20
+        },
+        {
+          "affix": "mod_added_ability_level_hunter_mythic",
+          "group": "ModAbility",
+          "identifier": "the_vault:mod_added_ability_level_hunter",
+          "weight": 20
+        },
+        {
+          "affix": "mod_added_ability_level_manashield_mythic",
+          "group": "ModAbility",
+          "identifier": "the_vault:mod_added_ability_level_manashield",
+          "weight": 20
+        },
+        {
+          "affix": "mod_added_ability_level_taunt_mythic",
+          "group": "ModAbility",
+          "identifier": "the_vault:mod_added_ability_level_taunt",
+          "weight": 20
+        },
+        {
+          "affix": "mod_added_ability_level_stonefall_mythic",
+          "group": "ModAbility",
+          "identifier": "the_vault:mod_added_ability_level_stonefall",
+          "weight": 20
+        },
+        {
+          "affix": "mod_added_ability_level_totem_mythic",
+          "group": "ModAbility",
+          "identifier": "the_vault:mod_added_ability_level_totem",
+          "weight": 20
+        },
+        {
+          "affix": "mod_added_ability_level_javelin_mythic",
+          "group": "ModAbility",
+          "identifier": "the_vault:mod_added_ability_level_javelin",
+          "weight": 20
+        },
+        {
+          "affix": "mod_added_ability_level_shell_mythic",
+          "group": "ModAbility",
+          "identifier": "the_vault:mod_added_ability_level_shell",
+          "weight": 20
+        },
+        {
+          "affix": "mod_added_ability_level_fireball_mythic",
+          "group": "ModAbility",
+          "identifier": "the_vault:mod_added_ability_level_fireball",
+          "weight": 20
+        },
+        {
+          "affix": "mod_added_ability_level_battlecry_mythic",
+          "group": "ModAbility",
+          "identifier": "the_vault:mod_added_ability_level_battlecry",
+          "weight": 20
+        },
+        {
+          "affix": "mod_added_ability_level_implode_life_tap_mythic",
+          "group": "ModAbility",
+          "identifier": "the_vault:mod_added_ability_level_implode_life_tap",
+          "weight": 20
+        },
+        {
+          "affix": "mod_added_ability_level_earthquake_mythic",
+          "group": "ModAbility",
+          "identifier": "the_vault:mod_added_ability_level_earthquake",
+          "weight": 20
+        },
+        {
+          "affix": "mod_added_ability_level_grenade_chaos_mythic",
+          "group": "ModAbility",
+          "identifier": "the_vault:mod_added_ability_level_grenade_chaos",
+          "weight": 20
+        },
+        {
+          "affix": "mod_added_ability_level_fangs_mythic",
+          "group": "ModAbility",
+          "identifier": "the_vault:mod_added_ability_level_fangs",
+          "weight": 20
+        },
+        {
+          "affix": "mod_added_ability_level_arcane_mythic",
+          "group": "ModAbility",
+          "identifier": "the_vault:mod_added_ability_level_arcane",
+          "weight": 20
+        },
+        {
+          "affix": "mod_added_ability_level_lightning_strike_mythic",
+          "group": "ModAbility",
+          "identifier": "the_vault:mod_added_ability_level_lightning_strike",
+          "weight": 20
+        },
+        {
+          "affix": "mod_effect_avoidance_mythic",
+          "group": "ModEffectAvoidance",
+          "identifier": "the_vault:mod_effect_avoidance",
+          "weight": 400
+        }
+      ],
+      "SUFFIX": [
+        {
+          "affix": "mod_cooldown_speed",
+          "group": "ModCooldownReduction"
+        },
+        {
+          "affix": "mod_effect_duration_mythic",
+          "group": "ModCooldownReduction",
+          "identifier": "the_vault:mod_effect_duration"
+        },
+        {
+          "affix": "mod_item_quantity_mythic",
+          "group": "ModItemQuantity",
+          "identifier": "the_vault:mod_item_quantity"
+        },
+        {
+          "affix": "mod_item_rarity_mythic",
+          "group": "ModItemRarity",
+          "identifier": "the_vault:mod_item_rarity"
+        },
+        {
+          "affix": "mod_trap_disarming_mythic",
+          "group": "ModTrapDisarming",
+          "identifier": "the_vault:mod_trap_disarming"
+        },
+        {
+          "affix": "mod_healing_efficiency",
+          "group": "ModHealthEff"
+        },
+        {
+          "affix": "mod_mana_regen_chestplate_mythic",
+          "group": "ModManaRegen",
+          "identifier": "the_vault:mod_mana_regen"
+        },
+        {
+          "affix": "mod_soul_chance_chestplate_mythic",
+          "group": "ModSoulChance",
+          "identifier": "the_vault:mod_soul_chance",
+          "weight": 140
+        }
+      ]
+    },
+    "dagger_mythic": {
+      "BASE_ATTRIBUTES": [
+        {
+          "affix": "base_durability",
+          "group": "BaseDurability",
+          "weight": 10
+        },
+        {
+          "affix": "base_soulbound",
+          "group": "BaseSoulbound",
+          "weight": 50
+        },
+        {
+          "affix": "base_no_soulbound",
+          "group": "BaseSoulbound",
+          "weight": 50
+        },
+        {
+          "affix": "base_divine_mythic",
+          "group": "BaseDivine",
+          "identifier": "the_vault:base_divine",
+          "weight": 4
+        },
+        {
+          "affix": "base_no_divine_mythic",
+          "group": "BaseDivine",
+          "identifier": "the_vault:base_no_divine",
+          "weight": 96
+        },
+        {
+          "affix": "base_weapon_type_dagger_mythic",
+          "group": "BaseWeaponType",
+          "identifier": "the_vault:base_weapon_type_dagger",
+          "weight": 10
+        }
+      ],
+      "IMPLICIT": [
+        {
+          "affix": "base_attack_damage_dagger_mythic",
+          "group": "BaseAttackDamage",
+          "identifier": "the_vault:base_attack_damage",
+          "weight": 10
+        },
+        {
+          "affix": "base_attack_speed_dagger_mythic",
+          "group": "BaseAttackSpeed",
+          "identifier": "the_vault:base_attack_speed",
+          "weight": 10
+        }
+      ],
+      "PREFIX": [
+        {
+          "affix": "mod_soul_chance_dagger_mythic",
+          "group": "ModSoulChance",
+          "identifier": "the_vault:mod_soul_chance",
+          "weight": 10
+        },
+        {
+          "affix": "mod_champion_damage_mythic",
+          "group": "ModChampionDamage",
+          "identifier": "the_vault:mod_champion_damage",
+          "weight": 10
+        },
+        {
+          "affix": "mod_dungeon_damage_mythic",
+          "group": "ModDungeonDamage",
+          "identifier": "the_vault:mod_dungeon_damage",
+          "weight": 10
+        },
+        {
+          "affix": "mod_tank_damage_mythic",
+          "group": "ModTankDamage",
+          "identifier": "the_vault:mod_tank_damage",
+          "weight": 10
+        },
+        {
+          "affix": "mod_dweller_damage_mythic",
+          "group": "ModDwellerDamage",
+          "identifier": "the_vault:mod_dweller_damage",
+          "weight": 10
+        },
+        {
+          "affix": "mod_assassin_damage_mythic",
+          "group": "ModAssassinDamage",
+          "identifier": "the_vault:mod_assassin_damage",
+          "weight": 10
+        },
+        {
+          "affix": "mod_horde_damage_mythic",
+          "group": "ModHordeDamage",
+          "identifier": "the_vault:mod_horde_damage",
+          "weight": 10
+        },
+        {
+          "affix": "mod_lucky_hit_mythic",
+          "group": "ModLuckyHit",
+          "identifier": "the_vault:mod_lucky_hit",
+          "weight": 10
+        },
+        {
+          "affix": "mod_double_hit_chance_mythic",
+          "group": "ModOnHitType",
+          "identifier": "the_vault:mod_double_hit_chance",
+          "weight": 10
+        }
+      ],
+      "SUFFIX": [
+        {
+          "affix": "mod_durability_mythic",
+          "group": "ModDurability",
+          "identifier": "the_vault:mod_durability",
+          "weight": 10
+        },
+        {
+          "affix": "mod_attack_damage_dagger_mythic",
+          "group": "ModAttackEcho",
+          "identifier": "the_vault:mod_attack_damage",
+          "weight": 10
+        },
+        {
+          "affix": "mod_echoing_chance_dagger_mythic",
+          "group": "ModAttackEcho",
+          "identifier": "the_vault:mod_echoing_chance",
+          "weight": 10
+        },
+        {
+          "affix": "mod_attack_range_mythic",
+          "group": "ModRangeSpeed",
+          "identifier": "the_vault:mod_attack_range",
+          "weight": 10
+        },
+        {
+          "affix": "mod_attack_speed_mythic",
+          "group": "ModRangeSpeed",
+          "identifier": "the_vault:mod_attack_speed",
+          "weight": 10
+        },
+        {
+          "affix": "mod_bleed_cloud_dagger_mythic",
+          "group": "ModHealBleedCloud",
+          "identifier": "the_vault:mod_bleed_cloud",
+          "weight": 4
+        },
+        {
+          "affix": "mod_heal_cloud_mythic",
+          "group": "ModHealBleedCloud",
+          "identifier": "the_vault:mod_heal_cloud",
+          "weight": 4
+        },
+        {
+          "affix": "mod_poison_cloud_dagger_mythic",
+          "group": "ModPoisonCloud",
+          "identifier": "the_vault:mod_poison_cloud",
+          "weight": 10
+        },
+        {
+          "affix": "mod_slowness_cloud_dagger_mythic",
+          "group": "ModSlownessCloud",
+          "identifier": "the_vault:mod_slowness_cloud",
+          "weight": 10
+        },
+        {
+          "affix": "mod_chill_cloud_mythic",
+          "group": "ModChillCloud",
+          "identifier": "the_vault:mod_chill_cloud",
+          "weight": 10
+        }
+      ]
+    },
+    "dagger_sub_mythic": {
+      "BASE_ATTRIBUTES": [
+        {
+          "affix": "base_durability",
+          "group": "BaseDurability",
+          "weight": 10
+        },
+        {
+          "affix": "base_soulbound",
+          "group": "BaseSoulbound",
+          "weight": 20
+        },
+        {
+          "affix": "base_no_soulbound",
+          "group": "BaseSoulbound",
+          "weight": 80
+        },
+        {
+          "affix": "base_living",
+          "group": "BaseLiving",
+          "weight": 2
+        },
+        {
+          "affix": "base_no_living",
+          "group": "BaseLiving",
+          "weight": 98
+        }
+      ],
+      "IMPLICIT": [
+        {
+          "affix": "base_attack_damage",
+          "group": "BaseAttackDamage",
+          "weight": 10
+        }
+      ],
+      "PREFIX": [
+        {
+          "affix": "mod_soul_chance",
+          "group": "ModSoulChance",
+          "weight": 200
+        },
+        {
+          "affix": "mod_chaining_mythic",
+          "group": "ModChaining",
+          "identifier": "the_vault:mod_chaining",
+          "weight": 10
+        },
+        {
+          "affix": "mod_echoing_chance",
+          "group": "ModEchoingChance",
+          "weight": 10
+        },
+        {
+          "affix": "mod_reaving_mythic",
+          "group": "ModReaving",
+          "identifier": "the_vault:mod_reaving",
+          "weight": 10
+        }
+      ],
+      "SUFFIX": [
+        {
+          "affix": "mod_durability",
+          "group": "ModDurability",
+          "weight": 200
+        },
+        {
+          "affix": "mod_lucky_hit_chance",
+          "group": "ModLuckyHit",
+          "identifier": "the_vault:mod_lucky_hit",
+          "weight": 10
+        }
+      ]
+    },
+    "focus_mythic": {
+      "BASE_ATTRIBUTES": [
+        {
+          "affix": "base_durability_focus_mythic",
+          "group": "BaseDurability",
+          "identifier": "the_vault:base_durability",
+          "weight": 10
+        },
+        {
+          "affix": "base_soulbound",
+          "group": "BaseSoulbound",
+          "weight": 50
+        },
+        {
+          "affix": "base_no_soulbound",
+          "group": "BaseSoulbound",
+          "weight": 50
+        },
+        {
+          "affix": "base_divine_mythic",
+          "group": "BaseDivine",
+          "identifier": "the_vault:base_divine",
+          "weight": 4
+        },
+        {
+          "affix": "base_no_divine_mythic",
+          "group": "BaseDivine",
+          "identifier": "the_vault:base_no_divine",
+          "weight": 96
+        }
+      ],
+      "IMPLICIT": [
+        {
+          "affix": "base_mana_additive_focus_mythic",
+          "group": "BaseMaxMana",
+          "identifier": "the_vault:base_mana_additive",
+          "weight": 10
+        }
+      ],
+      "PREFIX": [
+        {
+          "affix": "mod_soul_chance_focus_mythic",
+          "group": "ModSoulChance",
+          "identifier": "the_vault:mod_soul_chance",
+          "weight": 10
+        },
+        {
+          "affix": "mod_added_ability_level_necro_mythic",
+          "group": "ModAPLvl",
+          "identifier": "the_vault:mod_added_ability_level_necro",
+          "weight": 60
+        },
+        {
+          "affix": "mod_added_ability_level_totem_focus_mythic",
+          "group": "ModLvlBuff",
+          "identifier": "the_vault:mod_added_ability_level_totem",
+          "weight": 60
+        },
+        {
+          "affix": "mod_added_ability_level_manashield_focus_mythic",
+          "group": "ModLvlDefensive",
+          "identifier": "the_vault:mod_added_ability_level_manashield",
+          "weight": 20
+        },
+        {
+          "affix": "mod_added_ability_level_stonefall_focus_mythic",
+          "group": "ModLvlDefensive",
+          "identifier": "the_vault:mod_added_ability_level_stonefall",
+          "weight": 60
+        },
+        {
+          "affix": "mod_added_ability_level_colossus_focus_mythic",
+          "group": "ModLvlDefensive",
+          "identifier": "the_vault:mod_added_ability_level_colossus",
+          "weight": 60
+        },
+        {
+          "affix": "mod_added_ability_level_heal_focus_mythic",
+          "group": "ModLvlUtility",
+          "identifier": "the_vault:mod_added_ability_level_heal",
+          "weight": 60
+        },
+        {
+          "affix": "mod_added_ability_level_dash_focus_mythic",
+          "group": "ModLvlUtility",
+          "identifier": "the_vault:mod_added_ability_level_dash",
+          "weight": 60
+        },
+        {
+          "affix": "mod_added_ability_level_ghostwalk_focus_mythic",
+          "group": "ModLvlUtility",
+          "identifier": "the_vault:mod_added_ability_level_ghostwalk",
+          "weight": 20
+        },
+        {
+          "affix": "mod_added_ability_level_megajump_focus_mythic",
+          "group": "ModLvlUtility",
+          "identifier": "the_vault:mod_added_ability_level_megajump",
+          "weight": 60
+        },
+        {
+          "affix": "mod_added_ability_level_empower_focus_mythic",
+          "group": "ModLvlBuff",
+          "identifier": "the_vault:mod_added_ability_level_empower",
+          "weight": 60
+        },
+        {
+          "affix": "mod_added_ability_level_hunter_focus_mythic",
+          "group": "ModLvlUtility",
+          "identifier": "the_vault:mod_added_ability_level_hunter",
+          "weight": 10
+        },
+        {
+          "affix": "mod_added_ability_level_veinminer_focus_mythic",
+          "group": "ModLvlUtility",
+          "identifier": "the_vault:mod_added_ability_level_veinminer",
+          "weight": 60
+        },
+        {
+          "affix": "mod_added_ability_level_rampage_focus_mythic",
+          "group": "ModLvlBuff",
+          "identifier": "the_vault:mod_added_ability_level_rampage",
+          "weight": 30
+        },
+        {
+          "affix": "mod_added_ability_level_taunt_focus_mythic",
+          "group": "ModLvlUtility",
+          "identifier": "the_vault:mod_added_ability_level_taunt",
+          "weight": 60
+        },
+        {
+          "affix": "mod_added_ability_level_javelin_focus_mythic",
+          "group": "ModLvlUtility",
+          "identifier": "the_vault:mod_added_ability_level_javelin",
+          "weight": 30
+        },
+        {
+          "affix": "mod_added_ability_level_shell_focus_mythic",
+          "group": "ModLvlDefensive",
+          "identifier": "the_vault:mod_added_ability_level_shell",
+          "weight": 60
+        },
+        {
+          "affix": "mod_added_ability_level_battlecry_focus_mythic",
+          "group": "ModLvlBuff",
+          "identifier": "the_vault:mod_added_ability_level_battlecry",
+          "weight": 60
+        },
+        {
+          "affix": "mod_added_ability_level_icebolt_focus_mythic",
+          "group": "ModLvlDefensive",
+          "identifier": "the_vault:mod_added_ability_level_icebolt",
+          "weight": 60
+        },
+        {
+          "affix": "mod_added_ability_level_implode_life_tap_focus_mythic",
+          "group": "ModLvlDefensive",
+          "identifier": "the_vault:mod_added_ability_level_implode_life_tap",
+          "weight": 30
+        }
+      ],
+      "SUFFIX": [
+        {
+          "affix": "mod_mana_regen_focus_mythic",
+          "group": "ModManaRegen",
+          "identifier": "the_vault:mod_mana_regen",
+          "weight": 10
+        },
+        {
+          "affix": "mod_healing_efficiency_mythic",
+          "group": "ModHealth",
+          "identifier": "the_vault:mod_healing_efficiency",
+          "weight": 10
+        },
+        {
+          "affix": "mod_lucky_hit_chance_focus_mythic",
+          "group": "ModOnHit",
+          "identifier": "the_vault:mod_lucky_hit_chance"
+        },
+        {
+          "affix": "mod_trap_disarming_focus_mythic",
+          "group": "ModTrapDisarming",
+          "identifier": "the_vault:mod_trap_disarming",
+          "weight": 10
+        },
+        {
+          "affix": "mod_cooldown_speed",
+          "group": "ModCooldownReduction"
+        }
+      ]
+    },
+    "helmet_mythic": {
+      "BASE_ATTRIBUTES": [
+        {
+          "affix": "base_durability_helmet_mythic",
+          "group": "BaseDurability",
+          "identifier": "the_vault:base_durability"
+        },
+        {
+          "affix": "base_soulbound",
+          "group": "BaseSoulbound",
+          "weight": 50
+        },
+        {
+          "affix": "base_no_soulbound",
+          "group": "BaseSoulbound",
+          "weight": 50
+        },
+        {
+          "affix": "base_divine_mythic",
+          "group": "BaseDivine",
+          "identifier": "the_vault:base_divine",
+          "weight": 4
+        },
+        {
+          "affix": "base_no_divine_mythic",
+          "group": "BaseDivine",
+          "identifier": "the_vault:base_no_divine",
+          "weight": 96
+        }
+      ],
+      "IMPLICIT": [
+        {
+          "affix": "base_armor_mythic",
+          "group": "BaseModArmor",
+          "identifier": "the_vault:base_armor"
+        },
+        {
+          "affix": "base_critical_hit_mitigation_mythic",
+          "group": "BaseBonusPool",
+          "identifier": "the_vault:base_critical_hit_mitigation"
+        },
+        {
+          "affix": "base_ap_helmet_mythic",
+          "group": "BaseBonusPool",
+          "identifier": "the_vault:base_ap"
+        },
+        {
+          "affix": "base_lucky_hit_chance_mythic",
+          "group": "BaseBonusPool",
+          "identifier": "the_vault:base_lucky_hit_chance",
+          "weight": 80
+        }
+      ],
+      "PREFIX": [
+        {
+          "affix": "mod_armor_mythic",
+          "group": "ModArmor",
+          "identifier": "the_vault:mod_armor",
+          "weight": 600
+        },
+        {
+          "affix": "mod_health_mythic",
+          "group": "ModHealthMana",
+          "identifier": "the_vault:mod_health",
+          "weight": 500
+        },
+        {
+          "affix": "mod_mana_additive_percentile_mythic",
+          "group": "ModHealthMana",
+          "identifier": "the_vault:mod_mana_additive_percentile",
+          "weight": 400
+        },
+        {
+          "affix": "mod_resistance_helmet_mythic",
+          "group": "ModResistance",
+          "identifier": "the_vault:mod_resistance",
+          "weight": 400
+        },
+        {
+          "affix": "mod_effect_cloud_chance_mythic",
+          "group": "ModResistance",
+          "identifier": "the_vault:mod_effect_cloud_chance",
+          "weight": 300
+        },
+        {
+          "affix": "mod_damage_increase_mythic",
+          "group": "ModResistance",
+          "identifier": "the_vault:mod_damage_increase",
+          "weight": 600
+        },
+        {
+          "affix": "mod_ability_increase_helmet_mythic",
+          "group": "ModResistance",
+          "identifier": "the_vault:mod_ability_increase",
+          "weight": 600
+        },
+        {
+          "affix": "mod_knockback_resistance_mythic",
+          "group": "ModKnockbackResistance",
+          "identifier": "the_vault:mod_knockback_resistance",
+          "weight": 600
+        },
+        {
+          "affix": "mod_effect_avoidance_mythic",
+          "group": "ModEffectAvoidance",
+          "identifier": "the_vault:mod_effect_avoidance",
+          "weight": 600
+        }
+      ],
+      "SUFFIX": [
+        {
+          "affix": "mod_cooldown_reduction_mythic",
+          "group": "ModCooldownReduction",
+          "identifier": "the_vault:mod_cooldown_speed"
+        },
+        {
+          "affix": "mod_effect_duration_helmet_mythic",
+          "group": "ModCooldownReduction",
+          "identifier": "the_vault:mod_effect_duration"
+        },
+        {
+          "affix": "mod_item_quantity_helmet_mythic",
+          "group": "ModItemQuantity",
+          "identifier": "the_vault:mod_item_quantity"
+        },
+        {
+          "affix": "mod_item_rarity_helmet_mythic",
+          "group": "ModItemRarity",
+          "identifier": "the_vault:mod_item_rarity"
+        },
+        {
+          "affix": "mod_trap_disarming_mythic",
+          "group": "ModTrapDisarming",
+          "identifier": "the_vault:mod_trap_disarming"
+        },
+        {
+          "affix": "mod_healing_efficiency",
+          "group": "ModHealthEff"
+        },
+        {
+          "affix": "mod_mana_regen_helmet_mythic",
+          "group": "ModManaRegen",
+          "identifier": "the_vault:mod_mana_regen"
+        },
+        {
+          "affix": "mod_soul_chance_helmet_mythic",
+          "group": "ModSoulChance",
+          "identifier": "the_vault:mod_soul_chance",
+          "weight": 140
+        },
+        {
+          "affix": "mod_area_of_effect_mythic",
+          "group": "ModEffectRadius",
+          "identifier": "the_vault:mod_area_of_effect"
+        }
+      ]
+    },
+    "leggings_mythic": {
+      "BASE_ATTRIBUTES": [
+        {
+          "affix": "base_durability_leggings_mythic",
+          "group": "BaseDurability",
+          "identifier": "the_vault:base_durability"
+        },
+        {
+          "affix": "base_soulbound",
+          "group": "BaseSoulbound",
+          "weight": 50
+        },
+        {
+          "affix": "base_no_soulbound",
+          "group": "BaseSoulbound",
+          "weight": 50
+        },
+        {
+          "affix": "base_divine_mythic",
+          "group": "BaseDivine",
+          "identifier": "the_vault:base_divine",
+          "weight": 4
+        },
+        {
+          "affix": "base_no_divine_mythic",
+          "group": "BaseDivine",
+          "identifier": "the_vault:base_no_divine",
+          "weight": 96
+        }
+      ],
+      "IMPLICIT": [
+        {
+          "affix": "base_armor_mythic",
+          "group": "BaseModArmor",
+          "identifier": "the_vault:base_armor"
+        },
+        {
+          "affix": "base_critical_hit_mitigation_mythic",
+          "group": "BaseBonusPool",
+          "identifier": "the_vault:base_critical_hit_mitigation"
+        },
+        {
+          "affix": "base_thorns_damage_flat_leggings_mythic",
+          "group": "BaseBonusPool",
+          "identifier": "the_vault:base_thorns_damage_flat"
+        },
+        {
+          "affix": "base_ap_leggings_mythic",
+          "group": "BaseBonusPool",
+          "identifier": "the_vault:base_ap"
+        },
+        {
+          "affix": "base_mana_additive_mythic",
+          "group": "BaseBonusPool",
+          "identifier": "the_vault:base_mana_additive"
+        },
+        {
+          "affix": "base_movement_mythic",
+          "group": "BaseBonusPool",
+          "identifier": "the_vault:base_movement"
+        },
+        {
+          "affix": "potion_effect_fleetfooted_mythic",
+          "group": "BaseBonusPool",
+          "identifier": "the_vault:potion_effect_fleetfooted",
+          "weight": 65
+        }
+      ],
+      "PREFIX": [
+        {
+          "affix": "mod_armor_mythic",
+          "group": "ModArmor",
+          "identifier": "the_vault:mod_armor",
+          "weight": 600
+        },
+        {
+          "affix": "mod_health_mythic",
+          "group": "ModHealthMana",
+          "identifier": "the_vault:mod_health",
+          "weight": 500
+        },
+        {
+          "affix": "mod_mana_additive_percentile_mythic",
+          "group": "ModHealthMana",
+          "identifier": "the_vault:mod_mana_additive_percentile",
+          "weight": 400
+        },
+        {
+          "affix": "mod_resistance_leggings_mythic",
+          "group": "ModResistance",
+          "identifier": "the_vault:mod_resistance",
+          "weight": 400
+        },
+        {
+          "affix": "mod_damage_increase_mythic",
+          "group": "ModResistance",
+          "identifier": "the_vault:mod_damage_increase",
+          "weight": 600
+        },
+        {
+          "affix": "mod_ability_increase_leggings_mythic",
+          "group": "ModResistance",
+          "identifier": "the_vault:mod_ability_increase",
+          "weight": 600
+        },
+        {
+          "affix": "mod_knockback_resistance_mythic",
+          "group": "ModKnockbackResistance",
+          "identifier": "the_vault:mod_knockback_resistance",
+          "weight": 600
+        },
+        {
+          "affix": "mod_added_ability_level_expunge_mythic",
+          "group": "ModAbility",
+          "identifier": "the_vault:mod_added_ability_level_expunge",
+          "weight": 20
+        },
+        {
+          "affix": "mod_added_ability_level_icebolt_mythic",
+          "group": "ModAbility",
+          "identifier": "the_vault:mod_added_ability_level_icebolt",
+          "weight": 8
+        },
+        {
+          "affix": "mod_added_ability_level_nova_mythic",
+          "group": "ModAbility",
+          "identifier": "the_vault:mod_added_ability_level_nova",
+          "weight": 20
+        },
+        {
+          "affix": "mod_added_ability_level_colossus_mythic",
+          "group": "ModAbility",
+          "identifier": "the_vault:mod_added_ability_level_colossus",
+          "weight": 20
+        },
+        {
+          "affix": "mod_added_ability_level_veinminer_mythic",
+          "group": "ModAbility",
+          "identifier": "the_vault:mod_added_ability_level_veinminer",
+          "weight": 20
+        },
+        {
+          "affix": "mod_added_ability_level_heal_mythic",
+          "group": "ModAbility",
+          "identifier": "the_vault:mod_added_ability_level_heal",
+          "weight": 20
+        },
+        {
+          "affix": "mod_added_ability_level_dash_mythic",
+          "group": "ModAbility",
+          "identifier": "the_vault:mod_added_ability_level_dash",
+          "weight": 20
+        },
+        {
+          "affix": "mod_added_ability_level_ghostwalk_mythic",
+          "group": "ModAbility",
+          "identifier": "the_vault:mod_added_ability_level_ghostwalk",
+          "weight": 20
+        },
+        {
+          "affix": "mod_added_ability_level_megajump_mythic",
+          "group": "ModAbility",
+          "identifier": "the_vault:mod_added_ability_level_megajump",
+          "weight": 20
+        },
+        {
+          "affix": "mod_added_ability_level_rampage_mythic",
+          "group": "ModAbility",
+          "identifier": "the_vault:mod_added_ability_level_rampage",
+          "weight": 20
+        },
+        {
+          "affix": "mod_added_ability_level_smite_mythic",
+          "group": "ModAbility",
+          "identifier": "the_vault:mod_added_ability_level_smite",
+          "weight": 20
+        },
+        {
+          "affix": "mod_added_ability_level_empower_mythic",
+          "group": "ModAbility",
+          "identifier": "the_vault:mod_added_ability_level_empower",
+          "weight": 20
+        },
+        {
+          "affix": "mod_added_ability_level_hunter_mythic",
+          "group": "ModAbility",
+          "identifier": "the_vault:mod_added_ability_level_hunter",
+          "weight": 20
+        },
+        {
+          "affix": "mod_added_ability_level_manashield_mythic",
+          "group": "ModAbility",
+          "identifier": "the_vault:mod_added_ability_level_manashield",
+          "weight": 20
+        },
+        {
+          "affix": "mod_added_ability_level_taunt_mythic",
+          "group": "ModAbility",
+          "identifier": "the_vault:mod_added_ability_level_taunt",
+          "weight": 20
+        },
+        {
+          "affix": "mod_added_ability_level_stonefall_mythic",
+          "group": "ModAbility",
+          "identifier": "the_vault:mod_added_ability_level_stonefall",
+          "weight": 20
+        },
+        {
+          "affix": "mod_added_ability_level_totem_mythic",
+          "group": "ModAbility",
+          "identifier": "the_vault:mod_added_ability_level_totem",
+          "weight": 20
+        },
+        {
+          "affix": "mod_added_ability_level_javelin_mythic",
+          "group": "ModAbility",
+          "identifier": "the_vault:mod_added_ability_level_javelin",
+          "weight": 20
+        },
+        {
+          "affix": "mod_added_ability_level_shell_mythic",
+          "group": "ModAbility",
+          "identifier": "the_vault:mod_added_ability_level_shell",
+          "weight": 20
+        },
+        {
+          "affix": "mod_added_ability_level_fireball_mythic",
+          "group": "ModAbility",
+          "identifier": "the_vault:mod_added_ability_level_fireball",
+          "weight": 20
+        },
+        {
+          "affix": "mod_added_ability_level_battlecry_mythic",
+          "group": "ModAbility",
+          "identifier": "the_vault:mod_added_ability_level_battlecry",
+          "weight": 20
+        },
+        {
+          "affix": "mod_added_ability_level_implode_life_tap_mythic",
+          "group": "ModAbility",
+          "identifier": "the_vault:mod_added_ability_level_implode_life_tap",
+          "weight": 20
+        },
+        {
+          "affix": "mod_added_ability_level_earthquake_mythic",
+          "group": "ModAbility",
+          "identifier": "the_vault:mod_added_ability_level_earthquake",
+          "weight": 20
+        },
+        {
+          "affix": "mod_added_ability_level_fangs_mythic",
+          "group": "ModAbility",
+          "identifier": "the_vault:mod_added_ability_level_fangs",
+          "weight": 20
+        },
+        {
+          "affix": "mod_added_ability_level_grenade_chaos_mythic",
+          "group": "ModAbility",
+          "identifier": "the_vault:mod_added_ability_level_grenade_chaos",
+          "weight": 20
+        },
+        {
+          "affix": "mod_added_ability_level_arcane_mythic",
+          "group": "ModAbility",
+          "identifier": "the_vault:mod_added_ability_level_arcane",
+          "weight": 20
+        },
+        {
+          "affix": "mod_added_ability_level_lightning_strike_mythic",
+          "group": "ModAbility",
+          "identifier": "the_vault:mod_added_ability_level_lightning_strike",
+          "weight": 20
+        },
+        {
+          "affix": "mod_effect_avoidance_mythic",
+          "group": "ModEffectAvoidance",
+          "identifier": "the_vault:mod_effect_avoidance",
+          "weight": 600
+        }
+      ],
+      "SUFFIX": [
+        {
+          "affix": "mod_cooldown_speed",
+          "group": "ModCooldownReduction"
+        },
+        {
+          "affix": "mod_effect_duration_mythic",
+          "group": "ModCooldownReduction",
+          "identifier": "the_vault:mod_effect_duration"
+        },
+        {
+          "affix": "mod_item_quantity_mythic",
+          "group": "ModItemQuantity",
+          "identifier": "the_vault:mod_item_quantity"
+        },
+        {
+          "affix": "mod_item_rarity_mythic",
+          "group": "ModItemRarity",
+          "identifier": "the_vault:mod_item_rarity"
+        },
+        {
+          "affix": "mod_trap_disarming_mythic",
+          "group": "ModTrapDisarming",
+          "identifier": "the_vault:mod_trap_disarming"
+        },
+        {
+          "affix": "mod_healing_efficiency",
+          "group": "ModHealthEff"
+        },
+        {
+          "affix": "mod_mana_regen_leggings_mythic",
+          "group": "ModManaRegen",
+          "identifier": "the_vault:mod_mana_regen"
+        },
+        {
+          "affix": "mod_soul_chance_leggings_mythic",
+          "group": "ModSoulChance",
+          "identifier": "the_vault:mod_soul_chance",
+          "weight": 140
+        }
+      ]
+    },
+    "loot_sack_mythic": {
+      "BASE_ATTRIBUTES": [
+        {
+          "affix": "base_durability_loot_sack_mythic",
+          "group": "BaseDurability",
+          "identifier": "the_vault:base_durability",
+          "weight": 10
+        },
+        {
+          "affix": "base_soulbound",
+          "group": "BaseSoulbound",
+          "weight": 50
+        },
+        {
+          "affix": "base_no_soulbound",
+          "group": "BaseSoulbound",
+          "weight": 50
+        },
+        {
+          "affix": "base_divine_mythic",
+          "group": "BaseDivine",
+          "identifier": "the_vault:base_divine",
+          "weight": 4
+        },
+        {
+          "affix": "base_no_divine_mythic",
+          "group": "BaseDivine",
+          "identifier": "the_vault:base_no_divine",
+          "weight": 96
+        }
+      ],
+      "PREFIX": [
+        {
+          "affix": "mod_effect_haste_mythic",
+          "group": "ModEffect",
+          "identifier": "the_vault:mod_effect_haste",
+          "weight": 20
+        },
+        {
+          "affix": "mod_mining_speed_mythic",
+          "group": "ModMiningSpeed",
+          "identifier": "the_vault:mod_mining_speed"
+        },
+        {
+          "affix": "mod_reach_mythic",
+          "group": "ModReach",
+          "identifier": "the_vault:mod_reach"
+        },
+        {
+          "affix": "base_movement_loot_sack_mythic",
+          "group": "BaseBonusPool",
+          "identifier": "the_vault:base_movement",
+          "weight": 20
+        },
+        {
+          "affix": "mod_healing_cloud_when_hit",
+          "group": "ModOnHit",
+          "identifier": "the_vault:mod_healing_cloud",
+          "weight": 4
+        },
+        {
+          "affix": "mod_wither_cloud_when_hit",
+          "group": "ModOnHit",
+          "identifier": "the_vault:mod_wither_cloud",
+          "weight": 0
+        },
+        {
+          "affix": "mod_slowness_cloud_when_hit",
+          "group": "ModOnHit",
+          "identifier": "the_vault:mod_slowness_cloud",
+          "weight": 10
+        },
+        {
+          "affix": "mod_chilling_cloud_when_hit",
+          "group": "ModOnHit",
+          "identifier": "the_vault:mod_chilling_cloud",
+          "weight": 10
+        },
+        {
+          "raw": {
+            "attribute": "the_vault:effect_cloud_when_hit",
+            "group": "ModOnHit",
+            "identifier": "the_vault:mod_weakness_cloud",
+            "tags": [
+              "focusWeaknessCloud"
+            ],
+            "tiers": [
+              {
+                "minLevel": 0,
+                "maxLevel": -1,
+                "weight": 0,
+                "value": {
+                  "tooltipDisplayName": "Weakness IV",
+                  "potion": "minecraft:empty",
+                  "additionalEffects": [
+                    {
+                      "effect": "minecraft:weakness",
+                      "duration": 140,
+                      "amplifier": 5,
+                      "showParticles": true,
+                      "showIcon": true
+                    }
+                  ],
+                  "duration": 60,
+                  "radius": 4.0,
+                  "color": 10906908,
+                  "affectsOwner": false,
+                  "triggerChance": 0.05
+                }
+              },
+              {
+                "minLevel": 72,
+                "maxLevel": -1,
+                "weight": 0,
+                "value": {
+                  "tooltipDisplayName": "Weakness III+",
+                  "potion": "minecraft:empty",
+                  "additionalEffects": [
+                    {
+                      "effect": "minecraft:weakness",
+                      "duration": 80,
+                      "amplifier": 5,
+                      "showParticles": true,
+                      "showIcon": true
+                    }
+                  ],
+                  "duration": 5,
+                  "radius": 24.0,
+                  "color": 10906908,
+                  "affectsOwner": false,
+                  "triggerChance": 0.05
+                }
+              },
+              {
+                "minLevel": 101,
+                "maxLevel": -1,
+                "weight": 0,
+                "value": {
+                  "tooltipDisplayName": "Weakness IV",
+                  "potion": "minecraft:empty",
+                  "additionalEffects": [
+                    {
+                      "effect": "minecraft:weakness",
+                      "duration": 140,
+                      "amplifier": 4,
+                      "showParticles": true,
+                      "showIcon": true
+                    }
+                  ],
+                  "duration": 60,
+                  "radius": 4.0,
+                  "color": 10906908,
+                  "affectsOwner": false,
+                  "triggerChance": 0.05
+                }
+              },
+              {
+                "minLevel": 102,
+                "maxLevel": -1,
+                "weight": 0,
+                "value": {
+                  "tooltipDisplayName": "Weakness IV+",
+                  "potion": "minecraft:empty",
+                  "additionalEffects": [
+                    {
+                      "effect": "minecraft:weakness",
+                      "duration": 80,
+                      "amplifier": 6,
+                      "showParticles": true,
+                      "showIcon": true
+                    }
+                  ],
+                  "duration": 5,
+                  "radius": 24.0,
+                  "color": 10906908,
+                  "affectsOwner": false,
+                  "triggerChance": 0.05
+                }
+              }
+            ]
+          }
+        }
+      ],
+      "SUFFIX": [
+        {
+          "affix": "mod_item_quantity_loot_sack_mythic",
+          "group": "ModItemQuantity",
+          "identifier": "the_vault:mod_item_quantity"
+        },
+        {
+          "affix": "mod_item_rarity_loot_sack_mythic",
+          "group": "ModItemRarity",
+          "identifier": "the_vault:mod_item_rarity"
+        },
+        {
+          "affix": "copiously_mythic",
+          "group": "ModCopiously",
+          "identifier": "the_vault:copiously"
+        },
+        {
+          "affix": "mod_soul_chance",
+          "group": "ModSoulChance",
+          "weight": 140
+        },
+        {
+          "affix": "mod_trap_disarming_loot_sack_mythic",
+          "group": "ModTrapDisarming",
+          "identifier": "the_vault:mod_trap_disarming"
+        }
+      ]
+    },
+    "magnet_mythic": {
+      "BASE_ATTRIBUTES": [
+        {
+          "affix": "base_durability_magnet_mythic",
+          "group": "BaseDurability",
+          "identifier": "the_vault:base_durability",
+          "weight": 10
+        },
+        {
+          "affix": "base_soulbound",
+          "group": "BaseSoulbound",
+          "weight": 50
+        },
+        {
+          "affix": "base_no_soulbound",
+          "group": "BaseSoulbound",
+          "weight": 50
+        },
+        {
+          "affix": "base_divine_mythic",
+          "group": "BaseDivine",
+          "identifier": "the_vault:base_divine",
+          "weight": 4
+        },
+        {
+          "affix": "base_no_divine_mythic",
+          "group": "BaseDivine",
+          "identifier": "the_vault:base_no_divine",
+          "weight": 96
+        }
+      ],
+      "IMPLICIT": [
+        {
+          "affix": "base_range_mythic",
+          "group": "BaseRange",
+          "identifier": "the_vault:base_range"
+        },
+        {
+          "affix": "base_velocity_mythic",
+          "group": "BaseVelocity",
+          "identifier": "the_vault:base_velocity"
+        },
+        {
+          "affix": "base_endergized_mythic",
+          "group": "BaseEndergized",
+          "identifier": "the_vault:base_endergized",
+          "weight": 75
+        },
+        {
+          "affix": "base_no_endergized_mythic",
+          "group": "BaseEndergized",
+          "identifier": "the_vault:base_no_endergized",
+          "weight": 25
+        }
+      ],
+      "PREFIX": [
+        {
+          "affix": "mod_mining_speed_magnet_mythic",
+          "group": "ModMiningSpeed",
+          "identifier": "the_vault:mod_mining_speed"
+        },
+        {
+          "affix": "mod_range_mythic",
+          "group": "ModRange",
+          "identifier": "the_vault:mod_range"
+        },
+        {
+          "affix": "mod_velocity_mythic",
+          "group": "ModVelocity",
+          "identifier": "the_vault:mod_velocity"
+        },
+        {
+          "affix": "mod_reach_mythic",
+          "group": "ModReach",
+          "identifier": "the_vault:mod_reach"
+        }
+      ],
+      "SUFFIX": [
+        {
+          "affix": "mod_item_quantity_magnet_mythic",
+          "group": "ModItemQuantity",
+          "identifier": "the_vault:mod_item_quantity"
+        },
+        {
+          "affix": "mod_item_rarity",
+          "group": "ModItemRarity"
+        },
+        {
+          "affix": "copiously_magnet_mythic",
+          "group": "ModCopiously",
+          "identifier": "the_vault:copiously"
+        },
+        {
+          "affix": "mod_soul_chance_magnet_mythic",
+          "group": "ModSoulChance",
+          "identifier": "the_vault:mod_soul_chance",
+          "weight": 140
+        },
+        {
+          "affix": "mod_trap_disarming_magnet_mythic",
+          "group": "ModTrapDisarming",
+          "identifier": "the_vault:mod_trap_disarming"
+        }
+      ]
+    },
+    "plushie_mythic": {
+      "BASE_ATTRIBUTES": [
+        {
+          "affix": "base_durability_plushie_mythic",
+          "group": "BaseDurability",
+          "identifier": "the_vault:base_durability",
+          "weight": 10
+        },
+        {
+          "affix": "base_soulbound",
+          "group": "BaseSoulbound",
+          "weight": 50
+        },
+        {
+          "affix": "base_no_soulbound",
+          "group": "BaseSoulbound",
+          "weight": 50
+        },
+        {
+          "affix": "base_divine_mythic",
+          "group": "BaseDivine",
+          "identifier": "the_vault:base_divine",
+          "weight": 4
+        },
+        {
+          "affix": "base_no_divine_mythic",
+          "group": "BaseDivine",
+          "identifier": "the_vault:base_no_divine",
+          "weight": 96
+        }
+      ],
+      "IMPLICIT": [
+        {
+          "affix": "mod_immunity_weakness",
+          "group": "modImmunity",
+          "weight": 10
+        },
+        {
+          "affix": "mod_immunity_wither",
+          "group": "modImmunity",
+          "weight": 10
+        },
+        {
+          "affix": "mod_immunity_hunger",
+          "group": "modImmunity",
+          "weight": 10
+        },
+        {
+          "affix": "mod_immunity_slowness",
+          "group": "modImmunity",
+          "weight": 10
+        },
+        {
+          "affix": "mod_immunity_fatigue",
+          "group": "modImmunity",
+          "weight": 10
+        },
+        {
+          "affix": "mod_immunity_poison",
+          "group": "modImmunity",
+          "weight": 10
+        },
+        {
+          "affix": "mod_immunity_time",
+          "group": "modImmunity",
+          "weight": 10
+        },
+        {
+          "affix": "potion_effect_plush_nv_mythic",
+          "group": "modImmunity",
+          "identifier": "the_vault:potion_effect_plush_nv",
+          "weight": 10
+        },
+        {
+          "affix": "potion_effect_plush_sf_mythic",
+          "group": "modImmunity",
+          "identifier": "the_vault:potion_effect_plush_sf",
+          "weight": 10
+        },
+        {
+          "affix": "potion_effect_plush_cl_mythic",
+          "group": "modImmunity",
+          "identifier": "the_vault:potion_effect_plush_cl",
+          "weight": 0
+        },
+        {
+          "affix": "potion_effect_plush_jb_mythic",
+          "group": "modImmunity",
+          "identifier": "the_vault:potion_effect_plush_jb",
+          "weight": 10
+        },
+        {
+          "affix": "potion_effect_plush_explosion_mythic",
+          "group": "modImmunity",
+          "identifier": "the_vault:potion_effect_plush_explosion",
+          "weight": 10
+        },
+        {
+          "affix": "potion_effect_plush_breathing_mythic",
+          "group": "modImmunity",
+          "identifier": "the_vault:potion_effect_plush_breathing",
+          "weight": 10
+        },
+        {
+          "affix": "potion_effect_plush_saturation_mythic",
+          "group": "modImmunity",
+          "identifier": "the_vault:potion_effect_plush_saturation",
+          "weight": 10
+        },
+        {
+          "affix": "potion_effect_plush_luck_mythic",
+          "group": "modImmunity",
+          "identifier": "the_vault:potion_effect_plush_luck",
+          "weight": 10
+        },
+        {
+          "affix": "fireimmunity",
+          "group": "modImmunity",
+          "weight": 10
+        }
+      ],
+      "PREFIX": [
+        {
+          "affix": "base_critical_hit_mitigation_plushie_mythic",
+          "group": "BaseBonusPool",
+          "identifier": "the_vault:base_critical_hit_mitigation"
+        },
+        {
+          "affix": "base_ap_plushie_mythic",
+          "group": "BaseBonusPool",
+          "identifier": "the_vault:base_ap",
+          "weight": 10
+        },
+        {
+          "affix": "mod_damage_increase_plushie_mythic",
+          "group": "ModResistance",
+          "identifier": "the_vault:mod_damage_increase",
+          "weight": 12
+        },
+        {
+          "affix": "base_movement_plushie_mythic",
+          "group": "BaseBonusPool",
+          "identifier": "the_vault:base_movement",
+          "weight": 9
+        },
+        {
+          "affix": "mod_on_hit_chain_plushie_mythic",
+          "group": "ModOnHitType",
+          "identifier": "the_vault:mod_on_hit_chain",
+          "weight": 5
+        },
+        {
+          "affix": "mod_damage_champion_plushie_mythic",
+          "group": "modDamageChampion",
+          "identifier": "the_vault:mod_damage_champion",
+          "weight": 7
+        },
+        {
+          "affix": "mod_damage_dungeon_plushie_mythic",
+          "group": "modDamageDungeon",
+          "identifier": "the_vault:mod_damage_dungeon",
+          "weight": 7
+        },
+        {
+          "affix": "mod_damage_assassin_plushie_mythic",
+          "group": "modDamageDungeon",
+          "identifier": "the_vault:mod_damage_assassin",
+          "weight": 7
+        },
+        {
+          "affix": "mod_damage_horde_plushie_mythic",
+          "group": "modDamageHorde",
+          "identifier": "the_vault:mod_damage_horde",
+          "weight": 7
+        },
+        {
+          "affix": "mod_damage_tank_plushie_mythic",
+          "group": "modDamageTank",
+          "identifier": "the_vault:mod_damage_tank",
+          "weight": 7
+        },
+        {
+          "affix": "mod_damage_dweller_plushie_mythic",
+          "group": "modDamageDweller",
+          "identifier": "the_vault:mod_damage_dweller",
+          "weight": 7
+        },
+        {
+          "affix": "mod_soul_chance",
+          "group": "ModSoulChance",
+          "weight": 10
+        },
+        {
+          "affix": "mod_resistance_plushie_mythic",
+          "group": "ModRes",
+          "identifier": "the_vault:mod_resistance",
+          "weight": 10
+        }
+      ],
+      "SUFFIX": [
+        {
+          "affix": "mod_healing_cloud_when_hit",
+          "group": "ModOnHit",
+          "identifier": "the_vault:mod_healing_cloud",
+          "weight": 4
+        },
+        {
+          "affix": "mod_vulnerable_cloud_mythic",
+          "group": "ModOnHit",
+          "identifier": "the_vault:mod_vulnerable_cloud",
+          "weight": 6
+        },
+        {
+          "affix": "mod_wither_cloud_when_hit",
+          "group": "ModOnHit",
+          "identifier": "the_vault:mod_wither_cloud",
+          "weight": 0
+        },
+        {
+          "affix": "mod_slowness_cloud_when_hit",
+          "group": "ModOnHit",
+          "identifier": "the_vault:mod_slowness_cloud",
+          "weight": 10
+        },
+        {
+          "affix": "mod_chilling_cloud_when_hit",
+          "group": "ModOnHit",
+          "identifier": "the_vault:mod_chilling_cloud",
+          "weight": 10
+        },
+        {
+          "affix": "mod_attack_speed_percent_plushie_mythic",
+          "group": "ModAttackType",
+          "identifier": "the_vault:mod_attack_speed_percent",
+          "weight": 10
+        },
+        {
+          "affix": "mod_on_hit_shock",
+          "group": "ModOnHitAddition",
+          "weight": 10
+        },
+        {
+          "affix": "mod_on_hit_stun_mythic",
+          "group": "ModOnHitAddition",
+          "identifier": "the_vault:mod_on_hit_stun",
+          "weight": 10
+        },
+        {
+          "affix": "mod_mana_regen_plushie_mythic",
+          "group": "ModManaRegen",
+          "identifier": "the_vault:mod_mana_regen",
+          "weight": 10
+        },
+        {
+          "affix": "mod_healing_efficiency",
+          "group": "ModHealth",
+          "weight": 10
+        },
+        {
+          "affix": "mod_lucky_hit_chance_plushie_mythic",
+          "group": "ModOnHit",
+          "identifier": "the_vault:mod_lucky_hit_chance",
+          "weight": 10
+        },
+        {
+          "raw": {
+            "attribute": "the_vault:effect_cloud_when_hit",
+            "group": "ModOnHit",
+            "identifier": "the_vault:mod_weakness_cloud",
+            "tags": [
+              "focusWeaknessCloud"
+            ],
+            "tiers": [
+              {
+                "minLevel": 0,
+                "maxLevel": -1,
+                "weight": 0,
+                "value": {
+                  "tooltipDisplayName": "Weakness IV",
+                  "potion": "minecraft:empty",
+                  "additionalEffects": [
+                    {
+                      "effect": "minecraft:weakness",
+                      "duration": 140,
+                      "amplifier": 5,
+                      "showParticles": true,
+                      "showIcon": true
+                    }
+                  ],
+                  "duration": 60,
+                  "radius": 4.0,
+                  "color": 10906908,
+                  "affectsOwner": false,
+                  "triggerChance": 0.05
+                }
+              },
+              {
+                "minLevel": 72,
+                "maxLevel": -1,
+                "weight": 0,
+                "value": {
+                  "tooltipDisplayName": "Weakness III+",
+                  "potion": "minecraft:empty",
+                  "additionalEffects": [
+                    {
+                      "effect": "minecraft:weakness",
+                      "duration": 80,
+                      "amplifier": 5,
+                      "showParticles": true,
+                      "showIcon": true
+                    }
+                  ],
+                  "duration": 5,
+                  "radius": 24.0,
+                  "color": 10906908,
+                  "affectsOwner": false,
+                  "triggerChance": 0.05
+                }
+              },
+              {
+                "minLevel": 101,
+                "maxLevel": -1,
+                "weight": 0,
+                "value": {
+                  "tooltipDisplayName": "Weakness IV",
+                  "potion": "minecraft:empty",
+                  "additionalEffects": [
+                    {
+                      "effect": "minecraft:weakness",
+                      "duration": 140,
+                      "amplifier": 4,
+                      "showParticles": true,
+                      "showIcon": true
+                    }
+                  ],
+                  "duration": 60,
+                  "radius": 4.0,
+                  "color": 10906908,
+                  "affectsOwner": false,
+                  "triggerChance": 0.05
+                }
+              },
+              {
+                "minLevel": 102,
+                "maxLevel": -1,
+                "weight": 0,
+                "value": {
+                  "tooltipDisplayName": "Weakness IV+",
+                  "potion": "minecraft:empty",
+                  "additionalEffects": [
+                    {
+                      "effect": "minecraft:weakness",
+                      "duration": 80,
+                      "amplifier": 6,
+                      "showParticles": true,
+                      "showIcon": true
+                    }
+                  ],
+                  "duration": 5,
+                  "radius": 24.0,
+                  "color": 10906908,
+                  "affectsOwner": false,
+                  "triggerChance": 0.05
+                }
+              }
+            ]
+          }
+        }
+      ]
+    },
+    "rang_mythic": {
+      "BASE_ATTRIBUTES": [
+        {
+          "affix": "base_durability_rang_mythic",
+          "group": "BaseDurability",
+          "identifier": "the_vault:base_durability",
+          "weight": 10
+        },
+        {
+          "affix": "base_soulbound",
+          "group": "BaseSoulbound",
+          "weight": 50
+        },
+        {
+          "affix": "base_no_soulbound",
+          "group": "BaseSoulbound",
+          "weight": 50
+        },
+        {
+          "affix": "base_divine_mythic",
+          "group": "BaseDivine",
+          "identifier": "the_vault:base_divine",
+          "weight": 4
+        },
+        {
+          "affix": "base_no_divine_mythic",
+          "group": "BaseDivine",
+          "identifier": "the_vault:base_no_divine",
+          "weight": 96
+        }
+      ],
+      "IMPLICIT": [
+        {
+          "affix": "base_attack_damage_rang_mythic",
+          "group": "BaseAttackDamage",
+          "identifier": "the_vault:base_attack_damage",
+          "weight": 10
+        },
+        {
+          "affix": "base_attack_speed_rang_mythic",
+          "group": "BaseAttackSpeed",
+          "identifier": "the_vault:base_attack_speed",
+          "weight": 10
+        },
+        {
+          "affix": "base_range_rang_mythic",
+          "group": "BaseRange",
+          "identifier": "the_vault:base_range"
+        },
+        {
+          "affix": "base_velocity_rang_mythic",
+          "group": "BaseVelocity",
+          "identifier": "the_vault:base_velocity"
+        }
+      ],
+      "PREFIX": [
+        {
+          "affix": "mod_lucky_hit_chance_rang_mythic",
+          "group": "ModOnHitType",
+          "identifier": "the_vault:mod_lucky_hit_chance",
+          "weight": 10
+        },
+        {
+          "affix": "mod_piercing_mythic",
+          "group": "ModOnHitType",
+          "identifier": "the_vault:mod_piercing",
+          "weight": 10
+        },
+        {
+          "affix": "mod_returning_damage_mythic",
+          "group": "ModOnHitType",
+          "identifier": "the_vault:mod_returning_damage",
+          "weight": 10
+        },
+        {
+          "affix": "mod_on_hit_ricochet_mythic",
+          "group": "ModOnHitType",
+          "identifier": "the_vault:mod_on_hit_ricochet",
+          "weight": 10
+        },
+        {
+          "affix": "mod_soul_chance",
+          "group": "ModSoulChance",
+          "weight": 10
+        },
+        {
+          "affix": "mod_damage_illagers_rang_mythic",
+          "group": "ModDamageIllagers",
+          "identifier": "the_vault:mod_damage_illagers",
+          "weight": 0
+        },
+        {
+          "affix": "mod_damage_spiders_rang_mythic",
+          "group": "ModDamageSpiders",
+          "identifier": "the_vault:mod_damage_spiders",
+          "weight": 0
+        },
+        {
+          "affix": "mod_damage_undead_rang_mythic",
+          "group": "ModDamageUndead",
+          "identifier": "the_vault:mod_damage_undead",
+          "weight": 0
+        },
+        {
+          "affix": "mod_damage_nether_rang_mythic",
+          "group": "ModDamageNether",
+          "identifier": "the_vault:mod_damage_nether",
+          "weight": 0
+        },
+        {
+          "affix": "mod_damage_champion_mythic",
+          "group": "modDamageChampion",
+          "identifier": "the_vault:mod_damage_champion",
+          "weight": 10
+        },
+        {
+          "affix": "mod_damage_dungeon_mythic",
+          "group": "modDamageDungeon",
+          "identifier": "the_vault:mod_damage_dungeon",
+          "weight": 10
+        },
+        {
+          "affix": "mod_damage_assassin_mythic",
+          "group": "modDamageDungeon",
+          "identifier": "the_vault:mod_damage_assassin",
+          "weight": 10
+        },
+        {
+          "affix": "mod_damage_horde_mythic",
+          "group": "modDamageHorde",
+          "identifier": "the_vault:mod_damage_horde",
+          "weight": 10
+        },
+        {
+          "affix": "mod_damage_tank_mythic",
+          "group": "modDamageTank",
+          "identifier": "the_vault:mod_damage_tank",
+          "weight": 10
+        },
+        {
+          "affix": "mod_damage_dweller_mythic",
+          "group": "modDamageDweller",
+          "identifier": "the_vault:mod_damage_dweller",
+          "weight": 10
+        }
+      ],
+      "SUFFIX": [
+        {
+          "affix": "mod_attack_damage",
+          "group": "ModOnHitAddition",
+          "weight": 10
+        },
+        {
+          "affix": "mod_healing_cloud_rang_mythic",
+          "group": "ModHitCloud",
+          "identifier": "the_vault:mod_healing_cloud",
+          "weight": 4
+        },
+        {
+          "affix": "mod_poison_cloud_rang_mythic",
+          "group": "ModHitCloud",
+          "identifier": "the_vault:mod_poison_cloud",
+          "weight": 10
+        },
+        {
+          "affix": "mod_slowness_cloud_rang_mythic",
+          "group": "ModHitCloud",
+          "identifier": "the_vault:mod_slowness_cloud",
+          "weight": 10
+        },
+        {
+          "affix": "mod_fear_cloud_rang_mythic",
+          "group": "ModHitCloud",
+          "identifier": "the_vault:mod_fear_cloud",
+          "weight": 10
+        },
+        {
+          "affix": "mod_chilling_cloud_rang_mythic",
+          "group": "ModHitCloud",
+          "identifier": "the_vault:mod_chilling_cloud",
+          "weight": 10
+        },
+        {
+          "affix": "mod_attack_speed_percent",
+          "group": "ModAttackType",
+          "weight": 10,
+          "tags": [
+            "noLegendary"
+          ]
+        },
+        {
+          "affix": "mod_attack_range",
+          "group": "ModAttackType",
+          "weight": 10
+        },
+        {
+          "affix": "mod_on_hit_stun",
+          "group": "ModOnHitAddition",
+          "weight": 10
+        },
+        {
+          "affix": "mod_on_hit_shock",
+          "group": "ModOnHitAddition",
+          "weight": 10
+        },
+        {
+          "affix": "mod_echoing_chance_rang_mythic",
+          "group": "ModOnHitAddition",
+          "identifier": "the_vault:mod_echoing_chance",
+          "weight": 10
+        }
+      ]
+    },
+    "rod_mythic": {
+      "BASE_ATTRIBUTES": [
+        {
+          "affix": "base_durability_rod_mythic",
+          "group": "BaseDurability",
+          "identifier": "the_vault:base_durability",
+          "weight": 10
+        },
+        {
+          "affix": "base_soulbound",
+          "group": "BaseSoulbound",
+          "weight": 20
+        },
+        {
+          "affix": "base_no_soulbound",
+          "group": "BaseSoulbound",
+          "weight": 80
+        },
+        {
+          "affix": "base_living",
+          "group": "BaseLiving",
+          "weight": 2
+        },
+        {
+          "affix": "base_no_living",
+          "group": "BaseLiving",
+          "weight": 98
+        },
+        {
+          "affix": "base_divine_mythic",
+          "group": "BaseDivine",
+          "identifier": "the_vault:base_divine",
+          "weight": 2
+        },
+        {
+          "affix": "base_no_divine_mythic",
+          "group": "BaseDivine",
+          "identifier": "the_vault:base_no_divine",
+          "weight": 98
+        }
+      ],
+      "IMPLICIT": [
+        {
+          "affix": "base_attack_damage_rod_mythic",
+          "group": "BaseAttackDamage",
+          "identifier": "the_vault:base_attack_damage",
+          "weight": 10
+        },
+        {
+          "affix": "base_attack_speed_rod_mythic",
+          "group": "BaseAttackSpeed",
+          "identifier": "the_vault:base_attack_speed",
+          "weight": 10
+        }
+      ],
+      "PREFIX": [
+        {
+          "affix": "mod_soul_chance_rod_mythic",
+          "group": "ModSoulChance",
+          "identifier": "the_vault:mod_soul_chance",
+          "weight": 10
+        },
+        {
+          "affix": "mod_double_hit_chance_rod_mythic",
+          "group": "ModOnHitType",
+          "identifier": "the_vault:mod_double_hit_chance",
+          "weight": 10
+        },
+        {
+          "affix": "mod_lucky_hit_rod_mythic",
+          "group": "ModLuckyHit",
+          "identifier": "the_vault:mod_lucky_hit",
+          "weight": 10
+        },
+        {
+          "affix": "mod_on_hit_aoe_rod_mythic",
+          "group": "ModOnHitType",
+          "identifier": "the_vault:mod_on_hit_aoe",
+          "weight": 10
+        },
+        {
+          "affix": "mod_on_hit_chain_rod_mythic",
+          "group": "ModOnHitType",
+          "identifier": "the_vault:mod_on_hit_chain",
+          "weight": 10
+        },
+        {
+          "affix": "mod_champion_damage_rod_mythic",
+          "group": "ModChampionDamage",
+          "identifier": "the_vault:mod_champion_damage",
+          "weight": 10
+        },
+        {
+          "affix": "mod_dungeon_damage_rod_mythic",
+          "group": "ModDungeonDamage",
+          "identifier": "the_vault:mod_dungeon_damage",
+          "weight": 10
+        },
+        {
+          "affix": "mod_tank_damage_rod_mythic",
+          "group": "ModTankDamage",
+          "identifier": "the_vault:mod_tank_damage",
+          "weight": 10
+        },
+        {
+          "affix": "mod_dweller_damage_rod_mythic",
+          "group": "ModDwellerDamage",
+          "identifier": "the_vault:mod_dweller_damage",
+          "weight": 10
+        },
+        {
+          "affix": "mod_assassin_damage_rod_mythic",
+          "group": "ModAssassinDamage",
+          "identifier": "the_vault:mod_assassin_damage",
+          "weight": 10
+        },
+        {
+          "affix": "mod_horde_damage_rod_mythic",
+          "group": "ModHordeDamage",
+          "identifier": "the_vault:mod_horde_damage",
+          "weight": 10
+        }
+      ],
+      "SUFFIX": [
+        {
+          "affix": "mod_attack_damage_rod_mythic",
+          "group": "ModAttackEcho",
+          "identifier": "the_vault:mod_attack_damage",
+          "weight": 10
+        },
+        {
+          "affix": "mod_hit_hearts_mythic",
+          "group": "ModDurability",
+          "identifier": "the_vault:mod_hit_hearts",
+          "weight": 10
+        },
+        {
+          "affix": "mod_echoing_chance",
+          "group": "ModAttackEcho",
+          "weight": 10
+        },
+        {
+          "affix": "mod_poison_cloud_rod_mythic",
+          "group": "ModPoisonCloud",
+          "identifier": "the_vault:mod_poison_cloud",
+          "weight": 10
+        },
+        {
+          "affix": "mod_slowness_cloud_rod_mythic",
+          "group": "ModSlownessCloud",
+          "identifier": "the_vault:mod_slowness_cloud",
+          "weight": 10
+        },
+        {
+          "affix": "mod_chill_cloud_rod_mythic",
+          "group": "ModChillCloud",
+          "identifier": "the_vault:mod_chill_cloud",
+          "weight": 10
+        },
+        {
+          "affix": "mod_fear_cloud_rod_mythic",
+          "group": "ModFearCloud",
+          "identifier": "the_vault:mod_fear_cloud",
+          "weight": 10
+        }
+      ]
+    },
+    "scepter_mythic": {
+      "BASE_ATTRIBUTES": [
+        {
+          "affix": "base_durability_scepter_mythic",
+          "group": "BaseDurability",
+          "identifier": "the_vault:base_durability",
+          "weight": 10
+        },
+        {
+          "affix": "base_soulbound",
+          "group": "BaseSoulbound",
+          "weight": 50
+        },
+        {
+          "affix": "base_no_soulbound",
+          "group": "BaseSoulbound",
+          "weight": 50
+        }
+      ],
+      "IMPLICIT": [
+        {
+          "affix": "base_ability_power_mythic",
+          "group": "BaseAbilityPower",
+          "identifier": "the_vault:base_ability_power",
+          "weight": 10
+        },
+        {
+          "affix": "base_attack_speed_scepter_mythic",
+          "group": "BaseAttackSpeed",
+          "identifier": "the_vault:base_attack_speed",
+          "weight": 10
+        },
+        {
+          "affix": "base_sparkles_type_mythic",
+          "group": "ModScepterType",
+          "identifier": "the_vault:base_sparkles_type",
+          "weight": 20
+        },
+        {
+          "affix": "base_beam_type_mythic",
+          "group": "ModScepterType",
+          "identifier": "the_vault:base_beam_type",
+          "weight": 20
+        },
+        {
+          "affix": "base_invoke_type_fireball_mythic",
+          "group": "ModScepterType",
+          "identifier": "the_vault:base_invoke_type_fireball",
+          "weight": 4
+        },
+        {
+          "affix": "base_invoke_type_nova_mythic",
+          "group": "ModScepterType",
+          "identifier": "the_vault:base_invoke_type_nova",
+          "weight": 4
+        },
+        {
+          "affix": "base_invoke_type_implode_mythic",
+          "group": "ModScepterType",
+          "identifier": "the_vault:base_invoke_type_implode",
+          "weight": 4
+        },
+        {
+          "affix": "base_invoke_type_arcane_prism_mythic",
+          "group": "ModScepterType",
+          "identifier": "the_vault:base_invoke_type_arcane_prism",
+          "weight": 4
+        },
+        {
+          "affix": "base_invoke_type_lightning_ball_mythic",
+          "group": "ModScepterType",
+          "identifier": "the_vault:base_invoke_type_lightning_ball",
+          "weight": 4
+        },
+        {
+          "affix": "base_invoke_type_charged_bolts_mythic",
+          "group": "ModScepterType",
+          "identifier": "the_vault:base_invoke_type_charged_bolts",
+          "weight": 4
+        },
+        {
+          "affix": "base_invoke_type_necromancy_mythic",
+          "group": "ModScepterType",
+          "identifier": "the_vault:base_invoke_type_necromancy",
+          "weight": 4
+        },
+        {
+          "affix": "base_magibash_type_mythic",
+          "group": "ModScepterType",
+          "identifier": "the_vault:base_magibash_type",
+          "weight": 24
+        },
+        {
+          "affix": "base_weapon_type_mythic",
+          "group": "BaseWeaponType",
+          "identifier": "the_vault:base_weapon_type"
+        }
+      ],
+      "PREFIX": [
+        {
+          "affix": "mod_ability_power_mythic",
+          "group": "ModOnHitAddition",
+          "identifier": "the_vault:mod_ability_power",
+          "weight": 10
+        },
+        {
+          "affix": "mod_ability_power_percent_mythic",
+          "group": "ModOnHitAddition",
+          "identifier": "the_vault:mod_ability_power_percent",
+          "weight": 10
+        },
+        {
+          "affix": "mod_soul_chance_scepter_mythic",
+          "group": "ModSoulChance",
+          "identifier": "the_vault:mod_soul_chance",
+          "weight": 10
+        },
+        {
+          "affix": "mod_effect_radius_mythic",
+          "group": "ModEffectRadius",
+          "identifier": "the_vault:mod_effect_radius",
+          "weight": 10
+        },
+        {
+          "affix": "mod_healing_effect_mythic",
+          "group": "ModHealth",
+          "identifier": "the_vault:mod_healing_effect",
+          "weight": 10
+        },
+        {
+          "affix": "mod_cooldown_reduction_scepter_mythic",
+          "group": "ModCooldownReduction",
+          "identifier": "the_vault:mod_cooldown_speed",
+          "weight": 10
+        },
+        {
+          "affix": "mod_damage_champion_mythic",
+          "group": "ModDamageChampion",
+          "identifier": "the_vault:mod_damage_champion",
+          "weight": 10
+        },
+        {
+          "affix": "mod_damage_dungeon_mythic",
+          "group": "ModDamageDungeon",
+          "identifier": "the_vault:mod_damage_dungeon",
+          "weight": 10
+        },
+        {
+          "affix": "mod_damage_horde_mythic",
+          "group": "ModDamageHorde",
+          "identifier": "the_vault:mod_damage_horde",
+          "weight": 10
+        },
+        {
+          "affix": "mod_damage_assassin_mythic",
+          "group": "ModDamageAssassin",
+          "identifier": "the_vault:mod_damage_assassin",
+          "weight": 10
+        },
+        {
+          "affix": "mod_damage_tank_mythic",
+          "group": "ModDamageTank",
+          "identifier": "the_vault:mod_damage_tank",
+          "weight": 10
+        }
+      ],
+      "SUFFIX": [
+        {
+          "affix": "mod_attack_speed_percent_scepter_mythic",
+          "group": "ModAttackType",
+          "identifier": "the_vault:mod_attack_speed_percent",
+          "weight": 10
+        },
+        {
+          "affix": "mod_attack_range",
+          "group": "ModAttackType",
+          "weight": 10
+        },
+        {
+          "affix": "mod_mana_regen_scepter_mythic",
+          "group": "ModManaRegen",
+          "identifier": "the_vault:mod_mana_regen",
+          "weight": 10
+        },
+        {
+          "affix": "mod_echoing_chance",
+          "group": "ModElementType",
+          "weight": 10
+        },
+        {
+          "affix": "mod_stun_chance_mythic",
+          "group": "ModElementType",
+          "identifier": "the_vault:mod_stun_chance",
+          "weight": 10
+        },
+        {
+          "affix": "mod_effect_duration_scepter_mythic",
+          "group": "ModEffectDuration",
+          "identifier": "the_vault:mod_effect_duration",
+          "weight": 10
+        },
+        {
+          "affix": "mod_ability_cooldown_skip_mythic",
+          "group": "ModAttackType",
+          "identifier": "the_vault:mod_ability_cooldown_skip",
+          "weight": 10
+        },
+        {
+          "affix": "mod_hexing_chance_mythic",
+          "group": "ModAttackType",
+          "identifier": "the_vault:mod_hexing_chance",
+          "weight": 10
+        },
+        {
+          "affix": "mod_fire_element_mythic",
+          "group": "ModElementType",
+          "identifier": "the_vault:mod_fire_element",
+          "weight": 10
+        },
+        {
+          "affix": "mod_ice_element_mythic",
+          "group": "ModElementType",
+          "identifier": "the_vault:mod_ice_element",
+          "weight": 10
+        },
+        {
+          "affix": "mod_poison_element_mythic",
+          "group": "ModElementType",
+          "identifier": "the_vault:mod_poison_element",
+          "weight": 10
+        },
+        {
+          "affix": "mod_lightning_element_mythic",
+          "group": "ModElementType",
+          "identifier": "the_vault:mod_lightning_element",
+          "weight": 10
+        }
+      ]
+    },
+    "shield_mythic": {
+      "BASE_ATTRIBUTES": [
+        {
+          "affix": "base_durability_shield_mythic",
+          "group": "BaseDurability",
+          "identifier": "the_vault:base_durability",
+          "weight": 10
+        },
+        {
+          "affix": "base_soulbound",
+          "group": "BaseSoulbound",
+          "weight": 50
+        },
+        {
+          "affix": "base_no_soulbound",
+          "group": "BaseSoulbound",
+          "weight": 50
+        },
+        {
+          "affix": "base_divine_mythic",
+          "group": "BaseDivine",
+          "identifier": "the_vault:base_divine",
+          "weight": 4
+        },
+        {
+          "affix": "base_no_divine_mythic",
+          "group": "BaseDivine",
+          "identifier": "the_vault:base_no_divine",
+          "weight": 96
+        }
+      ],
+      "IMPLICIT": [
+        {
+          "affix": "base_block_mythic",
+          "group": "BaseBlock",
+          "identifier": "the_vault:base_block",
+          "weight": 10
+        },
+        {
+          "affix": "base_thorns_damage_flat_shield_mythic",
+          "group": "BaseBlock",
+          "identifier": "the_vault:base_thorns_damage_flat",
+          "weight": 10
+        }
+      ],
+      "PREFIX": [
+        {
+          "affix": "mod_health_shield_mythic",
+          "group": "ModHealth",
+          "identifier": "the_vault:mod_health",
+          "weight": 10
+        },
+        {
+          "affix": "mod_thorns_damage_mythic",
+          "group": "ModBlockThorns",
+          "identifier": "the_vault:mod_thorns_damage",
+          "weight": 10
+        },
+        {
+          "affix": "mod_resistance_shield_mythic",
+          "group": "ModRes",
+          "identifier": "the_vault:mod_resistance",
+          "weight": 10
+        },
+        {
+          "affix": "mod_soul_chance_shield_mythic",
+          "group": "ModSoulChance",
+          "identifier": "the_vault:mod_soul_chance",
+          "weight": 10
+        },
+        {
+          "affix": "mod_durability_reduction",
+          "group": "ModDuraReduction",
+          "weight": 10
+        }
+      ],
+      "SUFFIX": [
+        {
+          "affix": "mod_knockback_resistance_shield_mythic",
+          "group": "ModKnockbackResistance",
+          "identifier": "the_vault:mod_knockback_resistance",
+          "weight": 200
+        },
+        {
+          "affix": "mod_healing_cloud_when_hit",
+          "group": "ModOnHit",
+          "identifier": "the_vault:mod_healing_cloud",
+          "weight": 80
+        },
+        {
+          "affix": "mod_slowness_cloud_when_hit",
+          "group": "ModOnHit",
+          "identifier": "the_vault:mod_slowness_cloud",
+          "weight": 60
+        },
+        {
+          "affix": "mod_chilling_cloud_when_hit",
+          "group": "ModOnHit",
+          "identifier": "the_vault:mod_chilling_cloud",
+          "weight": 60
+        },
+        {
+          "affix": "mod_weakness_cloud_mythic",
+          "group": "ModOnHit",
+          "identifier": "the_vault:mod_weakness_cloud",
+          "weight": 60
+        },
+        {
+          "affix": "mod_effect_avoidance_shield_mythic",
+          "group": "ModEffectAvoidance",
+          "identifier": "the_vault:mod_effect_avoidance",
+          "weight": 600
+        },
+        {
+          "affix": "mod_lucky_hit_chance_shield_mythic",
+          "group": "ModOnHit",
+          "identifier": "the_vault:mod_lucky_hit_chance"
+        }
+      ]
+    },
+    "sword_mythic": {
+      "BASE_ATTRIBUTES": [
+        {
+          "affix": "base_durability_sword_mythic",
+          "group": "BaseDurability",
+          "identifier": "the_vault:base_durability",
+          "weight": 10
+        },
+        {
+          "affix": "base_soulbound",
+          "group": "BaseSoulbound",
+          "weight": 50
+        },
+        {
+          "affix": "base_no_soulbound",
+          "group": "BaseSoulbound",
+          "weight": 50
+        },
+        {
+          "affix": "base_divine_mythic",
+          "group": "BaseDivine",
+          "identifier": "the_vault:base_divine",
+          "weight": 4
+        },
+        {
+          "affix": "base_no_divine_mythic",
+          "group": "BaseDivine",
+          "identifier": "the_vault:base_no_divine",
+          "weight": 96
+        },
+        {
+          "affix": "base_weapon_type_cutlass_mythic",
+          "group": "BaseWeaponType",
+          "identifier": "the_vault:base_weapon_type_cutlass",
+          "weight": 15
+        },
+        {
+          "affix": "base_weapon_type_rapier_mythic",
+          "group": "BaseWeaponType",
+          "identifier": "the_vault:base_weapon_type_rapier",
+          "weight": 15
+        },
+        {
+          "affix": "base_weapon_type_sword_mythic",
+          "group": "BaseWeaponType",
+          "identifier": "the_vault:base_weapon_type_sword",
+          "weight": 70
+        }
+      ],
+      "IMPLICIT": [
+        {
+          "affix": "base_attack_damage_sword_mythic",
+          "group": "BaseAttackDamage",
+          "identifier": "the_vault:base_attack_damage",
+          "weight": 10
+        },
+        {
+          "affix": "base_attack_speed_sword_mythic",
+          "group": "BaseAttackSpeed",
+          "identifier": "the_vault:base_attack_speed",
+          "weight": 10
+        }
+      ],
+      "PREFIX": [
+        {
+          "affix": "mod_lucky_hit_chance_sword_mythic",
+          "group": "ModOnHitType",
+          "identifier": "the_vault:mod_lucky_hit_chance",
+          "weight": 10
+        },
+        {
+          "affix": "mod_on_hit_chain_mythic",
+          "group": "ModOnHitType",
+          "identifier": "the_vault:mod_on_hit_chain",
+          "weight": 10
+        },
+        {
+          "affix": "mod_soul_chance_sword_mythic",
+          "group": "ModSoulChance",
+          "identifier": "the_vault:mod_soul_chance",
+          "weight": 10
+        },
+        {
+          "affix": "mod_damage_illagers_mythic",
+          "group": "ModDamageIllagers",
+          "identifier": "the_vault:mod_damage_illagers",
+          "weight": 0
+        },
+        {
+          "affix": "mod_damage_spiders_mythic",
+          "group": "ModDamageSpiders",
+          "identifier": "the_vault:mod_damage_spiders",
+          "weight": 0
+        },
+        {
+          "affix": "mod_damage_undead_mythic",
+          "group": "ModDamageUndead",
+          "identifier": "the_vault:mod_damage_undead",
+          "weight": 0
+        },
+        {
+          "affix": "mod_damage_nether_mythic",
+          "group": "ModDamageNether",
+          "identifier": "the_vault:mod_damage_nether",
+          "weight": 0
+        },
+        {
+          "affix": "mod_damage_champion_mythic",
+          "group": "modDamageChampion",
+          "identifier": "the_vault:mod_damage_champion",
+          "weight": 10
+        },
+        {
+          "affix": "mod_damage_dungeon_mythic",
+          "group": "modDamageDungeon",
+          "identifier": "the_vault:mod_damage_dungeon",
+          "weight": 10
+        },
+        {
+          "affix": "mod_damage_assassin_mythic",
+          "group": "modDamageDungeon",
+          "identifier": "the_vault:mod_damage_assassin",
+          "weight": 10
+        },
+        {
+          "affix": "mod_damage_horde_mythic",
+          "group": "modDamageHorde",
+          "identifier": "the_vault:mod_damage_horde",
+          "weight": 10
+        },
+        {
+          "affix": "mod_damage_tank_mythic",
+          "group": "modDamageTank",
+          "identifier": "the_vault:mod_damage_tank",
+          "weight": 10
+        },
+        {
+          "affix": "mod_damage_dweller_mythic",
+          "group": "modDamageDweller",
+          "identifier": "the_vault:mod_damage_dweller",
+          "weight": 10
+        }
+      ],
+      "SUFFIX": [
+        {
+          "affix": "mod_echoing_chance_sword_mythic",
+          "group": "ModOnHitAddition",
+          "identifier": "the_vault:mod_echoing_chance",
+          "weight": 10
+        },
+        {
+          "affix": "hithearts_mythic",
+          "group": "ModHitHearts",
+          "identifier": "the_vault:hithearts",
+          "weight": 10
+        },
+        {
+          "affix": "mod_attack_damage_sword_mythic",
+          "group": "ModOnHitAddition",
+          "identifier": "the_vault:mod_attack_damage",
+          "weight": 10
+        },
+        {
+          "affix": "mod_ability_power",
+          "group": "ModOnHitAddition",
+          "weight": 10,
+          "tags": [
+            "focusAbilityPower"
+          ]
+        },
+        {
+          "affix": "mod_healing_cloud_sword_mythic",
+          "group": "ModHitCloud",
+          "identifier": "the_vault:mod_healing_cloud",
+          "weight": 4
+        },
+        {
+          "affix": "mod_poison_cloud_sword_mythic",
+          "group": "ModHitCloud",
+          "identifier": "the_vault:mod_poison_cloud",
+          "weight": 10
+        },
+        {
+          "affix": "mod_slowness_cloud_sword_mythic",
+          "group": "ModHitCloud",
+          "identifier": "the_vault:mod_slowness_cloud",
+          "weight": 10
+        },
+        {
+          "affix": "mod_fear_cloud_sword_mythic",
+          "group": "ModHitCloud",
+          "identifier": "the_vault:mod_fear_cloud",
+          "weight": 10
+        },
+        {
+          "affix": "mod_chilling_cloud_sword_mythic",
+          "group": "ModHitCloud",
+          "identifier": "the_vault:mod_chilling_cloud",
+          "weight": 10
+        },
+        {
+          "affix": "mod_attack_speed_percent_sword_mythic",
+          "group": "ModAttackType",
+          "identifier": "the_vault:mod_attack_speed_percent",
+          "weight": 10
+        },
+        {
+          "affix": "mod_attack_range",
+          "group": "ModAttackType",
+          "weight": 10
+        },
+        {
+          "affix": "mod_on_hit_stun_mythic",
+          "group": "ModOnHitAddition",
+          "identifier": "the_vault:mod_on_hit_stun",
+          "weight": 10
+        },
+        {
+          "affix": "mod_on_hit_shock_sword_mythic",
+          "group": "ModOnHitAddition",
+          "identifier": "the_vault:mod_on_hit_shock",
+          "weight": 10
+        }
+      ]
+    },
+    "trident_mythic": {
+      "BASE_ATTRIBUTES": [
+        {
+          "affix": "base_durability_trident_mythic",
+          "group": "BaseDurability",
+          "identifier": "the_vault:base_durability",
+          "weight": 10
+        },
+        {
+          "affix": "base_soulbound",
+          "group": "BaseSoulbound",
+          "weight": 50
+        },
+        {
+          "affix": "base_no_soulbound",
+          "group": "BaseSoulbound",
+          "weight": 50
+        },
+        {
+          "affix": "base_divine_mythic",
+          "group": "BaseDivine",
+          "identifier": "the_vault:base_divine",
+          "weight": 4
+        },
+        {
+          "affix": "base_no_divine_mythic",
+          "group": "BaseDivine",
+          "identifier": "the_vault:base_no_divine",
+          "weight": 96
+        },
+        {
+          "affix": "base_weapon_type_anchor_trident_mythic",
+          "group": "BaseWeaponType",
+          "identifier": "the_vault:base_weapon_type_anchor",
+          "weight": 80
+        },
+        {
+          "affix": "base_weapon_type_hammer_trident_mythic",
+          "group": "BaseWeaponType",
+          "identifier": "the_vault:base_weapon_type_hammer",
+          "weight": 20
+        }
+      ],
+      "IMPLICIT": [
+        {
+          "affix": "base_attack_damage_trident_mythic",
+          "group": "BaseAttackDamage",
+          "identifier": "the_vault:base_attack_damage",
+          "weight": 10
+        },
+        {
+          "affix": "base_attack_speed_trident_mythic",
+          "group": "BaseAttackSpeed",
+          "identifier": "the_vault:base_attack_speed",
+          "weight": 10
+        },
+        {
+          "affix": "trident_loyalty_mythic",
+          "group": "BaseTridentLoyalty",
+          "identifier": "the_vault:trident_loyalty",
+          "weight": 40
+        },
+        {
+          "affix": "trident_riptide_mythic",
+          "group": "BaseTridentLoyalty",
+          "identifier": "the_vault:trident_riptide",
+          "weight": 30
+        },
+        {
+          "affix": "base_channeling",
+          "group": "BaseTridentUnique",
+          "weight": 40
+        },
+        {
+          "affix": "base_no_channeling",
+          "group": "BaseTridentUnique",
+          "weight": 60
+        }
+      ],
+      "PREFIX": [
+        {
+          "affix": "mod_lucky_hit_chance_trident_mythic",
+          "group": "ModOnHitType",
+          "identifier": "the_vault:mod_lucky_hit_chance",
+          "weight": 10
+        },
+        {
+          "affix": "mod_soul_chance_trident_mythic",
+          "group": "ModSoulChance",
+          "identifier": "the_vault:mod_soul_chance",
+          "weight": 10
+        },
+        {
+          "affix": "mod_trident_windup_mythic",
+          "group": "ModWindUp",
+          "identifier": "the_vault:mod_trident_windup",
+          "weight": 10
+        },
+        {
+          "affix": "mod_trident_channeling_chance_mythic",
+          "group": "ModWindUp",
+          "identifier": "the_vault:mod_trident_channeling_chance",
+          "weight": 10
+        },
+        {
+          "affix": "mod_damage_illagers_trident_mythic",
+          "group": "ModDamageIllagers",
+          "identifier": "the_vault:mod_damage_illagers",
+          "weight": 0
+        },
+        {
+          "affix": "mod_damage_spiders_trident_mythic",
+          "group": "ModDamageSpiders",
+          "identifier": "the_vault:mod_damage_spiders",
+          "weight": 0
+        },
+        {
+          "affix": "mod_damage_undead_trident_mythic",
+          "group": "ModDamageUndead",
+          "identifier": "the_vault:mod_damage_undead",
+          "weight": 0
+        },
+        {
+          "affix": "mod_damage_nether_trident_mythic",
+          "group": "ModDamageNether",
+          "identifier": "the_vault:mod_damage_nether",
+          "weight": 0
+        },
+        {
+          "affix": "mod_damage_champion_mythic",
+          "group": "modDamageChampion",
+          "identifier": "the_vault:mod_damage_champion",
+          "weight": 10
+        },
+        {
+          "affix": "mod_damage_dungeon_mythic",
+          "group": "modDamageDungeon",
+          "identifier": "the_vault:mod_damage_dungeon",
+          "weight": 10
+        },
+        {
+          "affix": "mod_damage_assassin_mythic",
+          "group": "modDamageDungeon",
+          "identifier": "the_vault:mod_damage_assassin",
+          "weight": 10
+        },
+        {
+          "affix": "mod_damage_horde_mythic",
+          "group": "modDamageHorde",
+          "identifier": "the_vault:mod_damage_horde",
+          "weight": 10
+        },
+        {
+          "affix": "mod_damage_tank_mythic",
+          "group": "modDamageTank",
+          "identifier": "the_vault:mod_damage_tank",
+          "weight": 10
+        },
+        {
+          "affix": "mod_damage_dweller_mythic",
+          "group": "modDamageDweller",
+          "identifier": "the_vault:mod_damage_dweller",
+          "weight": 10
+        }
+      ],
+      "SUFFIX": [
+        {
+          "affix": "mod_attack_damage_trident_mythic",
+          "group": "ModOnHitAddition",
+          "identifier": "the_vault:mod_attack_damage",
+          "weight": 10
+        },
+        {
+          "affix": "mod_attack_speed_percent_trident_mythic",
+          "group": "ModAttackType",
+          "identifier": "the_vault:mod_attack_speed_percent",
+          "weight": 10
+        },
+        {
+          "affix": "mod_attack_range_trident_mythic",
+          "group": "ModAttackType",
+          "identifier": "the_vault:mod_attack_range",
+          "weight": 10
+        },
+        {
+          "affix": "mod_on_hit_shock_trident_mythic",
+          "group": "ModOnHitAddition",
+          "identifier": "the_vault:mod_on_hit_shock",
+          "weight": 10
+        },
+        {
+          "raw": {
+            "attribute": "the_vault:effect_cloud",
+            "group": "ModHitCloud",
+            "identifier": "the_vault:mod_healing_cloud",
+            "tags": [
+              "focusHealingCloud"
+            ],
+            "tiers": [
+              {
+                "minLevel": 0,
+                "maxLevel": -1,
+                "weight": 4,
+                "value": {
+                  "tooltipDisplayName": "Healing",
+                  "potion": "minecraft:empty",
+                  "additionalEffects": [
+                    {
+                      "effect": "minecraft:instant_health",
+                      "duration": 20,
+                      "amplifier": 0,
+                      "showParticles": true,
+                      "showIcon": true
+                    }
+                  ],
+                  "duration": 80,
+                  "radius": 4.0,
+                  "color": 16150747,
+                  "affectsOwner": true,
+                  "triggerChance": 0.02
+                }
+              },
+              {
+                "minLevel": 32,
+                "maxLevel": -1,
+                "weight": 4,
+                "value": {
+                  "tooltipDisplayName": "Healing II",
+                  "potion": "minecraft:empty",
+                  "additionalEffects": [
+                    {
+                      "effect": "minecraft:instant_health",
+                      "duration": 20,
+                      "amplifier": 0,
+                      "showParticles": true,
+                      "showIcon": true
+                    }
+                  ],
+                  "duration": 120,
+                  "radius": 4.0,
+                  "color": 16150747,
+                  "affectsOwner": true,
+                  "triggerChance": 0.02
+                }
+              },
+              {
+                "minLevel": 64,
+                "maxLevel": -1,
+                "weight": 4,
+                "value": {
+                  "tooltipDisplayName": "Healing III",
+                  "potion": "minecraft:empty",
+                  "additionalEffects": [
+                    {
+                      "effect": "minecraft:instant_health",
+                      "duration": 20,
+                      "amplifier": 0,
+                      "showParticles": true,
+                      "showIcon": true
+                    }
+                  ],
+                  "duration": 160,
+                  "radius": 5.0,
+                  "color": 16150747,
+                  "affectsOwner": true,
+                  "triggerChance": 0.02
+                }
+              },
+              {
+                "minLevel": 101,
+                "maxLevel": -1,
+                "weight": 4,
+                "value": {
+                  "tooltipDisplayName": "Healing IV",
+                  "potion": "minecraft:empty",
+                  "additionalEffects": [
+                    {
+                      "effect": "minecraft:instant_health",
+                      "duration": 20,
+                      "amplifier": 0,
+                      "showParticles": true,
+                      "showIcon": true
+                    }
+                  ],
+                  "duration": 200,
+                  "radius": 5.0,
+                  "color": 16150747,
+                  "affectsOwner": true,
+                  "triggerChance": 0.02
+                }
+              },
+              {
+                "minLevel": 102,
+                "maxLevel": -1,
+                "weight": 4,
+                "value": {
+                  "tooltipDisplayName": "Healing V",
+                  "potion": "minecraft:empty",
+                  "additionalEffects": [
+                    {
+                      "effect": "minecraft:instant_health",
+                      "duration": 20,
+                      "amplifier": 0,
+                      "showParticles": true,
+                      "showIcon": true
+                    }
+                  ],
+                  "duration": 240,
+                  "radius": 5.0,
+                  "color": 16150747,
+                  "affectsOwner": true,
+                  "triggerChance": 0.02
+                }
+              }
+            ]
+          }
+        },
+        {
+          "raw": {
+            "attribute": "the_vault:effect_cloud",
+            "group": "ModHitCloud",
+            "identifier": "the_vault:mod_poison_cloud",
+            "tags": [
+              "focusPoisonCloud"
+            ],
+            "tiers": [
+              {
+                "minLevel": 0,
+                "maxLevel": -1,
+                "weight": 10,
+                "value": {
+                  "tooltipDisplayName": "Poison",
+                  "potion": "minecraft:empty",
+                  "additionalEffects": [
+                    {
+                      "effect": "minecraft:poison",
+                      "duration": 60,
+                      "amplifier": 3,
+                      "showParticles": true,
+                      "showIcon": true
+                    }
+                  ],
+                  "duration": 120,
+                  "radius": 4.0,
+                  "color": 4236591,
+                  "affectsOwner": false,
+                  "triggerChance": 0.05
+                }
+              },
+              {
+                "minLevel": 32,
+                "maxLevel": -1,
+                "weight": 10,
+                "value": {
+                  "tooltipDisplayName": "Poison II",
+                  "potion": "minecraft:empty",
+                  "additionalEffects": [
+                    {
+                      "effect": "minecraft:poison",
+                      "duration": 60,
+                      "amplifier": 5,
+                      "showParticles": true,
+                      "showIcon": true
+                    }
+                  ],
+                  "duration": 160,
+                  "radius": 4.0,
+                  "color": 4236591,
+                  "affectsOwner": false,
+                  "triggerChance": 0.05
+                }
+              },
+              {
+                "minLevel": 64,
+                "maxLevel": -1,
+                "weight": 10,
+                "value": {
+                  "tooltipDisplayName": "Poison III",
+                  "potion": "minecraft:empty",
+                  "additionalEffects": [
+                    {
+                      "effect": "minecraft:poison",
+                      "duration": 60,
+                      "amplifier": 7,
+                      "showParticles": true,
+                      "showIcon": true
+                    }
+                  ],
+                  "duration": 200,
+                  "radius": 4.0,
+                  "color": 4236591,
+                  "affectsOwner": false,
+                  "triggerChance": 0.05
+                }
+              },
+              {
+                "minLevel": 101,
+                "maxLevel": -1,
+                "weight": 10,
+                "value": {
+                  "tooltipDisplayName": "Poison IV",
+                  "potion": "minecraft:empty",
+                  "additionalEffects": [
+                    {
+                      "effect": "minecraft:poison",
+                      "duration": 60,
+                      "amplifier": 9,
+                      "showParticles": true,
+                      "showIcon": true
+                    }
+                  ],
+                  "duration": 240,
+                  "radius": 4.0,
+                  "color": 4236591,
+                  "affectsOwner": false,
+                  "triggerChance": 0.05
+                }
+              },
+              {
+                "minLevel": 102,
+                "maxLevel": -1,
+                "weight": 10,
+                "value": {
+                  "tooltipDisplayName": "Poison V",
+                  "potion": "minecraft:empty",
+                  "additionalEffects": [
+                    {
+                      "effect": "minecraft:poison",
+                      "duration": 60,
+                      "amplifier": 12,
+                      "showParticles": true,
+                      "showIcon": true
+                    }
+                  ],
+                  "duration": 300,
+                  "radius": 4.0,
+                  "color": 4236591,
+                  "affectsOwner": false,
+                  "triggerChance": 0.05
+                }
+              }
+            ]
+          }
+        },
+        {
+          "raw": {
+            "attribute": "the_vault:effect_cloud",
+            "group": "ModHitCloud",
+            "identifier": "the_vault:mod_slowness_cloud",
+            "tags": [
+              "focusSlownessCloud"
+            ],
+            "tiers": [
+              {
+                "minLevel": 0,
+                "maxLevel": -1,
+                "weight": 10,
+                "value": {
+                  "tooltipDisplayName": "Slowness",
+                  "potion": "minecraft:empty",
+                  "additionalEffects": [
+                    {
+                      "effect": "minecraft:slowness",
+                      "duration": 140,
+                      "amplifier": 0,
+                      "showParticles": true,
+                      "showIcon": true
+                    }
+                  ],
+                  "duration": 120,
+                  "radius": 4.0,
+                  "color": 7400423,
+                  "affectsOwner": false,
+                  "triggerChance": 0.05
+                }
+              },
+              {
+                "minLevel": 32,
+                "maxLevel": -1,
+                "weight": 10,
+                "value": {
+                  "tooltipDisplayName": "Slowness II",
+                  "potion": "minecraft:empty",
+                  "additionalEffects": [
+                    {
+                      "effect": "minecraft:slowness",
+                      "duration": 140,
+                      "amplifier": 0,
+                      "showParticles": true,
+                      "showIcon": true
+                    }
+                  ],
+                  "duration": 160,
+                  "radius": 4.0,
+                  "color": 7400423,
+                  "affectsOwner": false,
+                  "triggerChance": 0.05
+                }
+              },
+              {
+                "minLevel": 64,
+                "maxLevel": -1,
+                "weight": 10,
+                "value": {
+                  "tooltipDisplayName": "Slowness III",
+                  "potion": "minecraft:empty",
+                  "additionalEffects": [
+                    {
+                      "effect": "minecraft:slowness",
+                      "duration": 140,
+                      "amplifier": 0,
+                      "showParticles": true,
+                      "showIcon": true
+                    }
+                  ],
+                  "duration": 200,
+                  "radius": 4.0,
+                  "color": 7400423,
+                  "affectsOwner": false,
+                  "triggerChance": 0.05
+                }
+              },
+              {
+                "minLevel": 101,
+                "maxLevel": -1,
+                "weight": 10,
+                "value": {
+                  "tooltipDisplayName": "Slowness IV",
+                  "potion": "minecraft:empty",
+                  "additionalEffects": [
+                    {
+                      "effect": "minecraft:slowness",
+                      "duration": 140,
+                      "amplifier": 1,
+                      "showParticles": true,
+                      "showIcon": true
+                    }
+                  ],
+                  "duration": 240,
+                  "radius": 4.0,
+                  "color": 7400423,
+                  "affectsOwner": false,
+                  "triggerChance": 0.05
+                }
+              },
+              {
+                "minLevel": 102,
+                "maxLevel": -1,
+                "weight": 10,
+                "value": {
+                  "tooltipDisplayName": "Slowness V",
+                  "potion": "minecraft:empty",
+                  "additionalEffects": [
+                    {
+                      "effect": "minecraft:slowness",
+                      "duration": 140,
+                      "amplifier": 1,
+                      "showParticles": true,
+                      "showIcon": true
+                    }
+                  ],
+                  "duration": 300,
+                  "radius": 4.0,
+                  "color": 7400423,
+                  "affectsOwner": false,
+                  "triggerChance": 0.05
+                }
+              }
+            ]
+          }
+        },
+        {
+          "raw": {
+            "attribute": "the_vault:effect_cloud",
+            "group": "ModHitCloud",
+            "identifier": "the_vault:mod_fear_cloud",
+            "tags": [
+              "focusFearCloud"
+            ],
+            "tiers": [
+              {
+                "minLevel": 0,
+                "maxLevel": -1,
+                "weight": 10,
+                "value": {
+                  "tooltipDisplayName": "Fear",
+                  "potion": "minecraft:empty",
+                  "additionalEffects": [
+                    {
+                      "effect": "the_vault:taunt_repel_mob",
+                      "duration": 60,
+                      "amplifier": 0,
+                      "showParticles": true,
+                      "showIcon": true
+                    }
+                  ],
+                  "duration": 120,
+                  "radius": 4.0,
+                  "color": 2818160,
+                  "affectsOwner": false,
+                  "triggerChance": 0.05
+                }
+              },
+              {
+                "minLevel": 32,
+                "maxLevel": -1,
+                "weight": 10,
+                "value": {
+                  "tooltipDisplayName": "Fear II",
+                  "potion": "minecraft:empty",
+                  "additionalEffects": [
+                    {
+                      "effect": "the_vault:taunt_repel_mob",
+                      "duration": 60,
+                      "amplifier": 0,
+                      "showParticles": true,
+                      "showIcon": true
+                    }
+                  ],
+                  "duration": 160,
+                  "radius": 4.0,
+                  "color": 2818160,
+                  "affectsOwner": false,
+                  "triggerChance": 0.05
+                }
+              },
+              {
+                "minLevel": 64,
+                "maxLevel": -1,
+                "weight": 10,
+                "value": {
+                  "tooltipDisplayName": "Fear III",
+                  "potion": "minecraft:empty",
+                  "additionalEffects": [
+                    {
+                      "effect": "the_vault:taunt_repel_mob",
+                      "duration": 60,
+                      "amplifier": 0,
+                      "showParticles": true,
+                      "showIcon": true
+                    }
+                  ],
+                  "duration": 200,
+                  "radius": 4.0,
+                  "color": 2818160,
+                  "affectsOwner": false,
+                  "triggerChance": 0.05
+                }
+              },
+              {
+                "minLevel": 101,
+                "maxLevel": -1,
+                "weight": 10,
+                "value": {
+                  "tooltipDisplayName": "Fear IV",
+                  "potion": "minecraft:empty",
+                  "additionalEffects": [
+                    {
+                      "effect": "the_vault:taunt_repel_mob",
+                      "duration": 120,
+                      "amplifier": 0,
+                      "showParticles": true,
+                      "showIcon": true
+                    }
+                  ],
+                  "duration": 260,
+                  "radius": 4.0,
+                  "color": 2818160,
+                  "affectsOwner": false,
+                  "triggerChance": 0.05
+                }
+              },
+              {
+                "minLevel": 102,
+                "maxLevel": -1,
+                "weight": 10,
+                "value": {
+                  "tooltipDisplayName": "Fear V",
+                  "potion": "minecraft:empty",
+                  "additionalEffects": [
+                    {
+                      "effect": "the_vault:taunt_repel_mob",
+                      "duration": 120,
+                      "amplifier": 0,
+                      "showParticles": true,
+                      "showIcon": true
+                    }
+                  ],
+                  "duration": 300,
+                  "radius": 4.0,
+                  "color": 2818160,
+                  "affectsOwner": false,
+                  "triggerChance": 0.05
+                }
+              }
+            ]
+          }
+        },
+        {
+          "raw": {
+            "attribute": "the_vault:effect_cloud",
+            "group": "ModHitCloud",
+            "identifier": "the_vault:mod_chilling_cloud",
+            "tags": [
+              "focusChillingCloud"
+            ],
+            "tiers": [
+              {
+                "minLevel": 0,
+                "maxLevel": -1,
+                "weight": 10,
+                "value": {
+                  "tooltipDisplayName": "Chilling",
+                  "potion": "minecraft:empty",
+                  "additionalEffects": [
+                    {
+                      "effect": "the_vault:chilled",
+                      "duration": 140,
+                      "amplifier": 0,
+                      "showParticles": true,
+                      "showIcon": true
+                    }
+                  ],
+                  "duration": 120,
+                  "radius": 4.0,
+                  "color": 3138042,
+                  "affectsOwner": false,
+                  "triggerChance": 0.05
+                }
+              },
+              {
+                "minLevel": 32,
+                "maxLevel": -1,
+                "weight": 10,
+                "value": {
+                  "tooltipDisplayName": "Chilling II",
+                  "potion": "minecraft:empty",
+                  "additionalEffects": [
+                    {
+                      "effect": "the_vault:chilled",
+                      "duration": 140,
+                      "amplifier": 0,
+                      "showParticles": true,
+                      "showIcon": true
+                    }
+                  ],
+                  "duration": 160,
+                  "radius": 4.0,
+                  "color": 3138042,
+                  "affectsOwner": false,
+                  "triggerChance": 0.05
+                }
+              },
+              {
+                "minLevel": 64,
+                "maxLevel": -1,
+                "weight": 10,
+                "value": {
+                  "tooltipDisplayName": "Chilling III",
+                  "potion": "minecraft:empty",
+                  "additionalEffects": [
+                    {
+                      "effect": "the_vault:chilled",
+                      "duration": 140,
+                      "amplifier": 0,
+                      "showParticles": true,
+                      "showIcon": true
+                    }
+                  ],
+                  "duration": 200,
+                  "radius": 4.0,
+                  "color": 3138042,
+                  "affectsOwner": false,
+                  "triggerChance": 0.05
+                }
+              },
+              {
+                "minLevel": 101,
+                "maxLevel": -1,
+                "weight": 10,
+                "value": {
+                  "tooltipDisplayName": "Chilling IV",
+                  "potion": "minecraft:empty",
+                  "additionalEffects": [
+                    {
+                      "effect": "the_vault:chilled",
+                      "duration": 140,
+                      "amplifier": 1,
+                      "showParticles": true,
+                      "showIcon": true
+                    }
+                  ],
+                  "duration": 240,
+                  "radius": 4.0,
+                  "color": 3138042,
+                  "affectsOwner": false,
+                  "triggerChance": 0.05
+                }
+              },
+              {
+                "minLevel": 102,
+                "maxLevel": -1,
+                "weight": 10,
+                "value": {
+                  "tooltipDisplayName": "Chilling V",
+                  "potion": "minecraft:empty",
+                  "additionalEffects": [
+                    {
+                      "effect": "the_vault:chilled",
+                      "duration": 140,
+                      "amplifier": 1,
+                      "showParticles": true,
+                      "showIcon": true
+                    }
+                  ],
+                  "duration": 300,
+                  "radius": 4.0,
+                  "color": 3138042,
+                  "affectsOwner": false,
+                  "triggerChance": 0.05
+                }
+              }
+            ]
+          }
+        }
+      ]
+    },
+    "wand_mythic": {
+      "BASE_ATTRIBUTES": [
+        {
+          "affix": "base_durability_wand_mythic",
+          "group": "BaseDurability",
+          "identifier": "the_vault:base_durability",
+          "weight": 10
+        },
+        {
+          "affix": "base_soulbound",
+          "group": "BaseSoulbound",
+          "weight": 50
+        },
+        {
+          "affix": "base_no_soulbound",
+          "group": "BaseSoulbound",
+          "weight": 50
+        },
+        {
+          "affix": "base_divine_mythic",
+          "group": "BaseDivine",
+          "identifier": "the_vault:base_divine",
+          "weight": 4
+        },
+        {
+          "affix": "base_no_divine_mythic",
+          "group": "BaseDivine",
+          "identifier": "the_vault:base_no_divine",
+          "weight": 96
+        }
+      ],
+      "IMPLICIT": [
+        {
+          "affix": "base_ap_wand_mythic",
+          "group": "ModAPLvl",
+          "identifier": "the_vault:base_ap"
+        }
+      ],
+      "PREFIX": [
+        {
+          "affix": "mod_soul_chance_wand_mythic",
+          "group": "ModSoulChance",
+          "identifier": "the_vault:mod_soul_chance",
+          "weight": 200
+        },
+        {
+          "affix": "mod_ability_increase_wand_mythic",
+          "group": "ModAP",
+          "identifier": "the_vault:mod_ability_increase",
+          "weight": 200
+        },
+        {
+          "affix": "mod_added_ability_level_expunge_wand_mythic",
+          "group": "ModAPLvl",
+          "identifier": "the_vault:mod_added_ability_level_expunge",
+          "weight": 60
+        },
+        {
+          "affix": "mod_added_ability_level_necro_mythic",
+          "group": "ModAPLvl",
+          "identifier": "the_vault:mod_added_ability_level_necro",
+          "weight": 60
+        },
+        {
+          "affix": "mod_added_ability_level_nova_wand_mythic",
+          "group": "ModAPLvl",
+          "identifier": "the_vault:mod_added_ability_level_nova",
+          "weight": 60
+        },
+        {
+          "affix": "mod_added_ability_level_totemhatred_mythic",
+          "group": "ModAPLvl",
+          "identifier": "the_vault:mod_added_ability_level_totemhatred",
+          "weight": 60
+        },
+        {
+          "affix": "mod_added_ability_level_smite_wand_mythic",
+          "group": "ModAPLvl",
+          "identifier": "the_vault:mod_added_ability_level_smite",
+          "weight": 60
+        },
+        {
+          "affix": "mod_added_ability_level_stonefallsnow_mythic",
+          "group": "ModAPLvl",
+          "identifier": "the_vault:mod_added_ability_level_stonefallsnow",
+          "weight": 30
+        },
+        {
+          "affix": "mod_added_ability_level_tauntcharm_mythic",
+          "group": "ModAPLvl",
+          "identifier": "the_vault:mod_added_ability_level_tauntcharm",
+          "weight": 60
+        },
+        {
+          "affix": "mod_added_ability_level_fireball_wand_mythic",
+          "group": "ModAPLvl",
+          "identifier": "the_vault:mod_added_ability_level_fireball",
+          "weight": 60
+        },
+        {
+          "affix": "mod_added_ability_level_battlecry_spectral_mythic",
+          "group": "ModAPLvl",
+          "identifier": "the_vault:mod_added_ability_level_battlecry_spectral",
+          "weight": 60
+        },
+        {
+          "affix": "mod_added_ability_level_stormarrow_mythic",
+          "group": "ModAPLvl",
+          "identifier": "the_vault:mod_added_ability_level_stormarrow",
+          "weight": 30
+        },
+        {
+          "affix": "mod_added_ability_level_arcane_wand_mythic",
+          "group": "ModLvlDefensive",
+          "identifier": "the_vault:mod_added_ability_level_arcane",
+          "weight": 30
+        },
+        {
+          "affix": "mod_added_ability_level_lightning_strike_wand_mythic",
+          "group": "ModLvlDefensive",
+          "identifier": "the_vault:mod_added_ability_level_lightning_strike",
+          "weight": 30
+        },
+        {
+          "affix": "mod_added_ability_level_grenade_toxic_mythic",
+          "group": "ModLvlDefensive",
+          "identifier": "the_vault:mod_added_ability_level_grenade_toxic",
+          "weight": 30
+        }
+      ],
+      "SUFFIX": [
+        {
+          "affix": "mod_area_of_effect_wand_mythic",
+          "group": "ModEffectRadius",
+          "identifier": "the_vault:mod_area_of_effect"
+        },
+        {
+          "affix": "mod_cooldown_reduction_wand_mythic",
+          "group": "ModCooldownReduction",
+          "identifier": "the_vault:mod_cooldown_speed"
+        },
+        {
+          "affix": "mod_healing_efficiency_wand_mythic",
+          "group": "ModHealth",
+          "identifier": "the_vault:mod_healing_efficiency",
+          "weight": 10
+        },
+        {
+          "affix": "mod_lucky_hit_chance_wand_mythic",
+          "group": "ModOnHit",
+          "identifier": "the_vault:mod_lucky_hit_chance"
+        },
+        {
+          "affix": "mod_effect_duration_wand_mythic",
+          "group": "ModCooldownReduction",
+          "identifier": "the_vault:mod_effect_duration"
+        },
+        {
+          "raw": {
+            "attribute": "the_vault:effect_cloud",
+            "group": "ModOnHitAddition",
+            "identifier": "the_vault:mod_healing_cloud",
+            "tags": [
+              "focusHealingCloud"
+            ],
+            "tiers": [
+              {
+                "minLevel": 0,
+                "maxLevel": -1,
+                "weight": 4,
+                "value": {
+                  "tooltipDisplayName": "Healing",
+                  "potion": "minecraft:empty",
+                  "additionalEffects": [
+                    {
+                      "effect": "minecraft:instant_health",
+                      "duration": 20,
+                      "amplifier": 0,
+                      "showParticles": true,
+                      "showIcon": true
+                    }
+                  ],
+                  "duration": 80,
+                  "radius": 4.0,
+                  "color": 16150747,
+                  "affectsOwner": true,
+                  "triggerChance": 0.02
+                }
+              },
+              {
+                "minLevel": 32,
+                "maxLevel": -1,
+                "weight": 4,
+                "value": {
+                  "tooltipDisplayName": "Healing II",
+                  "potion": "minecraft:empty",
+                  "additionalEffects": [
+                    {
+                      "effect": "minecraft:instant_health",
+                      "duration": 20,
+                      "amplifier": 0,
+                      "showParticles": true,
+                      "showIcon": true
+                    }
+                  ],
+                  "duration": 120,
+                  "radius": 4.0,
+                  "color": 16150747,
+                  "affectsOwner": true,
+                  "triggerChance": 0.02
+                }
+              },
+              {
+                "minLevel": 64,
+                "maxLevel": -1,
+                "weight": 4,
+                "value": {
+                  "tooltipDisplayName": "Healing III",
+                  "potion": "minecraft:empty",
+                  "additionalEffects": [
+                    {
+                      "effect": "minecraft:instant_health",
+                      "duration": 20,
+                      "amplifier": 0,
+                      "showParticles": true,
+                      "showIcon": true
+                    }
+                  ],
+                  "duration": 160,
+                  "radius": 5.0,
+                  "color": 16150747,
+                  "affectsOwner": true,
+                  "triggerChance": 0.02
+                }
+              },
+              {
+                "minLevel": 101,
+                "maxLevel": -1,
+                "weight": 4,
+                "value": {
+                  "tooltipDisplayName": "Healing IV",
+                  "potion": "minecraft:empty",
+                  "additionalEffects": [
+                    {
+                      "effect": "minecraft:instant_health",
+                      "duration": 20,
+                      "amplifier": 0,
+                      "showParticles": true,
+                      "showIcon": true
+                    }
+                  ],
+                  "duration": 200,
+                  "radius": 5.0,
+                  "color": 16150747,
+                  "affectsOwner": true,
+                  "triggerChance": 0.02
+                }
+              },
+              {
+                "minLevel": 102,
+                "maxLevel": -1,
+                "weight": 4,
+                "value": {
+                  "tooltipDisplayName": "Healing V",
+                  "potion": "minecraft:empty",
+                  "additionalEffects": [
+                    {
+                      "effect": "minecraft:instant_health",
+                      "duration": 20,
+                      "amplifier": 0,
+                      "showParticles": true,
+                      "showIcon": true
+                    }
+                  ],
+                  "duration": 240,
+                  "radius": 5.0,
+                  "color": 16150747,
+                  "affectsOwner": true,
+                  "triggerChance": 0.02
+                }
+              }
+            ]
+          }
+        },
+        {
+          "raw": {
+            "attribute": "the_vault:effect_cloud",
+            "group": "ModOnHitAddition",
+            "identifier": "the_vault:mod_poison_cloud",
+            "tags": [
+              "focusPoisonCloud"
+            ],
+            "tiers": [
+              {
+                "minLevel": 0,
+                "maxLevel": -1,
+                "weight": 10,
+                "value": {
+                  "tooltipDisplayName": "Poison",
+                  "potion": "minecraft:empty",
+                  "additionalEffects": [
+                    {
+                      "effect": "minecraft:poison",
+                      "duration": 60,
+                      "amplifier": 3,
+                      "showParticles": true,
+                      "showIcon": true
+                    }
+                  ],
+                  "duration": 120,
+                  "radius": 4.0,
+                  "color": 4236591,
+                  "affectsOwner": false,
+                  "triggerChance": 0.05
+                }
+              },
+              {
+                "minLevel": 32,
+                "maxLevel": -1,
+                "weight": 10,
+                "value": {
+                  "tooltipDisplayName": "Poison II",
+                  "potion": "minecraft:empty",
+                  "additionalEffects": [
+                    {
+                      "effect": "minecraft:poison",
+                      "duration": 60,
+                      "amplifier": 5,
+                      "showParticles": true,
+                      "showIcon": true
+                    }
+                  ],
+                  "duration": 160,
+                  "radius": 4.0,
+                  "color": 4236591,
+                  "affectsOwner": false,
+                  "triggerChance": 0.05
+                }
+              },
+              {
+                "minLevel": 64,
+                "maxLevel": -1,
+                "weight": 10,
+                "value": {
+                  "tooltipDisplayName": "Poison III",
+                  "potion": "minecraft:empty",
+                  "additionalEffects": [
+                    {
+                      "effect": "minecraft:poison",
+                      "duration": 60,
+                      "amplifier": 7,
+                      "showParticles": true,
+                      "showIcon": true
+                    }
+                  ],
+                  "duration": 200,
+                  "radius": 4.0,
+                  "color": 4236591,
+                  "affectsOwner": false,
+                  "triggerChance": 0.05
+                }
+              },
+              {
+                "minLevel": 101,
+                "maxLevel": -1,
+                "weight": 10,
+                "value": {
+                  "tooltipDisplayName": "Poison IV",
+                  "potion": "minecraft:empty",
+                  "additionalEffects": [
+                    {
+                      "effect": "minecraft:poison",
+                      "duration": 60,
+                      "amplifier": 9,
+                      "showParticles": true,
+                      "showIcon": true
+                    }
+                  ],
+                  "duration": 240,
+                  "radius": 4.0,
+                  "color": 4236591,
+                  "affectsOwner": false,
+                  "triggerChance": 0.05
+                }
+              },
+              {
+                "minLevel": 102,
+                "maxLevel": -1,
+                "weight": 10,
+                "value": {
+                  "tooltipDisplayName": "Poison V",
+                  "potion": "minecraft:empty",
+                  "additionalEffects": [
+                    {
+                      "effect": "minecraft:poison",
+                      "duration": 60,
+                      "amplifier": 12,
+                      "showParticles": true,
+                      "showIcon": true
+                    }
+                  ],
+                  "duration": 300,
+                  "radius": 4.0,
+                  "color": 4236591,
+                  "affectsOwner": false,
+                  "triggerChance": 0.05
+                }
+              }
+            ]
+          }
+        },
+        {
+          "raw": {
+            "attribute": "the_vault:effect_cloud",
+            "group": "ModOnHitAddition",
+            "identifier": "the_vault:mod_slowness_cloud",
+            "tags": [
+              "focusSlownessCloud"
+            ],
+            "tiers": [
+              {
+                "minLevel": 0,
+                "maxLevel": -1,
+                "weight": 10,
+                "value": {
+                  "tooltipDisplayName": "Slowness",
+                  "potion": "minecraft:empty",
+                  "additionalEffects": [
+                    {
+                      "effect": "minecraft:slowness",
+                      "duration": 140,
+                      "amplifier": 0,
+                      "showParticles": true,
+                      "showIcon": true
+                    }
+                  ],
+                  "duration": 120,
+                  "radius": 4.0,
+                  "color": 7400423,
+                  "affectsOwner": false,
+                  "triggerChance": 0.05
+                }
+              },
+              {
+                "minLevel": 32,
+                "maxLevel": -1,
+                "weight": 10,
+                "value": {
+                  "tooltipDisplayName": "Slowness II",
+                  "potion": "minecraft:empty",
+                  "additionalEffects": [
+                    {
+                      "effect": "minecraft:slowness",
+                      "duration": 140,
+                      "amplifier": 0,
+                      "showParticles": true,
+                      "showIcon": true
+                    }
+                  ],
+                  "duration": 160,
+                  "radius": 4.0,
+                  "color": 7400423,
+                  "affectsOwner": false,
+                  "triggerChance": 0.05
+                }
+              },
+              {
+                "minLevel": 64,
+                "maxLevel": -1,
+                "weight": 10,
+                "value": {
+                  "tooltipDisplayName": "Slowness III",
+                  "potion": "minecraft:empty",
+                  "additionalEffects": [
+                    {
+                      "effect": "minecraft:slowness",
+                      "duration": 140,
+                      "amplifier": 0,
+                      "showParticles": true,
+                      "showIcon": true
+                    }
+                  ],
+                  "duration": 200,
+                  "radius": 4.0,
+                  "color": 7400423,
+                  "affectsOwner": false,
+                  "triggerChance": 0.05
+                }
+              },
+              {
+                "minLevel": 101,
+                "maxLevel": -1,
+                "weight": 10,
+                "value": {
+                  "tooltipDisplayName": "Slowness IV",
+                  "potion": "minecraft:empty",
+                  "additionalEffects": [
+                    {
+                      "effect": "minecraft:slowness",
+                      "duration": 140,
+                      "amplifier": 1,
+                      "showParticles": true,
+                      "showIcon": true
+                    }
+                  ],
+                  "duration": 240,
+                  "radius": 4.0,
+                  "color": 7400423,
+                  "affectsOwner": false,
+                  "triggerChance": 0.05
+                }
+              },
+              {
+                "minLevel": 102,
+                "maxLevel": -1,
+                "weight": 10,
+                "value": {
+                  "tooltipDisplayName": "Slowness V",
+                  "potion": "minecraft:empty",
+                  "additionalEffects": [
+                    {
+                      "effect": "minecraft:slowness",
+                      "duration": 140,
+                      "amplifier": 1,
+                      "showParticles": true,
+                      "showIcon": true
+                    }
+                  ],
+                  "duration": 300,
+                  "radius": 4.0,
+                  "color": 7400423,
+                  "affectsOwner": false,
+                  "triggerChance": 0.05
+                }
+              }
+            ]
+          }
+        },
+        {
+          "raw": {
+            "attribute": "the_vault:effect_cloud",
+            "group": "ModOnHitAddition",
+            "identifier": "the_vault:mod_fear_cloud",
+            "tags": [
+              "focusFearCloud"
+            ],
+            "tiers": [
+              {
+                "minLevel": 0,
+                "maxLevel": -1,
+                "weight": 10,
+                "value": {
+                  "tooltipDisplayName": "Fear",
+                  "potion": "minecraft:empty",
+                  "additionalEffects": [
+                    {
+                      "effect": "the_vault:taunt_repel_mob",
+                      "duration": 60,
+                      "amplifier": 0,
+                      "showParticles": true,
+                      "showIcon": true
+                    }
+                  ],
+                  "duration": 120,
+                  "radius": 4.0,
+                  "color": 2818160,
+                  "affectsOwner": false,
+                  "triggerChance": 0.05
+                }
+              },
+              {
+                "minLevel": 32,
+                "maxLevel": -1,
+                "weight": 10,
+                "value": {
+                  "tooltipDisplayName": "Fear II",
+                  "potion": "minecraft:empty",
+                  "additionalEffects": [
+                    {
+                      "effect": "the_vault:taunt_repel_mob",
+                      "duration": 60,
+                      "amplifier": 0,
+                      "showParticles": true,
+                      "showIcon": true
+                    }
+                  ],
+                  "duration": 160,
+                  "radius": 4.0,
+                  "color": 2818160,
+                  "affectsOwner": false,
+                  "triggerChance": 0.05
+                }
+              },
+              {
+                "minLevel": 64,
+                "maxLevel": -1,
+                "weight": 10,
+                "value": {
+                  "tooltipDisplayName": "Fear III",
+                  "potion": "minecraft:empty",
+                  "additionalEffects": [
+                    {
+                      "effect": "the_vault:taunt_repel_mob",
+                      "duration": 60,
+                      "amplifier": 0,
+                      "showParticles": true,
+                      "showIcon": true
+                    }
+                  ],
+                  "duration": 200,
+                  "radius": 4.0,
+                  "color": 2818160,
+                  "affectsOwner": false,
+                  "triggerChance": 0.05
+                }
+              },
+              {
+                "minLevel": 101,
+                "maxLevel": -1,
+                "weight": 10,
+                "value": {
+                  "tooltipDisplayName": "Fear IV",
+                  "potion": "minecraft:empty",
+                  "additionalEffects": [
+                    {
+                      "effect": "the_vault:taunt_repel_mob",
+                      "duration": 120,
+                      "amplifier": 0,
+                      "showParticles": true,
+                      "showIcon": true
+                    }
+                  ],
+                  "duration": 260,
+                  "radius": 4.0,
+                  "color": 2818160,
+                  "affectsOwner": false,
+                  "triggerChance": 0.05
+                }
+              },
+              {
+                "minLevel": 102,
+                "maxLevel": -1,
+                "weight": 10,
+                "value": {
+                  "tooltipDisplayName": "Fear V",
+                  "potion": "minecraft:empty",
+                  "additionalEffects": [
+                    {
+                      "effect": "the_vault:taunt_repel_mob",
+                      "duration": 120,
+                      "amplifier": 0,
+                      "showParticles": true,
+                      "showIcon": true
+                    }
+                  ],
+                  "duration": 300,
+                  "radius": 4.0,
+                  "color": 2818160,
+                  "affectsOwner": false,
+                  "triggerChance": 0.05
+                }
+              }
+            ]
+          }
+        },
+        {
+          "raw": {
+            "attribute": "the_vault:effect_cloud",
+            "group": "ModOnHitAddition",
+            "identifier": "the_vault:mod_chilling_cloud",
+            "tags": [
+              "focusChillingCloud"
+            ],
+            "tiers": [
+              {
+                "minLevel": 0,
+                "maxLevel": -1,
+                "weight": 10,
+                "value": {
+                  "tooltipDisplayName": "Chilling",
+                  "potion": "minecraft:empty",
+                  "additionalEffects": [
+                    {
+                      "effect": "the_vault:chilled",
+                      "duration": 140,
+                      "amplifier": 0,
+                      "showParticles": true,
+                      "showIcon": true
+                    }
+                  ],
+                  "duration": 120,
+                  "radius": 4.0,
+                  "color": 3138042,
+                  "affectsOwner": false,
+                  "triggerChance": 0.05
+                }
+              },
+              {
+                "minLevel": 32,
+                "maxLevel": -1,
+                "weight": 10,
+                "value": {
+                  "tooltipDisplayName": "Chilling II",
+                  "potion": "minecraft:empty",
+                  "additionalEffects": [
+                    {
+                      "effect": "the_vault:chilled",
+                      "duration": 140,
+                      "amplifier": 0,
+                      "showParticles": true,
+                      "showIcon": true
+                    }
+                  ],
+                  "duration": 160,
+                  "radius": 4.0,
+                  "color": 3138042,
+                  "affectsOwner": false,
+                  "triggerChance": 0.05
+                }
+              },
+              {
+                "minLevel": 64,
+                "maxLevel": -1,
+                "weight": 10,
+                "value": {
+                  "tooltipDisplayName": "Chilling III",
+                  "potion": "minecraft:empty",
+                  "additionalEffects": [
+                    {
+                      "effect": "the_vault:chilled",
+                      "duration": 140,
+                      "amplifier": 0,
+                      "showParticles": true,
+                      "showIcon": true
+                    }
+                  ],
+                  "duration": 200,
+                  "radius": 4.0,
+                  "color": 3138042,
+                  "affectsOwner": false,
+                  "triggerChance": 0.05
+                }
+              },
+              {
+                "minLevel": 101,
+                "maxLevel": -1,
+                "weight": 10,
+                "value": {
+                  "tooltipDisplayName": "Chilling IV",
+                  "potion": "minecraft:empty",
+                  "additionalEffects": [
+                    {
+                      "effect": "the_vault:chilled",
+                      "duration": 140,
+                      "amplifier": 1,
+                      "showParticles": true,
+                      "showIcon": true
+                    }
+                  ],
+                  "duration": 240,
+                  "radius": 4.0,
+                  "color": 3138042,
+                  "affectsOwner": false,
+                  "triggerChance": 0.05
+                }
+              },
+              {
+                "minLevel": 102,
+                "maxLevel": -1,
+                "weight": 10,
+                "value": {
+                  "tooltipDisplayName": "Chilling V",
+                  "potion": "minecraft:empty",
+                  "additionalEffects": [
+                    {
+                      "effect": "the_vault:chilled",
+                      "duration": 140,
+                      "amplifier": 1,
+                      "showParticles": true,
+                      "showIcon": true
+                    }
+                  ],
+                  "duration": 300,
+                  "radius": 4.0,
+                  "color": 3138042,
+                  "affectsOwner": false,
+                  "triggerChance": 0.05
+                }
+              }
+            ]
+          }
+        }
+      ]
+    }
+  }
+}
