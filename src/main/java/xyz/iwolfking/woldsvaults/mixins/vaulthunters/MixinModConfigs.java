@@ -52,7 +52,8 @@ public class MixinModConfigs {
 
 
         for(ResourceLocation loc : CURRENT_GEAR_CONFIGS) {
-            VAULT_GEAR_CONFIG.put(VaultMod.id(loc.getPath() + "_mythic"), new VaultGearTierConfig(VaultMod.id(loc.getPath() + "_mythic")).readConfig());
+            if (loc.getPath().endsWith("_mythic")) continue;
+            VAULT_GEAR_CONFIG.computeIfAbsent(VaultMod.id(loc.getPath() + "_mythic"), id -> new VaultGearTierConfig(id).readConfig());
         }
 
         ((VaultGearCommonConfigAccessor)ModConfigs.VAULT_GEAR_COMMON).getCraftingPotentialRanges().put(VaultGearRarity.valueOf("MYTHIC"), new IntRangeEntry(250, 650));
