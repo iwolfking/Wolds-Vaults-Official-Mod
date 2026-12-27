@@ -1779,6 +1779,122 @@
         }
       ]
     },
+    "wolds_base_durability_dagger_sub": {
+      "attribute": "the_vault:durability",
+      "value": {
+        "step": 1.0
+      },
+      "numbers": [
+        {
+          "kind": "curve",
+          "low": "min",
+          "high": "max",
+          "at0": 1130.2834,
+          "at100": 9927.6555,
+          "shape": 2.1,
+          "step": 1.0
+        }
+      ]
+    },
+    "wolds_base_attack_damage_dagger_sub": {
+      "attribute": "the_vault:attack_damage",
+      "value": {
+        "step": 1.0
+      },
+      "numbers": [
+        {
+          "kind": "curve",
+          "low": "min",
+          "high": "max",
+          "at0": 29.2914,
+          "at100": 231.5142,
+          "shape": 1.85,
+          "step": 1.0
+        }
+      ]
+    },
+    "mod_chaining": {
+      "attribute": "the_vault:on_hit_chain",
+      "value": {
+        "step": 1.0
+      },
+      "numbers": [
+        {
+          "kind": "curve",
+          "low": "min",
+          "high": "max",
+          "at0": 1.0,
+          "at100": 3.0,
+          "shape": 0.65,
+          "step": 1.0,
+          "spread": 0.0,
+          "greater": 1.333,
+          "legendary": 1.667
+        }
+      ]
+    },
+    "mod_reaving": {
+      "attribute": "the_vault:reaving_damage",
+      "value": {
+        "step": 0.01
+      },
+      "numbers": [
+        {
+          "kind": "curve",
+          "low": "min",
+          "high": "max",
+          "at0": 0.13,
+          "at100": 0.265,
+          "shape": 0.45,
+          "step": 0.01,
+          "greater": 1.245,
+          "legendary": 1.66
+        }
+      ]
+    },
+    "wolds_mod_durability_dagger_sub": {
+      "attribute": "the_vault:durability",
+      "value": {
+        "step": 1.0
+      },
+      "numbers": [
+        {
+          "kind": "curve",
+          "low": "min",
+          "high": "max",
+          "at0": 1709.9098,
+          "at100": 5699.8892,
+          "shape": 1.1,
+          "step": 1.0,
+          "greater": 1.4,
+          "legendary": 1.8
+        }
+      ],
+      "tags": [
+        "focusDurability"
+      ]
+    },
+    "mod_lucky_hit_dagger_sub": {
+      "attribute": "the_vault:lucky_hit_chance",
+      "value": {
+        "step": 0.01
+      },
+      "numbers": [
+        {
+          "kind": "static",
+          "low": "min",
+          "high": "max",
+          "min": 0.0274,
+          "max": 0.1368,
+          "step": 0.01,
+          "greater": 2.087,
+          "legendary": 2.824
+        }
+      ],
+      "tags": [
+        "focusLuckyHitChance"
+      ]
+    },
     "mod_movement_speed_unusual": {
       "attribute": "the_vault:movement_speed",
       "value": {

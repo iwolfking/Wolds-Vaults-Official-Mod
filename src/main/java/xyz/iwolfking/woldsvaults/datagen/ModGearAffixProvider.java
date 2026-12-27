@@ -23,6 +23,7 @@ public class ModGearAffixProvider extends AbstractGearAffixProvider {
             addRodAffixes(b);
             addScepterAffixes(b);
             addDaggerAffixes(b);
+            addDaggerSubAffixes(b);
             addUnusualAffixes(b);
         });
         add("wolds_mythic", b -> {
@@ -386,6 +387,24 @@ public class ModGearAffixProvider extends AbstractGearAffixProvider {
                 .tags("focusLuckyHitChance"))
             .affix("mod_double_hit_chance_dagger", iskallia.vault.init.ModGearAttributes.DOUBLE_HIT_CHANCE, a -> a
                 .curve(0.0814, 0.2063, 0.95, n -> n.step(0.05)));
+    }
+
+    private void addDaggerSubAffixes(Builder b) {
+        b
+            .affix("wolds_base_durability_dagger_sub", iskallia.vault.init.ModGearAttributes.DURABILITY, a -> a
+                .curve(1130.2834, 9927.6555, 2.1, n -> n.step(1)))
+            .affix("wolds_base_attack_damage_dagger_sub", iskallia.vault.init.ModGearAttributes.ATTACK_DAMAGE, a -> a
+                .curve(29.2914, 231.5142, 1.85, n -> n.step(1)))
+            .affix("mod_chaining", iskallia.vault.init.ModGearAttributes.ON_HIT_CHAIN, a -> a
+                .curve(1, 3, 0.65, n -> n.step(1).spread(0).greater(1.333).legendary(1.667)))
+            .affix("mod_reaving", ModGearAttributes.REAVING_DAMAGE, a -> a
+                .curve(0.13, 0.265, 0.45, n -> n.step(0.01).greater(1.245).legendary(1.66)))
+            .affix("wolds_mod_durability_dagger_sub", iskallia.vault.init.ModGearAttributes.DURABILITY, a -> a
+                .curve(1709.9098, 5699.8892, 1.1, n -> n.step(1).greater(1.4).legendary(1.8))
+                .tags("focusDurability"))
+            .affix("mod_lucky_hit_dagger_sub", iskallia.vault.init.ModGearAttributes.LUCKY_HIT_CHANCE, a -> a
+                .range(0.0274, 0.1368, n -> n.step(0.01).greater(2.087).legendary(2.824))
+                .tags("focusLuckyHitChance"));
     }
 
     private void addUnusualAffixes(Builder b) {
