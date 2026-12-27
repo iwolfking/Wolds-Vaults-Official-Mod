@@ -19,10 +19,10 @@ public class MixinVaultGearModifierHelper {
 
         float value = random.nextFloat();
 
-        if(value <= 0.5F) {
+        if(value <= 0.65F) {
             return original.call(instance, type, level, random, excludedModGroups);
         }
-        else if(value <= 0.65F) {
+        else if(false) { // TODO: chance to get unique effects (new corrupted implicits) or + ability lvl
             return instance.getRandomModifier(VaultGearTierConfig.ModifierAffixTagGroup.CORRUPTED_IMPLICIT, level, random, excludedModGroups);
         }
         else if(value <= 0.8F) {
