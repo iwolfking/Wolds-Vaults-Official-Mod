@@ -6,12 +6,12 @@
         {
           "level": 0,
           "type": "weighted_target",
-          "target": "ispawner:spawner",
+          "target": "the_vault:vault_spawner",
           "output": {
-            "ispawner:spawner{group: horde}": 50,
-            "ispawner:spawner{group: assassin}": 40,
-            "ispawner:spawner{group: tank}": 10,
-            "ispawner:spawner{group: dwellers}": 5
+            "the_vault:vault_spawner{group: assassin}": 40,
+            "the_vault:vault_spawner{group: tank}": 10,
+            "the_vault:vault_spawner{group: dwellers}": 5,
+            "the_vault:vault_spawner{group: horde}": 50
           }
         }
       ]
@@ -22,7 +22,7 @@
         {
           "level": 0,
           "type": "spawner",
-          "target": "ispawner:spawner{group:tank}",
+          "target": "the_vault:vault_spawner{group:tank}",
           "output": [
             {
               "elements": {
@@ -43,7 +43,7 @@
         {
           "level": 0,
           "type": "spawner",
-          "target": "ispawner:spawner{group:horde}",
+          "target": "the_vault:vault_spawner{group:horde}",
           "output": [
             {
               "elements": {
@@ -61,7 +61,7 @@
         {
           "level": 0,
           "type": "spawner",
-          "target": "ispawner:spawner{group:assassin}",
+          "target": "the_vault:vault_spawner{group:assassin}",
           "output": [
             {
               "elements": {
@@ -79,7 +79,7 @@
         {
           "level": 0,
           "type": "spawner",
-          "target": "ispawner:spawner{group:dwellers}",
+          "target": "the_vault:vault_spawner{group:dwellers}",
           "output": [
             {
               "elements": {
@@ -92,7 +92,7 @@
         {
           "level": 20,
           "type": "spawner",
-          "target": "ispawner:spawner{group:dwellers}",
+          "target": "the_vault:vault_spawner{group:dwellers}",
           "output": [
             {
               "elements": {
@@ -106,7 +106,7 @@
         {
           "level": 40,
           "type": "spawner",
-          "target": "ispawner:spawner{group:dwellers}",
+          "target": "the_vault:vault_spawner{group:dwellers}",
           "output": [
             {
               "elements": {
@@ -120,7 +120,7 @@
         {
           "level": 60,
           "type": "spawner",
-          "target": "ispawner:spawner{group:dwellers}",
+          "target": "the_vault:vault_spawner{group:dwellers}",
           "output": [
             {
               "elements": {
@@ -134,7 +134,7 @@
         {
           "level": 80,
           "type": "spawner",
-          "target": "ispawner:spawner{group:dwellers}",
+          "target": "the_vault:vault_spawner{group:dwellers}",
           "output": [
             {
               "elements": {
@@ -148,7 +148,7 @@
         {
           "level": 100,
           "type": "spawner",
-          "target": "ispawner:spawner{group:dwellers}",
+          "target": "the_vault:vault_spawner{group:dwellers}",
           "output": [
             {
               "elements": {
