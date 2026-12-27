@@ -1,5 +1,6 @@
 package xyz.iwolfking.woldsvaults.datagen;
 
+import com.google.common.collect.ImmutableMap;
 import iskallia.vault.VaultMod;
 import iskallia.vault.config.VaultCrystalConfig;
 import iskallia.vault.core.util.WeightedList;
@@ -180,7 +181,7 @@ public class ModVaultCrystalProvider extends AbstractVaultCrystalConfigProvider 
             });
         });
 
-        Map<ResourceLocation, VaultCrystalConfig.ThemeEntry.SeasonalWeights> fullSeasonalWeights = Map.of(
+        Map<ResourceLocation, VaultCrystalConfig.ThemeEntry.SeasonalWeights> fullSeasonalWeights = ImmutableMap.of(
                 VaultMod.id("classic_vault_gloom"), BuiltInMisc.seasonalWeights(
                         BuiltInMisc.dateRangeWeight("10-01", "10-31", 0),
                         BuiltInMisc.dateRangeWeight("10-30", "10-31", 0)
