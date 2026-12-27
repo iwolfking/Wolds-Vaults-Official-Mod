@@ -2885,6 +2885,10 @@
         {
           "affix": "u_lucky_lucky_tm",
           "group": "ModEffect",
+          "tags": [
+            "sealOutcome",
+            "noImbuement"
+          ],
           "weight": 10
         },
         {
@@ -2920,11 +2924,19 @@
         {
           "affix": "mod_imploding_javelin",
           "group": "ModImplodingJavelin",
+          "tags": [
+            "sealOutcome",
+            "noImbuement"
+          ],
           "weight": 10
         },
         {
           "affix": "mod_dripping_lava",
           "group": "ModDrippingLava",
+          "tags": [
+            "sealOutcome",
+            "noImbuement"
+          ],
           "weight": 10
         },
         {
@@ -4148,6 +4160,10 @@
         {
           "affix": "mod_poison_trail",
           "group": "ModEffectTrail",
+          "tags": [
+            "sealOutcome",
+            "noImbuement"
+          ],
           "weight": 10
         },
         {
