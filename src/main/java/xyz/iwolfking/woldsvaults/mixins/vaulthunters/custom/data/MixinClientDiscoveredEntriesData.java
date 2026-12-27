@@ -1,5 +1,6 @@
 package xyz.iwolfking.woldsvaults.mixins.vaulthunters.custom.data;
 
+import xyz.iwolfking.woldsvaults.init.ModDiscoveredEntriesTypes;
 import iskallia.vault.client.data.ClientDiscoveredEntriesData;
 import iskallia.vault.network.message.transmog.DiscoveredEntriesMessage;
 import org.spongepowered.asm.mixin.Mixin;
@@ -14,15 +15,15 @@ import xyz.iwolfking.woldsvaults.api.data.discovery.ClientThemeDiscoveryData;
 public class MixinClientDiscoveredEntriesData {
     @Inject(method = "receiveMessage", at = @At("HEAD"), cancellable = true)
     private static void onReceiveThemeMessage(DiscoveredEntriesMessage message, CallbackInfo ci) {
-        if(message.type().equals(DiscoveredEntriesMessage.Type.valueOf("THEME"))) {
+        if(message.type().equals(ModDiscoveredEntriesTypes.THEME)) {
             ClientThemeDiscoveryData.receiveMessage(message.discoveredEntries());
             ci.cancel();
         }
-        if(message.type().equals(DiscoveredEntriesMessage.Type.valueOf("WOLD_RECIPE"))) {
+        if(message.type().equals(ModDiscoveredEntriesTypes.WOLD_RECIPE)) {
             ClientRecipeDiscoveryData.receiveMessage(message.discoveredEntries());
             ci.cancel();
         }
-        if(message.type().equals(DiscoveredEntriesMessage.Type.valueOf("PLAYER_GREED"))) {
+        if(message.type().equals(ModDiscoveredEntriesTypes.PLAYER_GREED)) {
             ClientPlayerGreedData.receiveMessage(message.discoveredEntries());
             ci.cancel();
         }

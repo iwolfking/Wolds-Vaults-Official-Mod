@@ -7,6 +7,7 @@ import iskallia.vault.gear.VaultGearModifierHelper;
 import iskallia.vault.gear.attribute.VaultGearModifier;
 import org.spongepowered.asm.mixin.Mixin;
 import org.spongepowered.asm.mixin.injection.At;
+import xyz.iwolfking.woldsvaults.init.ModModifierAffixTagGroups;
 
 import java.util.Optional;
 import java.util.Random;
@@ -27,10 +28,10 @@ public class MixinVaultGearModifierHelper {
         }
         else if(value <= 0.8F) {
             if(type.equals(VaultGearModifier.AffixType.PREFIX)) {
-                return instance.getRandomModifier(VaultGearTierConfig.ModifierAffixTagGroup.valueOf("UNUSUAL_PREFIX"), level, random, excludedModGroups);
+                return instance.getRandomModifier(ModModifierAffixTagGroups.UNUSUAL_PREFIX, level, random, excludedModGroups);
             }
             else if(type.equals(VaultGearModifier.AffixType.SUFFIX)) {
-                return instance.getRandomModifier(VaultGearTierConfig.ModifierAffixTagGroup.valueOf("UNUSUAL_SUFFIX"), level, random, excludedModGroups);
+                return instance.getRandomModifier(ModModifierAffixTagGroups.UNUSUAL_SUFFIX, level, random, excludedModGroups);
             }
             else {
                 return original.call(instance, type, level, random, excludedModGroups);

@@ -1,5 +1,6 @@
 package xyz.iwolfking.woldsvaults.commands;
 
+import xyz.iwolfking.woldsvaults.init.ModVaultGearRarities;
 import com.mojang.brigadier.CommandDispatcher;
 import com.mojang.brigadier.context.CommandContext;
 import com.mojang.brigadier.exceptions.CommandSyntaxException;
@@ -24,7 +25,7 @@ public class FixMythicCommand {
         if(player.getItemInHand(InteractionHand.MAIN_HAND).getItem() instanceof VaultGearItem) {
             VaultGearData data = VaultGearData.read(handStack);
             if(data.getRarity().equals(VaultGearRarity.SPECIAL)) {
-                data.setRarity(VaultGearRarity.valueOf("MYTHIC"));
+                data.setRarity(ModVaultGearRarities.MYTHIC);
                 data.write(handStack);
                 player.displayClientMessage(new TextComponent("Fixed Special VaultGearRarity to Mythic."), false);
             }

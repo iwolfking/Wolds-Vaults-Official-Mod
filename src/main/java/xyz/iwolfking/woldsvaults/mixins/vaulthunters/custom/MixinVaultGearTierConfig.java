@@ -1,5 +1,6 @@
 package xyz.iwolfking.woldsvaults.mixins.vaulthunters.custom;
 
+import xyz.iwolfking.woldsvaults.init.ModVaultGearRarities;
 import com.google.gson.JsonObject;
 import iskallia.vault.VaultMod;
 import iskallia.vault.config.gear.GearCatalogueConfig;
@@ -54,7 +55,7 @@ public abstract class MixinVaultGearTierConfig {
         else if(stack.getItem() instanceof VaultGearItem) {
             VaultGearData data = VaultGearData.read(stack);
             VaultGearRarity rarity = data.getRarity();
-            if(rarity.equals(VaultGearRarity.valueOf("MYTHIC"))) {
+            if(rarity.equals(ModVaultGearRarities.MYTHIC)) {
                 cir.setReturnValue(getConfig(VaultMod.id(stack.getItem().getRegistryName().getPath() + "_mythic")));
             }
         }

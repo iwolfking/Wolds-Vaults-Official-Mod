@@ -1,5 +1,6 @@
 package xyz.iwolfking.woldsvaults.config.recipes.mod_box;
 
+import xyz.iwolfking.woldsvaults.init.ModForgeRecipeTypes;
 import com.google.gson.annotations.Expose;
 import iskallia.vault.config.recipe.ForgeRecipeType;
 import iskallia.vault.config.recipe.ForgeRecipesConfig;
@@ -20,7 +21,7 @@ public class ModBoxRecipesConfig extends ForgeRecipesConfig<ConfigModBoxRecipe, 
     private final List<ConfigModBoxRecipe> modBoxRecipes = new ArrayList<>();
 
     public ModBoxRecipesConfig() {
-        super(ForgeRecipeType.valueOf("MOD_BOX"));
+        super(ModForgeRecipeTypes.MOD_BOX);
     }
 
     protected void reset() {

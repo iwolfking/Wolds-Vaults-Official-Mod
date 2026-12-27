@@ -1,5 +1,6 @@
 package xyz.iwolfking.woldsvaults.api.data.discovery;
 
+import xyz.iwolfking.woldsvaults.init.ModDiscoveredEntriesTypes;
 import iskallia.vault.init.ModNetwork;
 import iskallia.vault.network.message.transmog.DiscoveredEntriesMessage;
 import iskallia.vault.util.MiscUtils;
@@ -112,7 +113,7 @@ public class DiscoveredRecipesData extends SavedData
     }
 
     private DiscoveredEntriesMessage getUpdatePacket(UUID playerId) {
-        return new DiscoveredEntriesMessage(DiscoveredEntriesMessage.Type.valueOf("WOLD_RECIPE"), this.collectedRecipes.getOrDefault(playerId, Collections.emptySet()));
+        return new DiscoveredEntriesMessage(ModDiscoveredEntriesTypes.WOLD_RECIPE, this.collectedRecipes.getOrDefault(playerId, Collections.emptySet()));
     }
 
     public void syncTo(ServerPlayer player) {

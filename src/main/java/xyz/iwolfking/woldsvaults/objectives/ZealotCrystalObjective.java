@@ -1,5 +1,6 @@
 package xyz.iwolfking.woldsvaults.objectives;
 
+import xyz.iwolfking.woldsvaults.init.ModVaultCrateTypes;
 import com.google.gson.JsonObject;
 import iskallia.vault.block.VaultCrateBlock;
 import iskallia.vault.core.data.adapter.Adapters;
@@ -46,7 +47,7 @@ public class ZealotCrystalObjective extends WoldCrystalObjective {
                             ZealotObjective.of((int) (this.target.get(random) * difficultyScale), 0)
                                     .add(
                                             FindExitObjective.create(ClassicPortalLogic.EXIT)
-                                                    .add(AwardCrateObjective.ofConfig(VaultCrateBlock.Type.valueOf("ZEALOT"), "zealot", level, true))
+                                                    .add(AwardCrateObjective.ofConfig(ModVaultCrateTypes.ZEALOT, "zealot", level, true))
                                     )
                     );
                     objectives.add(BailObjective.create(true, ClassicPortalLogic.EXIT));

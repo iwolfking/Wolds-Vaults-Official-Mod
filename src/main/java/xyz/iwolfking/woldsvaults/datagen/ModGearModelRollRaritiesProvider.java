@@ -5,6 +5,7 @@ import iskallia.vault.gear.VaultGearRarity;
 import net.minecraft.data.DataGenerator;
 import xyz.iwolfking.vhapi.api.datagen.AbstractVanillaGearModelRollsProvider;
 import xyz.iwolfking.woldsvaults.WoldsVaults;
+import xyz.iwolfking.woldsvaults.init.ModVaultGearRarities;
 
 public class ModGearModelRollRaritiesProvider extends AbstractVanillaGearModelRollsProvider {
     protected ModGearModelRollRaritiesProvider(DataGenerator generator) {
@@ -14,7 +15,7 @@ public class ModGearModelRollRaritiesProvider extends AbstractVanillaGearModelRo
     @Override
     public void registerConfigs() {
         add("new_armor_models", builder -> {
-            builder.addForRarity(VaultGearRarity.valueOf("MYTHIC"), ModelType.ARMOR, models -> {
+            builder.addForRarity(ModVaultGearRarities.MYTHIC, ModelType.ARMOR, models -> {
                 models.add(VaultMod.id("gear/armor/heatwave").toString());
             });
             builder.addForRarity(VaultGearRarity.UNIQUE, ModelType.ARMOR, models -> {
@@ -25,7 +26,7 @@ public class ModGearModelRollRaritiesProvider extends AbstractVanillaGearModelRo
             });
         });
         add("new_shield_models", builder -> {
-            builder.addForRarity(VaultGearRarity.valueOf("OMEGA"), ModelType.SHIELD, models -> {
+            builder.addForRarity(VaultGearRarity.OMEGA, ModelType.SHIELD, models -> {
                 models.add(VaultMod.id("gear/shield/nokia").toString());
             });
         });

@@ -1,5 +1,6 @@
 package xyz.iwolfking.woldsvaults.mixins.vaulthunters.custom;
 
+import xyz.iwolfking.woldsvaults.init.ModVaultCrateTypes;
 import com.llamalad7.mixinextras.sugar.Local;
 import iskallia.vault.block.VaultCrateBlock;
 import iskallia.vault.block.entity.VaultCrateTileEntity;
@@ -35,7 +36,7 @@ public abstract class MixinVaultCrateBlock {
         if(ModBlocks.CUSTOM_VAULT_CRATES.containsKey(type.name().toLowerCase())) {
             cir.setReturnValue(ModBlocks.getCrateFor(type.name()));
         }
-        else if(type.equals(VaultCrateBlock.Type.valueOf("CORRUPTED"))) {
+        else if(type.equals(ModVaultCrateTypes.CORRUPTED)) {
             cir.setReturnValue(ModBlocks.getCrateFor("corrupt"));
         }
     }

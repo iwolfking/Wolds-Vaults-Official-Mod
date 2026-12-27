@@ -1,6 +1,7 @@
 package xyz.iwolfking.woldsvaults.mixins.vaulthunters.custom;
 
 import iskallia.vault.gear.VaultGearRarity;
+import xyz.iwolfking.woldsvaults.init.ModVaultGearRarities;
 import iskallia.vault.util.RaritySymbols;
 import net.minecraft.network.chat.TextColor;
 import org.spongepowered.asm.mixin.Mixin;
@@ -14,21 +15,21 @@ public class MixinRaritySymbols {
 
     @Inject(method = "getSymbol(Liskallia/vault/gear/VaultGearRarity;)Ljava/lang/String;", at = @At("HEAD"), cancellable = true)
     private static void injectMythicSymbol(VaultGearRarity rarity, CallbackInfoReturnable<String> cir) {
-        if (rarity.name().equals("MYTHIC")) {
+        if (rarity == ModVaultGearRarities.MYTHIC) {
             cir.setReturnValue(MYTHIC_SYMBOL);
         }
     }
 
     @Inject(method = "getRedGreenBlindColor(Liskallia/vault/gear/VaultGearRarity;)Lnet/minecraft/network/chat/TextColor;", at = @At("HEAD"), cancellable = true)
     private static void injectRedGreenBlindColor(VaultGearRarity rarity, CallbackInfoReturnable<TextColor> cir) {
-        if (rarity.name().equals("MYTHIC")) {
+        if (rarity == ModVaultGearRarities.MYTHIC) {
             cir.setReturnValue(TextColor.fromRgb(8069026));
         }
     }
 
     @Inject(method = "getBlueYellowBlindColor(Liskallia/vault/gear/VaultGearRarity;)Lnet/minecraft/network/chat/TextColor;", at = @At("HEAD"), cancellable = true)
     private static void injectBlueYellowBlindColor(VaultGearRarity rarity, CallbackInfoReturnable<TextColor> cir) {
-        if (rarity.name().equals("MYTHIC")) {
+        if (rarity == ModVaultGearRarities.MYTHIC) {
             cir.setReturnValue(TextColor.fromRgb(12000284));
         }
     }

@@ -1,5 +1,6 @@
 package xyz.iwolfking.woldsvaults.config.recipes.augment;
 
+import xyz.iwolfking.woldsvaults.init.ModForgeRecipeTypes;
 import com.google.gson.annotations.Expose;
 import iskallia.vault.config.recipe.ForgeRecipeType;
 import iskallia.vault.config.recipe.ForgeRecipesConfig;
@@ -14,7 +15,7 @@ public class AugmentRecipesConfig extends ForgeRecipesConfig<ConfigAugmentRecipe
     private final List<ConfigAugmentRecipe> augmentRecipes = new ArrayList<>();
 
     public AugmentRecipesConfig() {
-        super(ForgeRecipeType.valueOf("AUGMENT"));
+        super(ModForgeRecipeTypes.AUGMENT);
     }
 
     protected void reset() {

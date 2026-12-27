@@ -32,6 +32,7 @@ import xyz.iwolfking.woldsvaults.api.core.competition.lib.RewardBundle;
 import xyz.iwolfking.woldsvaults.blocks.tiles.TimeTrialTrophyBlockEntity;
 import xyz.iwolfking.woldsvaults.init.ModConfigs;
 import xyz.iwolfking.woldsvaults.init.ModItems;
+import xyz.iwolfking.woldsvaults.init.ModVaultCrateTypes;
 import xyz.iwolfking.woldsvaults.items.TimeTrialTrophyItem;
 
 import java.time.LocalDateTime;
@@ -192,7 +193,7 @@ public class TimeTrialCompetition extends SavedData {
 
             ItemStack trophyStack = TimeTrialTrophyItem.create(new TimeTrialTrophyBlockEntity.TrophyData(UsernameCache.getMap().getOrDefault(playerUUID, "Player"), playerUUID, currentObjective, LocalDateTime.now().toString(), getBestTime().getValue()));
             loot.add(trophyStack);
-            ItemStack crate = VaultCrateBlock.getCrateWithLoot(VaultCrateBlock.Type.valueOf("TIME_TRIAL_REWARD"), loot);
+            ItemStack crate = VaultCrateBlock.getCrateWithLoot(ModVaultCrateTypes.TIME_TRIAL_REWARD, loot);
 
             rewards.addReward(
                     playerUUID,

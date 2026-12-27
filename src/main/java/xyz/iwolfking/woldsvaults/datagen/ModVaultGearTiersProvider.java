@@ -4,6 +4,7 @@ import iskallia.vault.config.gear.VaultGearTierConfig;
 import net.minecraft.data.DataGenerator;
 import xyz.iwolfking.woldsvaults.api.data.gear.lib.UnusualModifierLib;
 import xyz.iwolfking.woldsvaults.datagen.lib.AbstractWoldsVaultGearConfigProvider;
+import xyz.iwolfking.woldsvaults.init.ModModifierAffixTagGroups;
 
 public class ModVaultGearTiersProvider extends AbstractWoldsVaultGearConfigProvider {
     public ModVaultGearTiersProvider(DataGenerator generator) {
@@ -12,14 +13,14 @@ public class ModVaultGearTiersProvider extends AbstractWoldsVaultGearConfigProvi
 
     @Override
     public void registerConfigs() {
-        addToJewel(VaultGearTierConfig.ModifierAffixTagGroup.valueOf("UNUSUAL_SUFFIX"), vaultGearAttributeGroupBuilder -> {
+        addToJewel(ModModifierAffixTagGroups.UNUSUAL_SUFFIX, vaultGearAttributeGroupBuilder -> {
             vaultGearAttributeGroupBuilder.addModifier(UnusualModifierLib.HEALING_EFFECTIVENESS_JEWEL);
             vaultGearAttributeGroupBuilder.addModifier(UnusualModifierLib.MANA_REGEN_JEWEL);
             vaultGearAttributeGroupBuilder.addModifier(UnusualModifierLib.KNOCKBACK_RESISTANCE_JEWEL);
             vaultGearAttributeGroupBuilder.addModifier(UnusualModifierLib.VEIN_MINER_LEVEL_JEWEL);
         });
 
-        addToMaps(VaultGearTierConfig.ModifierAffixTagGroup.valueOf("UNUSUAL_PREFIX"), vaultGearAttributeGroupBuilder -> {
+        addToMaps(ModModifierAffixTagGroups.UNUSUAL_PREFIX, vaultGearAttributeGroupBuilder -> {
             vaultGearAttributeGroupBuilder.addModifier(UnusualModifierLib.CORROSIVE);
             vaultGearAttributeGroupBuilder.addModifier(UnusualModifierLib.EXTRA_REINFORCED);
             vaultGearAttributeGroupBuilder.addModifier(UnusualModifierLib.TIRED);
@@ -30,7 +31,7 @@ public class ModVaultGearTiersProvider extends AbstractWoldsVaultGearConfigProvi
             vaultGearAttributeGroupBuilder.addModifier(UnusualModifierLib.KILL_NOVA);
         });
 
-        addToMaps(VaultGearTierConfig.ModifierAffixTagGroup.valueOf("UNUSUAL_SUFFIX"), vaultGearAttributeGroupBuilder -> {
+        addToMaps(ModModifierAffixTagGroups.UNUSUAL_SUFFIX, vaultGearAttributeGroupBuilder -> {
             vaultGearAttributeGroupBuilder.addModifier(UnusualModifierLib.NON_LETHAL);
             vaultGearAttributeGroupBuilder.addModifier(UnusualModifierLib.DOOR_HUNTER);
             vaultGearAttributeGroupBuilder.addModifier(UnusualModifierLib.SWEET_RETRO);

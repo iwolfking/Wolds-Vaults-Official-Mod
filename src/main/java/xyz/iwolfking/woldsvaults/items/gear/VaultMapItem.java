@@ -1,5 +1,6 @@
 package xyz.iwolfking.woldsvaults.items.gear;
 
+import xyz.iwolfking.woldsvaults.init.ModVaultGearClassifications;
 import com.google.common.collect.Multimap;
 import iskallia.vault.VaultMod;
 import iskallia.vault.client.data.ClientGreedData;
@@ -83,7 +84,7 @@ public class VaultMapItem extends BasicItem implements VaultGearItem, IVaultCrys
     @NotNull
     @Override
     public VaultGearClassification getClassification(ItemStack itemStack) {
-        return VaultGearClassification.valueOf("MAP");
+        return ModVaultGearClassifications.MAP;
     }
 
     @NotNull

@@ -25,6 +25,7 @@ import net.minecraft.resources.ResourceLocation;
 import net.minecraft.world.item.ItemStack;
 import xyz.iwolfking.woldsvaults.api.data.WoldConstants;
 import xyz.iwolfking.woldsvaults.init.ModAffixCategories;
+import xyz.iwolfking.woldsvaults.init.ModModifierAffixTagGroups;
 import xyz.iwolfking.woldsvaults.items.gear.VaultMapItem;
 import xyz.iwolfking.woldsvaults.mixins.accessors.SealGearModificationAccessor;
 
@@ -88,11 +89,10 @@ public class WoldGearModifierHelper {
                     return GearModification.Result.errorInternal();
                 }
 
-                VaultGearTierConfig.ModifierAffixTagGroup modifierAffixTagGroup = VaultGearTierConfig.ModifierAffixTagGroup.valueOf("UNUSUAL_PREFIX");
 
 
                 if (type.equals(VaultGearModifier.AffixType.PREFIX)) {
-                    return cfg.getRandomModifier(modifierAffixTagGroup, itemLevel, random, data.getExistingModifierGroups(VaultGearData.Type.EXPLICIT_MODIFIERS)).map(modifier -> {
+                    return cfg.getRandomModifier(ModModifierAffixTagGroups.UNUSUAL_PREFIX, itemLevel, random, data.getExistingModifierGroups(VaultGearData.Type.EXPLICIT_MODIFIERS)).map(modifier -> {
                         data.getAllModifierAffixes().forEach(VaultGearModifier::resetGameTimeAdded);
                         modifier.setGameTimeAdded(worldGameTime);
                         modifier.addCategory(ModAffixCategories.UNUSUAL);
@@ -101,7 +101,7 @@ public class WoldGearModifierHelper {
                         return GearModification.Result.makeSuccess();
                     }).orElse(GearModification.Result.makeActionError("no_modifiers"));
                 } else if (type.equals(VaultGearModifier.AffixType.SUFFIX)) {
-                    return cfg.getRandomModifier(VaultGearTierConfig.ModifierAffixTagGroup.valueOf("UNUSUAL_SUFFIX"), itemLevel, random, data.getExistingModifierGroups(VaultGearData.Type.EXPLICIT_MODIFIERS)).map(modifier -> {
+                    return cfg.getRandomModifier(ModModifierAffixTagGroups.UNUSUAL_SUFFIX, itemLevel, random, data.getExistingModifierGroups(VaultGearData.Type.EXPLICIT_MODIFIERS)).map(modifier -> {
                         data.getAllModifierAffixes().forEach(VaultGearModifier::resetGameTimeAdded);
                         modifier.setGameTimeAdded(worldGameTime);
                         modifier.addCategory(ModAffixCategories.UNUSUAL);

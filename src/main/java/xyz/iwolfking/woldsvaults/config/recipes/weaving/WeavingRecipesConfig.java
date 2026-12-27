@@ -1,5 +1,6 @@
 package xyz.iwolfking.woldsvaults.config.recipes.weaving;
 
+import xyz.iwolfking.woldsvaults.init.ModForgeRecipeTypes;
 import com.google.gson.annotations.Expose;
 import iskallia.vault.config.recipe.ForgeRecipeType;
 import iskallia.vault.config.recipe.ForgeRecipesConfig;
@@ -22,7 +23,7 @@ public class WeavingRecipesConfig extends ForgeRecipesConfig<ConfigWeavingRecipe
     private final List<ConfigWeavingRecipe> weavingRecipes = new ArrayList<>();
 
     public WeavingRecipesConfig() {
-        super(ForgeRecipeType.valueOf("WEAVING"));
+        super(ModForgeRecipeTypes.WEAVING);
     }
 
     protected void reset() {
