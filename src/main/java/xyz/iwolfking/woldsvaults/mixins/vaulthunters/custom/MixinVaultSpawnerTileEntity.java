@@ -21,7 +21,7 @@ public class MixinVaultSpawnerTileEntity {
      * around the spawner. It can go negative, which shrinks or zeroes the base attempts too.
      * The target is the first double stored in the method, the attempt bonus.
      */
-    @ModifyVariable(method = "queueWave", at = @At("STORE"), ordinal = 0)
+    @ModifyVariable(method = "queueWave", at = @At("STORE"), name = "attemptBonus")
     private double woldsVaults$softCapSpawnAttempts(double attemptBonus, ServerLevel level) {
         if (this.fixedAttempts || this.attempts <= 0 || !HyperSpawnSoftCap.appliesTo(level)) {
             return attemptBonus;

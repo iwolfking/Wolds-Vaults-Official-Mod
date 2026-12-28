@@ -98,6 +98,6 @@ public abstract class MixinTrinketItem extends BasicItem implements ICurioItem, 
                 0, "NULL", "NULL", 0xFFFFFFFF
             );
         }
-        return null;
+        return originalRV;
     }
 }
