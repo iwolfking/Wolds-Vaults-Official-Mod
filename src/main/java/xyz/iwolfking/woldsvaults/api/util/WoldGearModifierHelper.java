@@ -451,7 +451,7 @@ public class WoldGearModifierHelper {
             : SealGearModificationAccessor.callPickRandomExplicit(stack, data, random).orElse(null);
 
         var affixType = toReplace == null ? null : toReplace.getA();
-        return SealGearModificationAccessor.callRollSealOutcome(stack, data, cfg, affixType, null, random).map(rolled -> {
+        return SealGearModificationAccessor.callRollSealOutcome(stack, data, cfg, affixType, random).map(rolled -> {
             VaultGearModifier<?> modifier = rolled.getB();
             modifier.addCategory(VaultGearModifier.AffixCategory.CORRUPTED);
             if (toReplace == null) {

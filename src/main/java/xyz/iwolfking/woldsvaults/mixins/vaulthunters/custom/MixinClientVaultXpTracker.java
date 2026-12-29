@@ -12,7 +12,7 @@ import org.spongepowered.asm.mixin.injection.At;
 //@Mixin(value = ClientVaultXpTracker.class, remap = false)
 public class MixinClientVaultXpTracker {
 
-//FIXME(403)
+//FIXME(403): XP expertise
 
 //    @WrapOperation(
 //        method = "updateBreakdown",

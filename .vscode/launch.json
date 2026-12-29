@@ -3,6 +3,13 @@
   "configurations": [
     {
       "type": "java",
+      "name": "Attach to MC",
+      "request": "attach",
+      "hostName": "127.0.0.1",
+      "port": 5005
+    },
+    {
+      "type": "java",
       "name": "runClient",
       "request": "launch",
       "mainClass": "cpw.mods.bootstraplauncher.BootstrapLauncher",

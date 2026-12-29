@@ -22,7 +22,7 @@ public interface SealGearModificationAccessor {
     }
 
     @Invoker
-    static Optional<Tuple<VaultGearModifier.AffixType, VaultGearModifier<?>>> callRollSealOutcome(ItemStack stack, VaultGearData data, VaultGearTierConfig cfg, @Nullable VaultGearModifier.AffixType requiredType, @Nullable ResourceLocation excludedOutcome, Random random) {
+    static Optional<Tuple<VaultGearModifier.AffixType, VaultGearModifier<?>>> callRollSealOutcome(ItemStack stack, VaultGearData data, VaultGearTierConfig cfg, @Nullable VaultGearModifier.AffixType requiredType, Random random) {
         throw new UnsupportedOperationException();
     }
 }

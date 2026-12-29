@@ -32,5 +32,5 @@ public class MixinMultiJumpTrinket {
 //            clientIsJumpHeld = false;
 //        }
 //    }
-//FIXME(403)
+//FIXME(403): feather fix
 }
