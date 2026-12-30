@@ -428,6 +428,7 @@
     "vaulthunters.custom.MixinVaultGrenade",
     "vaulthunters.custom.MixinVaultGridLayout",
     "vaulthunters.custom.MixinVaultKickCommand",
+    "vaulthunters.custom.MixinVaultMapAccess",
     "vaulthunters.custom.MixinVaultMapOverlay",
     "vaulthunters.custom.MixinVaultModifierStack",
     "vaulthunters.custom.MixinVaultPortalBlock",
