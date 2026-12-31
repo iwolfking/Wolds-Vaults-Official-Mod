@@ -549,8 +549,7 @@
     "vaulthunters.skills.modifications.MixinLightningOrbsAbility",
     "vaulthunters.skills.modifications.MixinNecromancyAbility",
     "vaulthunters.skills.modifications.MixinNecromancyBolt",
-    "vaultintegrations.MixinAltarConduitNode",
-    "vce.MixinCoinPouchHudModule"
+    "vaultintegrations.MixinAltarConduitNode"
   ],
   "client": [
     "AccessorParticleEngine",
@@ -585,7 +584,6 @@
     "vaulthunters.custom.MixinAugmentItem",
     "vaulthunters.custom.MixinGearDataCache",
     "vaulthunters.custom.MixinGearOverlayIcons",
-    "vaulthunters.custom.MixinIdentifyRevealEffects",
     "vaulthunters.custom.MixinItemVaultFruitClient",
     "vaulthunters.custom.MixinLooksCatalog",
     "vaulthunters.custom.MixinLooksScreen",
