@@ -292,7 +292,6 @@ dependencies {
     compileOnly fg.deobf("curse.maven:vaultlootbeams-1313069:6882936")
     compileOnly fg.deobf("curse.maven:legendary-tooltips-532127:4035921")
     compileOnly fg.deobf("curse.maven:incorporeal-3-616485:3944433")
-    implementation fg.deobf("curse.maven:vault-curios-enhancements-967059:9884065")
     implementation fg.deobf("curse.maven:effortless-building-302113:4369816")
     compileOnly fg.deobf("curse.maven:valkyrien-skies-258371:4991985")
     compileOnly fg.deobf("curse.maven:just-enough-resources-jer-240630:4445746")
