@@ -26,6 +26,20 @@
           {
             "item": {
               "item": "the_vault:trinket",
+              "nbt": "{\"the_vault:state\":2,\"the_vault:trinket\":\"the_vault:ender_anchor\",vaultUses:30}"
+            },
+            "weight": 1.0
+          },
+          {
+            "item": {
+              "item": "the_vault:trinket",
+              "nbt": "{\"the_vault:state\":2,\"the_vault:trinket\":\"the_vault:cloudy\",vaultUses:30}"
+            },
+            "weight": 1.0
+          },
+          {
+            "item": {
+              "item": "the_vault:trinket",
               "nbt": "{\"the_vault:state\":2,\"the_vault:trinket\":\"the_vault:elven_socks\",vaultUses:30}"
             },
             "weight": 1.0
@@ -69,6 +83,13 @@
             "item": {
               "item": "the_vault:trinket",
               "nbt": "{\"the_vault:state\":2,\"the_vault:trinket\":\"the_vault:shadow_cloak\",vaultUses:30}"
+            },
+            "weight": 1.0
+          },
+          {
+            "item": {
+              "item": "the_vault:trinket",
+              "nbt": "{\"the_vault:state\":2,\"the_vault:trinket\":\"the_vault:slide\",vaultUses:30}"
             },
             "weight": 1.0
           },

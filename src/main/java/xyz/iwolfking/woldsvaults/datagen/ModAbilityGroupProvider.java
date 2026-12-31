@@ -22,11 +22,11 @@ public class ModAbilityGroupProvider extends AbstractAbilitiesGroupsProvider {
                 abilities.add("Concentrate_Base");
                 abilities.add("Levitate");
                 abilities.add("Vein_Miner_Chain");
+                abilities.add("Ultimate_Shield");
             });
-            builder.addAbilitiesToGroup(AbilityType.ULTIMATE, abilities -> {
+            builder.addAbilitiesToGroup(AbilityType.OFFENSIVE, abilities -> {
                 abilities.add("Fangs_Base");
                 abilities.add("Fangs_Maw");
-                abilities.add("Ultimate_Shield");
             });
         });
     }
