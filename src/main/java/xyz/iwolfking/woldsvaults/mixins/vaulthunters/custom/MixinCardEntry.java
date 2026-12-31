@@ -29,6 +29,7 @@ public abstract class MixinCardEntry {
     @Shadow
     private CardModifier<?> modifier;
 //FIXME(403): cards
+// this commit is also not applied, didn't check if it's applicable to the card changes - https://github.com/iwolfking/Wolds-Vaults-Official-Mod/commit/ff231422c0853cc0d5da644f446edcfe8bfbc97b
 
 //    @WrapOperation(method = "getSnapshotShare", at = @At(value = "INVOKE", target = "Liskallia/vault/core/card/modifier/card/CardModifier;getSnapshotAttributes(I)Ljava/util/List;"))
 //    private List<VaultGearAttributeInstance<?>> handleSpecialScalingModifiers(CardModifier<?> instance, int i, Operation<List<VaultGearAttributeInstance<?>>> original, @Local(argsOnly = true) CardDeck deck) {
