@@ -1,5 +1,6 @@
 package xyz.iwolfking.woldsvaults.objectives;
 
+import xyz.iwolfking.woldsvaults.init.ModVaultCrateTypes;
 import com.google.gson.JsonElement;
 import com.google.gson.JsonObject;
 import iskallia.vault.block.VaultCrateBlock;
@@ -52,7 +53,7 @@ public class SurvivalCrystalObjective extends WoldCrystalObjective {
 
             objectives.add(SurvivalObjective.of(this.objectiveProbability, (int) (target * difficultyScale), waveGroups)
                     .add(FindExitObjective.create(ClassicPortalLogic.EXIT))
-                    .add(AwardCrateObjective.ofConfig(VaultCrateBlock.Type.valueOf("SURVIVAL"), "survival", level, true)));
+                    .add(AwardCrateObjective.ofConfig(ModVaultCrateTypes.SURVIVAL, "survival", level, true)));
             objectives.add(BailObjective.create(true, ClassicPortalLogic.EXIT));
             objectives.add(DeathObjective.create(true));
             objectives.set(Objectives.KEY, CrystalData.OBJECTIVE.getType(this));

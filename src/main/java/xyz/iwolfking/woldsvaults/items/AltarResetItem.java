@@ -15,7 +15,7 @@ import net.minecraft.world.item.ItemStack;
 import net.minecraft.world.item.context.UseOnContext;
 import net.minecraft.world.level.Level;
 import org.jetbrains.annotations.NotNull;
-import xyz.iwolfking.woldsvaults.api.lib.VaultAltarTileEntityInterface;
+import xyz.iwolfking.woldsvaults.mixins.vaulthunters.altar.VaultAltarTileEntityAccessor;
 
 import java.util.List;
 
@@ -62,18 +62,6 @@ public class AltarResetItem extends BasicItem {
         return true;
     }
 
-    private static void regenerateAltar(VaultAltarTileEntity altar, ServerPlayer player, AltarInfusionRecipe recipe) {
-        PlayerVaultAltarData altarData = PlayerVaultAltarData.get(player.getLevel());
-        if(altar.getOwner().equals(player.getUUID())) {
-            if(altar.getAltarState().equals(VaultAltarTileEntity.AltarState.IDLE)) {
-                altar.setRecipe(recipe);
-                ((VaultAltarTileEntityInterface)altar).invokeUpdateDisplayedIndex(recipe);
-                altar.setAltarState(VaultAltarTileEntity.AltarState.ACCEPTING);
-                altar.sendUpdates();
-            }
-        }
-    }
-
 
     private static void regenerateAltars(List<BlockPos> altars, ServerPlayer player) {
         PlayerVaultAltarData altarData = PlayerVaultAltarData.get(player.getLevel());
@@ -83,25 +71,18 @@ public class AltarResetItem extends BasicItem {
                     if(altar.getAltarState().equals(VaultAltarTileEntity.AltarState.ACCEPTING)) {
                         AltarInfusionRecipe recipe;
 
-                        if(altarData.getRecipe(player) != null && altarData.getRecipe(player).isPogInfused()) {
-                            ((VaultAltarTileEntityInterface)altar).invokeResetAltar(player.getLevel());
-                            altar.setRecipe(null);
-                            altar.setAltarState(VaultAltarTileEntity.AltarState.IDLE);
-                            altar.sendUpdates();
-                            return;
-                        }
-                        else {
-                            ((VaultAltarTileEntityInterface)altar).invokeResetAltar(player.getLevel());
-                            recipe = altarData.getRecipe(player, blockPos);
-                        }
+
+                        ((VaultAltarTileEntityAccessor)altar).invokeResetAltar(player.getLevel());
+                        recipe = altarData.getRecipe(player, blockPos);
+
 
                         altar.setRecipe(recipe);
-                        ((VaultAltarTileEntityInterface)altar).invokeUpdateDisplayedIndex(recipe);
+//                        ((VaultAltarTileEntityAccessor)altar).invokeUpdateDisplayedIndex(recipe);
                         altar.setAltarState(VaultAltarTileEntity.AltarState.ACCEPTING);
                         altar.sendUpdates();
                     }
                     else if(altar.getAltarState().equals(VaultAltarTileEntity.AltarState.IDLE)) {
-                        ((VaultAltarTileEntityInterface)altar).invokeResetAltar(player.getLevel());
+                        ((VaultAltarTileEntityAccessor)altar).invokeResetAltar(player.getLevel());
                     }
                 }
             }

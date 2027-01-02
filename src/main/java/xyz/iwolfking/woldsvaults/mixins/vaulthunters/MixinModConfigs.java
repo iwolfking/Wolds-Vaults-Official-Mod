@@ -1,5 +1,7 @@
 package xyz.iwolfking.woldsvaults.mixins.vaulthunters;
 
+import xyz.iwolfking.woldsvaults.init.ModVaultToolMaterials;
+import xyz.iwolfking.woldsvaults.init.ModVaultGearRarities;
 import iskallia.vault.VaultMod;
 import iskallia.vault.config.entry.IntRangeEntry;
 import iskallia.vault.config.entry.recipe.ConfigToolRecipe;
@@ -52,10 +54,11 @@ public class MixinModConfigs {
 
 
         for(ResourceLocation loc : CURRENT_GEAR_CONFIGS) {
-            VAULT_GEAR_CONFIG.put(VaultMod.id(loc.getPath() + "_mythic"), new VaultGearTierConfig(VaultMod.id(loc.getPath() + "_mythic")).readConfig());
+            if (loc.getPath().endsWith("_mythic")) continue;
+            VAULT_GEAR_CONFIG.computeIfAbsent(VaultMod.id(loc.getPath() + "_mythic"), id -> new VaultGearTierConfig(id).readConfig());
         }
 
-        ((VaultGearCommonConfigAccessor)ModConfigs.VAULT_GEAR_COMMON).getCraftingPotentialRanges().put(VaultGearRarity.valueOf("MYTHIC"), new IntRangeEntry(250, 650));
+        ((VaultGearCommonConfigAccessor)ModConfigs.VAULT_GEAR_COMMON).getCraftingPotentialRanges().put(ModVaultGearRarities.MYTHIC, new IntRangeEntry(250, 650));
 
 
         //Initialize gear configs for map tiers
@@ -64,13 +67,13 @@ public class MixinModConfigs {
         }
 
         //Add new gear roll types
-        VaultGearTypeConfig.RollType mythicRoll = new VaultGearTypeConfig.RollType(new WeightedList<>(Map.of(VaultGearRarity.valueOf("MYTHIC"), 1)));
+        VaultGearTypeConfig.RollType mythicRoll = new VaultGearTypeConfig.RollType(new WeightedList<>(Map.of(ModVaultGearRarities.MYTHIC, 1)));
         ((VaultGearRollTypeConfigRollTypeAccessor)mythicRoll).setColor(12000284);
 
-        VaultGearTypeConfig.RollType omegaPlusRoll = new VaultGearTypeConfig.RollType(new WeightedList<>(Map.of(VaultGearRarity.OMEGA, 96, VaultGearRarity.valueOf("MYTHIC"), 4)));
+        VaultGearTypeConfig.RollType omegaPlusRoll = new VaultGearTypeConfig.RollType(new WeightedList<>(Map.of(VaultGearRarity.OMEGA, 96, ModVaultGearRarities.MYTHIC, 4)));
         ((VaultGearRollTypeConfigRollTypeAccessor)omegaPlusRoll).setColor(3125022);
 
-        VaultGearTypeConfig.RollType mapLoot = new VaultGearTypeConfig.RollType(new WeightedList<>(Map.of(VaultGearRarity.SCRAPPY, 20, VaultGearRarity.COMMON, 25, VaultGearRarity.RARE, 30, VaultGearRarity.EPIC, 14, VaultGearRarity.OMEGA, 10, VaultGearRarity.valueOf("MYTHIC"), 1)));
+        VaultGearTypeConfig.RollType mapLoot = new VaultGearTypeConfig.RollType(new WeightedList<>(Map.of(VaultGearRarity.SCRAPPY, 20, VaultGearRarity.COMMON, 25, VaultGearRarity.RARE, 30, VaultGearRarity.EPIC, 14, VaultGearRarity.OMEGA, 10, ModVaultGearRarities.MYTHIC, 1)));
         ((VaultGearRollTypeConfigRollTypeAccessor)mapLoot).setColor(13818334);
 
 
@@ -81,7 +84,7 @@ public class MixinModConfigs {
 
         // Resolve issues with ToolRecipes being missing
         ToolType[] basicTypes = new ToolType[]{ToolType.PICK, ToolType.AXE, ToolType.SHOVEL, ToolType.HAMMER, ToolType.SICKLE};
-        ToolMaterial toolMaterial = ToolMaterial.valueOf("NULLITE");
+        ToolMaterial toolMaterial = ModVaultToolMaterials.NULLITE;
         List<ItemStack> ingredients = List.of(
                 new ItemStack(iskallia.vault.init.ModItems.ECHOING_INGOT, 36),
                 new ItemStack(ModBlocks.VAULT_BRONZE, 4096),

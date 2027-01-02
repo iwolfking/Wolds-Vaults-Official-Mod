@@ -1,5 +1,6 @@
 package xyz.iwolfking.woldsvaults.api.data.discovery;
 
+import xyz.iwolfking.woldsvaults.init.ModDiscoveredEntriesTypes;
 import iskallia.vault.core.data.key.ThemeKey;
 import iskallia.vault.core.vault.VaultRegistry;
 import iskallia.vault.init.ModNetwork;
@@ -114,7 +115,7 @@ public class DiscoveredThemesData extends SavedData
     }
 
     private DiscoveredEntriesMessage getUpdatePacket(UUID playerId) {
-        return new DiscoveredEntriesMessage(DiscoveredEntriesMessage.Type.valueOf("THEME"), this.collectedThemes.getOrDefault(playerId, Collections.emptySet()));
+        return new DiscoveredEntriesMessage(ModDiscoveredEntriesTypes.THEME, this.collectedThemes.getOrDefault(playerId, Collections.emptySet()));
     }
 
     public void syncTo(ServerPlayer player) {

@@ -37,7 +37,7 @@ import java.util.UUID;
 
 @Mixin(value = ClassicListenersLogic.class, remap = false)
 public class MixinClassicListenersLogic {
-    @Redirect(method = "lambda$onJoin$15", at = @At(value = "INVOKE", target = "Liskallia/vault/item/gear/VaultUsesHelper;addUsedVault(Lnet/minecraft/world/item/ItemStack;Ljava/util/UUID;)V"))
+    @Redirect(method = "lambda$onJoin$17", at = @At(value = "INVOKE", target = "Liskallia/vault/item/gear/VaultUsesHelper;addUsedVault(Lnet/minecraft/world/item/ItemStack;Ljava/util/UUID;)V"))
     private void trinketerEffectsNecklaces(ItemStack stack, UUID vaultId, @Local(argsOnly = true) ServerPlayer player) {
         double damageAvoidanceChance = PlayerExpertisesData.get(player.getLevel())
                 .getExpertises(player)
@@ -56,7 +56,7 @@ public class MixinClassicListenersLogic {
         }
     }
 
-    @Redirect(method = "lambda$onJoin$14", at = @At(value = "INVOKE", target = "Liskallia/vault/item/gear/VaultUsesHelper;addUsedVault(Lnet/minecraft/world/item/ItemStack;Ljava/util/UUID;)V"))
+    @Redirect(method = "lambda$onJoin$18", at = @At(value = "INVOKE", target = "Liskallia/vault/item/gear/VaultUsesHelper;addUsedVault(Lnet/minecraft/world/item/ItemStack;Ljava/util/UUID;)V"))
     private void trinketerEffectsGodCharms(ItemStack stack, UUID vaultId, @Local(argsOnly = true) ServerPlayer player) {
         double damageAvoidanceChance = PlayerExpertisesData.get(player.getLevel())
                 .getExpertises(player)
@@ -83,13 +83,12 @@ public class MixinClassicListenersLogic {
     private void addCustomObjectiveNames(String key, CallbackInfoReturnable<String> cir) {
         if(key.equals("scaling_ballistic_bingo")) {
             cir.setReturnValue("Ballistic Bingo");
-        }
-        if(key.equals("scaling_scavenger_bingo")) {
+        } else if(key.equals("scaling_scavenger_bingo")) {
             cir.setReturnValue("Collector");
         }
     }
 
-    @WrapOperation(method = "lambda$shouldAddFree$37", at = @At(value = "INVOKE", target = "Lnet/minecraft/resources/ResourceLocation;equals(Ljava/lang/Object;)Z", ordinal = 0))
+    @WrapOperation(method = "lambda$shouldAddFree$40", at = @At(value = "INVOKE", target = "Lnet/minecraft/resources/ResourceLocation;equals(Ljava/lang/Object;)Z", ordinal = 0))
     private static boolean combinedTrinketCountsAsTrinket(ResourceLocation instance, Object pOther, Operation<Boolean> original) {
         if(pOther instanceof ResourceLocation stackId) {
             if(stackId.equals(ModItems.COMBINED_TRINKET.getRegistryName()) && instance.equals(iskallia.vault.init.ModItems.TRINKET.getRegistryName())) {
@@ -134,8 +133,7 @@ public class MixinClassicListenersLogic {
                 entry != null && entry.pool != null && entry.pool.containsKey(targetTheme));
     }
 
-    @WrapOperation(method = "lambda$onJoin$21", at = @At(value = "INVOKE",
-            target = "Liskallia/vault/gear/trinket/TrinketHelper;getTrinkets(Lnet/minecraft/world/entity/LivingEntity;)Ljava/util/List;"))
+    @WrapOperation(method = "lambda$onJoin$24", at = @At(value = "INVOKE", target = "Liskallia/vault/gear/trinket/TrinketHelper;getTrinkets(Lnet/minecraft/world/entity/LivingEntity;)Ljava/util/List;"))
     private List<TrinketHelper.TrinketStack<TrinketEffect<?>>> skipPersonalTrinketUsesInRoyale(LivingEntity entity,
             Operation<List<TrinketHelper.TrinketStack<TrinketEffect<?>>>> original, @Local(argsOnly = true) Vault vault) {
         return VaultUtils.isRoyaleVault(vault) ? List.of() : original.call(entity);

@@ -1,5 +1,6 @@
 package xyz.iwolfking.woldsvaults.datagen;
 
+import com.google.common.collect.ImmutableMap;
 import iskallia.vault.VaultMod;
 import iskallia.vault.config.VaultCrystalConfig;
 import iskallia.vault.core.util.WeightedList;
@@ -179,22 +180,8 @@ public class ModVaultCrystalProvider extends AbstractVaultCrystalConfigProvider 
                 });
             });
         });
-        Map<ResourceLocation, VaultCrystalConfig.ThemeEntry.SeasonalWeights> baseSeasonalWeights = Map.of(
-                VaultMod.id("classic_vault_gloom"), BuiltInMisc.seasonalWeights(
-                        BuiltInMisc.dateRangeWeight("10-01", "10-31", 0),
-                        BuiltInMisc.dateRangeWeight("10-30", "10-31", 0)
-                ),
-                VaultMod.id("classic_vault_thanksgiving"), BuiltInMisc.seasonalWeights(
-                        BuiltInMisc.dateRangeWeight("11-01", "11-30", 0),
-                        BuiltInMisc.dateRangeWeight("11-22", "11-28", 0)
-                ),
-                VaultMod.id("classic_vault_festive"), BuiltInMisc.seasonalWeights(
-                        BuiltInMisc.dateRangeWeight("12-01", "12-30", 0),
-                        BuiltInMisc.dateRangeWeight("12-24", "12-26", 0)
-                )
-        );
 
-        Map<ResourceLocation, VaultCrystalConfig.ThemeEntry.SeasonalWeights> fullSeasonalWeights = Map.of(
+        Map<ResourceLocation, VaultCrystalConfig.ThemeEntry.SeasonalWeights> fullSeasonalWeights = ImmutableMap.of(
                 VaultMod.id("classic_vault_gloom"), BuiltInMisc.seasonalWeights(
                         BuiltInMisc.dateRangeWeight("10-01", "10-31", 0),
                         BuiltInMisc.dateRangeWeight("10-30", "10-31", 0)
@@ -217,7 +204,7 @@ public class ModVaultCrystalProvider extends AbstractVaultCrystalConfigProvider 
 
         add("disable_seasonal", builder -> {
             builder.addThemePool(VaultMod.id("default"), themeEntries -> {
-                addSeasonalOverrideEntry(themeEntries, 0, baseSeasonalWeights);
+                addSeasonalOverrideEntry(themeEntries, 0, fullSeasonalWeights);
                 addSeasonalOverrideEntry(themeEntries, 20, fullSeasonalWeights);
                 addSeasonalOverrideEntry(themeEntries, 30, fullSeasonalWeights);
                 addSeasonalOverrideEntry(themeEntries, 50, fullSeasonalWeights);

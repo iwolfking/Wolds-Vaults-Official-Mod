@@ -1,0 +1,20 @@
+{
+  "effects": {
+    "the_vault:u_lucky_lucky_tm": {
+      "name": "Lucky Lucky",
+      "description": "Fortune smiles on you, granting <#6DF5A3>Luck<reset>"
+    },
+    "the_vault:mod_imploding_javelin": {
+      "name": "Singularity",
+      "description": "<white>Javelin<reset> hits also cast <white>Implode<reset> on the mob they hit"
+    },
+    "the_vault:mod_dripping_lava": {
+      "name": "Dripping Lava",
+      "description": "Melee hits sometimes spill <#FF7A1F>Lava<reset> next to the mob"
+    },
+    "the_vault:mod_poison_trail": {
+      "name": "Toxic Footsteps",
+      "description": "Walking leaves a trail that <#8BD94A>Poisons<reset> mobs for %tduration seconds"
+    }
+  }
+}

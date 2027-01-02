@@ -1,5 +1,6 @@
 package xyz.iwolfking.woldsvaults.config.recipes.weaving;
 
+import xyz.iwolfking.woldsvaults.init.ModForgeRecipeTypes;
 import iskallia.vault.config.recipe.ForgeRecipeType;
 import iskallia.vault.container.oversized.OverSizedItemStack;
 import iskallia.vault.gear.crafting.recipe.VaultForgeRecipe;
@@ -22,11 +23,11 @@ import java.util.List;
 public class WeavingForgeRecipe extends VaultForgeRecipe {
 
     public WeavingForgeRecipe(ResourceLocation id, ItemStack output, List<ItemStack> inputs) {
-        super(ForgeRecipeType.valueOf("WEAVING"), id, output, inputs);
+        super(ModForgeRecipeTypes.WEAVING, id, output, inputs);
     }
 
     public WeavingForgeRecipe(Object o, Object o1) {
-        super(ForgeRecipeType.valueOf("WEAVING"), (ResourceLocation) o, (ItemStack) o1);
+        super(ModForgeRecipeTypes.WEAVING, (ResourceLocation) o, (ItemStack) o1);
     }
 
     @Override

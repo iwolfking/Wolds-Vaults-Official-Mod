@@ -22,9 +22,4 @@ public class MixinGearAttributeEvents {
     private static float adjustAttackScaleRequirementStunning(float constant) {
         return 0.5F;
     }
-
-    @ModifyConstant(method = "triggerAoEAttack", constant = @Constant(floatValue = 1.0F, ordinal = 0))
-    private static float adjustAttackScaleRequirementCleave(float constant) {
-        return 0.5F;
-    }
 }

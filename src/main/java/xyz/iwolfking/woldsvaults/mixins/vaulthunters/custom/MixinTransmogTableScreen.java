@@ -1,5 +1,6 @@
 package xyz.iwolfking.woldsvaults.mixins.vaulthunters.custom;
 
+import xyz.iwolfking.woldsvaults.init.ModVaultGearRarities;
 import iskallia.vault.VaultMod;
 import iskallia.vault.client.atlas.TextureAtlasRegion;
 import iskallia.vault.client.gui.framework.ScreenTextures;
@@ -70,7 +71,7 @@ public abstract class MixinTransmogTableScreen extends AbstractElementContainerS
         int x = 4 + bottomCount * (bg.width() + 1);
         int y = fullHeight - (mythicSelected ? 4 : 0);
 
-        var ttip = Tooltips.single(() -> (new TextComponent("Mythic")).withStyle(Style.EMPTY.withColor(VaultGearRarity.valueOf("MYTHIC").getColor())));
+        var ttip = Tooltips.single(() -> (new TextComponent("Mythic")).withStyle(Style.EMPTY.withColor(ModVaultGearRarities.MYTHIC.getColor())));
 
         TextureAtlasRegion icon = TextureAtlasRegion.of(ModTextureAtlases.SCREEN, VaultMod.id("gui/screen/icon/mythic"));
         this.addElement(
@@ -90,12 +91,11 @@ public abstract class MixinTransmogTableScreen extends AbstractElementContainerS
     }
 
 
-
-    @Inject(method = "lambda$new$6", at = @At("HEAD"), cancellable = true)
+    @Inject(method = "lambda$new$5", at = @At("HEAD"), cancellable = true)
     private static void addMythicTabTooltip(@Coerce Object active, Item item, ResourceLocation rl, CallbackInfoReturnable<Boolean> cir) {
         boolean mythicSelected = active == null; // is null
         if (mythicSelected) {
-            if (ModConfigs.GEAR_MODEL_ROLL_RARITIES.getRarityOf(item, rl) != VaultGearRarity.valueOf("MYTHIC")) {
+            if (ModConfigs.GEAR_MODEL_ROLL_RARITIES.getRarityOf(item, rl) != ModVaultGearRarities.MYTHIC) {
                 cir.setReturnValue(false);
                 return;
             }

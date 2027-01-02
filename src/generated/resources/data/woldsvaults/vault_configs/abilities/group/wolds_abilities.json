@@ -8,12 +8,12 @@
       "Expunge_Base",
       "Concentrate_Base",
       "Levitate",
-      "Vein_Miner_Chain"
-    ],
-    "ULTIMATE": [
-      "Fangs_Base",
-      "Fangs_Maw",
+      "Vein_Miner_Chain",
       "Ultimate_Shield"
+    ],
+    "OFFENSIVE": [
+      "Fangs_Base",
+      "Fangs_Maw"
     ]
   }
 }

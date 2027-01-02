@@ -1,5 +1,6 @@
 package xyz.iwolfking.woldsvaults.mixins.vaulthunters.fixes;
 
+import xyz.iwolfking.woldsvaults.init.ModVaultToolMaterials;
 import iskallia.vault.item.tool.ToolItem;
 import me.fallenbreath.conditionalmixin.api.annotation.Condition;
 import me.fallenbreath.conditionalmixin.api.annotation.Restriction;
@@ -26,7 +27,7 @@ public class MixinToolItem {
     @Dynamic(value = "getBeamColor should be injected by VaultLootBeams at runtime", mixin = ToolItemMixin.class)
     @Inject(method = "getBeamColor(Lnet/minecraft/world/entity/item/ItemEntity;Lnet/minecraft/world/item/ItemStack;F)Ljava/awt/Color;", at = @At("HEAD"), cancellable = true)
     private void nulliteLootBeamColor(ItemEntity entity, ItemStack itemStack, float partialTicks, CallbackInfoReturnable<Color> cir) {
-        if (ToolItem.getMaterial(itemStack).name().equals("NULLITE")) {
+        if (ToolItem.getMaterial(itemStack) == ModVaultToolMaterials.NULLITE) {
             cir.setReturnValue(new Color(29, 15, 43));
         }
     }

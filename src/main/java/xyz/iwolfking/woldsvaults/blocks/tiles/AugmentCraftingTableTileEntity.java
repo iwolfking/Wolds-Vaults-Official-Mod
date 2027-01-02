@@ -1,5 +1,6 @@
 package xyz.iwolfking.woldsvaults.blocks.tiles;
 
+import xyz.iwolfking.woldsvaults.init.ModForgeRecipeTypes;
 import iskallia.vault.block.entity.base.ForgeRecipeTileEntity;
 import iskallia.vault.config.recipe.ForgeRecipeType;
 import net.minecraft.core.BlockPos;
@@ -17,7 +18,7 @@ import xyz.iwolfking.woldsvaults.init.ModBlocks;
 public class AugmentCraftingTableTileEntity extends ForgeRecipeTileEntity implements MenuProvider {
 
     public AugmentCraftingTableTileEntity(BlockPos pWorldPosition, BlockState pBlockState) {
-        super(ModBlocks.AUGMENT_CRAFTING_TABLE_ENTITY, pWorldPosition, pBlockState, 6, ForgeRecipeType.valueOf("AUGMENT"));
+        super(ModBlocks.AUGMENT_CRAFTING_TABLE_ENTITY, pWorldPosition, pBlockState, 6, ModForgeRecipeTypes.AUGMENT);
     }
 
     @Override

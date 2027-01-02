@@ -105,6 +105,6 @@ public class MindMeldTalent extends LearnableSkill {
    }
 
    static {
-      CommonEvents.PLAYER_STAT.of(PlayerStat.COOLDOWN_REDUCTION).register(MindMeldTalent.class, MindMeldTalent::applyBonus);
+      CommonEvents.PLAYER_STAT.of(PlayerStat.COOLDOWN_SPEED).register(MindMeldTalent.class, MindMeldTalent::applyBonus);
    }
 }

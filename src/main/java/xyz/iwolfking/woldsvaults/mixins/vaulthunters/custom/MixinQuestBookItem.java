@@ -9,7 +9,7 @@ import org.spongepowered.asm.mixin.injection.At;
 
 @Mixin(value = QuestBookItem.class, remap = false)
 public class MixinQuestBookItem {
-    @WrapOperation(method = "use", at = @At(value = "INVOKE", target = "Liskallia/vault/item/QuestBookItem;openQuestScreen()V"), remap = true)
+    @WrapOperation(method = "use", at = @At(value = "INVOKE", target = "Liskallia/vault/item/QuestBookItem;openQuestScreen()V", remap = false), remap = true)
     private void openFTBQuestBook(QuestBookItem instance, Operation<Void> original) {
         ClientQuestFile.INSTANCE.openQuestGui();
     }

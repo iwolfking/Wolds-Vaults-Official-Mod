@@ -1,5 +1,6 @@
 package xyz.iwolfking.woldsvaults.mixins.vaulthunters.custom;
 
+import xyz.iwolfking.woldsvaults.init.ModDiscoveredEntriesTypes;
 import iskallia.vault.init.ModNetwork;
 import iskallia.vault.nbt.VMapNBT;
 import iskallia.vault.network.message.transmog.DiscoveredEntriesMessage;
@@ -29,14 +30,14 @@ public abstract class MixinPlayerGreedData extends SavedData implements PlayerGr
     public DiscoveredEntriesMessage getUpdatePacket(UUID playerId) {
         PlayerGreedData.ArtifactData artifactData = this.data.getOrDefault(playerId, null);
         if(artifactData == null) {
-            return new DiscoveredEntriesMessage(DiscoveredEntriesMessage.Type.valueOf("PLAYER_GREED"), Collections.emptySet());
+            return new DiscoveredEntriesMessage(ModDiscoveredEntriesTypes.PLAYER_GREED, Collections.emptySet());
         }
 
         if(artifactData.hasCompletedHerald()) {
-            return new DiscoveredEntriesMessage(DiscoveredEntriesMessage.Type.valueOf("PLAYER_GREED"), Set.of(WoldsVaults.id("has_herald_completed")));
+            return new DiscoveredEntriesMessage(ModDiscoveredEntriesTypes.PLAYER_GREED, Set.of(WoldsVaults.id("has_herald_completed")));
         }
 
-        return new DiscoveredEntriesMessage(DiscoveredEntriesMessage.Type.valueOf("PLAYER_GREED"), Collections.emptySet());
+        return new DiscoveredEntriesMessage(ModDiscoveredEntriesTypes.PLAYER_GREED, Collections.emptySet());
     }
 
     @Override

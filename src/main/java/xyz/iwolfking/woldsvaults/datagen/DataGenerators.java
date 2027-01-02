@@ -39,6 +39,9 @@ public class DataGenerators {
             gen.addProvider(new ModVaultThemesProvider(gen));
             gen.addProvider(new ModVaultTemplatePoolsProvider(gen));
             gen.addProvider(new ModVaultGearTiersProvider(gen));
+            gen.addProvider(new ModGearAffixProvider(gen));
+            gen.addProvider(new ModGearSlotProvider(gen));
+            gen.addProvider(new ModUniqueEffectsProvider(gen));
             gen.addProvider(new ModVaultModifierPoolsProvider(gen));
             gen.addProvider(new ModVaultModifiersProvider(gen));
             gen.addProvider(new ModPlayerTitlesProvider(gen));
@@ -82,9 +85,7 @@ public class DataGenerators {
             gen.addProvider(new ModVaultMapIconsProvider(gen));
             gen.addProvider(new ModModBoxProvider(gen));
             gen.addProvider(new ModBoosterPackProvider(gen));
-            gen.addProvider(new ModCardDecksProvider(gen));
             gen.addProvider(new ModDeckCoresProvider(gen));
-            gen.addProvider(new ModDeckRecipesProvider(gen));
             gen.addProvider(new ModEtchedVaultLayoutsProvider(gen));
             gen.addProvider(new RechiseledDataProvider(gen));
             gen.addProvider(new ModVaultCrystalProvider(gen));
@@ -108,6 +109,7 @@ public class DataGenerators {
             gen.addProvider(new ModJewelRecipesProvider(gen));
             gen.addProvider(new ModAntiquesProvider(gen));
             gen.addProvider(new ModVaultGearRecipesProvider(gen));
+            gen.addProvider(new ModVaultGearTagProvider(gen));
         }
     }
 

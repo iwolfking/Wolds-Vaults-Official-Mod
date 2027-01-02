@@ -23,7 +23,7 @@
         }
       }
     ],
-    "woldsvaults:crystal_seal_unhinged_scavingo": [
+    "woldsvaults:crystal_seal_doomsayer_shuffle": [
       {
         "level": 0,
         "input": [
@@ -32,14 +32,16 @@
         "objective": {
           "objective_probability": 0.25,
           "sealCount": 1,
-          "type": "unhinged_scavenger_bingo"
-        },
-        "theme": {
-          "id": "the_vault:classic_vault_chaos",
-          "type": "value"
+          "blackout": false,
+          "type": "ballistic_bingo"
         },
         "modifiers": {
-          "list": [],
+          "list": [
+            {
+              "modifier": "the_vault:shuffle",
+              "count": 1
+            }
+          ],
           "random_modifiers": true,
           "clarity": false,
           "type": "default"
@@ -74,7 +76,7 @@
         }
       }
     ],
-    "woldsvaults:crystal_seal_doomsayer_shuffle": [
+    "woldsvaults:crystal_seal_unhinged_scavingo": [
       {
         "level": 0,
         "input": [
@@ -83,16 +85,14 @@
         "objective": {
           "objective_probability": 0.25,
           "sealCount": 1,
-          "blackout": false,
-          "type": "ballistic_bingo"
+          "type": "unhinged_scavenger_bingo"
+        },
+        "theme": {
+          "id": "the_vault:classic_vault_chaos",
+          "type": "value"
         },
         "modifiers": {
-          "list": [
-            {
-              "modifier": "the_vault:shuffle",
-              "count": 1
-            }
-          ],
+          "list": [],
           "random_modifiers": true,
           "clarity": false,
           "type": "default"

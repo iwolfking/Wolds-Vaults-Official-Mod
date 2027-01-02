@@ -12,6 +12,7 @@ import iskallia.vault.core.vault.objective.MonolithObjective;
 import iskallia.vault.core.vault.objective.brazier.BrazierHeatTier;
 import iskallia.vault.core.vault.objective.brazier.BrazierWaves;
 import iskallia.vault.core.vault.player.Listener;
+import iskallia.vault.core.vault.wave.HordeWave;
 import iskallia.vault.core.world.storage.VirtualWorld;
 import iskallia.vault.init.ModNetwork;
 import iskallia.vault.network.message.ClientboundBrazierTickerMessage;
@@ -62,10 +63,10 @@ public final class HauntedBrazierHold {
         resetHoldState(pos);
         HauntedBraziersConfig config = ModConfigs.HAUNTED_BRAZIERS;
         MonolithConfig.LevelEntry levelEntry = config.forLevel(levelOf(vault));
-        tile.startHold(levelEntry.holdSecondsAt(objective.getHeat()));
+        double holdSeconds = levelEntry.holdSecondsAt(objective.getHeat());
         int fullWave = levelEntry.mobsPerWave(objective.getHeat(), MonolithObjective.runnerCount(vault));
-        spawnGhostWave(world, vault, objective, pos, Math.max(0, fullWave - leftoverWaveMobs(world, pos)), config);
-        tile.markWaveSpawned();
+        tile.startHold(holdSeconds, killPushSeconds(holdSeconds, fullWave + levelEntry.streamMobsPerSecond(MonolithObjective.runnerCount(vault)) * holdSeconds));
+        spawnGhostWave(world, vault, tile, objective, pos, Math.max(0, fullWave - leftoverWaveMobs(world, pos)), config);
         world.playSound(null, pos, SoundEvents.BLAZE_SHOOT, SoundSource.BLOCKS, 1.0F, 0.7F);
         world.playSound(null, pos, SoundEvents.RAID_HORN, SoundSource.HOSTILE, 1.2F, 1.4F);
     }
@@ -93,11 +94,18 @@ public final class HauntedBrazierHold {
 
         tile.advanceHold(progressPerSecond, playerInside, mobInside, tile.getHoldingTicks() % SYNC_INTERVAL_TICKS == 0);
 
-        double holdSeconds = tile.getHoldSeconds();
-        if (tile.getWavesSpawned() < SECOND_WAVE && tile.getProgressSeconds() >= holdSeconds * config.getSecondWaveAt()) {
-            spawnWave(world, vault, objective, tile, pos, config);
+//        if (tile.getWavesSpawned() < SECOND_WAVE && tile.getProgressSeconds() >= holdSeconds * config.getSecondWaveAt()) {
+//            spawnWave(world, vault, objective, tile, pos, config);
+//        }
+
+        if (progressPerSecond > 0.0) {
+            tile.addStreamSeconds(progressPerSecond / 20.0);
         }
 
+        if (tile.getHoldingTicks() % 10 == 0) {
+            streamMobs(world, vault, tile, pos, config);
+        }
+        double holdSeconds = tile.getHoldSeconds();
         if (tile.getProgressSeconds() >= holdSeconds) {
             light(world, vault, objective, tile, pos, config);
         } else {
@@ -108,21 +116,14 @@ public final class HauntedBrazierHold {
         }
     }
 
-    private static void spawnWave(VirtualWorld world, Vault vault, MonolithObjective objective, MonolithTileEntity tile, BlockPos pos, HauntedBraziersConfig config) {
-        MonolithConfig.LevelEntry levelEntry = config.forLevel(levelOf(vault));
-        int count = levelEntry.mobsPerWave(objective.getHeat(), MonolithObjective.runnerCount(vault));
-        spawnGhostWave(world, vault, objective, pos, count, config);
-        tile.markWaveSpawned();
-    }
-
-    private static void spawnGhostWave(VirtualWorld world, Vault vault, MonolithObjective objective, BlockPos pos, int count, HauntedBraziersConfig config) {
+    private static void spawnGhostWave(VirtualWorld world, Vault vault, MonolithTileEntity tile, MonolithObjective objective, BlockPos pos, int count, HauntedBraziersConfig config) {
         if (count <= 0) {
             return;
         }
 
         List<EntityType<?>> candidates = getGhostPool();
         if (candidates.isEmpty()) {
-            BrazierWaves.spawnWave(world, vault, pos, count);
+            BrazierWaves.spawnWave(world, vault, tile, pos, count, mob -> {});
             return;
         }
 
@@ -223,7 +224,7 @@ public final class HauntedBrazierHold {
             vault.get(Vault.MODIFIERS).addModifier(modifier, blessing.stacks(), true, random,
                     context -> context.setGroup(MonolithObjective.BRAZIER_MODIFIER_GROUP));
             if (modifier instanceof DecoratorCascadeModifier chestCascade) {
-                chestCascade.cascadeUnopenedChestsAround(vault, world, blessing.stacks());
+                DecoratorCascadeModifier.cascadeUnopenedChestsForGrant(chestCascade, blessing.stacks(), vault, world);
             }
         }));
         ModNetwork.send(new MonolithIgniteMessage(pos), PacketDistributor.TRACKING_CHUNK.with(() -> world.getChunkAt(pos)));
@@ -359,6 +360,29 @@ public final class HauntedBrazierHold {
         RingBounds created = new RingBounds(radius, height, box);
         RING_BOUNDS_CACHE.put(immutable, created);
         return created;
+    }
+
+    private static double killPushSeconds(double holdSeconds, double mobsInFullHold) {
+        return mobsInFullHold <= 0.0 ? 0.0 : holdSeconds * ModConfigs.HAUNTED_BRAZIERS.getKillProgressShare() / mobsInFullHold;
+    }
+
+    private static void streamMobs(VirtualWorld world, Vault vault, MonolithTileEntity tile, BlockPos pos, MonolithConfig config) {
+        MonolithConfig.LevelEntry levelEntry = config.forLevel(levelOf(vault));
+
+        double mobsPerSecond = levelEntry.streamMobsPerSecond(MonolithObjective.runnerCount(vault));
+        if (!(mobsPerSecond <= 0.0)) {
+            int due = (int) Math.floor(tile.getStreamSeconds() * mobsPerSecond);
+            if (due > 0) {
+                HordeWave wave = tile.getWave();
+                int aliveCap = (int) Math.round(config.getStreamAliveCapWaves() * levelEntry.mobsPerWave(0, MonolithObjective.runnerCount(vault)));
+                int room = aliveCap - wave.alive() - wave.coming();
+                if (room > 0) {
+                    int spawning = Math.min(due, room);
+                    tile.spendStreamSeconds(spawning / mobsPerSecond);
+                    BrazierWaves.spawnWave(world, vault, tile, pos, spawning, mob -> {});
+                }
+            }
+        }
     }
 
     private static HoldState getHoldState(BlockPos pos) {

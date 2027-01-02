@@ -3,6 +3,7 @@ package xyz.iwolfking.woldsvaults.mixins.bettercombat;
 import iskallia.vault.gear.data.GearDataCache;
 import iskallia.vault.gear.data.VaultGearData;
 import iskallia.vault.gear.item.VaultGearItem;
+import iskallia.vault.util.StringUtils;
 import me.fallenbreath.conditionalmixin.api.annotation.Condition;
 import me.fallenbreath.conditionalmixin.api.annotation.Restriction;
 import net.bettercombat.api.AttributesContainer;
@@ -27,6 +28,7 @@ import xyz.iwolfking.woldsvaults.init.ModGearAttributes;
 
 import java.io.Reader;
 import java.io.StringReader;
+import java.util.Locale;
 
 @Restriction(
         require = {
@@ -58,9 +60,13 @@ public abstract class MixinWeaponAttributesHelper {
                 return;
             }
 
-            GearDataCache cache = GearDataCache.of(itemStack);
+            if (!(itemStack.getItem() instanceof VaultGearItem)) return;
 
-            if(itemStack.getItem() instanceof VaultGearItem && cache.hasAttribute(ModGearAttributes.WEAPON_TYPE)) {
+            String itemName = itemStack.getItem().getRegistryName().getPath().toLowerCase(Locale.ROOT);
+            if (!WeaponTypesConfig.isAllowedType(itemName)) return; // skips cache read on offhands
+
+            GearDataCache cache = GearDataCache.of(itemStack);
+            if(cache.hasAttribute(ModGearAttributes.WEAPON_TYPE)) {
                 VaultGearData data = VaultGearData.read(itemStack);
 
                 String weaponTypeKey = data.getFirstValue(ModGearAttributes.WEAPON_TYPE).orElse(null);

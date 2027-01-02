@@ -1,10 +1,11 @@
 package xyz.iwolfking.woldsvaults.api.util;
 
 import iskallia.vault.gear.VaultGearRarity;
+import xyz.iwolfking.woldsvaults.init.ModVaultGearRarities;
 
 public class VaultGearClassificationHelper {
     public static int getMapModifierCount(VaultGearRarity rarity) {
-        if(rarity.equals(VaultGearRarity.valueOf("MYTHIC"))) {
+        if(rarity == ModVaultGearRarities.MYTHIC) {
             return 14;
         }
         return switch (rarity) {

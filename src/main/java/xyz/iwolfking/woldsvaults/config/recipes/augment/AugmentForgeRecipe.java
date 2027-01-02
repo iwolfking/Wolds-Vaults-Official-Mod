@@ -16,17 +16,18 @@ import net.minecraft.world.entity.player.Player;
 import net.minecraft.world.item.ItemStack;
 import xyz.iwolfking.woldsvaults.api.data.discovery.ClientThemeDiscoveryData;
 import xyz.iwolfking.woldsvaults.api.data.discovery.DiscoveredThemesData;
+import xyz.iwolfking.woldsvaults.init.ModForgeRecipeTypes;
 
 import java.util.List;
 
 public class AugmentForgeRecipe extends VaultForgeRecipe {
 
     public AugmentForgeRecipe(ResourceLocation id, ItemStack output, List<ItemStack> inputs) {
-        super(ForgeRecipeType.valueOf("AUGMENT"), id, output, inputs);
+        super(ModForgeRecipeTypes.AUGMENT, id, output, inputs);
     }
 
     public AugmentForgeRecipe(Object o, Object o1) {
-        super(ForgeRecipeType.valueOf("AUGMENT"), (ResourceLocation) o, (ItemStack) o1);
+        super(ModForgeRecipeTypes.AUGMENT, (ResourceLocation) o, (ItemStack) o1);
     }
 
     @Override

@@ -87,10 +87,10 @@ public class GearSpecificModifierReader<T> extends VaultGearModifierReader<T> {
     public MutableComponent getDisplay(VaultGearAttributeInstance<T> instance, VaultGearData data, VaultGearModifier.AffixType type, ItemStack stack) {
         return this.getDisplay(instance, type, stack);
     }
-
-    public MutableComponent getDisplay(VaultGearAttributeInstance<T> instance, VaultGearData data, VaultGearModifier.AffixType type, ItemStack stack, boolean displayDetail) {
-        MutableComponent component = this.getDisplay(instance, type, stack);
-        DistExecutor.unsafeRunWhenOn(Dist.CLIENT, () -> () -> this.modifyColourOnClient(component));
-        return component;
-    }
+//
+//    public MutableComponent getDisplay(VaultGearAttributeInstance<T> instance, VaultGearData data, VaultGearModifier.AffixType type, ItemStack stack, boolean displayDetail) {
+//        MutableComponent component = this.getDisplay(instance, type, stack);
+//        DistExecutor.unsafeRunWhenOn(Dist.CLIENT, () -> () -> this.modifyColourOnClient(component));
+//        return component;
+//    }
 }

@@ -1,5 +1,6 @@
 package xyz.iwolfking.woldsvaults.objectives;
 
+import xyz.iwolfking.woldsvaults.init.ModVaultCrateTypes;
 import com.google.gson.JsonObject;
 import iskallia.vault.block.VaultCrateBlock;
 import iskallia.vault.core.data.adapter.Adapters;
@@ -61,7 +62,7 @@ public class CorruptedCrystalObjective extends CrystalObjective {
         }
         vault.ifPresent(Vault.OBJECTIVES, (objectives) -> {
             objectives.add(CorruptedObjective.of(this.target.get(random), this.secondTarget.get(random), this.objectiveProbability, ModConfigs.CORRUPTED_OBJECTIVE.getModifierPool(level))
-                    .add(AwardCrateObjective.ofConfig(VaultCrateBlock.Type.valueOf("CORRUPTED"), "corrupted", level, true))
+                    .add(AwardCrateObjective.ofConfig(ModVaultCrateTypes.CORRUPTED, "corrupted", level, true))
                     .add(VictoryObjective.of(20*15)));
 
             objectives.add(BailObjective.create(true, ClassicPortalLogic.EXIT));

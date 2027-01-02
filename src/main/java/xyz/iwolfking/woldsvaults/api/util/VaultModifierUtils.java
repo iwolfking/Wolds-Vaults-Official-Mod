@@ -40,7 +40,7 @@ public class VaultModifierUtils {
             vault.get(Vault.MODIFIERS).addModifier(vaultModifier, count, true, ChunkRandom.ofNanoTime());
             if(vaultModifier instanceof DecoratorCascadeModifier decoratorCascadeModifier) {
                 ServerVaults.getWorld(vault).ifPresent(virtualWorld -> {
-                    decoratorCascadeModifier.cascadeUnopenedChestsAround(vault, virtualWorld, count);
+                    DecoratorCascadeModifier.cascadeUnopenedChestsForGrant(decoratorCascadeModifier, count, vault, virtualWorld);
                 });
             }
         }

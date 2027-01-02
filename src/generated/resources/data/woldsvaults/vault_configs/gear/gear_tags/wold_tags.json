@@ -1,0 +1,14 @@
+{
+  "tags": {
+    "BaseWeaponType": {
+      "tags": [
+        "weaponType"
+      ],
+      "display": "Weapon Type",
+      "color": 16777215,
+      "weight": 10,
+      "affixType": []
+    }
+  },
+  "retired": {}
+}

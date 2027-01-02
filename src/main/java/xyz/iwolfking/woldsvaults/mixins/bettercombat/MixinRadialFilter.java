@@ -1,5 +1,7 @@
 package xyz.iwolfking.woldsvaults.mixins.bettercombat;
 
+import me.fallenbreath.conditionalmixin.api.annotation.Condition;
+import me.fallenbreath.conditionalmixin.api.annotation.Restriction;
 import net.bettercombat.client.collision.TargetFinder;
 import net.minecraft.client.multiplayer.ClientLevel;
 import net.minecraft.world.level.ClipContext;
@@ -9,6 +11,11 @@ import org.spongepowered.asm.mixin.injection.At;
 import org.spongepowered.asm.mixin.injection.Redirect;
 import xyz.iwolfking.woldsvaults.api.util.CollisionHelper;
 
+@Restriction(
+        require = {
+                @Condition(type = Condition.Type.MOD, value = "bettercombat")
+        }
+)
 @Mixin(value = TargetFinder.RadialFilter.class, remap = true)
 public class MixinRadialFilter {
     /**

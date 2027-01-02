@@ -1,5 +1,6 @@
 package xyz.iwolfking.woldsvaults.objectives;
 
+import xyz.iwolfking.woldsvaults.init.ModVaultCrateTypes;
 import com.google.gson.JsonObject;
 import iskallia.vault.block.VaultCrateBlock;
 import iskallia.vault.core.data.adapter.Adapters;
@@ -57,7 +58,7 @@ public class BrutalBossesCrystalObjective extends WoldCrystalObjective {
             int obelisks = Math.min((int) ((random.nextInt(3) + 3) * difficultyScale), MAX_OBELISKS);
 
             objectives.add(BrutalBossesObjective.of(obelisks, limitedWave, this.objectiveProbability)
-                    .add(AwardCrateObjective.ofConfig(VaultCrateBlock.Type.valueOf("BRUTAL_BOSSES"), "brutal_bosses", level, true))
+                    .add(AwardCrateObjective.ofConfig(ModVaultCrateTypes.BRUTAL_BOSSES, "brutal_bosses", level, true))
                     .add(VictoryObjective.of(300)));
             objectives.add(BailObjective.create(true, ClassicPortalLogic.EXIT));
             objectives.add(DeathObjective.create(true));

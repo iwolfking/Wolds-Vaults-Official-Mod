@@ -1,5 +1,6 @@
 package xyz.iwolfking.woldsvaults.objectives;
 
+import xyz.iwolfking.woldsvaults.init.ModVaultCrateTypes;
 import com.google.gson.JsonObject;
 import iskallia.vault.VaultMod;
 import iskallia.vault.block.VaultCrateBlock;
@@ -41,7 +42,7 @@ public class HyperVaultCrystalObjective extends WoldCrystalObjective {
         int level = vault.get(Vault.LEVEL).get();
         vault.ifPresent(Vault.OBJECTIVES, objectives -> {
             objectives.add(HyperVaultObjective.of()
-                    .add(AwardCrateObjective.ofConfig(VaultCrateBlock.Type.valueOf("HYPER"), "hyper", level, true)));
+                    .add(AwardCrateObjective.ofConfig(ModVaultCrateTypes.HYPER, "hyper", level, true)));
             objectives.add(DeathObjective.create(true));
             objectives.set(Objectives.KEY, CrystalData.OBJECTIVE.getType(this));
         });

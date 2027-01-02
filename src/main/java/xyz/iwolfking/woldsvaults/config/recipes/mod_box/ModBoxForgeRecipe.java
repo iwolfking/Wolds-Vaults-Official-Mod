@@ -1,5 +1,6 @@
 package xyz.iwolfking.woldsvaults.config.recipes.mod_box;
 
+import xyz.iwolfking.woldsvaults.init.ModForgeRecipeTypes;
 import iskallia.vault.config.recipe.ForgeRecipeType;
 import iskallia.vault.container.oversized.OverSizedItemStack;
 import iskallia.vault.gear.crafting.recipe.VaultForgeRecipe;
@@ -19,11 +20,11 @@ import java.util.List;
 public class ModBoxForgeRecipe extends VaultForgeRecipe {
 
     public ModBoxForgeRecipe(ResourceLocation id, ItemStack output, List<ItemStack> inputs) {
-        super(ForgeRecipeType.valueOf("MOD_BOX"), id, output, inputs);
+        super(ModForgeRecipeTypes.MOD_BOX, id, output, inputs);
     }
 
     public ModBoxForgeRecipe(Object o, Object o1) {
-        super(ForgeRecipeType.valueOf("MOD_BOX"), (ResourceLocation) o, (ItemStack) o1);
+        super(ModForgeRecipeTypes.MOD_BOX, (ResourceLocation) o, (ItemStack) o1);
     }
 
     @Override

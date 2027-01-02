@@ -71,6 +71,9 @@ public class WoldMixinCanceller implements MixinCanceller {
             return true;
         }
 
+        if(s.equals("com.shiftthedev.vaultfruitbag.mixins.RecoveryCostMixin")) {
+            return true; // updated version at xyz.iwolfking.woldsvaults.mixins.fruitbag.MixinRecoveryCost
+        }
 
 
         return false;
